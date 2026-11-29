@@ -1,0 +1,53 @@
+{
+  "locale": "id",
+  "name": "Buddy Health: Makan & Tidur",
+  "subtitle": "Makan, gerak, dan tidur",
+  "languageDisclosure": "BAHASA: antarmuka utama saat ini berbahasa Jepang. Percakapan Mochi mendukung bahasa Jepang, Inggris, Mandarin, dan Korea. Terjemahan halaman toko ini tidak berarti seluruh aplikasi tersedia dalam bahasa Indonesia.",
+  "privacyDisclosure": "KAMU MEMILIH YANG DIBAGIKAN\nNilai mentah yang dibaca dari Apple Health atau Health Connect tetap di perangkat. Dengan persetujuanmu, fitur AI opsional mengirim foto atau teks pilihan melalui Cloudflare ke Alibaba Cloud Qwen di Singapura. Ringkasan dapat memuat catatan percakapan, target pilihanmu, serta kemajuan atau status yang diturunkan dari catatan, termasuk data kesehatan OS.",
+  "medicalDisclaimer": "Buddy Health bukan perangkat medis dan tidak ditujukan untuk mendiagnosis, mengobati, menyembuhkan, atau mencegah penyakit. Periksa hasil AI. Peta tubuh dan indikator hanya untuk informasi. Konsultasikan masalah medis dengan tenaga kesehatan yang berkualifikasi.",
+  "promotionalText": "Makan, aktivitas, dan tidur dalam satu tampilan. Pilih target dan catat harimu bersama Mochi. Antarmuka utama berbahasa Jepang.",
+  "keywords": "nutrisi,kalori,langkah,target,kebiasaan,jurnal,berat badan,peta tubuh,ringkasan",
+  "googleShortDescription": "Makan, aktivitas, dan tidur bersama. Antarmuka utama berbahasa Jepang.",
+  "screenshotHeadlines": [
+    "Harimu, sekilas terlihat",
+    "Catat makanan lebih mudah",
+    "Mochi menemani harimu",
+    "Lihat pola tidurmu",
+    "Tubuhmu, dalam konteks",
+    "Target pilihanmu sendiri",
+    "Tinjau kembali minggumu",
+    "Pilih yang kamu bagikan"
+  ],
+  "screenshotSubheads": [
+    "Makan, aktivitas, dan tidur bersama",
+    "Cari makanan dan lihat informasi gizinya",
+    "Bicara dengan Mochi dan tinjau catatan",
+    "Jelajahi malam yang tercatat dan perubahannya",
+    "Visualisasi 3D, bukan pemindaian medis",
+    "Bandingkan catatan dengan target",
+    "Temukan ritmemu melalui catatan",
+    "Kamu mengendalikan berbagi opsional dengan AI"
+  ],
+  "previewCaptions": [
+    "Lihat catatan hari ini",
+    "Periksa catatan makan",
+    "Bicara dengan Mochi",
+    "Jelajahi tidurmu",
+    "Buka peta tubuh 3D",
+    "Pilih targetmu",
+    "Tinjau minggumu",
+    "Atur pengiriman opsional ke AI"
+  ],
+  "description": "Lihat harimu lebih jelas. Temukan langkah berikutnya yang cocok untukmu.\n\nBuddy Health menyatukan catatan makan, aktivitas, dan tidur. Lihat kondisi yang tercatat, target pilihanmu, serta selisihnya. Bangun rutinitas dengan ritmemu sendiri, ditemani Mochi.\n\nHARIMU DALAM SATU TAMPILAN\nLihat makanan, aktivitas, dan malam yang tercatat dari layar utama. Pilih target, bandingkan dengan catatan, lalu tinjau minggumu untuk memahami kebiasaan sehari-hari.\n\nBEBERAPA CARA UNTUK MENCATAT\nCatat aktivitas, ceritakan harimu kepada Mochi, atau gunakan pembacaan foto opsional untuk makanan, label gizi, dan dokumen pemeriksaan kesehatan. Periksa hasilnya sebelum disimpan.\n\nINFORMASI TUBUH DALAM 3D\nPeta tubuh menempatkan informasi yang tersedia sesuai bagian tubuh. Ini visualisasi, bukan pemindaian medis. Data kesehatan yang dapat diimpor bergantung pada perangkat dan izin.\n\nBAHASA: antarmuka utama saat ini berbahasa Jepang. Percakapan Mochi mendukung bahasa Jepang, Inggris, Mandarin, dan Korea. Terjemahan halaman toko ini tidak berarti seluruh aplikasi tersedia dalam bahasa Indonesia.\n\nKAMU MEMILIH YANG DIBAGIKAN\nNilai mentah yang dibaca dari Apple Health atau Health Connect tetap di perangkat. Dengan persetujuanmu, fitur AI opsional mengirim foto atau teks pilihan melalui Cloudflare ke Alibaba Cloud Qwen di Singapura. Ringkasan dapat memuat catatan percakapan, target pilihanmu, serta kemajuan atau status yang diturunkan dari catatan, termasuk data kesehatan OS.\n\nBuddy Health bukan perangkat medis dan tidak ditujukan untuk mendiagnosis, mengobati, menyembuhkan, atau mencegah penyakit. Periksa hasil AI. Peta tubuh dan indikator hanya untuk informasi. Konsultasikan masalah medis dengan tenaga kesehatan yang berkualifikasi.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/id/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Segera hadir",
+  "supportLabel": "Bantuan",
+  "privacyLabel": "Privasi",
+  "termsLabel": "Ketentuan penggunaan",
+  "languageNoticeShort": "Antarmuka: Jepang; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Fitur",
+  "languageName": "Bahasa Indonesia",
+  "direction": "ltr"
+}

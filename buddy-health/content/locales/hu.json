@@ -1,0 +1,53 @@
+{
+  "locale": "hu",
+  "name": "Buddy Health: Étkezés és alvás",
+  "subtitle": "Étkezés, mozgás és alvás",
+  "languageDisclosure": "NYELVEK: A fő kezelőfelület jelenleg japán nyelvű. Mochival japánul, angolul, kínaiul és koreaiul lehet beszélgetni. Az áruházi oldal fordítása nem jelenti azt, hogy az egész alkalmazás elérhető magyarul.",
+  "privacyDisclosure": "TE VÁLASZTOD MEG, MIT OSZTASZ MEG\nAz Apple Egészségből vagy a Health Connectből olvasott nyers értékek az eszközödön maradnak. Hozzájárulásoddal a választható AI-funkciók a Cloudflare-en keresztül elküldik a választott képeket vagy szövegeket a szingapúri Alibaba Cloud Qwennek. Az összefoglalók tartalmazhatják a beszélgetés feljegyzéseit, a céljaidat és az adataidból származó haladást vagy állapotot, az OS egészségadataiból is.",
+  "medicalDisclaimer": "A Buddy Health nem orvostechnikai eszköz, és nem szolgál betegségek diagnosztizálására, kezelésére, gyógyítására vagy megelőzésére. Ellenőrizd az AI eredményeit. A testtérkép és a mutatók tájékoztató jellegűek. Egészségügyi kérdésekben fordulj szakemberhez.",
+  "promotionalText": "Étkezés, mozgás és alvás egy helyen. Válassz célokat, és rögzítsd a napod Mochival, a saját tempódban. A fő kezelőfelület japán nyelvű.",
+  "keywords": "táplálkozás,kalória,lépések,célok,szokások,napló,testsúly,haladás",
+  "googleShortDescription": "Étkezés, mozgás és alvás együtt. A fő kezelőfelület japán nyelvű.",
+  "screenshotHeadlines": [
+    "A napod egy pillantásra",
+    "Egyszerűbb étkezési napló",
+    "Mochi elkísér a napodban",
+    "Nézd meg az alvásod ritmusát",
+    "A tested adatai összefüggésben",
+    "Te választod a céljaidat",
+    "Tekints vissza a hetedre",
+    "Te döntesz a megosztásról"
+  ],
+  "screenshotSubheads": [
+    "Étkezés, mozgás és alvás együtt",
+    "Keress ételeket, és nézd meg a tápértékeket",
+    "Beszélgess Mochival, majd ellenőrizd a feljegyzést",
+    "Fedezd fel a rögzített éjszakákat és változásokat",
+    "3D-s szemléltetés, nem orvosi vizsgálat",
+    "Vesd össze a feljegyzéseidet a célokkal",
+    "Ismerd meg a ritmusodat a feljegyzésekből",
+    "Te szabályozod a választható AI-megosztást"
+  ],
+  "previewCaptions": [
+    "Nézd meg a mai feljegyzéseket",
+    "Ellenőrizz egy étkezést",
+    "Beszélgess Mochival",
+    "Fedezd fel az alvásodat",
+    "Nyisd meg a 3D-testtérképet",
+    "Válaszd ki a céljaidat",
+    "Tekints vissza a hétre",
+    "Szabályozd az AI-nak küldött tartalmat"
+  ],
+  "description": "Tisztább kép a mai napodról. Egy következő lépés, amely hozzád illik.\n\nA Buddy Health egyesíti az étkezés, a mozgás és az alvás feljegyzéseit. Nézd meg a jelenlegi adataidat, az általad választott célokat és a köztük lévő különbséget. Alakítsd a rutinodat a saját tempódban, Mochival az oldaladon.\n\nEGY HELYEN A NAPOD\nA kezdőképernyőn áttekintheted az étkezéseket, tevékenységeket és rögzített éjszakákat. Válassz célokat, vesd össze őket az adataiddal, és tekints vissza a hetedre.\n\nTÖBBFÉLE RÖGZÍTÉSI LEHETŐSÉG\nJegyezd fel a tevékenységeidet, mesélj Mochinak, vagy használd az ételek, tápértékcímkék és egészségügyi leletek választható fényképes beolvasását. Mentés előtt ellenőrizd a javasolt bejegyzéseket.\n\nTESTINFORMÁCIÓK 3D-BEN\nA testtérkép a rendelkezésre álló információkat a megfelelő testrészekhez kapcsolja. Ez szemléltetés, nem orvosi képalkotó vizsgálat. Az importálható adatok az eszköztől és az engedélyektől függnek.\n\nNYELVEK: A fő kezelőfelület jelenleg japán nyelvű. Mochival japánul, angolul, kínaiul és koreaiul lehet beszélgetni. Az áruházi oldal fordítása nem jelenti azt, hogy az egész alkalmazás elérhető magyarul.\n\nTE VÁLASZTOD MEG, MIT OSZTASZ MEG\nAz Apple Egészségből vagy a Health Connectből olvasott nyers értékek az eszközödön maradnak. Hozzájárulásoddal a választható AI-funkciók a Cloudflare-en keresztül elküldik a választott képeket vagy szövegeket a szingapúri Alibaba Cloud Qwennek. Az összefoglalók tartalmazhatják a beszélgetés feljegyzéseit, a céljaidat és az adataidból származó haladást vagy állapotot, az OS egészségadataiból is.\n\nA Buddy Health nem orvostechnikai eszköz, és nem szolgál betegségek diagnosztizálására, kezelésére, gyógyítására vagy megelőzésére. Ellenőrizd az AI eredményeit. A testtérkép és a mutatók tájékoztató jellegűek. Egészségügyi kérdésekben fordulj szakemberhez.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/hu/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Hamarosan",
+  "supportLabel": "Támogatás",
+  "privacyLabel": "Adatvédelem",
+  "termsLabel": "Használati feltételek",
+  "languageNoticeShort": "Felület: japán; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funkciók",
+  "languageName": "Magyar",
+  "direction": "ltr"
+}

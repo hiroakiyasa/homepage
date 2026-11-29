@@ -1,0 +1,53 @@
+{
+  "locale": "da",
+  "name": "Buddy Health: Mad og søvn",
+  "subtitle": "Mad, bevægelse og søvn",
+  "languageDisclosure": "SPROG: Appens primære brugerflade er i øjeblikket på japansk. Mochi-samtaler understøtter japansk, engelsk, kinesisk og koreansk. Denne oversatte butiksside betyder ikke, at hele appen findes på dansk.",
+  "privacyDisclosure": "DU VÆLGER, HVAD DU DELER\nRå værdier læst fra Apple Sundhed eller Health Connect bliver på enheden. Med dit samtykke sender valgfrie AI-funktioner udvalgte billeder eller tekster via Cloudflare til Alibaba Cloud Qwen i Singapore. Opsummeringer kan indeholde samtaleregistreringer, dine mål og fremdrift eller status udledt af dine registreringer, herunder OS-sundhedsdata.",
+  "medicalDisclaimer": "Buddy Health er ikke medicinsk udstyr og er ikke beregnet til at diagnosticere, behandle, helbrede eller forebygge sygdom. Kontrollér AI-resultater. Kropskort og indikatorer er kun til information. Tal med en sundhedsfaglig person om lægelige spørgsmål.",
+  "promotionalText": "Måltider, bevægelse og søvn samlet. Vælg dine mål, og registrér dagen med Mochi i dit eget tempo. Primær brugerflade på japansk.",
+  "keywords": "ernæring,kalorier,skridt,mål,vaner,dagbog,vægt,krop,fremskridt,træning",
+  "googleShortDescription": "Mad, bevægelse og søvn samlet. Primær brugerflade på japansk.",
+  "screenshotHeadlines": [
+    "Din dag med ét blik",
+    "Gør madregistrering lettere",
+    "Mochi følger din hverdag",
+    "Se dine søvnmønstre",
+    "Din krop i sammenhæng",
+    "Mål, du selv vælger",
+    "Se tilbage på din uge",
+    "Vælg, hvad du deler"
+  ],
+  "screenshotSubheads": [
+    "Mad, bevægelse og søvn samlet",
+    "Find madvarer, og se næringsoplysninger",
+    "Tal med Mochi, og kontrollér registreringerne",
+    "Udforsk registrerede nætter og udviklingen",
+    "En 3D-visualisering, ikke en medicinsk scanning",
+    "Sammenlign registreringer med dine mål",
+    "Find din rytme i dine registreringer",
+    "Du styrer valgfri deling med AI"
+  ],
+  "previewCaptions": [
+    "Se dagens registreringer",
+    "Gennemgå et måltid",
+    "Tal med Mochi",
+    "Udforsk din søvn",
+    "Åbn kropskortet i 3D",
+    "Vælg dine mål",
+    "Se tilbage på ugen",
+    "Styr valgfri deling med AI"
+  ],
+  "description": "Et klarere billede af din dag. Et næste skridt, der passer til dig.\n\nBuddy Health samler måltider, bevægelse og søvn. Se dine aktuelle registreringer, de mål, du selv vælger, og afstanden imellem dem. Skab en rutine i dit eget tempo med Mochi ved din side.\n\nDIN DAG SAMLET\nSe måltider, aktiviteter og registrerede nætter på startsiden. Vælg mål, sammenlign dem med dine registreringer, og se tilbage på ugen for at forstå din hverdag bedre.\n\nFLERE MÅDER AT REGISTRERE PÅ\nNotér aktiviteter, fortæl Mochi om din dag, eller brug valgfri billedlæsning til måltider, næringsdeklarationer og dokumenter fra helbredstjek. Gennemgå forslagene, før du gemmer dem.\n\nKROPPEN I 3D\nKropskortet placerer tilgængelige oplysninger ved relevante dele af kroppen. Det er en visualisering, ikke en medicinsk scanning. Data, der kan importeres, afhænger af enhed og tilladelser.\n\nSPROG: Appens primære brugerflade er i øjeblikket på japansk. Mochi-samtaler understøtter japansk, engelsk, kinesisk og koreansk. Denne oversatte butiksside betyder ikke, at hele appen findes på dansk.\n\nDU VÆLGER, HVAD DU DELER\nRå værdier læst fra Apple Sundhed eller Health Connect bliver på enheden. Med dit samtykke sender valgfrie AI-funktioner udvalgte billeder eller tekster via Cloudflare til Alibaba Cloud Qwen i Singapore. Opsummeringer kan indeholde samtaleregistreringer, dine mål og fremdrift eller status udledt af dine registreringer, herunder OS-sundhedsdata.\n\nBuddy Health er ikke medicinsk udstyr og er ikke beregnet til at diagnosticere, behandle, helbrede eller forebygge sygdom. Kontrollér AI-resultater. Kropskort og indikatorer er kun til information. Tal med en sundhedsfaglig person om lægelige spørgsmål.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/da/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Kommer snart",
+  "supportLabel": "Support",
+  "privacyLabel": "Privatliv",
+  "termsLabel": "Brugsvilkår",
+  "languageNoticeShort": "Brugerflade: japansk; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funktioner",
+  "languageName": "Dansk",
+  "direction": "ltr"
+}

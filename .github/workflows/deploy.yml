@@ -31,6 +31,7 @@ jobs:
       - name: Check SEO metadata, language pairs and sourced product facts
         run: |
           python scripts/seo/audit.py
+          python tests/seo-hreflang-test.py
           python scripts/quest/content_consistency.py --check
 
       - name: Check per-page view counters and official SNS links

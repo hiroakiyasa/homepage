@@ -1,0 +1,53 @@
+{
+  "locale": "fi",
+  "name": "Buddy Health: Ruoka ja uni",
+  "subtitle": "Ruoka, liike ja uni",
+  "languageDisclosure": "KIELET: Sovelluksen pääkäyttöliittymä on tällä hetkellä japaniksi. Mochin kanssa voi keskustella japaniksi, englanniksi, kiinaksi ja koreaksi. Käännetty kauppasivu ei tarkoita, että koko sovellus olisi saatavilla suomeksi.",
+  "privacyDisclosure": "PÄÄTÄ ITSE, MITÄ JAAT\nApple Terveydestä tai Health Connectista luetut raaka-arvot pysyvät laitteellasi. Suostumuksellasi valinnaiset tekoälytoiminnot lähettävät valitut kuvat tai tekstit Cloudflaren kautta Alibaba Cloud Qwenille Singaporeen. Yhteenvedot voivat sisältää keskustelukirjauksia, valitsemasi tavoitteet ja kirjauksista johdetun edistymisen tai tilan, myös OS-terveystiedoista.",
+  "medicalDisclaimer": "Buddy Health ei ole lääkinnällinen laite eikä sitä ole tarkoitettu sairauksien diagnosointiin, hoitoon, parantamiseen tai ehkäisyyn. Tarkista tekoälyn tulokset. Kehokartta ja mittarit ovat vain tiedoksi. Käänny terveydenhuollon ammattilaisen puoleen terveyttä koskevissa kysymyksissä.",
+  "promotionalText": "Ateriat, liikkuminen ja uni yhdessä. Valitse tavoitteesi ja kirjaa päiväsi Mochin kanssa. Pääkäyttöliittymä on japaniksi.",
+  "keywords": "ravinto,kalorit,askeleet,tavoitteet,tavat,päiväkirja,paino,keho,edistyminen",
+  "googleShortDescription": "Ateriat, liikkuminen ja uni yhdessä. Pääkäyttöliittymä japaniksi.",
+  "screenshotHeadlines": [
+    "Päiväsi yhdellä silmäyksellä",
+    "Kirjaa ateriat helpommin",
+    "Mochi kulkee rinnallasi",
+    "Tutustu unirytmiisi",
+    "Kehosi tiedot kokonaisuutena",
+    "Itse valitsemasi tavoitteet",
+    "Palaa viikon tapahtumiin",
+    "Valitse, mitä jaat"
+  ],
+  "screenshotSubheads": [
+    "Ateriat, liikkuminen ja uni yhdessä",
+    "Etsi ruokia ja tarkastele ravintoarvoja",
+    "Juttele Mochille ja tarkista kirjaukset",
+    "Tutki kirjattuja öitä ja muutoksia",
+    "3D-havainnollistus, ei lääketieteellinen kuvaus",
+    "Vertaa kirjauksia tavoitteisiisi",
+    "Löydä oma rytmisi kirjauksista",
+    "Hallitset valinnaista jakamista tekoälylle"
+  ],
+  "previewCaptions": [
+    "Katso päivän kirjaukset",
+    "Tarkista ateria",
+    "Juttele Mochin kanssa",
+    "Tutki unta",
+    "Avaa 3D-kehokartta",
+    "Valitse tavoitteesi",
+    "Palaa viikkoosi",
+    "Hallitse valinnaista tekoälyjakoa"
+  ],
+  "description": "Selkeämpi kuva päivästäsi. Seuraava askel omilla ehdoillasi.\n\nBuddy Health kokoaa ateriat, liikkumisen ja unen yhteen. Näe nykyiset kirjauksesi, itse valitsemasi tavoitteet ja niiden välinen ero. Rakenna arkea omaan tahtiisi Mochin seurassa.\n\nPÄIVÄSI YHDESSÄ NÄKYMÄSSÄ\nTarkastele aterioita, toimintaa ja kirjattuja öitä aloitusnäytöllä. Valitse tavoitteet, vertaa niitä kirjauksiisi ja palaa viikon tapahtumiin ymmärtääksesi arjen rytmiäsi.\n\nMONTA TAPAA KIRJATA\nKirjaa tekemisesi, kerro päivästäsi Mochille tai käytä valinnaista kuvien lukua aterioihin, ravintoarvomerkintöihin ja terveystarkastusten asiakirjoihin. Tarkista ehdotukset ennen tallentamista.\n\nKEHON TIEDOT 3D-NÄKYMÄSSÄ\nKehokartta sijoittaa saatavilla olevat tiedot kehon eri alueille. Se on havainnollistus, ei lääketieteellinen kuvaus. Tuotavat terveystiedot riippuvat laitteesta ja myönnetyistä luvista.\n\nKIELET: Sovelluksen pääkäyttöliittymä on tällä hetkellä japaniksi. Mochin kanssa voi keskustella japaniksi, englanniksi, kiinaksi ja koreaksi. Käännetty kauppasivu ei tarkoita, että koko sovellus olisi saatavilla suomeksi.\n\nPÄÄTÄ ITSE, MITÄ JAAT\nApple Terveydestä tai Health Connectista luetut raaka-arvot pysyvät laitteellasi. Suostumuksellasi valinnaiset tekoälytoiminnot lähettävät valitut kuvat tai tekstit Cloudflaren kautta Alibaba Cloud Qwenille Singaporeen. Yhteenvedot voivat sisältää keskustelukirjauksia, valitsemasi tavoitteet ja kirjauksista johdetun edistymisen tai tilan, myös OS-terveystiedoista.\n\nBuddy Health ei ole lääkinnällinen laite eikä sitä ole tarkoitettu sairauksien diagnosointiin, hoitoon, parantamiseen tai ehkäisyyn. Tarkista tekoälyn tulokset. Kehokartta ja mittarit ovat vain tiedoksi. Käänny terveydenhuollon ammattilaisen puoleen terveyttä koskevissa kysymyksissä.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/fi/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Tulossa pian",
+  "supportLabel": "Tuki",
+  "privacyLabel": "Tietosuoja",
+  "termsLabel": "Käyttöehdot",
+  "languageNoticeShort": "Käyttöliittymä: japani; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Ominaisuudet",
+  "languageName": "Suomi",
+  "direction": "ltr"
+}

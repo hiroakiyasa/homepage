@@ -1,0 +1,53 @@
+{
+  "locale": "en-US",
+  "name": "Buddy Health: Meals & Sleep",
+  "subtitle": "Meals, movement & sleep",
+  "languageDisclosure": "LANGUAGES: The main app interface is currently in Japanese. Mochi conversations support Japanese, English, Chinese and Korean. This store description is localized; it does not mean the entire app is available in this language.",
+  "privacyDisclosure": "YOU CHOOSE WHAT TO SHARE\nRaw values read from Apple Health or Health Connect stay on your device. With your consent, optional AI features send selected photos or text through Cloudflare to Alibaba Cloud Qwen in Singapore. AI summaries may include conversation records, your chosen goals and progress or status derived from your records, including OS health records.",
+  "medicalDisclaimer": "Buddy Health is not a medical device and is not intended to diagnose, treat, cure or prevent disease. Review AI results before saving. Body maps and indicators are for information only. Consult a healthcare professional for medical advice.",
+  "promotionalText": "Bring meals, movement and sleep into one daily view. Choose your goals, see the gaps and record your day with Mochi. Main interface: Japanese.",
+  "keywords": "nutrition,exercise,journal,wellness,habits,goals,bodymap,weight,tracker,reflection,steps,calories",
+  "googleShortDescription": "Meals, movement and sleep in one view. Main app interface: Japanese.",
+  "screenshotHeadlines": [
+    "Your day, at a glance",
+    "Make meal records easier",
+    "A friendly daily companion",
+    "See your sleep patterns",
+    "Your body, in context",
+    "Goals that start with you",
+    "Look back. Find your rhythm.",
+    "Choose what you share"
+  ],
+  "screenshotSubheads": [
+    "Meals, movement and sleep together",
+    "Find foods and review nutrition information",
+    "Talk with Mochi and check your entries",
+    "Explore recorded nights and trends",
+    "A 3D visualization, not a medical scan",
+    "Compare your records with your goals",
+    "Explore the week through your records",
+    "You control optional AI sharing"
+  ],
+  "previewCaptions": [
+    "See today's records",
+    "Review a meal entry",
+    "Talk with Mochi",
+    "Explore your sleep",
+    "Open the 3D body map",
+    "Choose your goals",
+    "Review your week",
+    "Control optional AI sharing"
+  ],
+  "description": "A clearer picture of today. A next step that feels yours.\n\nBuddy Health brings meals, movement and sleep into one daily view. See your current records, the goals you choose and the gap between them. Build a routine around your own pace, with a friendly companion along the way.\n\nYOUR DAY, TOGETHER\nCheck your meal, movement and sleep records from the home screen. Keep current values, goals and recorded activity in view.\n\nLESS FRICTION, MORE RECORDING\nLog meals and activity, review sleep and explore your weekly records. Optional photo reading helps turn meal photos, nutrition labels and checkup documents into entries you can review before saving.\n\nTALK WITH MOCHI\nTell Mochi about your day and review the suggested records. A warm conversation gives you another way to record meals, movement and sleep.\n\nSEE YOUR OWN DIRECTION\nChoose your goals and compare them with your records. Explore a 3D body map that places available information in a visual context. The map is a visualization, not a body scan.\n\nLANGUAGES: The main app interface is currently in Japanese. Mochi conversations support Japanese, English, Chinese and Korean. This store description is localized; it does not mean the entire app is available in this language.\n\nYOU CHOOSE WHAT TO SHARE\nRaw values read from Apple Health or Health Connect stay on your device. With your consent, optional AI features send selected photos or text through Cloudflare to Alibaba Cloud Qwen in Singapore. AI summaries may include conversation records, your chosen goals and progress or status derived from your records, including OS health records.\n\nBuddy Health is not a medical device and is not intended to diagnose, treat, cure or prevent disease. Review AI results before saving. Body maps and indicators are for information only. Consult a healthcare professional for medical advice.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/en-US/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Coming soon",
+  "supportLabel": "Support",
+  "privacyLabel": "Privacy",
+  "termsLabel": "Terms of use",
+  "languageNoticeShort": "App interface: Japanese; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Features",
+  "languageName": "English (US)",
+  "direction": "ltr"
+}

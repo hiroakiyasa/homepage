@@ -1,0 +1,53 @@
+{
+  "locale": "ro",
+  "name": "Buddy Health: Mese și somn",
+  "subtitle": "Mese, mișcare și somn",
+  "languageDisclosure": "LIMBI: Interfața principală este în prezent în japoneză. Conversațiile cu Mochi acceptă japoneză, engleză, chineză și coreeană. Traducerea acestei pagini din magazin nu înseamnă că întreaga aplicație este disponibilă în română.",
+  "privacyDisclosure": "TU ALEGI CE DISTRIBUI\nValorile brute citite din Apple Sănătate sau Health Connect rămân pe dispozitiv. Cu acordul tău, funcțiile AI opționale trimit fotografiile sau textele alese prin Cloudflare către Alibaba Cloud Qwen din Singapore. Rezumatele pot include înregistrările conversației, obiectivele tale și progresul sau starea deduse din date, inclusiv datele de sănătate ale sistemului.",
+  "medicalDisclaimer": "Buddy Health nu este un dispozitiv medical și nu este destinat diagnosticării, tratării, vindecării sau prevenirii bolilor. Verifică rezultatele AI. Harta corpului și indicatorii sunt informativi. Pentru întrebări medicale, consultă un profesionist din domeniul sănătății.",
+  "promotionalText": "Mese, mișcare și somn împreună. Alege-ți obiectivele și notează ziua cu Mochi, în ritmul tău. Interfața principală este în japoneză.",
+  "keywords": "nutriție,calorii,pași,obiective,obiceiuri,jurnal,greutate,corp,progres",
+  "googleShortDescription": "Mese, mișcare și somn împreună. Interfața principală este în japoneză.",
+  "screenshotHeadlines": [
+    "Ziua ta, dintr-o privire",
+    "Notează mesele mai ușor",
+    "Mochi îți este alături",
+    "Observă cum dormi",
+    "Corpul tău, în context",
+    "Obiective pe care le alegi tu",
+    "Privește înapoi la săptămână",
+    "Alege ce distribui"
+  ],
+  "screenshotSubheads": [
+    "Mese, mișcare și somn împreună",
+    "Caută alimente și consultă informații nutriționale",
+    "Vorbește cu Mochi și verifică înregistrările",
+    "Explorează nopțile înregistrate și schimbările",
+    "Vizualizare 3D, nu scanare medicală",
+    "Compară înregistrările cu obiectivele",
+    "Descoperă-ți ritmul din înregistrări",
+    "Tu controlezi distribuirea opțională către AI"
+  ],
+  "previewCaptions": [
+    "Vezi înregistrările de azi",
+    "Verifică o masă",
+    "Vorbește cu Mochi",
+    "Explorează somnul",
+    "Deschide harta corpului 3D",
+    "Alege obiectivele",
+    "Revizuiește săptămâna",
+    "Controlează trimiterea opțională către AI"
+  ],
+  "description": "O imagine mai clară a zilei. Un pas următor potrivit pentru tine.\n\nBuddy Health aduce împreună mesele, mișcarea și somnul. Vezi înregistrările actuale, obiectivele pe care le alegi și diferența dintre ele. Construiește-ți rutina în ritmul tău, cu Mochi alături.\n\nZIUA TA ÎNTR-UN SINGUR LOC\nConsultă mesele, activitățile și nopțile înregistrate pe ecranul principal. Alege obiective, compară-le cu datele și privește înapoi la săptămâna ta pentru a-ți înțelege rutina.\n\nMAI MULTE MODURI DE A NOTA\nNotează activități, povestește-i lui Mochi despre ziua ta sau folosește citirea opțională a fotografiilor cu mese, etichete nutriționale și documente de la controale medicale. Verifică sugestiile înainte de a le salva.\n\nCORPUL ÎNTR-O VEDERE 3D\nHarta corpului plasează informațiile disponibile în zonele corespunzătoare. Este o vizualizare, nu o scanare medicală. Datele care pot fi importate depind de dispozitiv și de permisiuni.\n\nLIMBI: Interfața principală este în prezent în japoneză. Conversațiile cu Mochi acceptă japoneză, engleză, chineză și coreeană. Traducerea acestei pagini din magazin nu înseamnă că întreaga aplicație este disponibilă în română.\n\nTU ALEGI CE DISTRIBUI\nValorile brute citite din Apple Sănătate sau Health Connect rămân pe dispozitiv. Cu acordul tău, funcțiile AI opționale trimit fotografiile sau textele alese prin Cloudflare către Alibaba Cloud Qwen din Singapore. Rezumatele pot include înregistrările conversației, obiectivele tale și progresul sau starea deduse din date, inclusiv datele de sănătate ale sistemului.\n\nBuddy Health nu este un dispozitiv medical și nu este destinat diagnosticării, tratării, vindecării sau prevenirii bolilor. Verifică rezultatele AI. Harta corpului și indicatorii sunt informativi. Pentru întrebări medicale, consultă un profesionist din domeniul sănătății.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/ro/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "În curând",
+  "supportLabel": "Asistență",
+  "privacyLabel": "Confidențialitate",
+  "termsLabel": "Condiții de utilizare",
+  "languageNoticeShort": "Interfață: japoneză; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funcții",
+  "languageName": "Română",
+  "direction": "ltr"
+}

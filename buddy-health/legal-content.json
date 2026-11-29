@@ -1,0 +1,335 @@
+{
+  "date": "2026-11-29",
+  "version": "1.0.0",
+  "contact": "trailfusionai@gmail.com",
+  "locales": {
+    "ja": {
+      "title": "プライバシーポリシー",
+      "support": "サポート",
+      "terms": "利用上のご案内",
+      "intro": "Buddy Healthは、食事・運動・睡眠、本人が決めた目標や健診の記録をまとめるアプリです。この案内は1.0.0の初回公開版に適用します。運営者はTrailFusion AI（湯浅 浩章）です。",
+      "sections": [
+        [
+          "端末に保存するもの",
+          "入力したプロフィール、目標、食事・運動・睡眠・健診の記録、読み取った健康データを端末内に保存します。本人の記録用データベースと、そこに保存したAI読み取り用写真にはSQLCipherを使います。デモの架空データは別に保存します。取り込んだ健診原票のPDF・画像や書き出しファイルは、SQLCipherデータベースとは別のファイルです。"
+        ],
+        [
+          "Appleヘルスケア・Health Connect",
+          "OSの許可を受けた項目だけを読み取り、現在の状態、目標との差、睡眠などを表示します。OSの健康記録への書き込みは行いません。OSから読み取った生の数値や記録そのものを、AIリクエストに自動で添付しません。ただし、同意した会話の要約には、それらを含む記録から計算した分野の達成状態と定型の次の行動、本人が決めた目標が含まれる場合があります。アプリで連携を止めると新しい読み取りを停止し、OSの設定で権限を取り消せます。既に取り込んだ記録は連携停止だけでは消えません。使える項目は端末・OS・記録元によって異なります。"
+        ],
+        [
+          "任意の写真読み取り・AI会話",
+          "送信前に内容と送り先を説明し、写真と会話それぞれの同意を得ます。同意して写真を送ると、その写真をCloudflareの中継を通してAlibaba Cloud Qwenのシンガポール向け接続先へ送信します。写真に写った氏名・住所・健診結果なども送られるため、送信前に確認・切り抜きできます。会話では入力した文章、会話の言語、現地の日付・時刻を送り、要約時にはその会話で確認して保存した記録、本人の目標、記録から計算した分野の状態、アプリ所定の次の行動の文章も送ります。本人が文章に含めた情報はそのまま送られます。"
+        ],
+        [
+          "AIサービスでの保持",
+          "中継のアプリコードでは、写真・会話本文・読み取り結果を保存したりログに出したりしません。Alibaba Cloudの標準ポリシーでは入力と出力は原則最長30日保持され、法令・セキュリティ上の例外があります。安全性フィルターで検出された内容は、提供元の条件に従って最長2年保持される場合があります。Buddy Healthについてゼロ保持の適用を保証しません。詳しい条件は提供元ポリシーをご確認ください。送信の同意をアプリ内で取り消すと以後の送信を停止できますが、既に送った情報が直ちに削除されることを意味しません。"
+        ],
+        [
+          "端末内の文字読み取り",
+          "「健診の結果票を取り込む」で選んだPDFや画像の文字読み取りは、iOSではAppleのVision・PDFKit、AndroidではGoogle ML Kitを使って端末内で行います。この経路では書類の画像や認識した本文をAI中継へ送りません。AndroidのML Kitは、インストール識別子、端末・アプリ情報、処理時間・エラーなどの利用・性能情報をGoogleへ送信します。AIで写真を読み取る場合は、前述の別の送信同意が適用されます。"
+        ],
+        [
+          "音声",
+          "音声認識はOSの音声サービスを利用します。対応iOSでは端末内認識を要求し、それ以外のiOSではAppleの音声サービスを、Androidでは対応するGoogleの音声サービスを利用します。音声がサービス提供元へ送られる場合があり、その提供元の条件が適用されます。Buddy Healthは録音ファイルを保存しません。対応iPhoneでのもちの日本語音声は端末内合成し、その他の環境ではOSの読み上げを使います。VOICEVOX:ずんだもん。"
+        ],
+        [
+          "接続情報・利用量",
+          "AI機能の認証と不正利用防止のため、ランダムなインストールID、秘密値のハッシュ、リクエスト数・トークン数を中継で管理します。IPアドレス等の通信情報も処理します。アプリコードにある新規登録制限用のIP情報は、日ごとに鍵を変えたハッシュです。インストール別の利用量は、後続リクエストの処理時に40日分の範囲を超えた記録を削除します。インストール登録とサービス全体の日別集計には自動削除期限を設けていません。基盤の通信・診断ログは各提供元の条件に従います。"
+        ],
+        [
+          "アプリ更新と診断",
+          "更新確認ではExpoの配信サービスへ、ランダムなインストールID、IPアドレス、アプリの版・実行環境、更新IDなどを送ります。更新の起動に失敗した場合は、失敗した更新IDと起動エラー情報も送る場合があります。Expoは更新配信、配信状況の集計、障害対応に利用します。Expoの説明では、起動エラー本文を含む生のリクエストログは3日後に削除します。これは記録用データベースをExpoへ同期する機能ではありません。"
+        ],
+        [
+          "広告・追跡・アカウント",
+          "この版に広告配信SDK、広告識別子を使う追跡、アカウント登録はありません。健康記録を販売したり広告ターゲティングに使ったりしません。将来処理が変わる場合はこの案内とストアの申告を更新します。"
+        ],
+        [
+          "保持・削除・書き出し",
+          "端末内の記録は利用者が管理します。設定からJSONを書き出し、保存先や共有先を選べます。共有用のアプリ内一時ファイルは処理後に削除しますが、利用者が保存・共有したコピーはその保存先で管理してください。アプリを削除してもOSの元の健康記録、既に外部サービスが受け取った情報、利用者が保存したコピーは消えません。OSのバックアップやキーチェーンの扱いは端末の設定・OSの動作にも依存します。開示・訂正・削除等の依頼は下記窓口へご連絡ください。対象を確認した上で、対応できる範囲と保持が必要な情報をご案内します。"
+        ],
+        [
+          "安全性と対象",
+          "通信にはHTTPSを使い、権限と送信内容を必要な範囲に限定します。完全な安全性を保証するものではありません。成人の生活記録・健康習慣を支援するアプリで、医療機器ではなく、病気の診断・治療・治癒・予防を行いません。医学的な判断は医療の専門家に相談してください。"
+        ],
+        [
+          "お問い合わせ",
+          "TrailFusion AI / 湯浅 浩章。プライバシーの質問や開示・訂正・削除のご相談はtrailfusionai@gmail.comへ。問い合わせ内容とメールアドレスを回答に使用します。最初の連絡には健診票などの機微な資料を添付せず、必要な範囲の状況をご説明ください。"
+        ]
+      ],
+      "help": [
+        [
+          "使い始めるには",
+          "初回画面で自分の記録か、架空データのデモを選べます。記録の閲覧と手入力はAIへの送信同意がなくても使えます。"
+        ],
+        [
+          "対応言語",
+          "アプリの主な画面は日本語です。もちとの会話は日本語・英語・中国語・韓国語に対応し、設定で変更できます。ストア説明の翻訳はアプリ全画面の翻訳を意味しません。"
+        ],
+        [
+          "健康記録が見つからない",
+          "OSのヘルスケア設定で権限と、他のアプリ・機器が記録を保存しているか確認してください。Buddy Healthの設定から連携状態を確認できます。未記録は0として扱いません。"
+        ],
+        [
+          "AI読み取りが使えない",
+          "通信と送信同意を確認してください。利用上限や一時的な混雑で使えない場合は時間をおくか手入力をご利用ください。読み取った数値は保存前にご自身で確認してください。"
+        ],
+        [
+          "記録の管理",
+          "設定からJSONを書き出せます。OSの元の健康記録はOS側で管理してください。端末外のデータについてはプライバシーポリシーをご確認ください。"
+        ],
+        [
+          "問い合わせ",
+          "trailfusionai@gmail.comへ、Buddy Health、端末・OS、アプリの版、起きたことをお知らせください。健康データやパスワードは送らないでください。"
+        ]
+      ]
+    },
+    "en-US": {
+      "title": "Privacy policy",
+      "support": "Support",
+      "terms": "Using Buddy Health",
+      "intro": "Buddy Health brings together meals, movement, sleep, personal goals and checkup records. This notice applies to the first public 1.0.0 release. The operator is TrailFusion AI (Hiroaki Yuasa).",
+      "sections": [
+        [
+          "Records on your device",
+          "Your profile, goals, food, exercise, sleep and checkup records, and imported health records are stored on your device. The personal-record database and photos saved in it for AI reading use SQLCipher. Fictional demo data is separate. Imported original checkup PDFs and images, and exported files, are separate from the SQLCipher database."
+        ],
+        [
+          "Apple Health and Health Connect",
+          "The app reads only the data types you permit through the OS to show your current status, goal differences and sleep information. It does not write to the OS health store. Raw OS values and records are not automatically attached to AI requests. However, an optional conversation summary can include area status and fixed next-step wording derived from records, including OS records, together with the goals you chose. Stopping the connection in the app stops new reads; revoke OS permissions in the OS settings. Disconnecting alone does not remove records already imported. Available data depends on your device, OS and source apps."
+        ],
+        [
+          "Optional photo reading and AI conversation",
+          "Photos and conversation have separate consent controls explaining the information and its destination before transmission. A photo you choose to send travels through a Cloudflare relay to Alibaba Cloud Qwen's Singapore endpoint. Names, addresses or medical information visible in that photo travel with it; review and crop it first. Conversation requests contain your text, conversation language and local date and time. Summaries also send records confirmed and saved in that conversation, your goals, area status derived from records and the app's fixed next-step wording. Information you voluntarily include in text is sent as entered."
+        ],
+        [
+          "AI provider retention",
+          "The relay application code does not persist or log photo contents, conversation text or model results. Under Alibaba Cloud's standard policy, inputs and outputs can be retained for up to 30 days, with legal and security exceptions. Content flagged by safety filtering may be retained for up to two years under the provider's terms. Buddy Health does not promise zero retention. See the provider policy for details. Withdrawing consent in the app stops future transmissions; it does not immediately delete information already sent."
+        ],
+        [
+          "On-device document reading",
+          "The checkup document import reads selected PDFs and images on the device using Apple Vision and PDFKit on iOS, and Google ML Kit on Android. This path does not send document images or recognized text to the AI relay. Android ML Kit sends installation identifiers, device and app information, and usage and performance information such as processing times and errors to Google. Choosing AI photo reading uses the separate consent described above."
+        ],
+        [
+          "Voice",
+          "Speech recognition uses the OS speech service. Supported iOS devices are requested to recognize speech on the device; other iOS devices use Apple's speech service. Android uses supported Google speech services. Audio may be sent to the service provider and is subject to its terms. Buddy Health does not save recording files. Supported iPhones synthesize Mochi's Japanese voice locally; other environments use OS speech. Credit: VOICEVOX:ずんだもん."
+        ],
+        [
+          "Connection and usage",
+          "The relay keeps a random installation identifier, a hash of an installation secret, and request and token counts for authentication, quotas and abuse prevention. It also processes IP addresses and similar connection information. The application code uses a daily keyed hash for IP-based new-installation limits. Per-installation usage older than the 40-day window is cleaned during later request processing. Installation registrations and daily service-wide aggregates have no automatic deletion deadline. Infrastructure network and diagnostic logs follow provider terms."
+        ],
+        [
+          "App updates and diagnostics",
+          "Update requests send a random installation identifier, IP address, app version, runtime and update identifiers to Expo's delivery service. Failed update launches may also send failed update identifiers and launch error information. Expo uses this for update delivery, deployment statistics and troubleshooting. Expo states that raw request logs containing launch error text are deleted after three days. This does not synchronize your health-record database to Expo."
+        ],
+        [
+          "Advertising, tracking and accounts",
+          "This release has no advertising SDK, advertising-identifier tracking or account registration. We do not sell health records or use them for advertising targeting. Changes to these practices will be reflected in this notice and store declarations."
+        ],
+        [
+          "Retention, deletion and exports",
+          "You manage records stored on your device. Settings can export JSON to a destination you choose. The app removes its temporary sharing file after the operation; copies you save or share are managed at their destination. Uninstalling does not remove original OS health records, data already received by external services or your exported copies. OS backup and keychain behavior also depends on device settings and OS behavior. Contact us below for access, correction or deletion requests. After identifying the relevant data, we will explain what can be handled and what must be retained."
+        ],
+        [
+          "Security and scope",
+          "Requests use HTTPS and access is limited to the relevant permissions and data. No service can guarantee absolute security. Buddy Health supports adult wellness habits and journaling. It is not a medical device and does not diagnose, treat, cure or prevent disease. Consult a qualified healthcare professional for medical decisions."
+        ],
+        [
+          "Contact",
+          "TrailFusion AI / Hiroaki Yuasa: trailfusionai@gmail.com. We use your email and the information you provide to respond to privacy questions and access, correction or deletion requests. Do not include medical reports or other sensitive attachments in the first message."
+        ]
+      ],
+      "help": [
+        [
+          "Getting started",
+          "Choose your own records or fictional demo data on the first screen. Viewing and entering records does not require consent to send data to AI."
+        ],
+        [
+          "Languages",
+          "The main app interface is Japanese. Mochi conversations support Japanese, English, Chinese and Korean and can be changed in Settings. Translated store listings do not mean the entire app interface is translated."
+        ],
+        [
+          "Missing health records",
+          "Check OS health permissions and whether your device or source app has recorded the data. Review the connection in Buddy Health Settings. Missing records are not treated as zero."
+        ],
+        [
+          "Photo reading or conversation is unavailable",
+          "Check your connection and consent settings. Usage limits or temporary service load may require waiting; manual entry remains available. Always review extracted values before saving."
+        ],
+        [
+          "Managing records",
+          "Export JSON from Settings. Manage the original health records in the OS health app. See the privacy policy for information sent outside the device."
+        ],
+        [
+          "Contact support",
+          "Email trailfusionai@gmail.com with Buddy Health, device, OS, app version and what happened. Do not send health records, passwords or other sensitive data."
+        ]
+      ]
+    },
+    "zh-Hans": {
+      "title": "隐私政策",
+      "support": "支持",
+      "terms": "Buddy Health 使用说明",
+      "intro": "Buddy Health 帮助您整理饮食、运动、睡眠、个人目标和体检记录。本说明适用于首次公开发布的 1.0.0 版本。运营方为 TrailFusion AI（湯浅 浩章 / Hiroaki Yuasa）。",
+      "sections": [
+        [
+          "保存在设备上的内容",
+          "您填写的个人资料、目标、饮食、运动、睡眠和体检记录，以及导入的健康记录，均保存在您的设备上。个人记录数据库及其中保存的 AI 识图照片使用 SQLCipher。虚构的演示数据单独保存。导入的体检报告原件 PDF、图像和导出文件是独立文件，不在 SQLCipher 数据库内。"
+        ],
+        [
+          "Apple 健康与 Health Connect",
+          "应用仅在获得操作系统授权后读取相应数据，用于显示当前状态、与目标的差距及睡眠等信息，不会向操作系统的健康数据存储写入记录。应用不会自动将从操作系统读取的原始数值或记录附加到 AI 请求中。但是，经您同意的对话总结可能包含根据记录（包括操作系统记录）计算出的各领域达成状态、应用预设的下一步建议，以及您设定的目标。在应用内停止关联后，将停止新的读取；您也可以在操作系统设置中撤销权限。仅停止关联不会删除已导入的记录。可用数据因设备、操作系统和来源应用而异。"
+        ],
+        [
+          "可选的照片识读与 AI 对话",
+          "照片识读和对话分别征求您的同意，并在发送前说明发送内容及接收方。您选择发送的照片会经由 Cloudflare 中继传送至 Alibaba Cloud Qwen 面向新加坡的接入端点。照片中可见的姓名、地址和体检信息也会一同发送，请事先检查并按需裁剪。对话请求包含您输入的文字、对话语言和当地日期、时间。生成总结时，还会发送本次对话中确认并保存的记录、您设定的目标、根据记录计算的各领域状态，以及应用预设的下一步建议文字。您主动写入文字中的信息会按原内容发送。"
+        ],
+        [
+          "AI 服务的数据保留",
+          "中继应用代码不会持久保存照片内容、对话正文或模型结果，也不会将这些内容写入日志。根据 Alibaba Cloud 的标准政策，输入和输出通常最多保留 30 天，法律和安全原因可能构成例外。被安全过滤机制标记的内容，可能按照提供方的条款保留最长两年。Buddy Health 不保证适用零数据保留。详情请查阅提供方政策。在应用内撤回同意后可停止后续发送，但这并不表示已经发送的信息会被立即删除。"
+        ],
+        [
+          "设备内的文档文字识别",
+          "导入体检报告时，所选 PDF 和图像在设备内识别：iOS 使用 Apple Vision 和 PDFKit，Android 使用 Google ML Kit。此路径不会将文档图像或识别出的正文发送到 AI 中继。Android 的 ML Kit 会向 Google 发送安装标识符、设备和应用信息，以及处理时间、错误等使用与性能信息。选择 AI 照片识读时，适用上述单独的发送同意。"
+        ],
+        [
+          "语音",
+          "语音识别使用操作系统的语音服务。对于支持的 iOS 设备，应用会请求在设备内识别；其他 iOS 设备使用 Apple 的语音服务。Android 使用受支持的 Google 语音服务。音频可能发送到服务提供方，并受其条款约束。Buddy Health 不保存录音文件。在支持的 iPhone 上，Mochi 的日语语音在设备内合成；其他环境使用操作系统的朗读功能。语音署名：VOICEVOX:ずんだもん。"
+        ],
+        [
+          "连接信息与使用量",
+          "为进行身份验证、管理使用额度和防止滥用，中继会保存随机安装标识符、安装密钥的哈希值，以及请求次数和令牌用量，也会处理 IP 地址等连接信息。应用代码通过每日更换密钥的哈希值实施基于 IP 的新安装数量限制。在后续请求处理时，会清理超出 40 天窗口的各安装使用记录。安装注册信息和整个服务的每日汇总未设自动删除期限。基础设施的网络和诊断日志遵循各提供方的条款。"
+        ],
+        [
+          "应用更新与诊断",
+          "更新请求会向 Expo 分发服务发送随机安装标识符、IP 地址、应用版本、运行环境和更新标识符。若更新启动失败，还可能发送失败的更新标识符及启动错误信息。Expo 将其用于更新分发、部署统计和故障处理。Expo 说明，包含启动错误正文的原始请求日志会在三天后删除。这不是将您的健康记录数据库同步到 Expo 的功能。"
+        ],
+        [
+          "广告、追踪与账户",
+          "此版本不包含广告投放 SDK、使用广告标识符的追踪或账户注册。我们不会出售健康记录，也不会将其用于广告定向。如果今后的处理方式发生变化，我们会更新本说明和商店申报。"
+        ],
+        [
+          "保留、删除与导出",
+          "您管理保存在设备内的记录，可在设置中导出 JSON，并选择保存或分享位置。操作结束后，应用会删除用于分享的临时文件；您自行保存或分享的副本需在相应位置管理。卸载应用不会删除操作系统中的原始健康记录、外部服务已收到的信息或已导出的副本。操作系统备份和钥匙串的处理也取决于设备设置及系统行为。如需访问、更正或删除数据，请联系下方邮箱。确认相关数据后，我们会说明可处理的范围及必须保留的信息。"
+        ],
+        [
+          "安全与适用范围",
+          "网络请求使用 HTTPS，访问范围限于相关权限及所需数据。任何服务都无法保证绝对安全。Buddy Health 用于帮助成年人记录生活并培养健康习惯。它不是医疗器械，不用于疾病诊断、治疗、治愈或预防。医疗决定请咨询合格的医疗专业人员。"
+        ],
+        [
+          "联系我们",
+          "TrailFusion AI / 湯浅 浩章（Hiroaki Yuasa）：trailfusionai@gmail.com。我们使用您的邮箱及您提供的信息，回复隐私问题以及访问、更正或删除数据的请求。首次联系时请勿附上体检报告或其他敏感附件。"
+        ]
+      ],
+      "help": [
+        [
+          "开始使用",
+          "在首次打开的页面选择自己的记录或虚构的演示数据。查看记录和手动输入不需要同意向 AI 发送数据。"
+        ],
+        [
+          "支持的语言",
+          "应用的主要界面为日语。Mochi 对话支持日语、英语、中文和韩语，可在设置中更改。商店介绍的翻译不代表应用全部界面都已翻译。"
+        ],
+        [
+          "找不到健康记录",
+          "请检查操作系统的健康权限，以及设备或来源应用是否已记录相关数据。您也可以在 Buddy Health 设置中查看关联状态。缺失的记录不会被当作零。"
+        ],
+        [
+          "照片识读或对话不可用",
+          "请检查网络连接和发送同意设置。达到使用额度或服务暂时繁忙时，请稍后重试；您仍可手动输入。保存前请务必自行核对识别出的数值。"
+        ],
+        [
+          "管理记录",
+          "可在设置中导出 JSON。操作系统的原始健康记录请在系统健康应用中管理。有关发送到设备外的信息，请参阅隐私政策。"
+        ],
+        [
+          "联系支持",
+          "请向 trailfusionai@gmail.com 发送邮件，注明 Buddy Health、设备、操作系统、应用版本及遇到的问题。请勿发送健康记录、密码或其他敏感数据。"
+        ]
+      ]
+    },
+    "ko": {
+      "title": "개인정보 처리방침",
+      "support": "지원",
+      "terms": "Buddy Health 이용 안내",
+      "intro": "Buddy Health는 식사, 운동, 수면, 개인 목표와 건강검진 기록을 한곳에 정리하도록 돕습니다. 이 안내는 최초 공개 버전인 1.0.0에 적용됩니다. 운영자는 TrailFusion AI（湯浅 浩章 / Hiroaki Yuasa）입니다.",
+      "sections": [
+        [
+          "기기에 저장되는 정보",
+          "입력한 프로필, 목표, 식사·운동·수면·건강검진 기록과 가져온 건강 기록은 기기에 저장됩니다. 개인 기록 데이터베이스와 그 안에 저장한 AI 판독용 사진에는 SQLCipher를 사용합니다. 가상의 데모 데이터는 별도로 저장합니다. 가져온 건강검진 원본 PDF·이미지와 내보낸 파일은 SQLCipher 데이터베이스와 별개의 파일입니다."
+        ],
+        [
+          "Apple 건강 및 Health Connect",
+          "운영체제에서 허용한 항목만 읽어 현재 상태, 목표와의 차이, 수면 정보 등을 표시합니다. 운영체제의 건강 데이터 저장소에는 기록을 쓰지 않습니다. 운영체제에서 읽은 원래 수치나 기록 자체를 AI 요청에 자동으로 첨부하지 않습니다. 다만 동의한 대화 요약에는 운영체제 기록을 포함한 기록으로 계산한 영역별 달성 상태, 앱에 정해진 다음 행동 문구, 사용자가 정한 목표가 포함될 수 있습니다. 앱에서 연동을 중지하면 새로운 읽기를 멈추며, 운영체제 설정에서 권한을 철회할 수 있습니다. 연동 중지만으로 이미 가져온 기록이 삭제되지는 않습니다. 이용 가능한 항목은 기기, 운영체제 및 기록을 제공한 앱에 따라 다릅니다."
+        ],
+        [
+          "선택 사항인 사진 판독과 AI 대화",
+          "사진과 대화는 각각 별도로 동의를 받으며, 전송 전에 내용과 수신처를 안내합니다. 전송하기로 선택한 사진은 Cloudflare 중계를 거쳐 Alibaba Cloud Qwen의 싱가포르용 접속 지점으로 전달됩니다. 사진에 보이는 이름, 주소, 건강검진 정보도 함께 전송되므로 먼저 확인하고 필요하면 잘라 주세요. 대화 요청에는 입력한 글, 대화 언어, 현지 날짜와 시간이 포함됩니다. 요약할 때는 해당 대화에서 확인하고 저장한 기록, 사용자의 목표, 기록에서 계산한 영역별 상태와 앱에 정해진 다음 행동 문구도 전송합니다. 사용자가 글에 직접 포함한 정보는 입력한 내용대로 전송됩니다."
+        ],
+        [
+          "AI 서비스의 보관 기간",
+          "중계 애플리케이션 코드는 사진 내용, 대화 본문, 모델 결과를 지속적으로 저장하거나 로그에 남기지 않습니다. Alibaba Cloud의 표준 정책에 따르면 입력과 출력은 원칙적으로 최대 30일 보관되며, 법률 및 보안상의 예외가 있습니다. 안전 필터가 감지한 내용은 제공업체의 조건에 따라 최대 2년간 보관될 수 있습니다. Buddy Health는 데이터 무보관 정책의 적용을 보장하지 않습니다. 자세한 사항은 제공업체 정책을 확인해 주세요. 앱에서 동의를 철회하면 이후 전송을 중지할 수 있지만, 이미 전송된 정보가 즉시 삭제되는 것은 아닙니다."
+        ],
+        [
+          "기기 내 문서 문자 인식",
+          "건강검진 결과표 가져오기에서 선택한 PDF와 이미지는 iOS의 Apple Vision·PDFKit, Android의 Google ML Kit를 이용해 기기 내에서 읽습니다. 이 경로는 문서 이미지나 인식한 본문을 AI 중계로 보내지 않습니다. Android의 ML Kit는 설치 식별자, 기기·앱 정보, 처리 시간과 오류 등의 사용·성능 정보를 Google에 보냅니다. AI 사진 판독을 선택하면 앞서 설명한 별도의 전송 동의가 적용됩니다."
+        ],
+        [
+          "음성",
+          "음성 인식은 운영체제의 음성 서비스를 이용합니다. 지원되는 iOS 기기에서는 기기 내 인식을 요청하며, 그 밖의 iOS 기기에서는 Apple 음성 서비스를 사용합니다. Android에서는 지원되는 Google 음성 서비스를 사용합니다. 오디오가 서비스 제공업체로 전송될 수 있으며 해당 업체의 조건이 적용됩니다. Buddy Health는 녹음 파일을 저장하지 않습니다. 지원되는 iPhone에서는 Mochi의 일본어 음성을 기기 내에서 합성하며, 다른 환경에서는 운영체제의 읽어주기 기능을 사용합니다. 음성 출처: VOICEVOX:ずんだもん."
+        ],
+        [
+          "연결 정보와 사용량",
+          "인증, 사용 한도 관리 및 부정 사용 방지를 위해 중계는 임의의 설치 식별자, 설치 비밀값의 해시, 요청 수와 토큰 사용량을 보관합니다. IP 주소 등의 연결 정보도 처리합니다. 애플리케이션 코드는 날짜마다 키가 바뀌는 해시로 IP 기반 신규 설치 수 제한을 처리합니다. 설치별 사용 기록은 후속 요청을 처리할 때 40일 범위를 넘은 기록을 삭제합니다. 설치 등록 정보와 서비스 전체의 일별 집계에는 자동 삭제 기한을 정하지 않았습니다. 기반 서비스의 네트워크·진단 로그에는 각 제공업체의 조건이 적용됩니다."
+        ],
+        [
+          "앱 업데이트와 진단",
+          "업데이트 요청은 Expo 배포 서비스에 임의의 설치 식별자, IP 주소, 앱 버전, 실행 환경과 업데이트 식별자를 보냅니다. 업데이트 실행이 실패하면 실패한 업데이트 식별자와 시작 오류 정보도 보낼 수 있습니다. Expo는 이를 업데이트 배포, 배포 통계 및 장애 대응에 사용합니다. Expo의 설명에 따르면 시작 오류 본문을 포함한 원시 요청 로그는 3일 후 삭제됩니다. 이 기능이 건강 기록 데이터베이스를 Expo에 동기화하는 것은 아닙니다."
+        ],
+        [
+          "광고, 추적과 계정",
+          "이 버전에는 광고 SDK, 광고 식별자를 이용한 추적, 계정 가입이 없습니다. 건강 기록을 판매하거나 맞춤형 광고에 사용하지 않습니다. 향후 처리 방식이 달라지면 이 안내와 스토어 신고 내용을 갱신합니다."
+        ],
+        [
+          "보관, 삭제와 내보내기",
+          "기기에 저장된 기록은 사용자가 관리합니다. 설정에서 JSON 파일을 내보내고 저장하거나 공유할 곳을 선택할 수 있습니다. 앱은 작업 후 공유용 임시 파일을 삭제하지만, 사용자가 저장하거나 공유한 사본은 해당 저장 위치에서 관리해야 합니다. 앱을 삭제해도 운영체제의 원래 건강 기록, 외부 서비스가 이미 받은 정보 또는 내보낸 사본은 삭제되지 않습니다. 운영체제 백업과 키체인 처리 방식은 기기 설정과 시스템 동작에도 영향을 받습니다. 정보 열람, 정정 또는 삭제 요청은 아래 연락처로 보내 주세요. 해당 데이터를 확인한 뒤 처리 가능한 범위와 보관이 필요한 정보를 안내합니다."
+        ],
+        [
+          "보안과 이용 범위",
+          "통신에는 HTTPS를 사용하며, 접근 범위를 관련 권한과 필요한 데이터로 제한합니다. 어떤 서비스도 완전한 보안을 보장할 수는 없습니다. Buddy Health는 성인의 생활 기록과 건강 습관을 돕는 앱입니다. 의료기기가 아니며 질병을 진단, 치료, 완치하거나 예방하지 않습니다. 의학적 판단은 자격을 갖춘 의료 전문가와 상의해 주세요."
+        ],
+        [
+          "문의",
+          "TrailFusion AI / 湯浅 浩章（Hiroaki Yuasa）: trailfusionai@gmail.com. 개인정보 관련 질문이나 정보 열람·정정·삭제 요청에 답변하기 위해 이메일 주소와 제공한 정보를 사용합니다. 첫 문의에는 건강검진 결과표 등 민감한 첨부파일을 보내지 마세요."
+        ]
+      ],
+      "help": [
+        [
+          "시작하기",
+          "첫 화면에서 본인의 기록 또는 가상의 데모 데이터를 선택할 수 있습니다. 기록을 보거나 직접 입력할 때는 AI 전송 동의가 필요하지 않습니다."
+        ],
+        [
+          "지원 언어",
+          "앱의 주요 화면은 일본어입니다. Mochi와의 대화는 일본어, 영어, 중국어, 한국어를 지원하며 설정에서 변경할 수 있습니다. 스토어 설명이 번역되어 있어도 앱의 모든 화면이 번역되었다는 뜻은 아닙니다."
+        ],
+        [
+          "건강 기록이 보이지 않아요",
+          "운영체제의 건강 정보 권한과 기기 또는 원본 앱에 기록이 있는지 확인해 주세요. Buddy Health 설정에서도 연동 상태를 확인할 수 있습니다. 없는 기록을 0으로 처리하지 않습니다."
+        ],
+        [
+          "사진 판독이나 대화를 사용할 수 없어요",
+          "네트워크 연결과 전송 동의 설정을 확인해 주세요. 사용 한도에 도달했거나 서비스가 일시적으로 혼잡하면 잠시 후 다시 시도해 주세요. 직접 입력은 계속 사용할 수 있습니다. 인식한 수치는 저장 전에 반드시 확인해 주세요."
+        ],
+        [
+          "기록 관리",
+          "설정에서 JSON 파일을 내보낼 수 있습니다. 운영체제의 원래 건강 기록은 시스템 건강 앱에서 관리해 주세요. 기기 밖으로 전송되는 정보는 개인정보 처리방침을 확인해 주세요."
+        ],
+        [
+          "지원 문의",
+          "trailfusionai@gmail.com으로 Buddy Health, 기기, 운영체제, 앱 버전과 발생한 문제를 알려 주세요. 건강 기록, 비밀번호 또는 다른 민감한 정보는 보내지 마세요."
+        ]
+      ]
+    }
+  }
+}

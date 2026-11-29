@@ -1,0 +1,53 @@
+{
+  "locale": "hr",
+  "name": "Buddy Health: Obroci i san",
+  "subtitle": "Obroci, kretanje i san",
+  "languageDisclosure": "JEZICI: Glavno sučelje trenutačno je na japanskom. Razgovori s Mochijem podržavaju japanski, engleski, kineski i korejski. Prijevod ove stranice trgovine ne znači da je cijela aplikacija dostupna na hrvatskom.",
+  "privacyDisclosure": "VI BIRATE ŠTO DIJELITE\nSirove vrijednosti pročitane iz aplikacije Apple Zdravlje ili Health Connect ostaju na uređaju. Uz vaš pristanak neobavezne AI funkcije šalju odabrane fotografije ili tekstove putem Cloudflarea u Alibaba Cloud Qwen u Singapuru. Sažeci mogu uključivati zapise razgovora, vaše ciljeve te napredak ili stanje izvedene iz zapisa, uključujući zdravstvene podatke OS-a.",
+  "medicalDisclaimer": "Buddy Health nije medicinski proizvod i nije namijenjen dijagnosticiranju, liječenju, izlječenju ni prevenciji bolesti. Provjerite rezultate AI-ja. Karta tijela i pokazatelji služe samo informiranju. Za medicinska pitanja obratite se zdravstvenom stručnjaku.",
+  "promotionalText": "Obroci, kretanje i san na jednom mjestu. Odaberite ciljeve i bilježite dan s Mochijem svojim tempom. Glavno sučelje na japanskom.",
+  "keywords": "prehrana,kalorije,koraci,ciljevi,navike,dnevnik,težina,tijelo,napredak",
+  "googleShortDescription": "Obroci, kretanje i san zajedno. Glavno sučelje na japanskom.",
+  "screenshotHeadlines": [
+    "Vaš dan na prvi pogled",
+    "Lakše bilježenje obroka",
+    "Mochi vas prati kroz dan",
+    "Pogledajte svoj ritam spavanja",
+    "Podaci o tijelu u kontekstu",
+    "Ciljevi koje sami birate",
+    "Osvrnite se na svoj tjedan",
+    "Odaberite što dijelite"
+  ],
+  "screenshotSubheads": [
+    "Obroci, kretanje i san zajedno",
+    "Pronađite hranu i nutritivne informacije",
+    "Razgovarajte s Mochijem i provjerite zapise",
+    "Istražite zabilježene noći i promjene",
+    "3D vizualizacija, ne medicinska snimka",
+    "Usporedite zapise sa svojim ciljevima",
+    "Prepoznajte svoj ritam u zapisima",
+    "Vi upravljate neobaveznim dijeljenjem s AI-jem"
+  ],
+  "previewCaptions": [
+    "Pregledajte današnje zapise",
+    "Provjerite obrok",
+    "Razgovarajte s Mochijem",
+    "Istražite svoj san",
+    "Otvorite 3D kartu tijela",
+    "Odaberite ciljeve",
+    "Osvrnite se na tjedan",
+    "Kontrolirajte slanje AI-ju"
+  ],
+  "description": "Jasnija slika dana. Sljedeći korak koji odgovara vama.\n\nBuddy Health povezuje obroke, kretanje i san. Pregledajte trenutačne zapise, ciljeve koje sami odaberete i razliku između njih. Gradite rutinu vlastitim tempom, uz Mochija.\n\nVAŠ DAN NA JEDNOM MJESTU\nNa početnom zaslonu pregledajte obroke, aktivnosti i zabilježene noći. Odaberite ciljeve, usporedite ih sa zapisima i osvrnite se na tjedan kako biste bolje razumjeli svoj ritam.\n\nVIŠE NAČINA BILJEŽENJA\nZapišite aktivnosti, ispričajte Mochiju svoj dan ili koristite neobavezno očitavanje fotografija obroka, nutritivnih deklaracija i dokumenata sa zdravstvenih pregleda. Provjerite prijedloge prije spremanja.\n\nTIJELO U 3D PRIKAZU\nKarta tijela raspoređuje dostupne informacije uz odgovarajuće dijelove tijela. To je vizualizacija, a ne medicinska snimka. Uvoz podataka ovisi o uređaju i dopuštenjima.\n\nJEZICI: Glavno sučelje trenutačno je na japanskom. Razgovori s Mochijem podržavaju japanski, engleski, kineski i korejski. Prijevod ove stranice trgovine ne znači da je cijela aplikacija dostupna na hrvatskom.\n\nVI BIRATE ŠTO DIJELITE\nSirove vrijednosti pročitane iz aplikacije Apple Zdravlje ili Health Connect ostaju na uređaju. Uz vaš pristanak neobavezne AI funkcije šalju odabrane fotografije ili tekstove putem Cloudflarea u Alibaba Cloud Qwen u Singapuru. Sažeci mogu uključivati zapise razgovora, vaše ciljeve te napredak ili stanje izvedene iz zapisa, uključujući zdravstvene podatke OS-a.\n\nBuddy Health nije medicinski proizvod i nije namijenjen dijagnosticiranju, liječenju, izlječenju ni prevenciji bolesti. Provjerite rezultate AI-ja. Karta tijela i pokazatelji služe samo informiranju. Za medicinska pitanja obratite se zdravstvenom stručnjaku.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/hr/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Uskoro",
+  "supportLabel": "Podrška",
+  "privacyLabel": "Privatnost",
+  "termsLabel": "Uvjeti korištenja",
+  "languageNoticeShort": "Sučelje: japanski; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Značajke",
+  "languageName": "Hrvatski",
+  "direction": "ltr"
+}

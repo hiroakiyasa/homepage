@@ -1,0 +1,53 @@
+{
+  "locale": "cs",
+  "name": "Buddy Health: Jídlo a spánek",
+  "subtitle": "Jídlo, pohyb a spánek",
+  "languageDisclosure": "JAZYKY: Hlavní rozhraní je nyní v japonštině. Konverzace s Mochi podporují japonštinu, angličtinu, čínštinu a korejštinu. Překlad této stránky obchodu neznamená, že je celá aplikace dostupná v češtině.",
+  "privacyDisclosure": "VY VOLÍTE, CO SDÍLÍTE\nNezpracované hodnoty z Apple Zdraví nebo Health Connect zůstávají v zařízení. S vaším souhlasem volitelné funkce AI odesílají zvolené fotografie nebo texty přes Cloudflare do Alibaba Cloud Qwen v Singapuru. Souhrny mohou zahrnovat záznamy konverzace, vaše cíle a pokrok nebo stav odvozený z vašich údajů, včetně zdravotních údajů OS.",
+  "medicalDisclaimer": "Buddy Health není zdravotnický prostředek a neslouží k diagnostice, léčbě, vyléčení ani prevenci nemocí. Zkontrolujte výsledky AI. Mapa těla a ukazatele jsou pouze informativní. Zdravotní otázky konzultujte s odborníkem.",
+  "promotionalText": "Jídlo, pohyb a spánek pohromadě. Zvolte si cíle a zaznamenávejte den s Mochi vlastním tempem. Hlavní rozhraní v japonštině.",
+  "keywords": "výživa,kalorie,kroky,cíle,návyky,deník,hmotnost,tělo,pokrok",
+  "googleShortDescription": "Jídlo, pohyb a spánek pohromadě. Hlavní rozhraní v japonštině.",
+  "screenshotHeadlines": [
+    "Váš den na první pohled",
+    "Zapisujte jídla snadněji",
+    "Mochi vás provází dnem",
+    "Podívejte se na svůj spánek",
+    "Údaje o těle v souvislostech",
+    "Cíle, které si volíte sami",
+    "Ohlédněte se za týdnem",
+    "Zvolte, co sdílíte"
+  ],
+  "screenshotSubheads": [
+    "Jídlo, pohyb a spánek pohromadě",
+    "Vyhledávejte potraviny a nutriční informace",
+    "Povídejte si s Mochi a kontrolujte záznamy",
+    "Prozkoumejte zaznamenané noci a změny",
+    "3D vizualizace, nikoli lékařský snímek",
+    "Porovnávejte záznamy se svými cíli",
+    "Poznejte svůj rytmus ze záznamů",
+    "Volitelné sdílení s AI řídíte vy"
+  ],
+  "previewCaptions": [
+    "Prohlédněte si dnešní záznamy",
+    "Zkontrolujte jídlo",
+    "Povídejte si s Mochi",
+    "Prozkoumejte spánek",
+    "Otevřete 3D mapu těla",
+    "Zvolte si cíle",
+    "Ohlédněte se za týdnem",
+    "Řiďte volitelné odesílání do AI"
+  ],
+  "description": "Jasnější přehled o dnešku. Další krok podle vás.\n\nBuddy Health spojuje jídlo, pohyb a spánek. Podívejte se na aktuální záznamy, cíle, které si zvolíte, a rozdíl mezi nimi. Vytvářejte si návyky vlastním tempem, s Mochi po boku.\n\nCELÝ DEN NA JEDNOM MÍSTĚ\nNa úvodní obrazovce najdete jídla, aktivity a zaznamenané noci. Zvolte si cíle, porovnejte je se záznamy a ohlédněte se za týdnem, abyste lépe poznali svůj rytmus.\n\nVÍCE ZPŮSOBŮ ZÁZNAMU\nZapisujte aktivity, vyprávějte Mochi o svém dni nebo využijte volitelné čtení fotografií jídel, nutričních štítků a dokumentů z prohlídek. Návrhy před uložením zkontrolujte.\n\nINFORMACE O TĚLE VE 3D\nMapa těla přiřazuje dostupné informace k příslušným oblastem. Je to vizualizace, nikoli lékařský snímek. Možnost importu zdravotních údajů závisí na zařízení a oprávněních.\n\nJAZYKY: Hlavní rozhraní je nyní v japonštině. Konverzace s Mochi podporují japonštinu, angličtinu, čínštinu a korejštinu. Překlad této stránky obchodu neznamená, že je celá aplikace dostupná v češtině.\n\nVY VOLÍTE, CO SDÍLÍTE\nNezpracované hodnoty z Apple Zdraví nebo Health Connect zůstávají v zařízení. S vaším souhlasem volitelné funkce AI odesílají zvolené fotografie nebo texty přes Cloudflare do Alibaba Cloud Qwen v Singapuru. Souhrny mohou zahrnovat záznamy konverzace, vaše cíle a pokrok nebo stav odvozený z vašich údajů, včetně zdravotních údajů OS.\n\nBuddy Health není zdravotnický prostředek a neslouží k diagnostice, léčbě, vyléčení ani prevenci nemocí. Zkontrolujte výsledky AI. Mapa těla a ukazatele jsou pouze informativní. Zdravotní otázky konzultujte s odborníkem.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/cs/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Již brzy",
+  "supportLabel": "Podpora",
+  "privacyLabel": "Soukromí",
+  "termsLabel": "Podmínky používání",
+  "languageNoticeShort": "Rozhraní: japonština; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funkce",
+  "languageName": "Čeština",
+  "direction": "ltr"
+}

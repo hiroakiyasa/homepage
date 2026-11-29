@@ -143,7 +143,11 @@ def audit(root: Path) -> dict:
                 continue
             if code == "x-default" or alternate == url:
                 continue
-            if not any(back == url for lang, back in target.alternates if lang != "x-default"):
+            # A language selector may identify itself only as x-default. Google
+            # explicitly supports this; language pages must still link back to it.
+            selector_self = ("x-default", url) in doc.alternates
+            if not any(back == url and (lang != "x-default" or selector_self)
+                       for lang, back in target.alternates):
                 add("error", "hreflang_missing_return", url, {"language": code, "target": alternate})
 
     titles: dict[str, list[str]] = defaultdict(list)

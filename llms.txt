@@ -118,3 +118,9 @@ Free download with in-app purchases. Do not infer that every feature or lesson i
 
 The previews show real released teaching materials, not reconstructed native app screens. The three study pages retain original questions and explanations, provide extra study guidance, and link to relevant courses. Website samples are not proof of free access to every corresponding app lesson. Original study questions are not official past exam questions. Public visible HTML is the primary source.
 <!-- quest-material:study-links:end -->
+
+
+## Buddy Health
+- [Buddy Health](https://trailfusionai.com/buddy-health/): Meals, movement and sleep journaling by TrailFusion AI. Preparing for release. Main interface Japanese; Mochi conversations Japanese, English, Chinese and Korean. Not a medical device.
+- [Privacy](https://trailfusionai.com/buddy-health/privacy/)
+- [Support](https://trailfusionai.com/buddy-health/support/)

@@ -1,0 +1,53 @@
+{
+  "locale": "de-DE",
+  "name": "Buddy Health: Essen & Schlaf",
+  "subtitle": "Essen, Bewegung und Schlaf",
+  "languageDisclosure": "SPRACHEN: Die Hauptoberfläche ist derzeit auf Japanisch. Gespräche mit Mochi unterstützen Japanisch, Englisch, Chinesisch und Koreanisch. Diese übersetzte Store-Seite bedeutet nicht, dass die gesamte App auf Deutsch verfügbar ist.",
+  "privacyDisclosure": "DU ENTSCHEIDEST ÜBER DIE FREIGABE\nRohwerte aus Apple Health oder Health Connect bleiben auf deinem Gerät. Mit deiner Einwilligung senden optionale KI-Funktionen gewählte Fotos oder Texte über Cloudflare an Alibaba Cloud Qwen in Singapur. Zusammenfassungen können Gesprächsaufzeichnungen, deine Ziele sowie Fortschritt oder Status aus deinen Daten enthalten, auch aus OS-Gesundheitsdaten.",
+  "medicalDisclaimer": "Buddy Health ist kein Medizinprodukt und nicht zur Diagnose, Behandlung, Heilung oder Vorbeugung von Krankheiten bestimmt. Prüfe KI-Ergebnisse. Körperkarte und Kennwerte dienen nur der Information. Wende dich für medizinischen Rat an eine medizinische Fachperson.",
+  "promotionalText": "Mahlzeiten, Bewegung und Schlaf gemeinsam sehen. Eigene Ziele wählen und den Tag mit Mochi festhalten. Hauptoberfläche auf Japanisch.",
+  "keywords": "Ernährung,Kalorien,Schritte,Ziele,Gewohnheiten,Tagebuch,Gewicht,Körper,Verlauf",
+  "googleShortDescription": "Mahlzeiten, Bewegung und Schlaf zusammen. Hauptoberfläche auf Japanisch.",
+  "screenshotHeadlines": [
+    "Dein Tag auf einen Blick",
+    "Mahlzeiten einfacher festhalten",
+    "Mochi begleitet deinen Alltag",
+    "Deinen Schlaf im Blick",
+    "Körperdaten im Zusammenhang",
+    "Deine Ziele bestimmst du",
+    "Deine Woche im Rückblick",
+    "Du wählst, was du teilst"
+  ],
+  "screenshotSubheads": [
+    "Mahlzeiten, Bewegung und Schlaf vereint",
+    "Lebensmittel finden und Nährwertinformationen ansehen",
+    "Mit Mochi sprechen und Einträge prüfen",
+    "Aufgezeichnete Nächte und Verläufe ansehen",
+    "Eine 3D-Darstellung, kein medizinischer Scan",
+    "Aufzeichnungen mit deinen Zielen vergleichen",
+    "Deinen Rhythmus in den Einträgen erkennen",
+    "Du steuerst die optionale Freigabe an KI"
+  ],
+  "previewCaptions": [
+    "Heutige Einträge ansehen",
+    "Eine Mahlzeit prüfen",
+    "Mit Mochi sprechen",
+    "Schlaf erkunden",
+    "3D-Körperkarte öffnen",
+    "Eigene Ziele wählen",
+    "Auf die Woche zurückblicken",
+    "Optionale KI-Freigabe kontrollieren"
+  ],
+  "description": "Ein klarerer Blick auf deinen Tag. Ein nächster Schritt, der zu dir passt.\n\nBuddy Health verbindet Mahlzeiten, Bewegung und Schlaf. Sieh deine aktuellen Aufzeichnungen, selbst gewählte Ziele und den Abstand dazwischen. Gestalte deine Routine in deinem Tempo – mit Mochi an deiner Seite.\n\nDEIN TAG IM ÜBERBLICK\nAuf der Startseite findest du Mahlzeiten, Aktivitäten und Schlafaufzeichnungen zusammen. Wähle eigene Ziele, vergleiche sie mit deinen Einträgen und blicke auf deine Woche zurück.\n\nEINTRÄGE, DIE ZU DIR PASSEN\nNotiere deine Aktivitäten, erzähle Mochi von deinem Tag oder nutze die optionale Fotoauswertung für Mahlzeiten, Nährwertetiketten und Vorsorgeunterlagen. Prüfe die Vorschläge, bevor du sie speicherst.\n\nDER KÖRPER ALS 3D-ANSICHT\nDie Körperkarte ordnet vorhandene Informationen den Körperbereichen zu. Sie ist eine Darstellung, kein medizinischer Scan. Welche Gesundheitsdaten importiert werden können, hängt von Gerät und Berechtigungen ab.\n\nSPRACHEN: Die Hauptoberfläche ist derzeit auf Japanisch. Gespräche mit Mochi unterstützen Japanisch, Englisch, Chinesisch und Koreanisch. Diese übersetzte Store-Seite bedeutet nicht, dass die gesamte App auf Deutsch verfügbar ist.\n\nDU ENTSCHEIDEST ÜBER DIE FREIGABE\nRohwerte aus Apple Health oder Health Connect bleiben auf deinem Gerät. Mit deiner Einwilligung senden optionale KI-Funktionen gewählte Fotos oder Texte über Cloudflare an Alibaba Cloud Qwen in Singapur. Zusammenfassungen können Gesprächsaufzeichnungen, deine Ziele sowie Fortschritt oder Status aus deinen Daten enthalten, auch aus OS-Gesundheitsdaten.\n\nBuddy Health ist kein Medizinprodukt und nicht zur Diagnose, Behandlung, Heilung oder Vorbeugung von Krankheiten bestimmt. Prüfe KI-Ergebnisse. Körperkarte und Kennwerte dienen nur der Information. Wende dich für medizinischen Rat an eine medizinische Fachperson.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/de-DE/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Demnächst verfügbar",
+  "supportLabel": "Support",
+  "privacyLabel": "Datenschutz",
+  "termsLabel": "Nutzungsbedingungen",
+  "languageNoticeShort": "Oberfläche: Japanisch; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funktionen",
+  "languageName": "Deutsch",
+  "direction": "ltr"
+}

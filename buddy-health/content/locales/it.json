@@ -1,0 +1,53 @@
+{
+  "locale": "it",
+  "name": "Buddy Health: Pasti e sonno",
+  "subtitle": "Pasti, movimento e sonno",
+  "languageDisclosure": "LINGUE: l'interfaccia principale è attualmente in giapponese. Mochi può conversare in giapponese, inglese, cinese e coreano. Questa scheda tradotta non significa che tutta l'app sia disponibile in italiano.",
+  "privacyDisclosure": "SCEGLI TU COSA CONDIVIDERE\nI valori grezzi letti da Apple Salute o Health Connect restano sul dispositivo. Con il tuo consenso, le funzioni IA facoltative inviano foto o testi scelti ad Alibaba Cloud Qwen a Singapore tramite Cloudflare. I riepiloghi possono includere i dati della conversazione, i tuoi obiettivi e progressi o stati ricavati dalle registrazioni, comprese quelle sanitarie del sistema.",
+  "medicalDisclaimer": "Buddy Health non è un dispositivo medico e non è destinato a diagnosticare, trattare, guarire o prevenire malattie. Verifica i risultati dell'IA. La mappa del corpo e gli indicatori sono solo informativi. Consulta un professionista sanitario per consigli medici.",
+  "promotionalText": "Pasti, movimento e sonno in un'unica vista. Scegli i tuoi obiettivi e annota la giornata con Mochi. Interfaccia principale in giapponese.",
+  "keywords": "nutrizione,calorie,passi,obiettivi,abitudini,diario,peso,corpo,riepilogo,esercizio",
+  "googleShortDescription": "Pasti, movimento e sonno insieme. Interfaccia principale in giapponese.",
+  "screenshotHeadlines": [
+    "La tua giornata, a colpo d'occhio",
+    "Annotare i pasti è più semplice",
+    "Mochi ti accompagna",
+    "Osserva il tuo sonno",
+    "Il corpo, in prospettiva",
+    "Obiettivi scelti da te",
+    "Ripercorri la settimana",
+    "Scegli cosa condividere"
+  ],
+  "screenshotSubheads": [
+    "Pasti, movimento e sonno insieme",
+    "Cerca alimenti e consulta le informazioni nutrizionali",
+    "Parla con Mochi e controlla le annotazioni",
+    "Esplora le notti registrate e il loro andamento",
+    "Una visualizzazione 3D, non un esame medico",
+    "Confronta i dati con i tuoi obiettivi",
+    "Ritrova il tuo ritmo nelle annotazioni",
+    "Controlli tu la condivisione facoltativa con l'IA"
+  ],
+  "previewCaptions": [
+    "Guarda i dati di oggi",
+    "Controlla un pasto",
+    "Parla con Mochi",
+    "Esplora il sonno",
+    "Apri la mappa del corpo",
+    "Scegli i tuoi obiettivi",
+    "Ripercorri la settimana",
+    "Controlla l'invio facoltativo all'IA"
+  ],
+  "description": "Una visione più chiara della tua giornata. Un prossimo passo che senti tuo.\n\nBuddy Health riunisce pasti, movimento e sonno. Guarda i dati attuali, gli obiettivi che scegli e la distanza tra i due. Costruisci le tue abitudini al tuo ritmo, con Mochi al tuo fianco.\n\nLA TUA GIORNATA, INSIEME\nDalla schermata iniziale consulta pasti, attività e notti registrate. Scegli i tuoi obiettivi, confrontali con i dati e ripercorri la settimana per capire meglio la tua routine.\n\nPIÙ MODI PER ANNOTARE\nRegistra le attività, racconta la giornata a Mochi oppure usa la lettura facoltativa di foto di pasti, etichette nutrizionali e documenti dei controlli medici. Controlla i risultati prima di salvarli.\n\nIL CORPO IN UNA VISTA 3D\nLa mappa del corpo colloca le informazioni disponibili nelle varie zone. È una visualizzazione, non una scansione medica. I dati importabili dipendono dal dispositivo e dalle autorizzazioni.\n\nLINGUE: l'interfaccia principale è attualmente in giapponese. Mochi può conversare in giapponese, inglese, cinese e coreano. Questa scheda tradotta non significa che tutta l'app sia disponibile in italiano.\n\nSCEGLI TU COSA CONDIVIDERE\nI valori grezzi letti da Apple Salute o Health Connect restano sul dispositivo. Con il tuo consenso, le funzioni IA facoltative inviano foto o testi scelti ad Alibaba Cloud Qwen a Singapore tramite Cloudflare. I riepiloghi possono includere i dati della conversazione, i tuoi obiettivi e progressi o stati ricavati dalle registrazioni, comprese quelle sanitarie del sistema.\n\nBuddy Health non è un dispositivo medico e non è destinato a diagnosticare, trattare, guarire o prevenire malattie. Verifica i risultati dell'IA. La mappa del corpo e gli indicatori sono solo informativi. Consulta un professionista sanitario per consigli medici.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/it/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "In arrivo",
+  "supportLabel": "Assistenza",
+  "privacyLabel": "Privacy",
+  "termsLabel": "Condizioni d'uso",
+  "languageNoticeShort": "Interfaccia: giapponese; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funzioni",
+  "languageName": "Italiano",
+  "direction": "ltr"
+}

@@ -1,0 +1,53 @@
+{
+  "locale": "ms",
+  "name": "Buddy Health: Makan dan Tidur",
+  "subtitle": "Makanan, gerak dan tidur",
+  "languageDisclosure": "BAHASA: antara muka utama kini dalam bahasa Jepun. Perbualan Mochi menyokong bahasa Jepun, Inggeris, Cina dan Korea. Terjemahan halaman gedung ini tidak bermakna seluruh aplikasi tersedia dalam bahasa Melayu.",
+  "privacyDisclosure": "ANDA PILIH APA YANG DIKONGSI\nNilai mentah yang dibaca daripada Apple Health atau Health Connect kekal pada peranti. Dengan persetujuan anda, fungsi AI pilihan menghantar foto atau teks terpilih melalui Cloudflare kepada Alibaba Cloud Qwen di Singapura. Ringkasan boleh merangkumi catatan perbualan, matlamat pilihan anda serta kemajuan atau status yang diperoleh daripada rekod, termasuk data kesihatan OS.",
+  "medicalDisclaimer": "Buddy Health bukan peranti perubatan dan tidak bertujuan untuk mendiagnosis, merawat, menyembuhkan atau mencegah penyakit. Semak hasil AI. Peta tubuh dan petunjuk adalah untuk maklumat sahaja. Rujuk profesional kesihatan yang berkelayakan bagi nasihat perubatan.",
+  "promotionalText": "Makanan, aktiviti dan tidur dalam satu paparan. Pilih matlamat dan catat hari anda bersama Mochi. Antara muka utama dalam bahasa Jepun.",
+  "keywords": "nutrien,kalori,langkah,matlamat,tabiat,jurnal,berat badan,peta tubuh,ringkasan",
+  "googleShortDescription": "Makanan, aktiviti dan tidur bersama. Antara muka utama dalam bahasa Jepun.",
+  "screenshotHeadlines": [
+    "Hari anda, sepintas lalu",
+    "Catat makanan dengan lebih mudah",
+    "Mochi menemani anda",
+    "Lihat corak tidur anda",
+    "Tubuh anda, dalam konteks",
+    "Matlamat pilihan anda",
+    "Lihat semula minggu anda",
+    "Pilih apa yang dikongsi"
+  ],
+  "screenshotSubheads": [
+    "Makanan, aktiviti dan tidur bersama",
+    "Cari makanan dan lihat maklumat pemakanannya",
+    "Berbual dengan Mochi dan semak catatan",
+    "Terokai malam yang direkodkan dan perubahan",
+    "Visualisasi 3D, bukan imbasan perubatan",
+    "Bandingkan rekod dengan matlamat",
+    "Kenali rentak anda melalui catatan",
+    "Anda mengawal perkongsian pilihan dengan AI"
+  ],
+  "previewCaptions": [
+    "Lihat catatan hari ini",
+    "Semak catatan makanan",
+    "Berbual dengan Mochi",
+    "Terokai tidur anda",
+    "Buka peta tubuh 3D",
+    "Pilih matlamat anda",
+    "Tinjau minggu anda",
+    "Kawal penghantaran pilihan kepada AI"
+  ],
+  "description": "Gambaran hari yang lebih jelas. Langkah seterusnya mengikut pilihan anda.\n\nBuddy Health menghimpunkan catatan makanan, aktiviti dan tidur. Lihat rekod semasa, matlamat pilihan anda dan jurang antaranya. Bina rutin mengikut rentak sendiri, ditemani Mochi.\n\nHARI ANDA DALAM SATU PAPARAN\nSemak makanan, aktiviti dan malam yang direkodkan dari skrin utama. Pilih matlamat, bandingkannya dengan rekod dan lihat semula minggu anda untuk memahami rutin harian.\n\nPELBAGAI CARA UNTUK MENCATAT\nCatat aktiviti, ceritakan hari anda kepada Mochi atau gunakan bacaan foto pilihan untuk makanan, label pemakanan dan dokumen pemeriksaan kesihatan. Semak hasil sebelum menyimpannya.\n\nMAKLUMAT TUBUH DALAM 3D\nPeta tubuh meletakkan maklumat yang tersedia pada bahagian tubuh berkaitan. Ini ialah visualisasi, bukan imbasan perubatan. Data yang boleh diimport bergantung pada peranti dan kebenaran.\n\nBAHASA: antara muka utama kini dalam bahasa Jepun. Perbualan Mochi menyokong bahasa Jepun, Inggeris, Cina dan Korea. Terjemahan halaman gedung ini tidak bermakna seluruh aplikasi tersedia dalam bahasa Melayu.\n\nANDA PILIH APA YANG DIKONGSI\nNilai mentah yang dibaca daripada Apple Health atau Health Connect kekal pada peranti. Dengan persetujuan anda, fungsi AI pilihan menghantar foto atau teks terpilih melalui Cloudflare kepada Alibaba Cloud Qwen di Singapura. Ringkasan boleh merangkumi catatan perbualan, matlamat pilihan anda serta kemajuan atau status yang diperoleh daripada rekod, termasuk data kesihatan OS.\n\nBuddy Health bukan peranti perubatan dan tidak bertujuan untuk mendiagnosis, merawat, menyembuhkan atau mencegah penyakit. Semak hasil AI. Peta tubuh dan petunjuk adalah untuk maklumat sahaja. Rujuk profesional kesihatan yang berkelayakan bagi nasihat perubatan.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/ms/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Akan datang",
+  "supportLabel": "Sokongan",
+  "privacyLabel": "Privasi",
+  "termsLabel": "Terma penggunaan",
+  "languageNoticeShort": "Antara muka: Jepun; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Ciri-ciri",
+  "languageName": "Bahasa Melayu",
+  "direction": "ltr"
+}

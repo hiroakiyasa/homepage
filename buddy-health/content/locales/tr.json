@@ -1,0 +1,53 @@
+{
+  "locale": "tr",
+  "name": "Buddy Health: Beslenme ve Uyku",
+  "subtitle": "Beslenme, hareket ve uyku",
+  "languageDisclosure": "DİLLER: Ana arayüz şu anda Japoncadır. Mochi sohbetleri Japonca, İngilizce, Çince ve Koreceyi destekler. Bu mağaza sayfasının çevirisi, uygulamanın tamamının Türkçe olduğu anlamına gelmez.",
+  "privacyDisclosure": "NE PAYLAŞACAĞINI SEN SEÇERSİN\nApple Sağlık veya Health Connect'ten okunan ham değerler cihazında kalır. Onayınla isteğe bağlı yapay zekâ özellikleri, seçilen fotoğraf veya metinleri Cloudflare üzerinden Singapur'daki Alibaba Cloud Qwen'e gönderir. Özetler; sohbet kayıtlarını, seçtiğin hedefleri ve işletim sistemi sağlık verileri dâhil kayıtlardan türetilen ilerleme veya durumu içerebilir.",
+  "medicalDisclaimer": "Buddy Health tıbbi cihaz değildir; hastalıkları teşhis etmek, tedavi etmek, iyileştirmek veya önlemek için tasarlanmamıştır. Yapay zekâ sonuçlarını kontrol et. Vücut haritası ve göstergeler yalnızca bilgi amaçlıdır. Tıbbi konularda bir sağlık uzmanına danış.",
+  "promotionalText": "Öğünler, hareket ve uyku bir arada. Hedeflerini seç ve gününü Mochi ile kendi hızında kaydet. Ana arayüz Japoncadır.",
+  "keywords": "besin,kalori,adım,hedef,alışkanlık,günlük,kilo,vücut,ilerleme",
+  "googleShortDescription": "Öğünler, hareket ve uyku bir arada. Ana arayüz Japoncadır.",
+  "screenshotHeadlines": [
+    "Günün tek bakışta",
+    "Öğünlerini daha kolay kaydet",
+    "Mochi her gün yanında",
+    "Uyku düzenini gör",
+    "Vücut verilerin bir arada",
+    "Hedeflerini sen seçersin",
+    "Haftana dönüp bak",
+    "Ne paylaşacağını seç"
+  ],
+  "screenshotSubheads": [
+    "Öğünler, hareket ve uyku birlikte",
+    "Yiyecek bul ve besin bilgilerini incele",
+    "Mochi ile konuş, kayıtlarını kontrol et",
+    "Kaydedilen geceleri ve değişimleri keşfet",
+    "3D görselleştirme; tıbbi tarama değil",
+    "Kayıtlarını hedeflerinle karşılaştır",
+    "Kayıtlarından kendi ritmini keşfet",
+    "İsteğe bağlı yapay zekâ paylaşımı senin kontrolünde"
+  ],
+  "previewCaptions": [
+    "Bugünün kayıtlarını gör",
+    "Bir öğünü kontrol et",
+    "Mochi ile konuş",
+    "Uykunu keşfet",
+    "3D vücut haritasını aç",
+    "Hedeflerini seç",
+    "Haftanı gözden geçir",
+    "İsteğe bağlı yapay zekâ paylaşımını yönet"
+  ],
+  "description": "Gününü daha net gör. Sana uygun bir sonraki adımı seç.\n\nBuddy Health; öğün, hareket ve uyku kayıtlarını bir araya getirir. Mevcut kayıtlarını, kendi seçtiğin hedefleri ve aralarındaki farkı gör. Mochi'nin eşliğinde, kendi hızında bir rutin oluştur.\n\nGÜNÜN TEK BİR YERDE\nAna ekrandan öğünlerini, aktivitelerini ve kaydedilen gecelerini incele. Hedefler seç, bunları kayıtlarınla karşılaştır ve haftana dönüp bakarak günlük düzenini daha iyi tanı.\n\nKAYDETMEK İÇİN FARKLI YOLLAR\nAktivitelerini yaz, gününü Mochi'ye anlat veya öğün fotoğrafları, besin etiketleri ve sağlık kontrolü belgeleri için isteğe bağlı fotoğraf okumayı kullan. Önerilen kayıtları kaydetmeden önce kontrol et.\n\nVÜCUT BİLGİLERİ 3D GÖRÜNÜMDE\nVücut haritası mevcut bilgileri ilgili bölgelerle eşleştirir. Bu bir görselleştirmedir, tıbbi tarama değildir. İçe aktarılabilen sağlık verileri cihaza ve izinlere bağlıdır.\n\nDİLLER: Ana arayüz şu anda Japoncadır. Mochi sohbetleri Japonca, İngilizce, Çince ve Koreceyi destekler. Bu mağaza sayfasının çevirisi, uygulamanın tamamının Türkçe olduğu anlamına gelmez.\n\nNE PAYLAŞACAĞINI SEN SEÇERSİN\nApple Sağlık veya Health Connect'ten okunan ham değerler cihazında kalır. Onayınla isteğe bağlı yapay zekâ özellikleri, seçilen fotoğraf veya metinleri Cloudflare üzerinden Singapur'daki Alibaba Cloud Qwen'e gönderir. Özetler; sohbet kayıtlarını, seçtiğin hedefleri ve işletim sistemi sağlık verileri dâhil kayıtlardan türetilen ilerleme veya durumu içerebilir.\n\nBuddy Health tıbbi cihaz değildir; hastalıkları teşhis etmek, tedavi etmek, iyileştirmek veya önlemek için tasarlanmamıştır. Yapay zekâ sonuçlarını kontrol et. Vücut haritası ve göstergeler yalnızca bilgi amaçlıdır. Tıbbi konularda bir sağlık uzmanına danış.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/tr/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Yakında",
+  "supportLabel": "Destek",
+  "privacyLabel": "Gizlilik",
+  "termsLabel": "Kullanım koşulları",
+  "languageNoticeShort": "Arayüz: Japonca; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Özellikler",
+  "languageName": "Türkçe",
+  "direction": "ltr"
+}

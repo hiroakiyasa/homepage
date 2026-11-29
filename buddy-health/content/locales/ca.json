@@ -1,0 +1,53 @@
+{
+  "locale": "ca",
+  "name": "Buddy Health: Àpats i son",
+  "subtitle": "Àpats, moviment i son",
+  "languageDisclosure": "IDIOMES: la interfície principal actualment és en japonès. Les converses amb en Mochi admeten japonès, anglès, xinès i coreà. Aquesta fitxa traduïda no significa que tota l'aplicació estigui disponible en català.",
+  "privacyDisclosure": "TRIES QUÈ COMPARTEIXES\nEls valors en brut llegits de l'Apple Salut o del Health Connect es queden al dispositiu. Amb el teu consentiment, les funcions opcionals d'IA envien les fotos o els textos triats a Alibaba Cloud Qwen, a Singapur, a través de Cloudflare. Els resums poden incloure registres de la conversa, els teus objectius i el progrés o l'estat derivats de les dades, incloses les dades de salut del sistema.",
+  "medicalDisclaimer": "Buddy Health no és un dispositiu mèdic ni està destinat a diagnosticar, tractar, curar o prevenir malalties. Revisa els resultats de la IA. El mapa corporal i els indicadors són informatius. Consulta un professional sanitari per rebre consell mèdic.",
+  "promotionalText": "Àpats, moviment i son en una sola vista. Tria els teus objectius i registra el dia amb en Mochi. Interfície principal en japonès.",
+  "keywords": "nutrició,calories,passos,objectius,hàbits,diari,pes,cos,registre,exercici,progrés",
+  "googleShortDescription": "Àpats, moviment i son junts. Interfície principal en japonès.",
+  "screenshotHeadlines": [
+    "El teu dia, d'un cop d'ull",
+    "Registra els àpats més fàcilment",
+    "En Mochi t'acompanya",
+    "Observa el teu son",
+    "El teu cos, en context",
+    "Objectius que tries tu",
+    "Repassa la setmana",
+    "Tria què comparteixes"
+  ],
+  "screenshotSubheads": [
+    "Àpats, moviment i son junts",
+    "Cerca aliments i consulta'n la informació nutricional",
+    "Parla amb en Mochi i revisa els registres",
+    "Explora les nits registrades i els canvis",
+    "Una visualització 3D, no un examen mèdic",
+    "Compara els registres amb els objectius",
+    "Troba el teu ritme en els registres",
+    "Controles l'enviament opcional a la IA"
+  ],
+  "previewCaptions": [
+    "Mira els registres d'avui",
+    "Revisa un àpat",
+    "Parla amb en Mochi",
+    "Explora el teu son",
+    "Obre el mapa corporal 3D",
+    "Tria els teus objectius",
+    "Repassa la setmana",
+    "Controla l'enviament opcional a la IA"
+  ],
+  "description": "Una visió més clara del teu dia. Un pas següent a la teva mida.\n\nBuddy Health reuneix els àpats, el moviment i el son. Consulta els registres actuals, els objectius que tries i la distància entre tots dos. Construeix la teva rutina al teu ritme, amb en Mochi al costat.\n\nEL TEU DIA, EN UN SOL LLOC\nMira els àpats, les activitats i les nits registrades des de la pantalla d'inici. Tria objectius, compara'ls amb els registres i repassa la setmana per entendre millor els teus hàbits.\n\nDIVERSES MANERES DE REGISTRAR\nAnota les activitats, explica el teu dia a en Mochi o utilitza la lectura opcional de fotos d'àpats, etiquetes nutricionals i documents de revisions mèdiques. Comprova els resultats abans de desar-los.\n\nEL COS, EN UNA VISTA 3D\nEl mapa corporal situa la informació disponible a les diferents zones del cos. És una visualització, no una exploració mèdica. Les dades importables depenen del dispositiu i dels permisos.\n\nIDIOMES: la interfície principal actualment és en japonès. Les converses amb en Mochi admeten japonès, anglès, xinès i coreà. Aquesta fitxa traduïda no significa que tota l'aplicació estigui disponible en català.\n\nTRIES QUÈ COMPARTEIXES\nEls valors en brut llegits de l'Apple Salut o del Health Connect es queden al dispositiu. Amb el teu consentiment, les funcions opcionals d'IA envien les fotos o els textos triats a Alibaba Cloud Qwen, a Singapur, a través de Cloudflare. Els resums poden incloure registres de la conversa, els teus objectius i el progrés o l'estat derivats de les dades, incloses les dades de salut del sistema.\n\nBuddy Health no és un dispositiu mèdic ni està destinat a diagnosticar, tractar, curar o prevenir malalties. Revisa els resultats de la IA. El mapa corporal i els indicadors són informatius. Consulta un professional sanitari per rebre consell mèdic.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/ca/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Properament",
+  "supportLabel": "Ajuda",
+  "privacyLabel": "Privadesa",
+  "termsLabel": "Condicions d'ús",
+  "languageNoticeShort": "Interfície: japonès; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funcions",
+  "languageName": "Català",
+  "direction": "ltr"
+}

@@ -1,0 +1,53 @@
+{
+  "locale": "pt-PT",
+  "name": "Buddy Health: Refeições e sono",
+  "subtitle": "Refeições, atividade e sono",
+  "languageDisclosure": "IDIOMAS: a interface principal está atualmente em japonês. As conversas com o Mochi permitem japonês, inglês, chinês e coreano. Esta página traduzida não significa que toda a aplicação esteja disponível em português.",
+  "privacyDisclosure": "ESCOLHES O QUE PARTILHAS\nOs valores em bruto lidos da Apple Saúde ou do Health Connect ficam no dispositivo. Com o teu consentimento, as funções opcionais de IA enviam fotografias ou textos escolhidos para o Alibaba Cloud Qwen em Singapura, através da Cloudflare. Os resumos podem incluir registos da conversa, os teus objetivos e o progresso ou estado derivados dos registos, incluindo dados de saúde do sistema.",
+  "medicalDisclaimer": "O Buddy Health não é um dispositivo médico e não se destina a diagnosticar, tratar, curar ou prevenir doenças. Revê os resultados da IA. O mapa corporal e os indicadores são apenas informativos. Consulta um profissional de saúde para aconselhamento médico.",
+  "promotionalText": "Refeições, atividade e sono numa só vista. Escolhe os teus objetivos e regista o dia com o Mochi. Interface principal em japonês.",
+  "keywords": "nutrição,calorias,passos,objetivos,hábitos,diário,peso,corpo,registo,exercício",
+  "googleShortDescription": "Refeições, atividade e sono juntos. Interface principal em japonês.",
+  "screenshotHeadlines": [
+    "O teu dia num relance",
+    "Regista refeições com mais facilidade",
+    "O Mochi acompanha-te",
+    "Observa o teu sono",
+    "O teu corpo, em contexto",
+    "Objetivos escolhidos por ti",
+    "Revê a tua semana",
+    "Escolhe o que partilhas"
+  ],
+  "screenshotSubheads": [
+    "Refeições, atividade e sono juntos",
+    "Encontra alimentos e consulta informações nutricionais",
+    "Conversa com o Mochi e verifica os registos",
+    "Explora as noites registadas e a sua evolução",
+    "Uma visualização 3D, não um exame médico",
+    "Compara os teus registos com os objetivos",
+    "Encontra o teu ritmo nos registos",
+    "Controlas a partilha opcional com a IA"
+  ],
+  "previewCaptions": [
+    "Consulta os registos de hoje",
+    "Confirma uma refeição",
+    "Conversa com o Mochi",
+    "Explora o teu sono",
+    "Abre o mapa corporal 3D",
+    "Escolhe os teus objetivos",
+    "Revê a semana",
+    "Controla o envio opcional à IA"
+  ],
+  "description": "Uma visão mais clara do teu dia. Um próximo passo à tua medida.\n\nO Buddy Health reúne refeições, movimento e sono. Consulta os teus registos atuais, os objetivos que escolhes e a diferença entre ambos. Cria a tua rotina ao teu ritmo, com o Mochi ao teu lado.\n\nO TEU DIA NUM SÓ LUGAR\nConsulta as refeições, atividades e noites registadas no ecrã inicial. Escolhe os teus objetivos, compara-os com os dados e revê a semana para compreender melhor a tua rotina.\n\nMAIS FORMAS DE REGISTAR\nRegista as atividades, conta o teu dia ao Mochi ou usa a leitura opcional de fotografias de refeições, rótulos nutricionais e documentos de exames. Confirma as sugestões antes de guardar.\n\nO CORPO NUMA VISTA 3D\nO mapa corporal coloca a informação disponível em contexto. É uma visualização, não um exame médico. Os dados que podes importar dependem do dispositivo e das permissões.\n\nIDIOMAS: a interface principal está atualmente em japonês. As conversas com o Mochi permitem japonês, inglês, chinês e coreano. Esta página traduzida não significa que toda a aplicação esteja disponível em português.\n\nESCOLHES O QUE PARTILHAS\nOs valores em bruto lidos da Apple Saúde ou do Health Connect ficam no dispositivo. Com o teu consentimento, as funções opcionais de IA enviam fotografias ou textos escolhidos para o Alibaba Cloud Qwen em Singapura, através da Cloudflare. Os resumos podem incluir registos da conversa, os teus objetivos e o progresso ou estado derivados dos registos, incluindo dados de saúde do sistema.\n\nO Buddy Health não é um dispositivo médico e não se destina a diagnosticar, tratar, curar ou prevenir doenças. Revê os resultados da IA. O mapa corporal e os indicadores são apenas informativos. Consulta um profissional de saúde para aconselhamento médico.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/pt-PT/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Brevemente",
+  "supportLabel": "Apoio",
+  "privacyLabel": "Privacidade",
+  "termsLabel": "Termos de utilização",
+  "languageNoticeShort": "Interface: japonês; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funcionalidades",
+  "languageName": "Português (Portugal)",
+  "direction": "ltr"
+}

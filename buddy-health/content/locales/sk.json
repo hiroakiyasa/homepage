@@ -1,0 +1,53 @@
+{
+  "locale": "sk",
+  "name": "Buddy Health: Jedlo a spánok",
+  "subtitle": "Jedlo, pohyb a spánok",
+  "languageDisclosure": "JAZYKY: Hlavné rozhranie je teraz v japončine. Rozhovory s Mochi podporujú japončinu, angličtinu, čínštinu a kórejčinu. Preklad tejto stránky obchodu neznamená, že je celá aplikácia dostupná v slovenčine.",
+  "privacyDisclosure": "VY VOLÍTE, ČO ZDIEĽATE\nNespracované hodnoty z Apple Zdravie alebo Health Connect zostávajú v zariadení. S vaším súhlasom voliteľné funkcie AI odosielajú vybrané fotografie alebo texty cez Cloudflare do Alibaba Cloud Qwen v Singapure. Súhrny môžu zahŕňať záznamy rozhovoru, vaše ciele a pokrok alebo stav odvodený z vašich údajov, vrátane zdravotných údajov OS.",
+  "medicalDisclaimer": "Buddy Health nie je zdravotnícka pomôcka a neslúži na diagnostiku, liečbu, vyliečenie ani prevenciu chorôb. Skontrolujte výsledky AI. Mapa tela a ukazovatele sú iba informatívne. Zdravotné otázky konzultujte s odborníkom.",
+  "promotionalText": "Jedlo, pohyb a spánok spolu. Vyberte si ciele a zaznamenávajte deň s Mochi vlastným tempom. Hlavné rozhranie v japončine.",
+  "keywords": "výživa,kalórie,kroky,ciele,návyky,denník,hmotnosť,telo,pokrok",
+  "googleShortDescription": "Jedlo, pohyb a spánok spolu. Hlavné rozhranie aplikácie je v japončine.",
+  "screenshotHeadlines": [
+    "Váš deň na prvý pohľad",
+    "Zapisujte jedlá jednoduchšie",
+    "Mochi vás sprevádza dňom",
+    "Pozrite sa na svoj spánok",
+    "Údaje o tele v súvislostiach",
+    "Ciele si volíte sami",
+    "Obzrite sa za týždňom",
+    "Vyberte si, čo zdieľate"
+  ],
+  "screenshotSubheads": [
+    "Jedlo, pohyb a spánok spolu",
+    "Hľadajte potraviny a výživové informácie",
+    "Rozprávajte sa s Mochi a kontrolujte záznamy",
+    "Preskúmajte zaznamenané noci a zmeny",
+    "3D vizualizácia, nie lekársky snímok",
+    "Porovnávajte záznamy so svojimi cieľmi",
+    "Spoznajte svoj rytmus zo záznamov",
+    "Voliteľné zdieľanie s AI riadite vy"
+  ],
+  "previewCaptions": [
+    "Pozrite si dnešné záznamy",
+    "Skontrolujte jedlo",
+    "Rozprávajte sa s Mochi",
+    "Preskúmajte spánok",
+    "Otvorte 3D mapu tela",
+    "Vyberte si ciele",
+    "Obzrite sa za týždňom",
+    "Riaďte voliteľné odosielanie do AI"
+  ],
+  "description": "Jasnejší pohľad na dnešok. Ďalší krok podľa vás.\n\nBuddy Health spája jedlo, pohyb a spánok. Pozrite si aktuálne záznamy, ciele, ktoré si vyberiete, a rozdiel medzi nimi. Budujte si návyky vlastným tempom, s Mochi po boku.\n\nCELÝ DEŇ NA JEDNOM MIESTE\nNa domovskej obrazovke nájdete jedlá, aktivity a zaznamenané noci. Vyberte si ciele, porovnajte ich so záznamami a obzrite sa za týždňom, aby ste lepšie spoznali svoj rytmus.\n\nVIAC SPÔSOBOV ZAZNAMENÁVANIA\nZapisujte aktivity, porozprávajte Mochi o svojom dni alebo využite voliteľné čítanie fotografií jedál, výživových údajov na obaloch a dokumentov z prehliadok. Návrhy pred uložením skontrolujte.\n\nINFORMÁCIE O TELE V 3D\nMapa tela priraďuje dostupné informácie k príslušným oblastiam. Je to vizualizácia, nie lekársky snímok. Import zdravotných údajov závisí od zariadenia a oprávnení.\n\nJAZYKY: Hlavné rozhranie je teraz v japončine. Rozhovory s Mochi podporujú japončinu, angličtinu, čínštinu a kórejčinu. Preklad tejto stránky obchodu neznamená, že je celá aplikácia dostupná v slovenčine.\n\nVY VOLÍTE, ČO ZDIEĽATE\nNespracované hodnoty z Apple Zdravie alebo Health Connect zostávajú v zariadení. S vaším súhlasom voliteľné funkcie AI odosielajú vybrané fotografie alebo texty cez Cloudflare do Alibaba Cloud Qwen v Singapure. Súhrny môžu zahŕňať záznamy rozhovoru, vaše ciele a pokrok alebo stav odvodený z vašich údajov, vrátane zdravotných údajov OS.\n\nBuddy Health nie je zdravotnícka pomôcka a neslúži na diagnostiku, liečbu, vyliečenie ani prevenciu chorôb. Skontrolujte výsledky AI. Mapa tela a ukazovatele sú iba informatívne. Zdravotné otázky konzultujte s odborníkom.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/sk/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Už čoskoro",
+  "supportLabel": "Podpora",
+  "privacyLabel": "Súkromie",
+  "termsLabel": "Podmienky používania",
+  "languageNoticeShort": "Rozhranie: japončina; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Funkcie",
+  "languageName": "Slovenčina",
+  "direction": "ltr"
+}

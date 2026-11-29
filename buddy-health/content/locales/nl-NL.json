@@ -1,0 +1,53 @@
+{
+  "locale": "nl-NL",
+  "name": "Buddy Health: Eten en slapen",
+  "subtitle": "Eten, bewegen en slapen",
+  "languageDisclosure": "TALEN: De hoofdinterface is momenteel Japans. Gesprekken met Mochi ondersteunen Japans, Engels, Chinees en Koreaans. Deze vertaalde winkelpagina betekent niet dat de hele app in het Nederlands beschikbaar is.",
+  "privacyDisclosure": "JIJ KIEST WAT JE DEELT\nRuwe waarden uit Apple Gezondheid of Health Connect blijven op je apparaat. Met je toestemming sturen optionele AI-functies gekozen foto's of teksten via Cloudflare naar Alibaba Cloud Qwen in Singapore. Samenvattingen kunnen gespreksregistraties, je doelen en voortgang of status afgeleid uit je gegevens bevatten, ook uit OS-gezondheidsgegevens.",
+  "medicalDisclaimer": "Buddy Health is geen medisch hulpmiddel en is niet bedoeld om ziekten te diagnosticeren, behandelen, genezen of voorkomen. Controleer AI-resultaten. De lichaamskaart en indicatoren zijn informatief. Raadpleeg een zorgprofessional bij medische vragen.",
+  "promotionalText": "Maaltijden, beweging en slaap samen. Kies je doelen en leg je dag vast met Mochi, in je eigen tempo. Hoofdinterface in het Japans.",
+  "keywords": "voeding,calorieën,stappen,doelen,gewoonten,dagboek,gewicht,lichaam,voortgang",
+  "googleShortDescription": "Maaltijden, beweging en slaap samen. Hoofdinterface in het Japans.",
+  "screenshotHeadlines": [
+    "Je dag in één oogopslag",
+    "Leg maaltijden eenvoudiger vast",
+    "Mochi gaat met je mee",
+    "Bekijk je slaappatroon",
+    "Je lichaam in context",
+    "Doelen die jij kiest",
+    "Kijk terug op je week",
+    "Kies wat je deelt"
+  ],
+  "screenshotSubheads": [
+    "Maaltijden, beweging en slaap samen",
+    "Zoek eten en bekijk voedingsinformatie",
+    "Praat met Mochi en controleer je notities",
+    "Bekijk vastgelegde nachten en veranderingen",
+    "Een 3D-visualisatie, geen medische scan",
+    "Vergelijk registraties met je doelen",
+    "Ontdek je ritme in je registraties",
+    "Jij beheert het optioneel delen met AI"
+  ],
+  "previewCaptions": [
+    "Bekijk vandaag",
+    "Controleer een maaltijd",
+    "Praat met Mochi",
+    "Verken je slaap",
+    "Open de 3D-lichaamskaart",
+    "Kies je doelen",
+    "Kijk terug op de week",
+    "Beheer optioneel delen met AI"
+  ],
+  "description": "Een helderder beeld van vandaag. Een volgende stap die bij je past.\n\nBuddy Health brengt maaltijden, beweging en slaap samen. Bekijk je huidige registraties, je zelfgekozen doelen en het verschil daartussen. Bouw je routine op in je eigen tempo, met Mochi naast je.\n\nJE DAG IN ÉÉN OVERZICHT\nBekijk maaltijden, activiteiten en vastgelegde nachten op het beginscherm. Kies doelen, vergelijk ze met je gegevens en kijk terug op je week om je ritme beter te begrijpen.\n\nMEER MANIEREN OM VAST TE LEGGEN\nNoteer activiteiten, vertel Mochi over je dag of gebruik de optionele fotoherkenning voor maaltijden, voedingsetiketten en documenten van gezondheidscontroles. Controleer de voorstellen voordat je ze opslaat.\n\nJE LICHAAM IN 3D\nDe lichaamskaart plaatst beschikbare informatie bij de relevante lichaamsdelen. Het is een visualisatie, geen medische scan. Welke gezondheidsgegevens je kunt importeren, hangt af van je apparaat en machtigingen.\n\nTALEN: De hoofdinterface is momenteel Japans. Gesprekken met Mochi ondersteunen Japans, Engels, Chinees en Koreaans. Deze vertaalde winkelpagina betekent niet dat de hele app in het Nederlands beschikbaar is.\n\nJIJ KIEST WAT JE DEELT\nRuwe waarden uit Apple Gezondheid of Health Connect blijven op je apparaat. Met je toestemming sturen optionele AI-functies gekozen foto's of teksten via Cloudflare naar Alibaba Cloud Qwen in Singapore. Samenvattingen kunnen gespreksregistraties, je doelen en voortgang of status afgeleid uit je gegevens bevatten, ook uit OS-gezondheidsgegevens.\n\nBuddy Health is geen medisch hulpmiddel en is niet bedoeld om ziekten te diagnosticeren, behandelen, genezen of voorkomen. Controleer AI-resultaten. De lichaamskaart en indicatoren zijn informatief. Raadpleeg een zorgprofessional bij medische vragen.",
+  "supportUrl": "https://trailfusionai.com/buddy-health/support/",
+  "marketingUrl": "https://trailfusionai.com/buddy-health/nl-NL/",
+  "privacyPolicyUrl": "https://trailfusionai.com/buddy-health/privacy/",
+  "comingSoon": "Binnenkort",
+  "supportLabel": "Ondersteuning",
+  "privacyLabel": "Privacy",
+  "termsLabel": "Gebruiksvoorwaarden",
+  "languageNoticeShort": "Interface: Japans; Mochi: JA/EN/ZH/KO",
+  "featuresLabel": "Functies",
+  "languageName": "Nederlands",
+  "direction": "ltr"
+}
