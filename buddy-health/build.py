@@ -27,7 +27,13 @@ if not (assets/'icon.png').exists(): raise SystemExit('The reviewed Buddy Health
 provider_links='<div class="provider-links"><p><a href="https://www.alibabacloud.com/help/en/model-studio/data-retention-policy">Alibaba Cloud Model Studio — data retention</a> · <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare — privacy</a> · <a href="https://expo.dev/privacy">Expo — privacy</a></p></div>'
 def head(title,description,path,lang='en',alternates=None,schema=None):
     alt=''.join(f'<link rel="alternate" hreflang="{e(k)}" href="{e(BASE+v)}">' for k,v in (alternates or {}).items())
-    structured='<script type="application/ld+json">'+json.dumps(schema or {},ensure_ascii=False).replace('</','<\\/')+'</script>'
+    if schema is None:
+        page_url=BASE+path
+        schema={'@context':'https://schema.org','@type':'ContactPage' if path=='support/' else 'WebPage',
+                '@id':page_url+'#page','url':page_url,'name':title,'description':description,'inLanguage':lang,
+                'isPartOf':{'@type':'WebSite','@id':'https://trailfusionai.com/#website',
+                            'url':'https://trailfusionai.com/','name':'TrailFusion AI'}}
+    structured='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<\\/')+'</script>'
     direction=' dir="rtl"' if lang.split('-')[0] in ('ar','he','ur') else ''
     return f'<!doctype html><html lang="{e(lang)}"{direction}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#FBF8F2"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{e(BASE+path)}">{alt}<link rel="icon" href="/buddy-health/assets/icon.png"><link rel="stylesheet" href="/buddy-health/site.css"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(BASE+path)}"><meta property="og:site_name" content="TrailFusion AI"><meta property="og:image" content="{BASE}assets/icon.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(description)}">{structured}</head><body>'
 def header(labels=None):
@@ -59,7 +65,7 @@ for kind,key in [('privacy','sections'),('support','help')]:
     label='Privacy policy' if kind=='privacy' else 'Support'
     out=head('Buddy Health — '+label,'Buddy Health '+label+' · TrailFusion AI. Data use, choices and contact information.',kind+'/')+header()
     out+='<main class="legal"><h1>Buddy Health<br>'+label+'</h1><p class="muted">2026-11-29 · 1.0.0</p><nav class="legal-nav links">'
-    out+=''.join('<a href="#'+e(k)+'">'+e(k)+'</a>' for k in data['locales'])+'</nav>'
+    out+=''.join('<a href="#'+e(k)+'">'+e(locales[k]['languageName'])+'</a>' for k in data['locales'])+'</nav>'
     for locale,item in data['locales'].items():
         out+='<article class="policy-block" id="'+e(locale)+'" lang="'+e(locale)+'"><h2>'+e(item['title'] if kind=='privacy' else item['support'])+'</h2><p>'+e(item['intro'])+'</p>'
         for title,text in item[key]:out+='<section><h3>'+e(title)+'</h3><p>'+e(text)+'</p></section>'
