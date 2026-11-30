@@ -6,24 +6,24 @@
     "ja": {
       "title": "プライバシーポリシー",
       "support": "サポート",
-      "terms": "利用上のご案内",
+      "terms": "利用規約",
       "intro": "Buddy Healthは、食事・運動・睡眠、本人が決めた目標や健診の記録をまとめるアプリです。この案内は1.0.0の初回公開版に適用します。運営者はTrailFusion AI（湯浅 浩章）です。",
       "sections": [
         [
           "端末に保存するもの",
-          "入力したプロフィール、目標、食事・運動・睡眠・健診の記録、読み取った健康データを端末内に保存します。本人の記録用データベースと、そこに保存したAI読み取り用写真にはSQLCipherを使います。デモの架空データは別に保存します。取り込んだ健診原票のPDF・画像や書き出しファイルは、SQLCipherデータベースとは別のファイルです。"
+          "入力したプロフィール、目標、食事・運動・睡眠・健診の記録、読み取った健康データを端末内に保存します。本人の記録用データベースと、そこに保存したAI読み取り用写真にはSQLCipherを使います。デモの架空データは別に保存します。取り込んだ健診原票のPDF・画像や書き出しファイルは、SQLCipherデータベースとは別のファイルです。 AI写真の解析後は、確認画面で健康記録を確定する前に、写真と解析結果を端末へ保存します。解析に失敗した場合も写真を保存することがあります。"
         ],
         [
           "Appleヘルスケア・Health Connect",
-          "OSの許可を受けた項目だけを読み取り、現在の状態、目標との差、睡眠などを表示します。OSの健康記録への書き込みは行いません。OSから読み取った生の数値や記録そのものを、AIリクエストに自動で添付しません。ただし、同意した会話の要約には、それらを含む記録から計算した分野の達成状態と定型の次の行動、本人が決めた目標が含まれる場合があります。アプリで連携を止めると新しい読み取りを停止し、OSの設定で権限を取り消せます。既に取り込んだ記録は連携停止だけでは消えません。使える項目は端末・OS・記録元によって異なります。"
+          "iOSではAppleヘルスケア、AndroidではHealth Connectから、OSで許可を受けた項目だけを読み取ります。iOSで読み取りを求める項目は、身体情報（体重・体脂肪率・BMI・身長・生物学的性別・生年月日。生年月日は生年だけを保存します）、活動（歩数・エクササイズ時間・活動時と安静時の消費エネルギー）、睡眠、心臓・循環（血圧・安静時心拍数・心電図の分類と測定時の平均心拍数・高心拍数の通知）と、対応するApple WatchとOSのバージョンで記録される睡眠中の心拍数・心拍変動・呼吸数・血中酸素・手首皮膚温・睡眠中の呼吸の乱れ・睡眠時無呼吸の通知です。複数の夜をまとめて読むとき、心拍変動・呼吸数・血中酸素・手首皮膚温・睡眠中の呼吸の乱れは最初の夜の始まりから最後の夜の終わりまでを照会するため、その間の日中の測定値も受け取りますが、集計には睡眠中の時間帯だけを使います。これらは現在の状態、目標との差、睡眠の質の目安、計画と達成状況の表示に使い、端末内に保存します。OSの健康記録への書き込みは行いません。OSから読み取った生の数値や記録そのものを、AIリクエストに自動で添付しません。ただし、会話の送信に同意している場合、会話の要約を作るために、それらを含む記録から計算した分野の達成状態と定型の次の行動、本人が決めた目標をQwenCloudへ送ることがあります。この送信は会話機能を提供するためのもので、写真とは別の、会話への明示的な同意を得たうえで行い、広告やデータマイニングには使いません。アプリで連携を止めると新しい読み取りを停止し、OSの設定で権限を取り消せます。既に取り込んだ記録は連携停止だけでは消えません。使える項目は端末・OS・記録元によって異なります。"
         ],
         [
           "任意の写真読み取り・AI会話",
-          "送信前に内容と送り先を説明し、写真と会話それぞれの同意を得ます。同意して写真を送ると、その写真をCloudflareの中継を通してAlibaba Cloud Qwenのシンガポール向け接続先へ送信します。写真に写った氏名・住所・健診結果なども送られるため、送信前に確認・切り抜きできます。会話では入力した文章、会話の言語、現地の日付・時刻を送り、要約時にはその会話で確認して保存した記録、本人の目標、記録から計算した分野の状態、アプリ所定の次の行動の文章も送ります。本人が文章に含めた情報はそのまま送られます。"
+          "写真の読み取りと会話は別々に、送信する情報と送り先を説明して同意を得ます。写真・通常の会話・会話の要約は、いずれもCloudflare上の当社の中継を通して、QwenCloudのシンガポール向けChat Completions接続先へ送ります。提供元の説明では推論は中国本土外の拠点で行われます。写真に写る氏名・住所・健診結果も送られます。送信前に写真を確認でき、健診票をライブラリから選ぶ場合は切り抜けます。その他の写真に不要な情報が写っている場合は撮り直してください。通常の会話では、今回の入力と、同じ会話の過去の発言ともちの返答を送ります。要約では会話本文を送らず、その会話で確認して保存した記録、本人の目標、記録から計算した分野の状態と定型の次の行動を送ります。通常の会話と要約のどちらでも、会話の言語と現地の日付・時刻を送ります。声で話す場合、初期設定では「話し終わったら、自動で送る」がオンのため、会話への同意とマイク・音声認識の許可がそろうと、認識した文章は送信ボタンを押さなくても話し終わった時点で送られます。入力欄に文章を書いている途中でマイクのボタンを押した場合は、その書きかけの文章も認識した文章と一緒に送られます。止めるには、設定の「声でのおはなし」でこのスイッチをオフにしてください。自分で文章に含めた情報はそのまま送られます。"
         ],
         [
           "AIサービスでの保持",
-          "中継のアプリコードでは、写真・会話本文・読み取り結果を保存したりログに出したりしません。Alibaba Cloudの標準ポリシーでは入力と出力は原則最長30日保持され、法令・セキュリティ上の例外があります。安全性フィルターで検出された内容は、提供元の条件に従って最長2年保持される場合があります。Buddy Healthについてゼロ保持の適用を保証しません。詳しい条件は提供元ポリシーをご確認ください。送信の同意をアプリ内で取り消すと以後の送信を停止できますが、既に送った情報が直ちに削除されることを意味しません。"
+          "中継のアプリコードは写真・会話本文・読み取り結果を保存したりログに出したりしません。QwenCloudの公開資料では、通常の入力・出力はリクエスト中にメモリで処理し、応答後に本文を永続保存しないと説明しています。当アプリは、会話を保存するResponses APIを利用しません。ただし、使用するモデルでは、リクエストに共通する先頭部分（1,024トークン以上）を自動でキャッシュする機能が常に有効で、提供元は保持期間を定めず、使われない古いキャッシュを定期的に消去すると説明しています。利用量・日時・リクエストID等のメタデータは課金や利用制限のために記録され、従量課金の呼出ログは14日とされています。入出力には安全性確認も行われます。契約・法令上の例外も含む無保持をBuddy Healthが保証するものではありません。提供元の最新の条件をご確認ください。アプリで送信同意を取り消すと今後の送信を停止しますが、提供元の保有情報を直ちに削除するものではありません。"
         ],
         [
           "端末内の文字読み取り",
@@ -35,7 +35,7 @@
         ],
         [
           "接続情報・利用量",
-          "AI機能の認証と不正利用防止のため、ランダムなインストールID、秘密値のハッシュ、リクエスト数・トークン数を中継で管理します。IPアドレス等の通信情報も処理します。アプリコードにある新規登録制限用のIP情報は、日ごとに鍵を変えたハッシュです。インストール別の利用量は、後続リクエストの処理時に40日分の範囲を超えた記録を削除します。インストール登録とサービス全体の日別集計には自動削除期限を設けていません。基盤の通信・診断ログは各提供元の条件に従います。"
+          "AI機能の認証と不正利用防止のため、ランダムなインストールID、秘密値のハッシュ、リクエスト数・トークン数を中継で管理します。IPアドレス等の通信情報も処理します。アプリコードにある新規登録制限用のIP情報は、日ごとに鍵を変えたハッシュです。インストール別の利用量と、Proの購読ごとの合計利用量は、後続リクエストの処理時に40日分の範囲を超えた記録を削除します。初期設定の後は、無料プランでも、アプリの起動時などに利用資格と残りの利用枠を中継へ照会し、その際にインストールIDと認証用の秘密値をHTTPSで送ります。中継には秘密値そのものではなくハッシュを保存します。インストール登録とサービス全体の日別集計には自動削除期限を設けていません。基盤の通信・診断ログは各提供元の条件に従います。 無料AIの利用枠の管理には、利用日、機能の種類、インストールIDとランダムな会話IDを保存し、後続処理時に366日分の範囲を超える記録を削除します。"
         ],
         [
           "アプリ更新と診断",
@@ -43,15 +43,31 @@
         ],
         [
           "広告・追跡・アカウント",
-          "この版に広告配信SDK、広告識別子を使う追跡、アカウント登録はありません。健康記録を販売したり広告ターゲティングに使ったりしません。将来処理が変わる場合はこの案内とストアの申告を更新します。"
+          "この版に広告配信SDK、広告識別子を使う追跡、アカウント登録はありません。クラウドへのバックアップ機能とアプリ内の意見送信機能もありません。健康記録を販売したり広告ターゲティングに使ったりしません。将来処理が変わる場合はこの案内とストアの申告を更新します。"
         ],
         [
           "保持・削除・書き出し",
-          "端末内の記録は利用者が管理します。設定からJSONを書き出し、保存先や共有先を選べます。共有用のアプリ内一時ファイルは処理後に削除しますが、利用者が保存・共有したコピーはその保存先で管理してください。アプリを削除してもOSの元の健康記録、既に外部サービスが受け取った情報、利用者が保存したコピーは消えません。OSのバックアップやキーチェーンの扱いは端末の設定・OSの動作にも依存します。開示・訂正・削除等の依頼は下記窓口へご連絡ください。対象を確認した上で、対応できる範囲と保持が必要な情報をご案内します。"
+          "設定の「すべてのデータを削除」で、この端末の健康記録、写真、保存した健診原票、プロフィール、目標と送信同意などを削除できます。アプリの言語、購入資格・有効期限・利用枠のキャッシュ、不正利用防止用のインストールIDと認証情報、公開の食品参照データは端末に残ります。Firebaseが端末に持つ未送信のクラッシュ情報を消去する処理はありません。「健診の結果票を取り込む」でPDFや画像を選ぶと、iOS・Androidとも書類の選択機能がアプリのキャッシュに原票の一時的なコピーを作ります。このコピーは「すべてのデータを削除」では消えず、アプリを削除するまで端末に残る場合があります。JSONを書き出して保存先や共有先を選ぶこともできます。共有用のアプリ内一時ファイルは共有後に削除を試み、処理が中断された場合などは次回起動時にも削除を試みるため、一時的に残ることがあります。保存・共有したコピーは保存先で管理してください。アプリ内の削除やアンインストールでは、OSの元の健康記録、Appleの購入・定期購読、提供元が保持する通信・統計・診断情報、中継の不正利用防止・購入確認用の記録は消えません。OSのバックアップやキーチェーンの扱いは端末設定とOSにも依存します。開示・訂正・削除の依頼は下記窓口へご連絡ください。対象を確認し、対応範囲と保持が必要な情報をご案内します。"
         ],
         [
           "安全性と対象",
-          "通信にはHTTPSを使い、権限と送信内容を必要な範囲に限定します。完全な安全性を保証するものではありません。成人の生活記録・健康習慣を支援するアプリで、医療機器ではなく、病気の診断・治療・治癒・予防を行いません。医学的な判断は医療の専門家に相談してください。"
+          "通信にはHTTPSを使い、権限と送信内容を必要な範囲に限定します。データを共有する事業者（Cloudflare、Alibaba CloudのQwenCloud、GoogleのFirebase、Expo、Open Food Facts など）は、各社の利用規約・データ処理条件により、本ポリシーと同等以上の保護を行う事業者に限っています。完全な安全性を保証するものではありません。成人の生活記録・健康習慣を支援するアプリで、医療機器ではなく、病気の診断・治療・治癒・予防を行いません。医学的な判断は医療の専門家に相談してください。"
+        ],
+        [
+          "Proの購入と復元",
+          "iOS版では、Proの購入、更新、解約および決済はApp Storeが管理し、Buddy Healthはカード番号や銀行口座情報を受け取りません。利用資格を確認するため、アプリはAppleが署名した取引情報を、Cloudflare Workers上の当社の中継サービスへ送り、中継が署名を検証します。署名データそのものはログに残しません。また、AppleのApp Store Server Notifications V2で更新・期限切れ・返金などの通知を受け取り、署名を検証して利用資格に反映します。中継は、直近30日に購入証明を送った端末だけをProとして扱い、1つの購読につき10台まで数えます。中継には、購読と取引を識別する値のハッシュ、購読期間の開始と有効期限、署名日時、ストアと環境、ストアの国・地域から決めた料金帯（国・地域そのものは保存しません）と、その購読を使う端末のランダムなインストールID、各端末が最後に購入を確認した日時を保存します。これらは購入の復元、利用台数と利用枠の管理、不正利用防止に使います。購入に関する記録に自動削除期限は設けていません。アプリやアプリ内データを削除しても定期購読は解約されません。解約はAppleのサブスクリプション設定で行ってください。プラン画面で価格・期間と、対象の場合は無料体験の表示を確認できます。適用される体験条件と体験終了後の請求額は、Appleの購入確認画面でご確認ください。"
+        ],
+        [
+          "任意の使い方の統計とクラッシュ報告",
+          "新しく利用する場合、統計の送信はオフです。設定の「使い方の統計」で「送る」を選ぶと、利用状況の分析・機能改善と障害調査のため、Google Analytics for FirebaseとFirebase Crashlyticsに、画面・ボタンの操作、起動・セッション、使ったAI読み取りの種類（健診票・食事の写真など）と成否、購入・復元の結果やエラーの段階・コード、アプリ・OS・端末情報、アプリのインスタンス識別子、IPアドレスから求めたおおまかな地域、クラッシュ・診断情報を送ります。クラッシュの発生も分析イベントに含まれ、これらの分析イベントと地域はインスタンス識別子に関連付けられます。以前に保存した選択は引き継ぎます。写真、測定値、食品名、健診の値、会話本文、氏名をイベントの項目として送りません。広告IDの収集、広告用保存、広告の個人最適化は有効にしていません。設定はいつでも変更できます。iOSのCrashlyticsの停止は次回のアプリ起動から反映されます。オフ中もクラッシュ情報は端末に保管され、後でオンにすると未送信分が送られる場合があります。停止は、既に提供元が受信した情報の即時削除を意味しません。"
+        ],
+        [
+          "バーコードで食品を調べるとき",
+          "端末に保存済みの食品が見つからない場合、バーコード番号をOpen Food Factsに直接送って商品情報を取得します。同サービスは番号、アプリを識別するUser-Agentと通信元IPアドレスを受け取ります。写真、健康記録や会話本文は添えません。Open Food Factsの公開ポリシーでは、訪問時のIPアドレスとログをセキュリティ、技術的な分析、利用状況の把握のため3年間保管するとしています。提供元の最新のプライバシーポリシーもご確認ください。"
+        ],
+        [
+          "このWebページの閲覧数",
+          "このWebサイトでは閲覧数を表示するため、ページのパスを含む画像をhits.shから読み込みます。その際、ページのパスと通信元IPアドレス等の通信情報が同サービスに渡ります。アプリのFirebase送信設定とは別のWeb通信です。"
         ],
         [
           "お問い合わせ",
@@ -65,47 +81,190 @@
         ],
         [
           "対応言語",
-          "アプリの主な画面は日本語です。もちとの会話は日本語・英語・中国語・韓国語に対応し、設定で変更できます。ストア説明の翻訳はアプリ全画面の翻訳を意味しません。"
+          "画面は日本語と英語に対応します。設定の「アプリの言語」で選んだ言語を優先します。「端末に合わせる」（初期設定）では、iOSは端末の優先言語を順に、Androidは先頭の言語を見て、日本語・英語・中国語・韓国語のうち最初に見つかった言語を使い、どれもなければ英語（言語の一覧を取得できない場合は日本語）にします。中国語・韓国語は画面の翻訳を準備中のため、画面の文言は英語で表示します。食品名・メニュー名・健診の説明など一部のデータは日本語のままです。もちとの会話は日本語・英語・中国語・韓国語に対応します。ストア説明の翻訳は、全ての画面がその言語に対応していることを意味しません。"
         ],
         [
           "健康記録が見つからない",
           "OSのヘルスケア設定で権限と、他のアプリ・機器が記録を保存しているか確認してください。Buddy Healthの設定から連携状態を確認できます。未記録は0として扱いません。"
         ],
         [
-          "AI読み取りが使えない",
-          "通信と送信同意を確認してください。利用上限や一時的な混雑で使えない場合は時間をおくか手入力をご利用ください。読み取った数値は保存前にご自身で確認してください。"
+          "写真の読み取り・会話が使えない",
+          "通信と送信同意、アプリに表示される利用枠を確認してください。上限や混雑の場合は時間を置いてお試しください。手入力は続けられます。読み取った値は健康記録に反映する前に確認してください。写真・解析結果はその前に端末へ保存される場合があります。声で話すとき、認識した文章は初期設定で自動送信されます。書きかけの文章がある状態でマイクを押すと、その文章も一緒に送られます。止めるには、設定の「声でのおはなし」で「話し終わったら、自動で送る」をオフにしてください。"
         ],
         [
           "記録の管理",
-          "設定からJSONを書き出せます。OSの元の健康記録はOS側で管理してください。端末外のデータについてはプライバシーポリシーをご確認ください。"
+          "設定からJSONを書き出すか「すべてのデータを削除」で健康記録などを削除できます。アプリの言語、購入・利用枠のキャッシュ、インストール情報などは残ります。OSの元の健康記録はOS側で管理し、定期購読はAppleの設定で解約します。詳しい範囲はプライバシーポリシーをご確認ください。"
+        ],
+        [
+          "Proの購入と復元",
+          "設定からプラン画面を開き、App Storeの価格と条件を確認して月額か年額を選びます。料金が読み込まれない場合は通信とApple Accountへのサインインを確認し、「料金を再読み込み」を選んでください。購入済みなら同じApple Accountで「購入を復元」を選びます。1つの購読は、同じApple Accountの端末で同時に10台まで使えます。中継で購入証明を最後に確認できた時点から30日たった端末は中継の台数とPro判定から外れます。その端末でアプリを起動すると購入証明を送り直し、10台に空きがあれば自動で戻ります。10台に達している間は、新しい端末で復元できません。購入が保留中ならApp Storeに表示される手続きを確認し、ファミリーの購入承認を利用している場合は保護者の承認をお待ちください。"
+        ],
+        [
+          "無料体験と解約",
+          "7日間の年額無料体験は、ストアにオファーが表示される対象者のみ利用できます。体験後は表示された通常料金で自動更新されます。体験を含む次の更新を希望しない場合は、期間終了の少なくとも24時間前までにiPhoneの「設定」＞自分の名前＞「サブスクリプション」で解約してください。アプリや記録を削除しても解約されません。"
+        ],
+        [
+          "AIの利用枠",
+          "ProのAIは1つの購読（その購読を使うすべての端末の合計）で、写真・会話・要約の受付回数を合算し、日本時間1日150回、当日を含む直近30日で2,500回までです。受付後の失敗も含みます。別に画像・文章の処理量上限があり、30日分は料金帯によって異なります。上限時は利用枠が戻るまでお待ちください。手入力と既存の記録の管理は続けられます。無料プランの残り回数はアプリで確認できます。"
+        ],
+        [
+          "使い方の統計を変更する",
+          "新しく利用する場合、使い方の統計はオフです。設定で選択を変更できます。オンでは操作、購入・復元結果やエラー、端末・アプリ情報、おおまかな地域、クラッシュ・診断情報をFirebaseへ送ります。健康の測定値や会話本文はイベントの項目として送りません。iOSのクラッシュ報告停止は次回起動から反映されます。端末に残る未送信のクラッシュ情報は、後でオンにすると送られる場合があります。詳しくはプライバシーポリシーをご確認ください。"
+        ],
+        [
+          "バーコードの商品が見つからない・違う",
+          "端末に一致する食品がない場合はOpen Food Factsを検索します。未登録の商品や情報の誤りがあるため、商品名・量・栄養表示を包装と照合してください。栄養成分が包装と異なる場合はその結果を保存せず、「栄養成分表示を撮って記録」など別の方法で記録してください。商品が見つからない場合も「栄養成分表示を撮って記録」を選べます。外部サービスへの通信についてはプライバシーポリシーをご確認ください。"
         ],
         [
           "問い合わせ",
           "trailfusionai@gmail.comへ、Buddy Health、端末・OS、アプリの版、起きたことをお知らせください。健康データやパスワードは送らないでください。"
         ]
-      ]
+      ],
+      "termsSections": [
+        [
+          "生活記録のためのアプリ",
+          "Buddy Healthは医療機器ではなく、病気の診断・治療・治癒・予防のために使うものではありません。医療の判断は資格のある医療専門家へご相談ください。表示する推定、目安、体の図は個人への医学的診断を意味しません。緊急時の相談先として使用しないでください。"
+        ],
+        [
+          "記録とAIの結果",
+          "入力内容、写真の解析結果とAIの提案は、健康記録へ反映する前に確認してください。AIや食品データベースの情報には誤りや不足があり得ます。写真や解析結果が端末に保存される時点と、健康記録を確定する時点は異なります。オンライン機能には通信が必要で、利用量の上限やサービスの混雑により使えないことがあります。"
+        ],
+        [
+          "無料機能とProの利用枠",
+          "手入力・バーコード・メニューからの記録、記録の書き出しと削除、対応する健康サービスからの取り込みは無料です。Proでは写真読み取り・もちとの会話の利用枠が増え、詳しい分析や長期間の推移など購入画面の機能を使えます。ProのAIは、1つの購読（その購読を使うすべての端末の合計）で、写真・会話・会話末尾の要約の受付回数を合算し、日本時間の1日150回、当日を含む直近30日で2,500回までです。受付後の失敗も回数に含まれます。別に画像・文章の処理量の上限があり、30日分は購入地域の料金帯で異なります。上限に達すると、対象の利用枠が戻るまでAIを利用できません。"
+        ],
+        [
+          "月額・年額、自動更新と料金",
+          "iOSのProは月額または年額の自動更新サブスクリプションです。購入前にApp Storeの表示価格、期間、通貨と、Appleの購入確認画面に表示される請求条件・体験後の料金をご確認ください。料金はApple Accountに請求されます。自動更新を解約しない限り、選んだ期間ごとに、その購読にAppleが適用する更新価格で更新されます。価格変更時には通知や同意が必要な場合があります。更新を希望しない場合は、期間終了の少なくとも24時間前までにAppleのサブスクリプション設定で解約してください。価格と提供地域はストアで確認できます。"
+        ],
+        [
+          "無料体験の対象条件",
+          "年額プランの7日間無料体験は、App Storeがそのオファーと対象資格を表示する場合に利用できます。すべての利用者に体験が付くものではなく、同じサブスクリプショングループの初回オファーはAppleが定める条件に従います。体験終了後は、解約しない限り購入画面に表示された通常料金で自動更新されます。更新を希望しない場合は体験終了の少なくとも24時間前までに解約してください。対象資格、期間と請求条件はAppleの購入確認画面をご確認ください。"
+        ],
+        [
+          "解約、購入の復元と返金",
+          "iPhoneの「設定」＞自分の名前＞「サブスクリプション」で解約できます。アプリに「サブスクリプションを管理」が表示されている場合は、そこからもAppleの設定を開けます。アプリやデータの削除では解約されません。購入したApple Accountでサインインし、プラン画面の「購入を復元」で有効な購入を確認します。復元には通信が必要です。1つの購読は、同じApple Accountの端末で同時に10台まで使えます。中継で購入証明を最後に確認できた時点から30日たった端末は中継の台数とPro判定から外れます。その端末でアプリを起動すると購入証明を送り直し、10台に空きがあれば自動で戻ります。10台に達している間は、新しい端末で復元できません。返金はAppleへ申請し、可否はAppleの条件と適用法令に従います。"
+        ],
+        [
+          "対応言語と機能の条件",
+          "画面は日本語と英語に対応します。表示言語は設定の「アプリの言語」の選択を優先し、初期設定では端末の優先言語に合わせます。中国語・韓国語の画面は翻訳を準備中のため英語で表示します。食品名など一部のデータは日本語のままです。もちとの会話は日本語・英語・中国語・韓国語に対応します。健康データの取得はOS、端末、権限、記録元によって異なり、すべての項目が常に取得できるものではありません。"
+        ],
+        [
+          "権利、使用許諾とお問い合わせ",
+          "アプリの画像・文章・ソフトウェアの権利は、それぞれの権利者に帰属します。本規約により利用者の記録の権利を運営者へ譲渡させるものではありません。iOSアプリにはAppleの標準使用許諾契約（EULA）も適用されます。個人情報の取扱いはプライバシーポリシーをご確認ください。お問い合わせはTrailFusion AI（湯浅 浩章）、trailfusionai@gmail.comへお願いします。"
+        ]
+      ],
+      "linksHeading": {
+        "sections": "外部サービスの資料",
+        "help": "手続きと関連情報",
+        "termsSections": "関連する規約と手続き"
+      },
+      "links": {
+        "sections": [
+          [
+            "QwenCloud — データの取扱い",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/safety"
+          ],
+          [
+            "QwenCloud — コンテキストキャッシュ",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache"
+          ],
+          [
+            "QwenCloud — 呼出ログ",
+            "https://docs.qwencloud.com/developer-guides/security-compliance/audit-logs"
+          ],
+          [
+            "QwenCloud — 接続先と処理地域",
+            "https://docs.qwencloud.com/developer-guides/getting-started/regions"
+          ],
+          [
+            "Firebase Crashlytics — 報告の選択",
+            "https://firebase.google.com/docs/crashlytics/ios/customize-crash-reports#enable-opt-in-reporting"
+          ],
+          [
+            "hits.sh — Web閲覧数サービス",
+            "https://hits.sh/"
+          ],
+          [
+            "Cloudflare — プライバシー",
+            "https://www.cloudflare.com/privacypolicy/"
+          ],
+          [
+            "Expo — プライバシー",
+            "https://expo.dev/privacy"
+          ],
+          [
+            "Firebase — プライバシーとセキュリティ",
+            "https://firebase.google.com/support/privacy"
+          ],
+          [
+            "Google Analytics — App Storeへのデータ収集の開示",
+            "https://support.google.com/analytics/answer/10285841"
+          ],
+          [
+            "Open Food Facts — プライバシー",
+            "https://world.openfoodfacts.org/privacy"
+          ]
+        ],
+        "help": [
+          [
+            "Apple — サブスクリプションを管理",
+            "https://apps.apple.com/account/subscriptions"
+          ],
+          [
+            "Apple — サブスクリプションの解約",
+            "https://support.apple.com/ja-jp/118428"
+          ],
+          [
+            "Apple — 返金の申請",
+            "https://support.apple.com/ja-jp/118223"
+          ],
+          [
+            "Buddy Health — プライバシーポリシー",
+            "/buddy-health/privacy/#ja"
+          ]
+        ],
+        "termsSections": [
+          [
+            "Apple 標準使用許諾契約（EULA）",
+            "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+          ],
+          [
+            "Apple — サブスクリプションの解約",
+            "https://support.apple.com/ja-jp/118428"
+          ],
+          [
+            "Apple — 返金の申請",
+            "https://support.apple.com/ja-jp/118223"
+          ],
+          [
+            "Buddy Health — プライバシーポリシー",
+            "/buddy-health/privacy/#ja"
+          ]
+        ]
+      }
     },
     "en-US": {
       "title": "Privacy policy",
       "support": "Support",
-      "terms": "Using Buddy Health",
+      "terms": "Terms of Use",
       "intro": "Buddy Health brings together meals, movement, sleep, personal goals and checkup records. This notice applies to the first public 1.0.0 release. The operator is TrailFusion AI (Hiroaki Yuasa).",
       "sections": [
         [
           "Records on your device",
-          "Your profile, goals, food, exercise, sleep and checkup records, and imported health records are stored on your device. The personal-record database and photos saved in it for AI reading use SQLCipher. Fictional demo data is separate. Imported original checkup PDFs and images, and exported files, are separate from the SQLCipher database."
+          "Your profile, goals, food, exercise, sleep and checkup records, and imported health records are stored on your device. The personal-record database and photos saved in it for AI reading use SQLCipher. Fictional demo data is separate. Imported original checkup PDFs and images, and exported files, are separate from the SQLCipher database. After AI photo analysis, the photo and analysis result are saved on the device before you confirm values as health records. The app may also save a photo when analysis fails."
         ],
         [
           "Apple Health and Health Connect",
-          "The app reads only the data types you permit through the OS to show your current status, goal differences and sleep information. It does not write to the OS health store. Raw OS values and records are not automatically attached to AI requests. However, an optional conversation summary can include area status and fixed next-step wording derived from records, including OS records, together with the goals you chose. Stopping the connection in the app stops new reads; revoke OS permissions in the OS settings. Disconnecting alone does not remove records already imported. Available data depends on your device, OS and source apps."
+          "On iOS the app reads Apple Health, and on Android Health Connect, only for the types you permit in the OS. On iOS it asks to read body information (weight, body fat percentage, BMI, height, biological sex and date of birth, of which only the birth year is stored), activity (steps, exercise minutes, and active and resting energy), sleep, heart and circulation (blood pressure, resting heart rate, electrocardiogram classification and average heart rate during the recording and high heart rate notifications), and, where a supported Apple Watch and OS version record them, heart rate, heart rate variability, respiratory rate, blood oxygen and wrist temperature during sleep, breathing disturbances and sleep apnea notifications. When several nights are read together, heart rate variability, respiratory rate, blood oxygen, wrist temperature and breathing disturbances are queried from the start of the first night to the end of the last, so daytime measurements in that span are also received; only the sleep periods are used. These are used to show your current status, goal differences, sleep-quality guidance, plans and progress, and are stored on the device. The app does not write to the OS health store. Raw OS values and records are not automatically attached to AI requests. However, if you have consented to conversations, the app can send area status and fixed next-step wording derived from records, including OS records, together with your goals, to QwenCloud to produce a conversation summary. This is done only to provide the conversation feature, with your separate explicit consent to conversations, and is not used for advertising or data mining. Stopping the connection in the app stops new reads; revoke OS permissions in the OS settings. Disconnecting alone does not remove records already imported. Available data depends on your device, OS and source apps."
         ],
         [
           "Optional photo reading and AI conversation",
-          "Photos and conversation have separate consent controls explaining the information and its destination before transmission. A photo you choose to send travels through a Cloudflare relay to Alibaba Cloud Qwen's Singapore endpoint. Names, addresses or medical information visible in that photo travel with it; review and crop it first. Conversation requests contain your text, conversation language and local date and time. Summaries also send records confirmed and saved in that conversation, your goals, area status derived from records and the app's fixed next-step wording. Information you voluntarily include in text is sent as entered."
+          "Photo reading and conversation have separate consent controls explaining the data and destination. Photos, ordinary conversation requests and conversation summaries all travel through our relay on Cloudflare to QwenCloud's Singapore Chat Completions endpoint; the provider describes inference as running outside the Chinese mainland. Visible names, addresses and checkup details in photos are included. Review photos before sending. Checkup reports selected from the library can be cropped; retake other photos if they contain unwanted information. Ordinary conversation requests send the current input and the earlier messages and Mochi replies in the same conversation. Summary requests send no conversation text; they send records confirmed in that conversation, your goals, derived area status and fixed next-step wording. Both ordinary requests and summaries also send the conversation language and local date/time. When you talk by voice, Send automatically when you finish is on by default: once you have consented to conversations and allowed the microphone and speech recognition, recognized text is sent when you finish speaking, without pressing Send. If you press the microphone button while a draft is in the text box, the draft is sent together with the recognized text. To stop this, turn the switch off in Settings > Talking by voice. Information you include in text is sent as entered."
         ],
         [
           "AI provider retention",
-          "The relay application code does not persist or log photo contents, conversation text or model results. Under Alibaba Cloud's standard policy, inputs and outputs can be retained for up to 30 days, with legal and security exceptions. Content flagged by safety filtering may be retained for up to two years under the provider's terms. Buddy Health does not promise zero retention. See the provider policy for details. Withdrawing consent in the app stops future transmissions; it does not immediately delete information already sent."
+          "The relay application does not persist or log photo contents, conversation text or model results. QwenCloud's public documentation describes ordinary inputs/outputs as processed in memory during a request, without persisting their content after the response. This app does not use the Responses API's conversation-storage feature. However, the model used has an always-on implicit cache for the common prefix of requests (1,024 tokens or more); the provider states no fixed retention period and says old, unused cache data is cleared periodically. Usage, timestamps, request IDs and similar metadata are logged for billing and rate limits; pay-as-you-go call logs are described as retained for 14 days. Inputs/outputs also undergo safety checks. Buddy Health does not guarantee retention-free treatment covering every contractual or legal exception. Consult the provider's current terms. Withdrawing app consent stops future transmissions; it does not immediately erase information held by providers."
         ],
         [
           "On-device document reading",
@@ -117,7 +276,7 @@
         ],
         [
           "Connection and usage",
-          "The relay keeps a random installation identifier, a hash of an installation secret, and request and token counts for authentication, quotas and abuse prevention. It also processes IP addresses and similar connection information. The application code uses a daily keyed hash for IP-based new-installation limits. Per-installation usage older than the 40-day window is cleaned during later request processing. Installation registrations and daily service-wide aggregates have no automatic deletion deadline. Infrastructure network and diagnostic logs follow provider terms."
+          "The relay keeps a random installation identifier, a hash of an installation secret, and request and token counts for authentication, quotas and abuse prevention. It also processes IP addresses and similar connection information. The application code uses a daily keyed hash for IP-based new-installation limits. Per-installation usage and each Pro subscription's combined usage older than the 40-day window are cleaned during later request processing. After initial setup, even on the free plan, the app queries the relay for eligibility and remaining allowances, for example at launch, sending the installation ID and authentication secret over HTTPS. The relay stores a hash, not the secret itself. Installation registrations and daily service-wide aggregates have no automatic deletion deadline. Infrastructure network and diagnostic logs follow provider terms. For free AI allowances, the relay keeps the date, feature kind, installation ID and random conversation ID, and removes records outside a 366-day window during later processing."
         ],
         [
           "App updates and diagnostics",
@@ -125,15 +284,31 @@
         ],
         [
           "Advertising, tracking and accounts",
-          "This release has no advertising SDK, advertising-identifier tracking or account registration. We do not sell health records or use them for advertising targeting. Changes to these practices will be reflected in this notice and store declarations."
+          "This release has no advertising SDK, advertising-identifier tracking or account registration. This version also has no cloud backup and no in-app feedback submission. We do not sell health records or use them for advertising targeting. Changes to these practices will be reflected in this notice and store declarations."
         ],
         [
           "Retention, deletion and exports",
-          "You manage records stored on your device. Settings can export JSON to a destination you choose. The app removes its temporary sharing file after the operation; copies you save or share are managed at their destination. Uninstalling does not remove original OS health records, data already received by external services or your exported copies. OS backup and keychain behavior also depends on device settings and OS behavior. Contact us below for access, correction or deletion requests. After identifying the relevant data, we will explain what can be handled and what must be retained."
+          "Delete all data in Settings removes health records, photos, retained checkup originals, profile, goals and transmission consents on this device. App language, cached purchase eligibility/expiry/allowances, the installation ID and credentials used for abuse prevention, and public food-reference data remain on the device. The app does not call an API to erase Firebase's unsent local crash reports. When you choose a PDF or image to import checkup results, the document picker places a temporary copy of the original in the app's cache on both iOS and Android; Delete all data does not remove that copy, and it can remain on the device until the app is deleted. You can export JSON to a destination you choose. The app tries to delete its temporary sharing file after sharing, and again at the next launch if sharing was interrupted, so it can remain temporarily; manage saved/shared copies at their destination. Local deletion or uninstalling does not remove original OS health records, Apple purchases/subscriptions, provider-held network/analytics/diagnostic information, or relay fraud-prevention and purchase-verification records. OS backup and keychain behavior also depend on device settings and the OS. Contact us below for access, correction or deletion requests; we will identify the relevant information and explain what can be handled or must be retained."
         ],
         [
           "Security and scope",
-          "Requests use HTTPS and access is limited to the relevant permissions and data. No service can guarantee absolute security. Buddy Health supports adult wellness habits and journaling. It is not a medical device and does not diagnose, treat, cure or prevent disease. Consult a qualified healthcare professional for medical decisions."
+          "Requests use HTTPS and access is limited to the relevant permissions and data. Providers with which data is shared (such as Cloudflare, Alibaba Cloud QwenCloud, Google Firebase, Expo and Open Food Facts) are limited to those that, under their terms of service and data-processing terms, provide protection equal to or greater than this policy. No service can guarantee absolute security. Buddy Health supports adult wellness habits and journaling. It is not a medical device and does not diagnose, treat, cure or prevent disease. Consult a qualified healthcare professional for medical decisions."
+        ],
+        [
+          "Pro purchases and restoration",
+          "In the iOS app, the App Store manages Pro purchases, renewals, cancellation and payment. Buddy Health does not receive card or bank-account details. To verify access, the app sends Apple-signed transaction information to our relay on Cloudflare Workers, which verifies the signature itself; the signed data is not written to logs. The relay also receives Apple's App Store Server Notifications V2 about renewals, expiries, refunds and similar changes, verifies their signature and updates access accordingly. Only devices that sent a purchase proof in the last 30 days are treated as Pro, up to 10 per subscription. It stores hashes of the subscription and transaction identifiers, the period start and expiry, the signing time, the store and environment, and a price tier derived from the store's country or region (the country or region itself is not stored), together with the random installation IDs that use the subscription and when each last confirmed the purchase. These are used to restore purchases, manage the number of devices and AI allowances, and prevent abuse. Purchase-related records have no automatic deletion deadline. Deleting the app or its local data does not cancel a subscription; cancel it in Apple's subscription settings. The plans screen shows price, period and, if you are eligible, the free trial; check the applicable trial terms and the amount charged after the trial on Apple's purchase confirmation sheet."
+        ],
+        [
+          "Optional usage statistics and crash reports",
+          "Statistics are off for new installations. Selecting Send in Usage statistics enables Google Analytics for Firebase and Firebase Crashlytics to receive, for usage analysis, app improvement and troubleshooting, screen/button interactions, lifecycle/session events, the kind of AI reading used (such as checkup reports or meal photos) and whether it succeeded, purchase/restore outcomes and error stages/codes, app/OS/device information, an app instance identifier, IP-derived general location, and crash/diagnostic information. Crash occurrences are also analytics events; these events and general location are associated with the app instance identifier. Previously stored choices remain. Photos, health measurements, food names, checkup values, conversation text and your name are not event parameters. Advertising ID collection, ad storage and ad personalization are not enabled. You can change the setting at any time. On iOS, disabling Crashlytics takes effect on the next app launch. Crash information can remain locally while disabled and be sent if you enable it again. Disabling does not immediately erase information already received by providers."
+        ],
+        [
+          "Barcode product lookup",
+          "If a barcode does not match a food saved on the device, the app sends it directly to Open Food Facts to retrieve product information. The service receives the barcode, an app-identifying User-Agent and the requesting IP address. Photos, health records and conversation text are not included. Open Food Facts' published policy states that visitor IP addresses and logs are retained for three years for security, technical analysis and popularity measurement. Refer to the provider's current privacy policy as well."
+        ],
+        [
+          "Views of these web pages",
+          "This website displays view counts by loading an image from hits.sh whose address contains the page path. The service consequently receives the path and network information such as the requesting IP address. This web request is separate from the app's Firebase setting."
         ],
         [
           "Contact",
@@ -147,7 +322,7 @@
         ],
         [
           "Languages",
-          "The main app interface is Japanese. Mochi conversations support Japanese, English, Chinese and Korean and can be changed in Settings. Translated store listings do not mean the entire app interface is translated."
+          "Screens are available in Japanese and English. The language chosen in Settings > App language takes priority. With Match the phone (the default), the app checks your device's preferred languages in order on iOS, or the first language on Android, and uses the first of Japanese, English, Chinese or Korean it finds, or English if none is listed (Japanese if the list cannot be read). Chinese and Korean screen translations are in preparation, so screen text in those languages is shown in English. Some data, such as food and menu names and checkup explanations, stays in Japanese. Mochi conversations support Japanese, English, Chinese and Korean. A translated store listing does not mean every screen is available in that language."
         ],
         [
           "Missing health records",
@@ -155,39 +330,182 @@
         ],
         [
           "Photo reading or conversation is unavailable",
-          "Check your connection and consent settings. Usage limits or temporary service load may require waiting; manual entry remains available. Always review extracted values before saving."
+          "Check connectivity, transmission consent and the allowance shown in the app. Retry later if a limit or service demand prevents use. Manual entry remains available. Review recognized values before applying them to health records; the photo and analysis may already have been saved locally. When you talk by voice, recognized text is sent automatically by default. A draft already in the text box is sent with it. To stop this, turn off Send automatically when you finish in Settings > Talking by voice."
         ],
         [
           "Managing records",
-          "Export JSON from Settings. Manage the original health records in the OS health app. See the privacy policy for information sent outside the device."
+          "Export JSON or use Delete all data to remove health records and related personal content. App language, purchase/allowance caches and installation information remain. Manage original health records in the OS app and cancel subscriptions in Apple's settings. The privacy policy explains the exact scope."
+        ],
+        [
+          "Purchasing and restoring Pro",
+          "Open plans from Settings and check App Store prices and terms before choosing monthly or yearly. If prices do not load, check your connection and Apple Account sign-in, then select Reload prices. Use the same purchasing Apple Account to Restore purchases. One subscription works on up to 10 devices with the same Apple Account at a time. A device drops out of the relay's device count and Pro check 30 days after the relay last accepted its purchase proof; launching the app on it sends the proof again and restores Pro automatically if fewer than 10 devices are in use. While 10 devices are in use, a new device cannot be restored. For a pending purchase, follow the steps shown by the App Store. If your family uses Ask to Buy, wait for the parent or guardian to approve."
+        ],
+        [
+          "Free trials and cancellation",
+          "The seven-day yearly trial is available only to eligible customers shown the offer by the store. It renews at the displayed regular price after the trial. To avoid the next renewal, including after a trial, cancel at least 24 hours before the period ends in iPhone Settings > your name > Subscriptions. Deleting the app or your records does not cancel a subscription."
+        ],
+        [
+          "AI allowances",
+          "For one Pro subscription (all devices using it together), accepted photo, conversation and summary requests are combined: 150 per Japan-time day and 2,500 in the trailing 30 days including today. Failures after acceptance count. Separate image/text-processing allowances apply, with the 30-day amount depending on the price tier. Wait for the relevant allowance to return after a limit. Manual entry and management of existing records remain available. Check the app for remaining free uses."
+        ],
+        [
+          "Changing usage statistics",
+          "Usage statistics are off for new installations. Change your choice in Settings. When enabled, Firebase receives interactions, purchase/restore outcomes and errors, app/device information, general location and crash/diagnostic data. Health measurements and conversation text are not event parameters. On iOS, disabling crash reporting takes effect on the next launch; unsent local crash information can be sent if you enable it again. See the privacy policy for details."
+        ],
+        [
+          "A barcode product is missing or incorrect",
+          "When no matching food is stored on the device, the app searches Open Food Facts. Some products are missing and information may be inaccurate. Compare the product name, quantity and nutrition facts with the package. If the nutrition values differ from the package, do not save that result; record the food another way, such as Photograph the nutrition label. When a product is not found, you can also choose Photograph the nutrition label. See the privacy policy for external-service requests."
         ],
         [
           "Contact support",
           "Email trailfusionai@gmail.com with Buddy Health, device, OS, app version and what happened. Do not send health records, passwords or other sensitive data."
         ]
-      ]
+      ],
+      "termsSections": [
+        [
+          "Wellness journaling",
+          "Buddy Health is not a medical device and is not intended to diagnose, treat, cure or prevent disease. Consult a qualified healthcare professional for medical decisions. Estimates, reference values and body visualizations are not individual medical diagnoses. Do not use the app as an emergency service."
+        ],
+        [
+          "Your records and AI results",
+          "Review entries, photo-analysis results and AI suggestions before applying them to health records. AI and food-database information may be inaccurate or incomplete. Photos and analysis results can be saved locally before you confirm health records. Online features require connectivity and may be unavailable because of limits or service demand."
+        ],
+        [
+          "Free features and Pro allowances",
+          "Manual, barcode and menu recording, record export/deletion, and imports from supported health services are free. Pro adds photo/Mochi allowances, detailed analysis, longer-term trends and the features on the purchase screen. Pro counts accepted photo, conversation and closing-summary requests together for each subscription, across all devices using it: up to 150 per Japan-time day and 2,500 over the trailing 30 days including today. Failures after acceptance also count. Separate image/text-processing allowances apply; the 30-day amount varies by the purchase region's price tier. After a limit is reached, AI is available again when the applicable allowance returns."
+        ],
+        [
+          "Monthly/yearly plans, renewal and prices",
+          "Pro on iOS is an auto-renewable monthly or yearly subscription. Before purchasing, check the App Store's displayed price, period and currency, and the billing terms and post-trial price on Apple's confirmation screen. Payment is charged to your Apple Account. Unless canceled, the subscription renews for the selected period at the renewal price Apple applies to that subscription. Price changes may require notification or consent. To avoid the next renewal, cancel in Apple's subscription settings at least 24 hours before the current period ends. Check the store for prices and regional availability."
+        ],
+        [
+          "Free-trial eligibility",
+          "A seven-day free trial of the yearly plan is available when the App Store displays that offer and confirms eligibility. A trial is not included for every customer; introductory offers in the same subscription group are subject to Apple's eligibility rules. Unless canceled, the trial converts automatically to the regular price shown on the purchase screen. If you do not want to renew, cancel at least 24 hours before the trial ends. Check Apple's purchase confirmation for eligibility, duration and billing terms."
+        ],
+        [
+          "Cancellation, restoration and refunds",
+          "Cancel in iPhone Settings > your name > Subscriptions. If Manage subscription appears in the app, it also opens Apple's settings. Deleting the app or its data does not cancel. Sign in with the Apple Account used to purchase and select Restore purchases to check an active purchase; a network connection is required. One subscription works on up to 10 devices with the same Apple Account at a time. A device drops out of the relay's device count and Pro check 30 days after the relay last accepted its purchase proof; launching the app on it sends the proof again and restores Pro automatically if fewer than 10 devices are in use. While 10 devices are in use, restoration on a new device is unavailable. Request refunds from Apple; eligibility follows Apple's terms and applicable law."
+        ],
+        [
+          "Languages and feature availability",
+          "Screens are available in Japanese and English. The display language follows Settings > App language, or by default the device's preferred languages. Chinese and Korean screens show English while their translations are in preparation. Some data, such as food names, stays in Japanese. Mochi conversations support Japanese, English, Chinese and Korean. Health-data availability depends on the OS, device, permissions and data source; not every measurement is available on every device."
+        ],
+        [
+          "Rights, license and contact",
+          "Software, artwork and text remain the property of their respective rights holders. These terms do not transfer ownership of your records to the operator. Apple's Standard End User License Agreement (EULA) also applies to the iOS app. See the privacy policy for personal-data handling. Contact TrailFusion AI (Hiroaki Yuasa) at trailfusionai@gmail.com."
+        ]
+      ],
+      "linksHeading": {
+        "sections": "Provider information",
+        "help": "Help and related information",
+        "termsSections": "Related terms and procedures"
+      },
+      "links": {
+        "sections": [
+          [
+            "QwenCloud — data handling",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/safety"
+          ],
+          [
+            "QwenCloud — Context cache",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache"
+          ],
+          [
+            "QwenCloud — call logs",
+            "https://docs.qwencloud.com/developer-guides/security-compliance/audit-logs"
+          ],
+          [
+            "QwenCloud — endpoints and processing regions",
+            "https://docs.qwencloud.com/developer-guides/getting-started/regions"
+          ],
+          [
+            "Firebase Crashlytics — reporting choices",
+            "https://firebase.google.com/docs/crashlytics/ios/customize-crash-reports#enable-opt-in-reporting"
+          ],
+          [
+            "hits.sh — web view counts",
+            "https://hits.sh/"
+          ],
+          [
+            "Cloudflare — privacy",
+            "https://www.cloudflare.com/privacypolicy/"
+          ],
+          [
+            "Expo — privacy",
+            "https://expo.dev/privacy"
+          ],
+          [
+            "Firebase — privacy and security",
+            "https://firebase.google.com/support/privacy"
+          ],
+          [
+            "Google Analytics — App Store data-collection disclosure",
+            "https://support.google.com/analytics/answer/10285841"
+          ],
+          [
+            "Open Food Facts — privacy",
+            "https://world.openfoodfacts.org/privacy"
+          ]
+        ],
+        "help": [
+          [
+            "Apple — manage subscriptions",
+            "https://apps.apple.com/account/subscriptions"
+          ],
+          [
+            "Apple — cancel a subscription",
+            "https://support.apple.com/en-us/118428"
+          ],
+          [
+            "Apple — request a refund",
+            "https://support.apple.com/en-us/118223"
+          ],
+          [
+            "Buddy Health — privacy policy",
+            "/buddy-health/privacy/#en-US"
+          ]
+        ],
+        "termsSections": [
+          [
+            "Apple Standard EULA",
+            "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+          ],
+          [
+            "Apple — cancel a subscription",
+            "https://support.apple.com/en-us/118428"
+          ],
+          [
+            "Apple — request a refund",
+            "https://support.apple.com/en-us/118223"
+          ],
+          [
+            "Buddy Health — privacy policy",
+            "/buddy-health/privacy/#en-US"
+          ]
+        ]
+      }
     },
     "zh-Hans": {
       "title": "隐私政策",
       "support": "支持",
-      "terms": "Buddy Health 使用说明",
+      "terms": "使用条款",
       "intro": "Buddy Health 帮助您整理饮食、运动、睡眠、个人目标和体检记录。本说明适用于首次公开发布的 1.0.0 版本。运营方为 TrailFusion AI（湯浅 浩章 / Hiroaki Yuasa）。",
       "sections": [
         [
           "保存在设备上的内容",
-          "您填写的个人资料、目标、饮食、运动、睡眠和体检记录，以及导入的健康记录，均保存在您的设备上。个人记录数据库及其中保存的 AI 识图照片使用 SQLCipher。虚构的演示数据单独保存。导入的体检报告原件 PDF、图像和导出文件是独立文件，不在 SQLCipher 数据库内。"
+          "您填写的个人资料、目标、饮食、运动、睡眠和体检记录，以及导入的健康记录，均保存在您的设备上。个人记录数据库及其中保存的 AI 识图照片使用 SQLCipher。虚构的演示数据单独保存。导入的体检报告原件 PDF、图像和导出文件是独立文件，不在 SQLCipher 数据库内。 AI照片分析完成后，应用会在您确认并计入健康记录之前，将照片及分析结果保存在设备上。分析失败时也可能保存照片。"
         ],
         [
           "Apple 健康与 Health Connect",
-          "应用仅在获得操作系统授权后读取相应数据，用于显示当前状态、与目标的差距及睡眠等信息，不会向操作系统的健康数据存储写入记录。应用不会自动将从操作系统读取的原始数值或记录附加到 AI 请求中。但是，经您同意的对话总结可能包含根据记录（包括操作系统记录）计算出的各领域达成状态、应用预设的下一步建议，以及您设定的目标。在应用内停止关联后，将停止新的读取；您也可以在操作系统设置中撤销权限。仅停止关联不会删除已导入的记录。可用数据因设备、操作系统和来源应用而异。"
+          "在iOS上读取Apple 健康，在Android上读取Health Connect，且仅读取您在操作系统中授权的项目。在iOS上请求读取的项目包括：身体信息（体重、体脂率、BMI、身高、生理性别、出生日期，其中出生日期仅保存出生年份）、活动（步数、锻炼时间、活动能量和静息能量）、睡眠、心脏与循环（血压、静息心率、心电图分类及记录时的平均心率、高心率通知），以及在支持的Apple Watch和系统版本上记录的睡眠期间心率、心率变异性、呼吸频率、血氧、手腕皮肤温度、睡眠呼吸紊乱和睡眠呼吸暂停通知。读取多个夜晚时，心率变异性、呼吸频率、血氧、手腕皮肤温度和睡眠呼吸紊乱会按第一个夜晚开始至最后一个夜晚结束的时间段查询，因此也会收到其间的白天测量值，但统计时仅使用睡眠时段。这些数据用于显示当前状态、与目标的差距、睡眠质量参考、计划和达成情况，并保存在设备上。应用不会向操作系统的健康数据存储写入记录，也不会自动将从操作系统读取的原始数值或记录附加到AI请求中。但是，如果您已同意对话，应用可能会为生成对话总结，将根据记录（包括操作系统记录）计算出的各领域达成状态、预设的下一步建议以及您设定的目标发送至QwenCloud。此发送仅为提供对话功能，并在您另行明确同意对话后进行，不会用于广告或数据挖掘。在应用内停止关联后，将停止新的读取；您也可以在操作系统设置中撤销权限。仅停止关联不会删除已导入的记录。可用数据因设备、操作系统和来源应用而异。"
         ],
         [
           "可选的照片识读与 AI 对话",
-          "照片识读和对话分别征求您的同意，并在发送前说明发送内容及接收方。您选择发送的照片会经由 Cloudflare 中继传送至 Alibaba Cloud Qwen 面向新加坡的接入端点。照片中可见的姓名、地址和体检信息也会一同发送，请事先检查并按需裁剪。对话请求包含您输入的文字、对话语言和当地日期、时间。生成总结时，还会发送本次对话中确认并保存的记录、您设定的目标、根据记录计算的各领域状态，以及应用预设的下一步建议文字。您主动写入文字中的信息会按原内容发送。"
+          "照片识读和对话分别征得同意，并在发送前说明数据和接收方。照片、普通对话请求和对话总结均经由我们在Cloudflare上的中转服务，发送至QwenCloud的新加坡Chat Completions接入点；提供商说明推理在中国大陆以外的节点进行。照片中可见的姓名、地址和体检信息也会一同发送。发送前请检查照片；从图库选择体检报告时可裁剪，其他照片如含有不需要的信息，请重新拍摄。普通对话请求发送本次输入，以及同一对话此前的发言和Mochi回复。总结请求不发送对话正文，而发送该对话中确认的记录、您的目标、计算得出的各领域状态及预设下一步提示。普通对话请求和总结请求都会发送对话语言及当地日期和时间。用语音对话时，“Send automatically when you finish”（说完后自动发送）默认开启：在您同意对话并允许麦克风和语音识别后，识别出的文字会在您说完时自动发送，无需点击发送按钮。如果在输入框中有未发送的文字时按下麦克风按钮，这些文字会与识别出的文字一起发送。如需停止，请在设置的“Talking by voice”中关闭该开关。您主动写入的信息会按原样发送。"
         ],
         [
           "AI 服务的数据保留",
-          "中继应用代码不会持久保存照片内容、对话正文或模型结果，也不会将这些内容写入日志。根据 Alibaba Cloud 的标准政策，输入和输出通常最多保留 30 天，法律和安全原因可能构成例外。被安全过滤机制标记的内容，可能按照提供方的条款保留最长两年。Buddy Health 不保证适用零数据保留。详情请查阅提供方政策。在应用内撤回同意后可停止后续发送，但这并不表示已经发送的信息会被立即删除。"
+          "中转应用不会保存照片内容、对话正文或模型结果，也不会将其写入日志。QwenCloud的公开资料说明，普通输入和输出仅在请求期间于内存处理，响应后不会将正文持久保存。本应用不使用Responses API的对话保存功能。不过，所用模型始终启用隐式缓存，会自动缓存请求中共同的开头部分（1,024个令牌以上）；提供商未规定固定保留期限，并说明会定期清除长期未使用的旧缓存。提供商会记录用量、时间戳和请求标识等元数据，用于计费和用量限制；按量计费的调用日志注明保留14天。输入和输出还会接受安全检查。Buddy Health不保证涵盖所有合同或法律例外的零保留处理，请查看提供商最新条款。撤回应用中的发送同意会停止今后的发送，但不会立即删除提供商持有的信息。"
         ],
         [
           "设备内的文档文字识别",
@@ -199,7 +517,7 @@
         ],
         [
           "连接信息与使用量",
-          "为进行身份验证、管理使用额度和防止滥用，中继会保存随机安装标识符、安装密钥的哈希值，以及请求次数和令牌用量，也会处理 IP 地址等连接信息。应用代码通过每日更换密钥的哈希值实施基于 IP 的新安装数量限制。在后续请求处理时，会清理超出 40 天窗口的各安装使用记录。安装注册信息和整个服务的每日汇总未设自动删除期限。基础设施的网络和诊断日志遵循各提供方的条款。"
+          "为进行身份验证、管理使用额度和防止滥用，中继会保存随机安装标识符、安装密钥的哈希值，以及请求次数和令牌用量，也会处理 IP 地址等连接信息。应用代码通过每日更换密钥的哈希值实施基于 IP 的新安装数量限制。在后续请求处理时，会清理超出 40 天窗口的各安装使用记录以及各Pro订阅的合计使用记录。完成初始设置后，即使使用免费方案，应用也会在启动时等情况下向中转服务查询使用资格和剩余额度，并通过HTTPS发送安装标识和认证用密钥。中转服务保存的是密钥的哈希值，而不是密钥本身。安装注册信息和整个服务的每日汇总未设自动删除期限。基础设施的网络和诊断日志遵循各提供方的条款。 为管理免费AI使用额度，中转服务会保存使用日期、功能类型、安装标识和随机对话标识，并在后续处理时删除超出366天范围的记录。"
         ],
         [
           "应用更新与诊断",
@@ -207,15 +525,31 @@
         ],
         [
           "广告、追踪与账户",
-          "此版本不包含广告投放 SDK、使用广告标识符的追踪或账户注册。我们不会出售健康记录，也不会将其用于广告定向。如果今后的处理方式发生变化，我们会更新本说明和商店申报。"
+          "此版本不包含广告投放 SDK、使用广告标识符的追踪或账户注册。此版本也没有云端备份功能和应用内意见反馈功能。我们不会出售健康记录，也不会将其用于广告定向。如果今后的处理方式发生变化，我们会更新本说明和商店申报。"
         ],
         [
           "保留、删除与导出",
-          "您管理保存在设备内的记录，可在设置中导出 JSON，并选择保存或分享位置。操作结束后，应用会删除用于分享的临时文件；您自行保存或分享的副本需在相应位置管理。卸载应用不会删除操作系统中的原始健康记录、外部服务已收到的信息或已导出的副本。操作系统备份和钥匙串的处理也取决于设备设置及系统行为。如需访问、更正或删除数据，请联系下方邮箱。确认相关数据后，我们会说明可处理的范围及必须保留的信息。"
+          "设置中的删除全部数据可移除本设备的健康记录、照片、保存的体检原件、个人资料、目标及发送同意等。应用语言、购买资格和到期时间及额度缓存、防止滥用所需的安装标识和凭证、公开食品参考数据会留在设备上。应用不会调用接口删除Firebase保存在设备上的未发送崩溃报告。在导入体检结果单时选择PDF或图片，iOS和Android上的文件选择功能都会在应用缓存中生成原件的临时副本；删除全部数据不会删除该副本，在删除应用之前它可能仍保留在设备上。您可导出JSON并选择保存或分享位置。应用会在分享后尝试删除自身的分享临时文件，如处理中断，还会在下次启动时再次尝试删除，因此该文件可能暂时保留；已保存或分享的副本需在目标位置管理。删除或卸载应用不会移除系统原始健康记录、Apple购买与订阅、提供商保留的通信统计诊断信息，或中转服务防止滥用和验证购买所需的记录。系统备份和钥匙串行为还取决于设备设置与系统。如需访问、更正或删除，请通过下方联系方式提出请求；我们会确认相关信息，说明可处理范围和需要保留的内容。"
         ],
         [
           "安全与适用范围",
-          "网络请求使用 HTTPS，访问范围限于相关权限及所需数据。任何服务都无法保证绝对安全。Buddy Health 用于帮助成年人记录生活并培养健康习惯。它不是医疗器械，不用于疾病诊断、治疗、治愈或预防。医疗决定请咨询合格的医疗专业人员。"
+          "网络请求使用 HTTPS，访问范围限于相关权限及所需数据。与我们共享数据的服务商（如Cloudflare、阿里云QwenCloud、Google Firebase、Expo、Open Food Facts等）仅限于根据其服务条款和数据处理条款提供与本政策同等或更高保护的服务商。任何服务都无法保证绝对安全。Buddy Health 用于帮助成年人记录生活并培养健康习惯。它不是医疗器械，不用于疾病诊断、治疗、治愈或预防。医疗决定请咨询合格的医疗专业人员。"
+        ],
+        [
+          "Pro购买与恢复",
+          "在iOS版中，Pro的购买、续订、取消和付款由App Store管理。Buddy Health不会接收银行卡号或银行账户信息。为验证使用资格，应用会将Apple签名的交易信息发送至我们运行在Cloudflare Workers上的中转服务，由中转服务自行验证签名，签名数据本身不会写入日志。中转服务还会通过Apple的App Store Server Notifications V2接收续订、到期、退款等通知，验证签名后更新使用资格。只有最近30天内发送过购买凭证的设备才会被视为Pro，每项订阅最多计10台。中转服务会保存订阅和交易标识的哈希值、订阅期的开始与到期时间、签名时间、商店与环境、根据商店所在国家或地区确定的价格档位（不保存国家或地区本身），以及使用该订阅的设备的随机安装标识和各设备最后一次确认购买的时间。这些信息用于恢复购买、管理设备数量与AI使用额度以及防止滥用。购买相关记录未设置自动删除期限。删除应用或本地数据不会取消订阅；请在Apple的订阅设置中取消。您可在方案页面查看价格、周期，以及符合条件时的免费试用显示；适用的试用条件和试用结束后的扣款金额，请在Apple的购买确认画面中确认。"
+        ],
+        [
+          "可选的使用统计与崩溃报告",
+          "新安装默认关闭统计发送。在使用统计设置中选择发送后，为分析使用情况、改进功能和排查故障，Google Analytics for Firebase和Firebase Crashlytics会接收页面和按钮操作、启动和会话、所使用的AI识读类型（如体检报告、餐食照片）及是否成功、购买与恢复结果及错误阶段和代码、应用系统设备信息、应用实例标识、根据IP推算的大致地区，以及崩溃和诊断信息。崩溃发生也会作为分析事件；这些事件和地区会与应用实例标识关联。此前保存的选择会保留。照片、健康测量值、食品名称、体检数值、对话正文和姓名不会作为事件参数发送。未启用广告标识收集、广告存储和广告个性化。您随时可更改设置。在iOS上，关闭Crashlytics将在下一次应用启动时生效。关闭期间崩溃信息仍可能保存在设备上，之后再次开启时，未发送的信息可能会被发送。关闭不会立即删除提供商已收到的信息。"
+        ],
+        [
+          "通过条形码查询食品",
+          "如果设备上没有保存与条形码匹配的食品，应用会将条形码直接发送至Open Food Facts以查询商品信息。该服务会接收条形码、标识应用的User-Agent及请求来源的IP地址，不会附带照片、健康记录或对话正文。Open Food Facts的公开政策说明，访问者IP地址和日志会保留三年，用于安全、技术分析和使用情况统计。请同时查看服务商最新的隐私政策。"
+        ],
+        [
+          "这些网页的浏览次数",
+          "本网站为显示浏览次数，会从hits.sh加载地址中含有页面路径的图片，因此该服务会收到页面路径及请求来源IP地址等通信信息。这是网页浏览产生的请求，与应用的Firebase设置无关。"
         ],
         [
           "联系我们",
@@ -229,7 +563,7 @@
         ],
         [
           "支持的语言",
-          "应用的主要界面为日语。Mochi 对话支持日语、英语、中文和韩语，可在设置中更改。商店介绍的翻译不代表应用全部界面都已翻译。"
+          "界面支持日语和英语。优先使用在设置的“App language”中选择的语言。选择“Match the phone”（默认）时，应用在iOS上按设备首选语言的顺序、在Android上按首选的第一种语言，使用最先找到的日语、英语、中文或韩语；若均未列出则使用英语（无法读取语言列表时使用日语）。中文和韩语界面的翻译仍在准备中，因此这些语言的界面文字以英语显示。食品名称、菜单名称和体检说明等部分数据仍为日语。Mochi对话支持日语、英语、中文和韩语。商店介绍的翻译不表示所有界面都支持该语言。"
         ],
         [
           "找不到健康记录",
@@ -237,39 +571,182 @@
         ],
         [
           "照片识读或对话不可用",
-          "请检查网络连接和发送同意设置。达到使用额度或服务暂时繁忙时，请稍后重试；您仍可手动输入。保存前请务必自行核对识别出的数值。"
+          "请检查网络、发送同意及应用显示的剩余额度。达到限制或服务繁忙时，请稍后重试。仍可手动记录。请在计入健康记录前核对识别值；照片和分析结果此前可能已保存在设备上。用语音对话时，识别出的文字默认会自动发送。输入框中已有的文字也会一起发送。如需停止，请在设置的“Talking by voice”中关闭“Send automatically when you finish”。"
         ],
         [
           "管理记录",
-          "可在设置中导出 JSON。操作系统的原始健康记录请在系统健康应用中管理。有关发送到设备外的信息，请参阅隐私政策。"
+          "可导出JSON或使用删除全部数据移除健康记录等个人内容。应用语言、购买与额度缓存及安装信息等会保留。系统原始健康记录请在系统应用管理，订阅请在Apple设置取消。具体范围请参阅隐私政策。"
+        ],
+        [
+          "购买与恢复Pro",
+          "在设置中打开方案页面，确认App Store价格和条件后选择月度或年度方案。若价格无法载入，请检查网络与Apple账户登录状态，再重新载入价格。已有购买时，使用购买时的同一Apple账户选择恢复购买。一项订阅可在登录同一Apple账户的设备上同时使用，最多10台。自中转服务最后一次确认该设备的购买凭证起满30天后，该设备将不再计入中转服务的台数和Pro判定；在该设备上启动应用会重新发送购买凭证，若未满10台，将自动恢复。已达10台时，新设备无法恢复购买。购买待处理时，请按照App Store显示的步骤操作；如家庭启用了购买前询问，请等待家长或监护人批准。"
+        ],
+        [
+          "免费试用与取消订阅",
+          "年度方案的7天免费试用仅适用于商店显示该优惠的合资格用户。试用结束后将按显示的正常价格自动续订。如不希望下次续订（包括试用结束后的续订），请至少在周期结束前24小时前往iPhone设置＞您的姓名＞订阅中取消。删除应用或记录不会取消订阅。"
+        ],
+        [
+          "AI使用额度",
+          "每项Pro订阅的所有设备共用额度，已受理的照片、对话和总结请求合并计数：日本时间每天150次、包含当天的最近30天2,500次，受理后失败也计入。另有图片和文字处理量限制，30天上限取决于价格档位。达到限制后请等待相应额度恢复。仍可手动输入和管理现有记录。免费额度剩余次数请在应用中查看。"
+        ],
+        [
+          "更改使用统计设置",
+          "新安装默认关闭使用统计，可在设置中更改。开启后，Firebase会接收操作、购买与恢复结果及错误、应用设备信息、大致地区，以及崩溃诊断数据。健康测量值和对话正文不作为事件参数。在iOS上，关闭崩溃报告将在下次启动时生效；设备上未发送的崩溃信息可能在再次开启后发送。详情请参阅隐私政策。"
+        ],
+        [
+          "条形码商品缺失或有误",
+          "设备上没有匹配的食品时，应用会搜索Open Food Facts。部分商品可能未收录，信息也可能有误。请对照包装核对商品名、份量和营养成分。营养成分与包装不符时，请不要保存该结果，改用“Photograph the nutrition label”（拍摄营养成分表）等其他方式记录。未找到商品时，也可以选择“Photograph the nutrition label”。有关外部服务请求，请参阅隐私政策。"
         ],
         [
           "联系支持",
           "请向 trailfusionai@gmail.com 发送邮件，注明 Buddy Health、设备、操作系统、应用版本及遇到的问题。请勿发送健康记录、密码或其他敏感数据。"
         ]
-      ]
+      ],
+      "termsSections": [
+        [
+          "生活记录应用",
+          "Buddy Health不是医疗器械，不用于诊断、治疗、治愈或预防疾病。医疗决定请咨询具备资格的医疗专业人员。应用显示的估算、参考值和身体示意图不代表针对个人的医学诊断。请勿将本应用用作紧急服务。"
+        ],
+        [
+          "记录与AI结果",
+          "请在计入健康记录前核对输入、照片分析结果和AI建议。AI及食品数据库可能存在错误或缺失。照片和分析结果可能会在您确认健康记录之前保存在设备上。在线功能需要网络，也可能因用量限制或服务繁忙而不可用。"
+        ],
+        [
+          "免费功能与Pro使用额度",
+          "手动、条形码和菜单记录、记录导出与删除，以及从受支持健康服务导入均可免费使用。Pro增加照片识读和Mochi额度，并提供详细分析、较长期趋势等购买页面列出的功能。每项Pro订阅的所有设备共用额度，已受理的照片、对话及结束总结请求合并计数：以日本时间计算，每天最多150次，包含当天的最近30天最多2,500次。受理后的失败请求也计入次数。另外还设有图片与文字处理量限制，30天的处理量上限因购买地区价格档位而异。达到限制后需等待相应额度恢复。"
+        ],
+        [
+          "月度、年度订阅与自动续订",
+          "iOS的Pro为按月或按年自动续订的订阅。购买前请查看App Store显示的价格、周期和币种，以及Apple确认页面中的计费条件和试用后价格。费用由Apple账户支付。除非取消，否则订阅将按所选周期及Apple对该订阅适用的续订价格自动更新。价格变更可能需要通知或征得同意。如不希望下次续订，请至少在当前周期结束前24小时在Apple订阅设置中取消。价格与销售地区以商店为准。"
+        ],
+        [
+          "免费试用资格",
+          "当App Store显示该优惠并确认资格时，可使用年度方案的7天免费试用。并非所有用户均可享受试用；同一订阅组的首次优惠须遵守Apple的资格规则。除非取消，否则试用结束后将按购买页面显示的正常价格自动续订。如不希望续订，请至少在试用结束前24小时取消。试用资格、期限和计费条件请查看Apple的购买确认页面。"
+        ],
+        [
+          "取消、恢复购买与退款",
+          "可在iPhone设置＞您的姓名＞订阅中取消。如应用显示管理订阅入口，也可由此打开Apple设置。删除应用或数据不会取消订阅。请使用购买时的Apple账户登录并选择恢复购买以验证有效购买，恢复需要网络。一项订阅可在登录同一Apple账户的设备上同时使用，最多10台。自中转服务最后一次确认该设备的购买凭证起满30天后，该设备将不再计入中转服务的台数和Pro判定；在该设备上启动应用会重新发送购买凭证，若未满10台，将自动恢复。已达10台时，新设备无法恢复购买。退款请向Apple申请，资格取决于Apple条款及适用法律。"
+        ],
+        [
+          "语言与功能条件",
+          "界面支持日语和英语。显示语言优先采用设置中“App language”的选择，默认按设备首选语言决定。中文和韩语界面的翻译仍在准备中，因此以英语显示。食品名称等部分数据仍为日语。Mochi对话支持日语、英语、中文和韩语。健康数据能否获取取决于操作系统、设备、权限和数据来源，并非所有设备都能获取全部指标。"
+        ],
+        [
+          "权利、许可与联系",
+          "软件、图片和文字的权利归各自权利人所有。本条款不会将您对记录的权利转让给运营方。iOS应用同时适用Apple标准最终用户许可协议（EULA）。个人信息处理方式请参阅隐私政策。如需联系，请发送邮件至TrailFusion AI（湯浅 浩章 / Hiroaki Yuasa）：trailfusionai@gmail.com。"
+        ]
+      ],
+      "linksHeading": {
+        "sections": "服务商资料",
+        "help": "操作帮助与相关资料",
+        "termsSections": "相关条款与操作说明"
+      },
+      "links": {
+        "sections": [
+          [
+            "QwenCloud — 数据处理",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/safety"
+          ],
+          [
+            "QwenCloud — 上下文缓存",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache"
+          ],
+          [
+            "QwenCloud — 调用日志",
+            "https://docs.qwencloud.com/developer-guides/security-compliance/audit-logs"
+          ],
+          [
+            "QwenCloud — 接入点和处理地区",
+            "https://docs.qwencloud.com/developer-guides/getting-started/regions"
+          ],
+          [
+            "Firebase Crashlytics — 报告设置",
+            "https://firebase.google.com/docs/crashlytics/ios/customize-crash-reports#enable-opt-in-reporting"
+          ],
+          [
+            "hits.sh — 网页浏览统计",
+            "https://hits.sh/"
+          ],
+          [
+            "Cloudflare — 隐私政策",
+            "https://www.cloudflare.com/privacypolicy/"
+          ],
+          [
+            "Expo — 隐私政策",
+            "https://expo.dev/privacy"
+          ],
+          [
+            "Firebase — 隐私与安全",
+            "https://firebase.google.com/support/privacy"
+          ],
+          [
+            "Google Analytics — App Store数据收集披露",
+            "https://support.google.com/analytics/answer/10285841"
+          ],
+          [
+            "Open Food Facts — 隐私政策",
+            "https://world.openfoodfacts.org/privacy"
+          ]
+        ],
+        "help": [
+          [
+            "Apple — 管理订阅",
+            "https://apps.apple.com/account/subscriptions"
+          ],
+          [
+            "Apple — 取消订阅",
+            "https://support.apple.com/zh-cn/118428"
+          ],
+          [
+            "Apple — 申请退款",
+            "https://support.apple.com/zh-cn/118223"
+          ],
+          [
+            "Buddy Health — 隐私政策",
+            "/buddy-health/privacy/#zh-Hans"
+          ]
+        ],
+        "termsSections": [
+          [
+            "Apple标准EULA",
+            "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+          ],
+          [
+            "Apple — 取消订阅",
+            "https://support.apple.com/zh-cn/118428"
+          ],
+          [
+            "Apple — 申请退款",
+            "https://support.apple.com/zh-cn/118223"
+          ],
+          [
+            "Buddy Health — 隐私政策",
+            "/buddy-health/privacy/#zh-Hans"
+          ]
+        ]
+      }
     },
     "ko": {
       "title": "개인정보 처리방침",
       "support": "지원",
-      "terms": "Buddy Health 이용 안내",
+      "terms": "이용 약관",
       "intro": "Buddy Health는 식사, 운동, 수면, 개인 목표와 건강검진 기록을 한곳에 정리하도록 돕습니다. 이 안내는 최초 공개 버전인 1.0.0에 적용됩니다. 운영자는 TrailFusion AI（湯浅 浩章 / Hiroaki Yuasa）입니다.",
       "sections": [
         [
           "기기에 저장되는 정보",
-          "입력한 프로필, 목표, 식사·운동·수면·건강검진 기록과 가져온 건강 기록은 기기에 저장됩니다. 개인 기록 데이터베이스와 그 안에 저장한 AI 판독용 사진에는 SQLCipher를 사용합니다. 가상의 데모 데이터는 별도로 저장합니다. 가져온 건강검진 원본 PDF·이미지와 내보낸 파일은 SQLCipher 데이터베이스와 별개의 파일입니다."
+          "입력한 프로필, 목표, 식사·운동·수면·건강검진 기록과 가져온 건강 기록은 기기에 저장됩니다. 개인 기록 데이터베이스와 그 안에 저장한 AI 판독용 사진에는 SQLCipher를 사용합니다. 가상의 데모 데이터는 별도로 저장합니다. 가져온 건강검진 원본 PDF·이미지와 내보낸 파일은 SQLCipher 데이터베이스와 별개의 파일입니다. AI 사진 분석 후, 사용자가 건강 기록으로 확정하기 전에 사진과 분석 결과가 기기에 저장됩니다. 분석에 실패한 경우에도 사진이 저장될 수 있습니다."
         ],
         [
           "Apple 건강 및 Health Connect",
-          "운영체제에서 허용한 항목만 읽어 현재 상태, 목표와의 차이, 수면 정보 등을 표시합니다. 운영체제의 건강 데이터 저장소에는 기록을 쓰지 않습니다. 운영체제에서 읽은 원래 수치나 기록 자체를 AI 요청에 자동으로 첨부하지 않습니다. 다만 동의한 대화 요약에는 운영체제 기록을 포함한 기록으로 계산한 영역별 달성 상태, 앱에 정해진 다음 행동 문구, 사용자가 정한 목표가 포함될 수 있습니다. 앱에서 연동을 중지하면 새로운 읽기를 멈추며, 운영체제 설정에서 권한을 철회할 수 있습니다. 연동 중지만으로 이미 가져온 기록이 삭제되지는 않습니다. 이용 가능한 항목은 기기, 운영체제 및 기록을 제공한 앱에 따라 다릅니다."
+          "iOS에서는 Apple 건강, Android에서는 Health Connect에서 운영체제에서 허용한 항목만 읽습니다. iOS에서 읽기를 요청하는 항목은 신체 정보(체중, 체지방률, BMI, 키, 생물학적 성별, 생년월일. 생년월일은 출생 연도만 저장), 활동(걸음 수, 운동 시간, 활동 에너지와 안정 시 에너지), 수면, 심장·순환(혈압, 안정 시 심박수, 심전도 분류와 측정 시 평균 심박수, 높은 심박수 알림)과, 지원되는 Apple Watch와 운영체제 버전에서 기록되는 수면 중 심박수, 심박 변이도, 호흡수, 혈중 산소, 손목 피부 온도, 수면 중 호흡 장애, 수면 무호흡 알림입니다. 여러 밤을 함께 읽을 때 심박 변이도, 호흡수, 혈중 산소, 손목 피부 온도, 수면 중 호흡 장애는 첫 밤의 시작부터 마지막 밤의 끝까지를 조회하므로 그 사이의 낮 측정값도 받지만, 집계에는 수면 시간대만 사용합니다. 이 정보는 현재 상태, 목표와의 차이, 수면의 질 기준, 계획과 달성 상황 표시에 사용하며 기기에 저장합니다. 운영체제의 건강 데이터 저장소에는 기록을 쓰지 않습니다. 운영체제에서 읽은 원래 수치나 기록 자체를 AI 요청에 자동으로 첨부하지 않습니다. 다만 대화에 동의한 경우, 대화 요약을 만들기 위해 운영체제 기록을 포함한 기록으로 계산한 영역별 달성 상태, 정해진 다음 행동 문구, 사용자가 정한 목표를 QwenCloud로 보낼 수 있습니다. 이 전송은 대화 기능을 제공하기 위한 것으로, 사진과 별도로 대화에 대한 명시적 동의를 받은 뒤에만 이루어지며 광고나 데이터 마이닝에는 사용하지 않습니다. 앱에서 연동을 중지하면 새로운 읽기를 멈추며, 운영체제 설정에서 권한을 철회할 수 있습니다. 연동 중지만으로 이미 가져온 기록이 삭제되지는 않습니다. 이용 가능한 항목은 기기, 운영체제 및 기록을 제공한 앱에 따라 다릅니다."
         ],
         [
           "선택 사항인 사진 판독과 AI 대화",
-          "사진과 대화는 각각 별도로 동의를 받으며, 전송 전에 내용과 수신처를 안내합니다. 전송하기로 선택한 사진은 Cloudflare 중계를 거쳐 Alibaba Cloud Qwen의 싱가포르용 접속 지점으로 전달됩니다. 사진에 보이는 이름, 주소, 건강검진 정보도 함께 전송되므로 먼저 확인하고 필요하면 잘라 주세요. 대화 요청에는 입력한 글, 대화 언어, 현지 날짜와 시간이 포함됩니다. 요약할 때는 해당 대화에서 확인하고 저장한 기록, 사용자의 목표, 기록에서 계산한 영역별 상태와 앱에 정해진 다음 행동 문구도 전송합니다. 사용자가 글에 직접 포함한 정보는 입력한 내용대로 전송됩니다."
+          "사진 판독과 대화는 전송 정보와 수신자를 설명하고 각각 동의를 받습니다. 사진, 일반 대화 요청과 대화 요약은 모두 Cloudflare에서 운영하는 중계를 거쳐 QwenCloud의 싱가포르 Chat Completions 연결 지점으로 전송됩니다. 제공자는 추론이 중국 본토 밖의 노드에서 실행된다고 설명합니다. 사진에 보이는 이름, 주소와 검진 정보도 전송됩니다. 보내기 전에 사진을 확인하세요. 검진표를 보관함에서 선택하면 자를 수 있으며, 다른 사진에 불필요한 정보가 있으면 다시 촬영하세요. 일반 대화 요청에는 현재 입력과 같은 대화의 이전 발언 및 Mochi 응답이 포함됩니다. 요약 요청은 대화 본문 대신 그 대화에서 확인한 기록, 목표, 계산한 영역별 상태와 정해진 다음 행동 문구를 보냅니다. 일반 대화와 요약 모두 대화 언어와 현지 날짜·시간을 보냅니다. 음성으로 대화할 때는 'Send automatically when you finish'(말이 끝나면 자동 전송)가 기본으로 켜져 있어, 대화에 동의하고 마이크와 음성 인식을 허용하면 인식한 글이 보내기 버튼을 누르지 않아도 말이 끝난 시점에 전송됩니다. 입력란에 쓰던 글이 있는 상태에서 마이크 버튼을 누르면 그 글도 인식한 글과 함께 전송됩니다. 끄려면 설정의 'Talking by voice'에서 이 스위치를 끄세요. 직접 입력한 정보는 그대로 전송됩니다."
         ],
         [
           "AI 서비스의 보관 기간",
-          "중계 애플리케이션 코드는 사진 내용, 대화 본문, 모델 결과를 지속적으로 저장하거나 로그에 남기지 않습니다. Alibaba Cloud의 표준 정책에 따르면 입력과 출력은 원칙적으로 최대 30일 보관되며, 법률 및 보안상의 예외가 있습니다. 안전 필터가 감지한 내용은 제공업체의 조건에 따라 최대 2년간 보관될 수 있습니다. Buddy Health는 데이터 무보관 정책의 적용을 보장하지 않습니다. 자세한 사항은 제공업체 정책을 확인해 주세요. 앱에서 동의를 철회하면 이후 전송을 중지할 수 있지만, 이미 전송된 정보가 즉시 삭제되는 것은 아닙니다."
+          "중계 앱은 사진 내용, 대화 본문 및 모델 결과를 저장하거나 로그에 남기지 않습니다. QwenCloud 공개 문서는 일반 입력과 출력을 요청 중 메모리에서 처리하고, 응답 후 본문을 영구 저장하지 않는다고 설명합니다. 이 앱은 Responses API의 대화 저장 기능을 사용하지 않습니다. 다만 사용하는 모델에는 요청의 공통된 앞부분(1,024토큰 이상)을 자동으로 캐시하는 기능이 항상 켜져 있으며, 제공자는 보관 기간을 정하지 않고 사용되지 않는 오래된 캐시를 주기적으로 삭제한다고 설명합니다. 사용량, 시각, 요청 식별자 등의 메타데이터는 요금과 이용 한도 관리를 위해 기록되며, 종량제 호출 로그는 14일 보관된다고 안내합니다. 입력과 출력에는 안전성 검사도 적용됩니다. Buddy Health는 모든 계약상·법률상 예외까지 포함하는 무보관 처리를 보증하지 않습니다. 제공자의 최신 조건을 확인하세요. 앱의 전송 동의를 철회하면 이후 전송을 중지하지만, 제공자가 가진 정보를 즉시 삭제하지는 않습니다."
         ],
         [
           "기기 내 문서 문자 인식",
@@ -281,7 +758,7 @@
         ],
         [
           "연결 정보와 사용량",
-          "인증, 사용 한도 관리 및 부정 사용 방지를 위해 중계는 임의의 설치 식별자, 설치 비밀값의 해시, 요청 수와 토큰 사용량을 보관합니다. IP 주소 등의 연결 정보도 처리합니다. 애플리케이션 코드는 날짜마다 키가 바뀌는 해시로 IP 기반 신규 설치 수 제한을 처리합니다. 설치별 사용 기록은 후속 요청을 처리할 때 40일 범위를 넘은 기록을 삭제합니다. 설치 등록 정보와 서비스 전체의 일별 집계에는 자동 삭제 기한을 정하지 않았습니다. 기반 서비스의 네트워크·진단 로그에는 각 제공업체의 조건이 적용됩니다."
+          "인증, 사용 한도 관리 및 부정 사용 방지를 위해 중계는 임의의 설치 식별자, 설치 비밀값의 해시, 요청 수와 토큰 사용량을 보관합니다. IP 주소 등의 연결 정보도 처리합니다. 애플리케이션 코드는 날짜마다 키가 바뀌는 해시로 IP 기반 신규 설치 수 제한을 처리합니다. 설치별 사용 기록과 Pro 구독별 합계 사용 기록은 후속 요청을 처리할 때 40일 범위를 넘은 기록을 삭제합니다. 초기 설정 후에는 무료 요금제에서도 앱 실행 시 등에 중계에 이용 자격과 남은 이용 한도를 조회하며, 이때 설치 ID와 인증용 비밀값을 HTTPS로 보냅니다. 중계에는 비밀값 자체가 아니라 해시를 저장합니다. 설치 등록 정보와 서비스 전체의 일별 집계에는 자동 삭제 기한을 정하지 않았습니다. 기반 서비스의 네트워크·진단 로그에는 각 제공업체의 조건이 적용됩니다. 무료 AI 이용 한도 관리를 위해 사용 날짜, 기능 종류, 설치 식별자와 임의의 대화 식별자를 저장하며, 후속 처리 시 366일 범위를 넘은 기록을 삭제합니다."
         ],
         [
           "앱 업데이트와 진단",
@@ -289,15 +766,31 @@
         ],
         [
           "광고, 추적과 계정",
-          "이 버전에는 광고 SDK, 광고 식별자를 이용한 추적, 계정 가입이 없습니다. 건강 기록을 판매하거나 맞춤형 광고에 사용하지 않습니다. 향후 처리 방식이 달라지면 이 안내와 스토어 신고 내용을 갱신합니다."
+          "이 버전에는 광고 SDK, 광고 식별자를 이용한 추적, 계정 가입이 없습니다. 클라우드 백업 기능과 앱 내 의견 보내기 기능도 없습니다. 건강 기록을 판매하거나 맞춤형 광고에 사용하지 않습니다. 향후 처리 방식이 달라지면 이 안내와 스토어 신고 내용을 갱신합니다."
         ],
         [
           "보관, 삭제와 내보내기",
-          "기기에 저장된 기록은 사용자가 관리합니다. 설정에서 JSON 파일을 내보내고 저장하거나 공유할 곳을 선택할 수 있습니다. 앱은 작업 후 공유용 임시 파일을 삭제하지만, 사용자가 저장하거나 공유한 사본은 해당 저장 위치에서 관리해야 합니다. 앱을 삭제해도 운영체제의 원래 건강 기록, 외부 서비스가 이미 받은 정보 또는 내보낸 사본은 삭제되지 않습니다. 운영체제 백업과 키체인 처리 방식은 기기 설정과 시스템 동작에도 영향을 받습니다. 정보 열람, 정정 또는 삭제 요청은 아래 연락처로 보내 주세요. 해당 데이터를 확인한 뒤 처리 가능한 범위와 보관이 필요한 정보를 안내합니다."
+          "설정의 모든 데이터 삭제는 이 기기의 건강 기록, 사진, 보관한 검진 원본, 프로필, 목표와 전송 동의 등을 삭제합니다. 앱 언어, 구매 자격·만료일·이용 한도 캐시, 부정 이용 방지용 설치 식별자와 인증 정보, 공개 식품 참고 데이터는 기기에 남습니다. Firebase의 미전송 로컬 충돌 보고서를 삭제하는 API는 호출하지 않습니다. 검진 결과표를 가져오려고 PDF나 이미지를 선택하면 iOS와 Android 모두 문서 선택 기능이 앱 캐시에 원본의 임시 사본을 만듭니다. 모든 데이터 삭제로는 이 사본이 삭제되지 않으며, 앱을 삭제할 때까지 기기에 남을 수 있습니다. JSON을 내보내고 저장·공유 위치를 선택할 수 있습니다. 앱은 공유 후 공유용 임시 파일 삭제를 시도하고, 처리가 중단된 경우 등에는 다음 실행 시에도 삭제를 시도하므로 일시적으로 남을 수 있습니다. 저장·공유한 사본은 대상 위치에서 관리하세요. 로컬 삭제나 앱 제거는 OS의 원래 건강 기록, Apple 구매·구독, 제공자가 보관하는 통신·통계·진단 정보, 중계의 부정 이용 방지·구매 확인 기록을 삭제하지 않습니다. OS 백업과 키체인 동작은 기기 설정 및 OS에도 좌우됩니다. 열람·정정·삭제는 아래 연락처로 요청하세요. 관련 정보를 확인하고 처리 범위와 보관이 필요한 정보를 안내합니다."
         ],
         [
           "보안과 이용 범위",
-          "통신에는 HTTPS를 사용하며, 접근 범위를 관련 권한과 필요한 데이터로 제한합니다. 어떤 서비스도 완전한 보안을 보장할 수는 없습니다. Buddy Health는 성인의 생활 기록과 건강 습관을 돕는 앱입니다. 의료기기가 아니며 질병을 진단, 치료, 완치하거나 예방하지 않습니다. 의학적 판단은 자격을 갖춘 의료 전문가와 상의해 주세요."
+          "통신에는 HTTPS를 사용하며, 접근 범위를 관련 권한과 필요한 데이터로 제한합니다. 데이터를 공유하는 사업자(Cloudflare, Alibaba Cloud QwenCloud, Google Firebase, Expo, Open Food Facts 등)는 각사의 이용약관·데이터 처리 조건에 따라 이 방침과 동등 이상의 보호를 제공하는 사업자로 한정합니다. 어떤 서비스도 완전한 보안을 보장할 수는 없습니다. Buddy Health는 성인의 생활 기록과 건강 습관을 돕는 앱입니다. 의료기기가 아니며 질병을 진단, 치료, 완치하거나 예방하지 않습니다. 의학적 판단은 자격을 갖춘 의료 전문가와 상의해 주세요."
+        ],
+        [
+          "Pro 구매와 복원",
+          "iOS 앱에서 Pro 구매, 갱신, 취소 및 결제는 App Store에서 관리합니다. Buddy Health는 카드 번호나 은행 계좌 정보를 받지 않습니다. 이용 자격을 확인하기 위해 앱은 Apple이 서명한 거래 정보를 Cloudflare Workers에서 운영하는 중계 서비스로 전송하며, 중계가 서명을 직접 검증합니다. 서명 데이터 자체는 로그에 남기지 않습니다. 중계는 Apple의 App Store Server Notifications V2로 갱신, 만료, 환불 등의 알림을 받아 서명을 검증한 뒤 이용 자격에 반영합니다. 최근 30일 안에 구매 증명을 보낸 기기만 Pro로 취급하며, 한 구독당 최대 10대까지 셉니다. 중계에는 구독과 거래 식별값의 해시, 구독 기간의 시작과 만료 시각, 서명 시각, 스토어와 환경, 스토어 국가·지역으로 정한 가격 구간(국가·지역 자체는 저장하지 않음)과 그 구독을 사용하는 기기의 임의 설치 ID, 각 기기가 마지막으로 구매를 확인한 시각을 저장합니다. 이 정보는 구매 복원, 기기 수와 AI 이용 한도 관리, 부정 이용 방지에 사용합니다. 구매 관련 기록에는 자동 삭제 기한이 설정되어 있지 않습니다. 앱이나 로컬 데이터를 삭제해도 구독은 취소되지 않으며 Apple의 구독 설정에서 취소해야 합니다. 요금제 화면에서 가격, 기간과 대상인 경우 무료 체험 표시를 확인할 수 있습니다. 적용되는 체험 조건과 체험 종료 후 청구 금액은 Apple의 구매 확인 화면에서 확인하세요."
+        ],
+        [
+          "선택적인 사용 통계와 충돌 보고",
+          "새 설치에서는 통계 전송이 꺼져 있습니다. 사용 통계에서 보내기를 선택하면 이용 현황 분석, 기능 개선과 장애 조사를 위해 Google Analytics for Firebase와 Firebase Crashlytics에 화면·버튼 사용, 실행·세션, 사용한 AI 판독의 종류(검진표·식사 사진 등)와 성공 여부, 구매·복원 결과와 오류 단계·코드, 앱·OS·기기 정보, 앱 인스턴스 식별자, IP 기반의 대략적인 지역, 충돌·진단 정보가 전송됩니다. 충돌 발생도 분석 이벤트에 포함되며, 이러한 이벤트와 지역은 앱 인스턴스 식별자에 연결됩니다. 이전에 저장한 선택은 유지됩니다. 사진, 건강 측정값, 음식 이름, 검진 수치, 대화 본문과 이름은 이벤트 매개변수로 보내지 않습니다. 광고 식별자 수집, 광고 저장 및 광고 개인화는 활성화하지 않았습니다. 설정은 언제든 변경할 수 있습니다. iOS에서 Crashlytics를 끄면 다음 앱 실행부터 적용됩니다. 꺼진 동안에도 충돌 정보가 기기에 남고, 나중에 다시 켜면 미전송 정보가 전송될 수 있습니다. 끄는 것만으로 제공자가 이미 받은 정보가 즉시 삭제되지는 않습니다."
+        ],
+        [
+          "바코드로 식품을 찾을 때",
+          "기기에 저장된 식품에서 일치하는 바코드를 찾지 못하면 상품 정보를 얻기 위해 바코드를 Open Food Facts로 직접 전송합니다. 해당 서비스는 바코드, 앱을 식별하는 User-Agent 및 요청한 IP 주소를 받습니다. 사진, 건강 기록, 대화 내용은 포함하지 않습니다. Open Food Facts의 공개 정책은 방문자의 IP 주소와 로그를 보안, 기술 분석, 이용 현황 파악을 위해 3년 동안 보관한다고 설명합니다. 제공자의 최신 개인정보처리방침도 확인해 주세요."
+        ],
+        [
+          "이 웹페이지의 조회 수",
+          "이 웹사이트는 조회 수를 표시하기 위해 주소에 페이지 경로가 포함된 이미지를 hits.sh에서 불러옵니다. 이때 페이지 경로와 요청한 IP 주소 등 통신 정보가 해당 서비스로 전달됩니다. 앱의 Firebase 설정과는 별개의 웹 요청입니다."
         ],
         [
           "문의",
@@ -311,7 +804,7 @@
         ],
         [
           "지원 언어",
-          "앱의 주요 화면은 일본어입니다. Mochi와의 대화는 일본어, 영어, 중국어, 한국어를 지원하며 설정에서 변경할 수 있습니다. 스토어 설명이 번역되어 있어도 앱의 모든 화면이 번역되었다는 뜻은 아닙니다."
+          "화면은 일본어와 영어를 지원합니다. 설정의 'App language'에서 선택한 언어를 우선합니다. 'Match the phone'(기본값)에서는 iOS에서는 기기의 선호 언어를 순서대로, Android에서는 첫 번째 언어를 확인해 일본어, 영어, 중국어, 한국어 중 처음 찾은 언어를 사용하며, 없으면 영어(언어 목록을 읽을 수 없으면 일본어)로 표시합니다. 중국어·한국어 화면 번역은 준비 중이어서 이 언어의 화면 문구는 영어로 표시합니다. 식품명·메뉴명·건강검진 설명 등 일부 데이터는 일본어 그대로입니다. Mochi 대화는 일본어, 영어, 중국어, 한국어를 지원합니다. 스토어 소개의 번역이 모든 화면의 해당 언어 지원을 뜻하지는 않습니다."
         ],
         [
           "건강 기록이 보이지 않아요",
@@ -319,17 +812,160 @@
         ],
         [
           "사진 판독이나 대화를 사용할 수 없어요",
-          "네트워크 연결과 전송 동의 설정을 확인해 주세요. 사용 한도에 도달했거나 서비스가 일시적으로 혼잡하면 잠시 후 다시 시도해 주세요. 직접 입력은 계속 사용할 수 있습니다. 인식한 수치는 저장 전에 반드시 확인해 주세요."
+          "연결 상태, 전송 동의와 앱에 표시된 이용 한도를 확인하세요. 한도나 서비스 혼잡이면 잠시 후 다시 시도하세요. 직접 입력은 계속 가능합니다. 인식한 값은 건강 기록에 반영하기 전에 확인하세요. 사진과 분석 결과는 그 전에 이미 기기에 저장될 수 있습니다. 음성으로 대화하면 인식한 글이 기본적으로 자동 전송됩니다. 입력란에 쓰던 글도 함께 전송됩니다. 끄려면 설정의 'Talking by voice'에서 'Send automatically when you finish'를 끄세요."
         ],
         [
           "기록 관리",
-          "설정에서 JSON 파일을 내보낼 수 있습니다. 운영체제의 원래 건강 기록은 시스템 건강 앱에서 관리해 주세요. 기기 밖으로 전송되는 정보는 개인정보 처리방침을 확인해 주세요."
+          "JSON을 내보내거나 모든 데이터 삭제로 건강 기록 등 개인 내용을 삭제할 수 있습니다. 앱 언어, 구매·이용 한도 캐시와 설치 정보 등은 남습니다. 원래 건강 기록은 OS 앱에서 관리하고 구독은 Apple 설정에서 취소하세요. 정확한 범위는 개인정보 처리방침을 확인하세요."
+        ],
+        [
+          "Pro 구매와 복원",
+          "설정에서 요금제 화면을 열고 App Store 가격과 조건을 확인한 뒤 월간 또는 연간을 선택하세요. 가격을 불러오지 못하면 연결과 Apple 계정 로그인을 확인하고 다시 불러오세요. 기존 구매는 구매한 Apple 계정으로 구매 복원을 선택하세요. 한 구독은 같은 Apple 계정의 기기에서 동시에 최대 10대까지 사용할 수 있습니다. 중계가 마지막으로 구매 증명을 확인한 시점부터 30일이 지난 기기는 중계의 대수 집계와 Pro 판정에서 제외됩니다. 그 기기에서 앱을 실행하면 구매 증명을 다시 보내고, 10대 미만이면 자동으로 돌아옵니다. 10대에 도달한 동안에는 새 기기에서 복원할 수 없습니다. 구매가 대기 중이면 App Store에 표시된 절차를 확인하세요. 가족의 구입 요청 기능을 사용하는 경우 부모나 보호자의 승인을 기다리세요."
+        ],
+        [
+          "무료 체험과 구독 취소",
+          "연간 7일 무료 체험은 스토어에 해당 혜택이 표시되는 대상 사용자만 이용할 수 있습니다. 체험 후에는 표시된 정상 가격으로 자동 갱신됩니다. 체험 후를 포함해 다음 갱신을 원하지 않으면 기간 종료 최소 24시간 전까지 iPhone의 설정＞본인 이름＞구독에서 취소하세요. 앱이나 기록을 삭제해도 구독은 취소되지 않습니다."
+        ],
+        [
+          "AI 이용 한도",
+          "Pro는 한 구독(그 구독을 쓰는 모든 기기 합계)에서 접수된 사진·대화·요약 요청을 합산해 일본 시간 하루 150회, 당일 포함 최근 30일에 2,500회까지입니다. 접수 후 실패도 포함합니다. 별도의 이미지·텍스트 처리량 제한이 있으며 30일 한도는 가격 구간에 따라 다릅니다. 한도에 도달하면 이용 가능량이 다시 생길 때까지 기다리세요. 직접 입력과 기존 기록 관리는 계속 가능합니다. 무료 잔여 횟수는 앱에서 확인하세요."
+        ],
+        [
+          "사용 통계 설정 변경",
+          "새 설치에서는 사용 통계가 꺼져 있으며 설정에서 변경할 수 있습니다. 켜면 Firebase에 사용 동작, 구매·복원 결과와 오류, 앱·기기 정보, 대략적인 지역, 충돌·진단 데이터가 전송됩니다. 건강 측정값과 대화 본문은 이벤트 매개변수가 아닙니다. iOS에서 충돌 보고 중지는 다음 실행부터 적용되며, 미전송 로컬 충돌 정보는 다시 켜면 전송될 수 있습니다. 자세한 내용은 개인정보 처리방침을 확인하세요."
+        ],
+        [
+          "바코드 상품이 없거나 잘못된 경우",
+          "기기에 일치하는 식품이 저장되어 있지 않으면 Open Food Facts를 검색합니다. 일부 상품이 없거나 정보가 부정확할 수 있습니다. 상품 이름, 양 및 영양 정보를 포장과 비교하세요. 영양 정보가 포장과 다르면 그 결과를 저장하지 말고 'Photograph the nutrition label'(영양 성분표 촬영) 등 다른 방법으로 기록하세요. 상품을 찾지 못한 경우에도 'Photograph the nutrition label'을 선택할 수 있습니다. 외부 서비스 요청에 대해서는 개인정보 처리방침을 확인하세요."
         ],
         [
           "지원 문의",
           "trailfusionai@gmail.com으로 Buddy Health, 기기, 운영체제, 앱 버전과 발생한 문제를 알려 주세요. 건강 기록, 비밀번호 또는 다른 민감한 정보는 보내지 마세요."
         ]
-      ]
+      ],
+      "termsSections": [
+        [
+          "생활 기록 앱",
+          "Buddy Health는 의료기기가 아니며 질병을 진단, 치료, 완치하거나 예방하기 위한 앱이 아닙니다. 의학적 판단은 자격을 갖춘 의료 전문가와 상의하세요. 표시되는 추정값, 참고 범위 및 신체 그림은 개인에 대한 의학적 진단이 아닙니다. 응급 서비스로 사용하지 마세요."
+        ],
+        [
+          "기록과 AI 결과",
+          "입력 내용, 사진 분석 결과와 AI 제안은 건강 기록에 반영하기 전에 확인하세요. AI와 식품 데이터베이스의 정보는 틀리거나 부족할 수 있습니다. 건강 기록을 확정하기 전에 사진과 분석 결과가 기기에 저장될 수 있습니다. 온라인 기능에는 연결이 필요하며 이용 한도나 혼잡으로 사용할 수 없는 경우가 있습니다."
+        ],
+        [
+          "무료 기능과 Pro 이용 한도",
+          "직접 입력·바코드·메뉴 기록, 기록 내보내기·삭제와 지원 건강 서비스에서 가져오기는 무료입니다. Pro는 사진·Mochi 이용 한도를 늘리고 상세 분석, 장기간 추이 등 구매 화면의 기능을 제공합니다. Pro AI는 한 구독(그 구독을 쓰는 모든 기기 합계)에서 접수된 사진·대화·마무리 요약 요청을 합산해 일본 시간 하루 150회, 당일을 포함한 최근 30일 동안 2,500회까지입니다. 접수 후 실패한 요청도 포함합니다. 이미지·텍스트 처리량 제한도 별도로 있으며, 30일 처리량 한도는 구매 지역의 가격 구간에 따라 다릅니다. 한도에 도달하면 해당 이용 한도가 다시 생길 때까지 기다려야 합니다."
+        ],
+        [
+          "월간·연간 요금제와 자동 갱신",
+          "iOS Pro는 월간 또는 연간 자동 갱신 구독입니다. 구매 전 App Store의 표시 가격, 기간, 통화와 Apple 구매 확인 화면의 결제 조건 및 체험 후 가격을 확인하세요. 요금은 Apple 계정에 청구됩니다. 취소하지 않으면 선택한 기간마다 Apple이 해당 구독에 적용하는 갱신 가격으로 갱신됩니다. 가격 변경에는 통지나 동의가 필요할 수 있습니다. 다음 갱신을 원하지 않으면 현재 기간 종료 최소 24시간 전까지 Apple 구독 설정에서 취소하세요. 가격과 판매 지역은 스토어에서 확인할 수 있습니다."
+        ],
+        [
+          "무료 체험 대상",
+          "App Store가 해당 혜택을 표시하고 자격을 확인하는 경우 연간 요금제의 7일 무료 체험을 이용할 수 있습니다. 모든 사용자에게 체험이 제공되는 것은 아니며, 같은 구독 그룹의 첫 이용 혜택에는 Apple의 자격 기준이 적용됩니다. 취소하지 않으면 체험 종료 후 구매 화면에 표시된 정상 가격으로 자동 갱신됩니다. 갱신을 원하지 않으면 체험 종료 최소 24시간 전까지 취소하세요. 자격, 기간과 결제 조건은 Apple의 구매 확인 화면을 확인하세요."
+        ],
+        [
+          "취소, 구매 복원과 환불",
+          "iPhone 설정＞본인 이름＞구독에서 취소하세요. 앱에 구독 관리가 표시되면 그곳에서도 Apple 설정을 열 수 있습니다. 앱이나 데이터 삭제로는 구독이 취소되지 않습니다. 구매에 사용한 Apple 계정으로 로그인하고 구매 복원을 선택해 유효한 구매를 확인하세요. 복원에는 연결이 필요합니다. 한 구독은 같은 Apple 계정의 기기에서 동시에 최대 10대까지 사용할 수 있습니다. 중계가 마지막으로 구매 증명을 확인한 시점부터 30일이 지난 기기는 중계의 대수 집계와 Pro 판정에서 제외됩니다. 그 기기에서 앱을 실행하면 구매 증명을 다시 보내고, 10대 미만이면 자동으로 돌아옵니다. 10대에 도달한 동안에는 새 기기에서 복원할 수 없습니다. 환불은 Apple에 신청하며 가능 여부는 Apple 조건 및 적용 법률에 따릅니다."
+        ],
+        [
+          "언어와 기능 이용 조건",
+          "화면은 일본어와 영어를 지원합니다. 표시 언어는 설정의 'App language' 선택을 우선하며, 기본값은 기기의 선호 언어를 따릅니다. 중국어·한국어 화면은 번역 준비 중이어서 영어로 표시합니다. 식품명 등 일부 데이터는 일본어 그대로입니다. Mochi 대화는 일본어, 영어, 중국어, 한국어를 지원합니다. 건강 데이터의 제공 여부는 OS, 기기, 권한 및 데이터 원본에 따라 다르며, 모든 기기에서 모든 항목을 얻을 수 있는 것은 아닙니다."
+        ],
+        [
+          "권리, 사용권과 문의",
+          "소프트웨어, 그림 및 글의 권리는 각각의 권리자에게 있습니다. 이 약관은 사용자 기록의 권리를 운영자에게 양도하지 않습니다. iOS 앱에는 Apple의 표준 최종 사용자 사용권 계약(EULA)도 적용됩니다. 개인정보 처리는 개인정보 처리방침을 확인하세요. 문의: TrailFusion AI（湯浅 浩章 / Hiroaki Yuasa）, trailfusionai@gmail.com."
+        ]
+      ],
+      "linksHeading": {
+        "sections": "제공자 자료",
+        "help": "도움말과 관련 정보",
+        "termsSections": "관련 약관과 절차"
+      },
+      "links": {
+        "sections": [
+          [
+            "QwenCloud — 데이터 처리",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/safety"
+          ],
+          [
+            "QwenCloud — 컨텍스트 캐시",
+            "https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache"
+          ],
+          [
+            "QwenCloud — 호출 로그",
+            "https://docs.qwencloud.com/developer-guides/security-compliance/audit-logs"
+          ],
+          [
+            "QwenCloud — 연결 지점과 처리 지역",
+            "https://docs.qwencloud.com/developer-guides/getting-started/regions"
+          ],
+          [
+            "Firebase Crashlytics — 보고 설정",
+            "https://firebase.google.com/docs/crashlytics/ios/customize-crash-reports#enable-opt-in-reporting"
+          ],
+          [
+            "hits.sh — 웹 조회 수",
+            "https://hits.sh/"
+          ],
+          [
+            "Cloudflare — 개인정보",
+            "https://www.cloudflare.com/privacypolicy/"
+          ],
+          [
+            "Expo — 개인정보",
+            "https://expo.dev/privacy"
+          ],
+          [
+            "Firebase — 개인정보와 보안",
+            "https://firebase.google.com/support/privacy"
+          ],
+          [
+            "Google Analytics — App Store 데이터 수집 공개",
+            "https://support.google.com/analytics/answer/10285841"
+          ],
+          [
+            "Open Food Facts — 개인정보",
+            "https://world.openfoodfacts.org/privacy"
+          ]
+        ],
+        "help": [
+          [
+            "Apple — 구독 관리",
+            "https://apps.apple.com/account/subscriptions"
+          ],
+          [
+            "Apple — 구독 취소",
+            "https://support.apple.com/ko-kr/118428"
+          ],
+          [
+            "Apple — 환불 요청",
+            "https://support.apple.com/ko-kr/118223"
+          ],
+          [
+            "Buddy Health — 개인정보 처리방침",
+            "/buddy-health/privacy/#ko"
+          ]
+        ],
+        "termsSections": [
+          [
+            "Apple 표준 EULA",
+            "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+          ],
+          [
+            "Apple — 구독 취소",
+            "https://support.apple.com/ko-kr/118428"
+          ],
+          [
+            "Apple — 환불 요청",
+            "https://support.apple.com/ko-kr/118223"
+          ],
+          [
+            "Buddy Health — 개인정보 처리방침",
+            "/buddy-health/privacy/#ko"
+          ]
+        ]
+      }
     }
   }
 }
