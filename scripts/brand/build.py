@@ -302,6 +302,9 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "scripts/quest/growth_enrichment.py")], check=True)
         subprocess.run(['node', str(ROOT / 'scripts/add-social-links.mjs'), '--write'], check=True)
         subprocess.run([sys.executable, str(ROOT / 'buddy-health/build.py')], check=True)
+        from business_info import build as build_business_info
+        build_business_info()
+        subprocess.run(['node', str(ROOT / 'scripts/add-social-links.mjs'), '--write'], check=True)
         print(json.dumps({'english_pages': generated, 'global_pages': len(localized), 'japanese_and_hobby_content': 'English course links and language metadata aligned; other content preserved'}, indent=2))
         return
     generated = new_pages()
@@ -320,6 +323,9 @@ def main():
     subprocess.run([sys.executable, str(ROOT / 'scripts/quest/growth.py')], check=True)
     subprocess.run(['node', str(ROOT / 'scripts/add-social-links.mjs'), '--write'], check=True)
     subprocess.run([sys.executable, str(ROOT / 'buddy-health/build.py')], check=True)
+    from business_info import build as build_business_info
+    build_business_info()
+    subprocess.run(['node', str(ROOT / 'scripts/add-social-links.mjs'), '--write'], check=True)
     print(json.dumps({'new_pages': generated, 'chrome_swapped': len(legacy), 'direct_3d_redirects': hobby_redirects, 'retired_locale_files': retired, 'sitemap_urls': urls}, ensure_ascii=False, indent=1))
 
 

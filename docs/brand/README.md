@@ -87,3 +87,11 @@ python3 scripts/brand/validate.py     # Chrome/WebKit・320/390/768/1440px・操
 
 - 英語版の無いページ: つくり手・ガレージ・車旅コンシェルジュ・理科／国語の単科。
 - 合格！クエスト専用サイト（/quest/）は別の仕組み（`docs/quest/README.md`）で、今回は変更していない。
+
+## 事業者情報・問い合わせ先（2026-12-02）
+
+- 正本: `scripts/brand/business_info.py`。日本語 `/business/` と英語 `/en/business/` に、屋号・個人事業主/代表者・所在地・メール・電話・公式サイト・App Storeの販売元表示を掲載。
+- 所在地は事業用の連絡先。来訪対応は行わない旨を明記し、法人・常駐事務所・対面サポートとは表現しない。
+- 共通ブランドフッター、トップ・つくり手・サポートに問い合わせ導線を配置。対応するOrganization構造化データにも同じ公開連絡先を反映する。
+- `build.py` の末尾で反映。問い合わせ情報だけを更新するときは `python scripts/brand/business_info.py` の後に `node scripts/add-social-links.mjs --write`。他の本文やストアリンクを再生成しない。
+- 非日本語ページの事業者欄は `lang="en" dir="ltr" translate="no"` として英語で表示し、固有名詞・正式住所・番号を機械翻訳しない。通常の各言語の本文は維持する。

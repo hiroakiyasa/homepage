@@ -19,13 +19,15 @@ def eligible(value):
 
 def text_nodes(soup):
     for node in soup.find_all(string=True):
-        if isinstance(node, (Comment, Doctype)) or node.find_parent(['script', 'style', 'svg']):
+        if isinstance(node, (Comment, Doctype)) or node.find_parent(['script', 'style', 'svg']) or node.find_parent(attrs={'translate': 'no'}):
             continue
         if eligible(node):
             yield node
 
 def attr_nodes(soup):
     for tag in soup.find_all(True):
+        if tag.get('translate') == 'no' or tag.find_parent(attrs={'translate': 'no'}):
+            continue
         for attr in ATTRS:
             if attr in tag.attrs and eligible(tag[attr]):
                 yield tag, attr

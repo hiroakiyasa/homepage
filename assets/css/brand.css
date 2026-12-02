@@ -410,3 +410,26 @@ mark { background: linear-gradient(transparent 60%, #ffe27a 60%, #ffe27a 92%, tr
 @media (max-width: 767px) {
   #hiace-atelier .scene-ribbon select#more-camera { max-width: none; }
 }
+
+/* Verified business contact details; the address is for correspondence, not visits. */
+.br-business-contact { width: min(1180px, calc(100% - 48px)); margin: 24px auto 0; padding: 24px 0 8px; border-top: 1px solid var(--line); color: var(--ink); font-size: .9375rem; line-height: 1.8; overflow-wrap: anywhere; }
+.br-business-contact p { margin: 6px 0; }
+.br-business-contact address { font-style: normal; color: var(--muted); }
+.br-business-contact a, .br-business-details a, .br-business-paper > p a, .br-business-callout > a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: .18em; }
+.br-business-contact a:focus-visible, .br-business-details a:focus-visible, .br-business-callout a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
+.br-business-callout { padding: 28px; margin-block: 36px; border: 1px solid var(--line); border-radius: 20px; background: var(--sky-soft); font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+.br-business-callout h2 { font-size: 1.375rem; margin: 0 0 12px; }
+.br-business-callout p { margin: 0 0 16px; }
+.br-business-paper { font-size: 1rem; line-height: 1.85; }
+.br-business-paper h2 { margin: 24px 0 16px; font-size: 1.5rem; }
+.br-business-paper h2:first-child { margin-top: 0; }
+.br-business-paper > p { margin: 16px 0; }
+.br-business-details { margin: 20px 0 24px; }
+.br-business-details > div { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr); gap: 12px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.br-business-details dt { font-weight: 700; }
+.br-business-details dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .br-business-contact { width: calc(100% - 32px); }
+  .br-business-callout { padding: 22px; }
+  .br-business-details > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
