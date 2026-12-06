@@ -35,8 +35,8 @@ def apps_body(lang):
                      f'<small>{len({a.get("parent", a["slug"]) for a in main if a["cat"] == k})}</small></button>' for k in used))
     return f'''<section class="page-hero">{bg("shelf", True)}<div class="br-wrap"><span class="tag">{t("アプリ一覧", "All apps")}</span>
 <h1>{t("TrailFusion の<br>アプリ。", "Apps by<br>TrailFusion.")}</h1>
-<p class="lead">{t("App Storeで公開中のアプリと、審査中のアプリ。どれも無料でダウンロードでき、規約・プライバシー・サポートへここから進めます。",
-                   "Apps on the App Store and apps in review. All free to download, with terms, privacy and support linked from here.")}</p>
+<p class="lead">{t("App Storeで配信しているアプリを、目的別に探せます。どれも無料でダウンロードでき、規約・プライバシー・サポートへここから進めます。",
+                   "Browse the apps available on the App Store. All free to download, with terms, privacy and support linked from here.")}</p>
 <div class="chips" role="group" aria-label="{t("分類で絞り込む", "Filter by category")}" hidden>{chips}</div></div></section>
 <section class="sec catalog veil">{bg("dawn")}<div class="br-wrap"><div class="app-grid">{"".join(app_card(a, lang) for a in main)}</div>
 <p class="note" data-count aria-live="polite"></p>

@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup, Comment, Doctype
 ROOT = Path(__file__).resolve().parents[2]
 LOCALES = ROOT / 'scripts/brand/locales'
 PAGES = ['index.html', 'apps.html', 'reelmake.html', 'voicelink.html', 'japanese-quest.html', 'eigo-quest.html', 'buddytalk.html', 'word-blaster.html', 'wood-golem.html', 'hacking-timer.html']
-BRANDS = {'TrailFusion AI', 'TrailFusion', 'Reel Make', 'VoiceLink AI Translator', 'VoiceLink', 'BuddyTalk', 'Japanese Quest', 'English Quest', 'Gokaku Quest', 'Gokaku! Quest', 'Word Blaster', 'Wood Golem', 'Hacking Timer', 'hiroaki yuasa', 'App Store', 'Google Play', 'Android', 'iPhone & iPad', '© 2026 TrailFusion AI', 'JLPT', 'JFT-Basic'}
+BRANDS = {'TrailFusion AI', 'TrailFusion', 'Reel Make', 'VoiceLink AI Translator', 'VoiceLink', 'BuddyTalk', 'Japanese Quest', 'English Quest', 'Gokaku Quest', 'Gokaku! Quest', 'Word Blaster', 'Wood Golem', 'Hacking Timer', 'hiroaki yuasa', 'App Store', 'Google Play', 'Android', 'Apple Watch', 'iPhone & iPad', '© 2026 TrailFusion AI', 'JLPT', 'JFT-Basic'}
 RUNTIME = ['Language', 'Automatic (browser language)', 'Showing {count} apps', 'Total page views (opens statistics)', 'Page views', 'Views unavailable']
 ATTRS = ['alt', 'aria-label', 'title', 'placeholder']
 

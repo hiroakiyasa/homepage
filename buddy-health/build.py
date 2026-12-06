@@ -43,19 +43,32 @@ def footer(labels=None):
     labels=labels or {}
     links=''.join(f'<a href="/buddy-health/{e(k)}/" lang="{e(k)}" dir="auto">{e(locales[k].get("languageName",k))}</a>' for k in locales)
     return '<footer><div class="language-list">'+links+'</div><p>© 2026 TrailFusion AI · <a href="https://trailfusionai.com/">TrailFusion AI</a> · <a href="/buddy-health/terms/">'+e(labels.get('termsLabel','Terms'))+'</a> · <a href="mailto:trailfusionai@gmail.com">trailfusionai@gmail.com</a></p></footer></body></html>'
+# Let visitors compare the two ways to log a meal using real product screenshots.
+meal_previews = {
+    'ja': [('02-food.webp', 'meal-entry', '食べ物を選んで記録する画面'),
+           ('03-mochi.webp', 'mochi-entry', 'もちに話して記録する画面')],
+    'en': [('02-food.webp', 'meal-entry', 'Preview logging a meal'),
+           ('03-mochi.webp', 'mochi-entry', 'Preview logging with Mochi')],
+}
 for locale,item in ({} if args.legal_only else locales).items():
+    previews = [(file, anchor, label) for file, anchor, label in meal_previews.get(locale.split('-')[0], [])
+                if (assets / file).is_file()]
+    preview_ids = {file: anchor for file, anchor, label in previews}
+    preview_links = ''.join(f'<a class="button" href="#{anchor}">{e(label)}</a>' for file, anchor, label in previews)
+    preview_nav = '<div class="links">'+preview_links+'</div>' if preview_links else ''
     labels=item.get('websiteLabels',item)
     schema={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':BASE+locale+'/#page','url':BASE+locale+'/','name':'Buddy Health — '+item['subtitle'],'description':item['promotionalText'],'inLanguage':locale},{'@type':'SoftwareApplication','@id':BASE+'#app','name':'Buddy Health','applicationCategory':'HealthApplication','operatingSystem':'iOS, Android','softwareVersion':'1.0.0','inLanguage':['ja','en'],'description':item['description'],'url':BASE+locale+'/','image':BASE+'assets/icon.png','publisher':{'@type':'Organization','name':'TrailFusion AI','url':'https://trailfusionai.com/'}}]}
     alt={k:k+'/' for k in locales};alt['x-default']=''
     out=head('Buddy Health — '+item['subtitle'],item['promotionalText'],locale+'/',locale,alt,schema)+header(labels)
     hero=assets/'01-home.webp'
     visual='<img src="/buddy-health/assets/01-home.webp" width="440" height="956" alt="'+e(item['screenshotHeadlines'][0])+'">' if hero.exists() else '<img class="brand-art" src="/buddy-health/assets/icon.png" width="1024" height="1024" alt="Buddy Health">'
-    out+='<main><section class="hero"><div><p class="eyebrow">Buddy Health</p><h1>'+e(item['subtitle'])+'</h1><p class="lede">'+e(item['promotionalText'])+'</p><div class="availability"><span class="badge">'+e(labels.get('comingSoon','Coming soon'))+'</span><span class="badge">iOS · Android</span></div><p class="notice">'+e(item.get('languageNoticeShort',labels.get('languageNoticeShort',item['languageDisclosure'])))+'</p></div><div class="hero-art">'+visual+'</div></section>'
+    out+='<main><section class="hero"><div><p class="eyebrow">Buddy Health</p><h1>'+e(item['subtitle'])+'</h1><p class="lede">'+e(item['promotionalText'])+'</p><div class="availability"><span class="badge">'+e(labels.get('comingSoon','Coming soon'))+'</span><span class="badge">iOS · Android</span></div><p class="notice">'+e(item.get('languageNoticeShort',labels.get('languageNoticeShort',item['languageDisclosure'])))+'</p>'+preview_nav+'</div><div class="hero-art">'+visual+'</div></section>'
     available=[(i,p) for i,p in enumerate(['01-home.webp','02-food.webp','03-mochi.webp','04-sleep.webp','05-body-map.webp','06-goals.webp','07-weekly.webp','08-privacy.webp']) if (assets/p).exists()]
     if available:
         out+='<section class="section"><div class="shots">'
         for i,p in available:
-            out+=f'<article class="shot"><img src="/buddy-health/assets/{p}" loading="lazy" width="440" height="956" alt="{e(item["screenshotHeadlines"][i])}"><h3>{e(item["screenshotHeadlines"][i])}</h3><p>{e(item["screenshotSubheads"][i])}</p></article>'
+            target_id = f' id="{preview_ids[p]}"' if p in preview_ids else ''
+            out+=f'<article class="shot"{target_id}><img src="/buddy-health/assets/{p}" loading="lazy" width="440" height="956" alt="{e(item["screenshotHeadlines"][i])}"><h3>{e(item["screenshotHeadlines"][i])}</h3><p>{e(item["screenshotSubheads"][i])}</p></article>'
         out+='</div></section>'
     out+='<section class="section copy">'
     for para in item['description'].split('\n\n'): out+='<p>'+e(para)+'</p>'

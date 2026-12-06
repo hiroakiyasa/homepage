@@ -23,7 +23,7 @@ App Store publisher name: hiroaki yuasa
 - [Gokaku! FP Quest](https://trailfusionai.com/fp-quest.html) — The six areas of the Japanese financial planner exam, with illustrated guides and questions. App Store: https://apps.apple.com/app/id6812542387
 - [Word Blaster](https://trailfusionai.com/word-blaster.html) — Words fly at you as enemies. A vocabulary shooter for 10 languages. App Store: https://apps.apple.com/app/id6745741796
 - [Wood Golem](https://trailfusionai.com/wood-golem.html) — A strategy puzzle built on the classic stick-taking game, with a golem who grows as you win. App Store: https://apps.apple.com/app/id6739466549
-- [Hacking Timer](https://trailfusionai.com/hacking-timer.html) — An interval timer for Apple Watch that keeps a rhythm of focus and rest. App Store: https://apps.apple.com/app/id6746063846
+- [Hacking Timer](https://trailfusionai.com/hacking-timer.html) — Apple Watch chimes every 30 minutes or every hour, on the days you select. App Store: https://apps.apple.com/app/id6746063846
 
 ## BuddyTalk — version 2.0.1 (public, updated 2026-11-15)
 BuddyTalk is an English-learning app from TrailFusion AI. As of 2026-11-15 the public App Store version is 2.0.1 (released 2026-11-07). App Store: https://apps.apple.com/app/id6744263274

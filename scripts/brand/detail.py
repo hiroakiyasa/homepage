@@ -19,12 +19,29 @@ def path_of(slug, lang):
     return page if lang == 'ja' else 'en/' + page
 
 
+QUEST_SUBJECTS = {'rika-quest': ('理科', 'science'), 'kokugo-quest': ('国語', 'japanese-language')}
+
+
+def quest_course_option(slug, lang):
+    if lang != 'ja':
+        return ''
+    if slug == 'fp-quest':
+        return '<p><a class="pill-link" href="/quest/courses/fp/">Androidで学ぶ方は、統合版のFP教材を見る →</a></p>'
+    if slug in QUEST_SUBJECTS:
+        subject, course = QUEST_SUBJECTS[slug]
+        return (f'<p><a class="pill-link" href="/quest/courses/{course}/">これから始める方は、統合版の{subject}教材を見る →</a></p>'
+                f'<p class="fine">以下は以前の{subject}単科アプリのストアです。</p>')
+    return ''
+
+
 def hero(slug, lang, c):
     t = tx(lang)
     a = BY[slug]
     cat = CATS[a['cat']]
     s = STORE.get(slug)
     meta = (t(f'バージョン {s["version"]}・{s["updated"].replace("-", ".")} 更新・App Store（日本）', f'Version {s["version"]}, updated {s["updated"]} (App Store Japan)') if s else '')
+    if lang == 'ja' and slug in ('buddytalk', 'hacking-timer'):
+        meta = '最新バージョンと対応端末はApp Storeでご確認ください。'
     if lang == 'en':
         meta = 'See the App Store for current version, devices and availability.'
     fan = ''.join(f'<figure class="d-phone f{i}">{img(k + ".webp", t(f"{name(slug, lang)}の画面", f"{name(slug, lang)} screen"), eager=True)}</figure>'
@@ -34,7 +51,7 @@ def hero(slug, lang, c):
     return f'''<section class="d-hero" style="--c:{cat[2]}">{bg(c["bg"], True)}<div class="br-wrap d-hero-grid">
 <div class="d-copy"><nav class="crumbs" aria-label="{t("パンくず", "Breadcrumb")}"><a href="{home}">{t("ホーム", "Home")}</a> / <a href="{apps}">{t("アプリ", "Apps")}</a> / <span>{name(slug, lang)}</span></nav>
 <div class="d-id">{icon(slug, lang, "d-icon", True)}<div><small style="color:{cat[2]}">{cat[0] if lang == "ja" else cat[1]}</small><h1>{name(slug, lang)}</h1>{rating(slug, lang) if s and lang == "ja" else ""}</div></div>
-<p class="d-catch">{c[lang]["catch"]}</p><p class="lead">{c[lang]["lead"]}</p>{stores(slug, lang, "detail-hero")}<p class="fine">{meta}</p></div>
+<p class="d-catch">{c[lang]["catch"]}</p><p class="lead">{c[lang]["lead"]}</p>{quest_course_option(slug, lang)}{stores(slug, lang, "detail-hero")}<p class="fine">{meta}</p></div>
 <div class="d-fan">{fan}</div></div></section>'''
 
 
@@ -102,13 +119,33 @@ def others(slug, lang):
 
 def closing(slug, lang, c):
     t = tx(lang)
+    heading = t(f'{name(slug, lang)}を、<br>はじめてみよう。', f'Try<br>{name(slug, lang)}.')
+    note = t('ダウンロードは無料です。', 'Free to download.')
+    if lang == 'ja' and slug in QUEST_SUBJECTS:
+        heading = f'以前の{QUEST_SUBJECTS[slug][0]}単科アプリをお使いの方へ'
+        note = '<a class="pill-link" href="/quest/plans/">購入・引き継ぎの案内を見る →</a>'
     return f'''<section class="closing">{bg(c["bg"])}<div class="br-wrap"><div class="closing-card">{icon(slug, lang, "closing-icon")}
-<h2>{t(f"{name(slug, lang)}を、<br>はじめてみよう。", f"Try<br>{name(slug, lang)}.")}</h2><p>{t("ダウンロードは無料です。", "Free to download.")}</p>{stores(slug, lang, "detail-closing")}</div></div></section>'''
+<h2>{heading}</h2><p>{note}</p>{stores(slug, lang, "detail-closing")}</div></div></section>'''
+
+
+def faq(slug, lang):
+    items = C[slug][lang].get('faq', [])
+    if not items:
+        return ''
+    answers = ''.join(f'<details><summary>{question}</summary><p>{answer}</p></details>' for question, answer in items)
+    return f'<section id="faq" class="sec d-info veil">{bg("mailbox")}<div class="br-wrap narrow"><div class="paper"><h2>よくある質問</h2>{answers}</div></div></section>'
+
+
+def faq_schema(slug, lang):
+    items = C[slug][lang].get('faq', [])
+    return [{'@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': question, 'acceptedAnswer': {'@type': 'Answer', 'text': answer}}
+        for question, answer in items]}] if items else []
 
 
 def body(slug, lang):
     c = C[slug]
-    return hero(slug, lang, c) + features(slug, lang, c) + gallery(slug, lang, c) + usage(slug, lang, c) + info(slug, lang, c) + others(slug, lang) + closing(slug, lang, c)
+    return hero(slug, lang, c) + features(slug, lang, c) + gallery(slug, lang, c) + usage(slug, lang, c) + info(slug, lang, c) + faq(slug, lang) + others(slug, lang) + closing(slug, lang, c)
 
 
 def meta(slug, lang):
