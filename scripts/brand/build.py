@@ -73,7 +73,7 @@ def new_pages(languages=('ja', 'en')):
             title, desc = detail.meta(slug, lang)
             other = ('/en/' + c['page'] if lang == 'ja' else '/' + c['page']) if has_en else '/en/apps.html'
             schema = [s for s in app_schema(lang) if s['name'] == (BY[slug]['ja'] if lang == 'ja' else BY[slug]['en'])]
-            written.append(page(detail.path_of(slug, lang), lang, title, desc, detail.body(slug, lang), other, schema,
+            written.append(page(detail.path_of(slug, lang), lang, title, desc, detail.body(slug, lang), other, schema + detail.faq_schema(slug, lang),
                                 has_translation=has_en and slug != 'fp-quest'))
     if 'en' in languages:
         from global_content import japanese_body, english_body
@@ -255,8 +255,8 @@ Contact: trailfusionai@gmail.com
 App Store publisher name: hiroaki yuasa
 
 ## Key facts (App Store Japan, {TODAY})
-- Apps on the App Store: {len(LIVE)}; one more (Mochi) is in review.
-- App Store ratings across all apps: {sum(STORE[a["slug"]]["ratings"] for a in LIVE)}.
+- Apps on the App Store: {len(STORE)} (as of {TODAY}); Mochi was released on 2026-11-06.
+- App Store ratings across all apps: {sum(STORE[a["slug"]]["ratings"] for a in LIVE if a["slug"] in STORE)}.
 - Gokaku! Quest: 12 courses, {q:,} questions, difficulty bands 40 to 70, with free questions to start and Pro for more.
 
 ## Apps

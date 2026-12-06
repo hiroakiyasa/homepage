@@ -49,7 +49,7 @@ def hero(lang):
 
 def proof(lang):
     t = tx(lang)
-    latest = max(STORE[a['slug']]['updated'] for a in LIVE)
+    latest = max(STORE[a['slug']]['updated'] for a in LIVE if a['slug'] in STORE)
     y, m, d = latest.split('-')
     latest_txt = t(f'{int(m)}月{int(d)}日', f'{["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(m)]} {int(d)}')
     cells = [(t('App Store掲載数', 'App Store listings'), str(len(STORE)), t('2026/10/25時点・日本', 'Japan, as of October 25, 2026')),
@@ -58,7 +58,7 @@ def proof(lang):
              (t('いちばん新しい更新', 'Latest update'), latest_txt, t(f'{y}年', y))]
     body = ''.join(f'<div><dt>{a}</dt><dd><span class="num">{b}</span><small>{c}</small></dd></div>' for a, b, c in cells)
     return f'''<section class="proof veil" aria-label="{t("数字で見る TrailFusion", "TrailFusion in numbers")}">{bg("kites")}<div class="br-wrap"><dl class="proof-board">{body}</dl>
-<p class="note">{t(f"{SNAPSHOT_DATE[0]}時点の App Store（日本）の公開情報と、合格！クエストの収録データ。もちのへやは審査中のため数に含めていません。", f"App Store (Japan) public data and Gokaku! Quest course data as of {SNAPSHOT_DATE[1]}. Mochi is in review and not counted.")}</p></div></section>'''
+<p class="note">{t(f"{SNAPSHOT_DATE[0]}時点の App Store（日本）の公開情報と、合格！クエストの収録データ。もちのへやの配信開始は集計日以降です。", f"App Store (Japan) public data and Gokaku! Quest course data as of {SNAPSHOT_DATE[1]}. Mochi was released after this snapshot.")}</p></div></section>'''
 
 
 def flagship(lang):
@@ -88,7 +88,7 @@ SPOTS = {
                   en=('Talk, and your feelings<br>turn into <mark>words</mark>.', 'Chat with Mochi, a soft companion, by voice or text. On good days and cloudy ones, Mochi listens and answers with its face.',
                       ['A companion you can talk to out loud', 'A "drawer of words" that borrows ideas from old thinkers to sort out feelings', 'A diary and mood calendar that keep your days together'])),
     'car-concierge': dict(bg='coast', ja=('今夜どこで休む？を、<br><mark>ひとつの地図</mark>で。', '親子の北海道旅から生まれた車旅アプリ。道の駅・RVパーク・SA／PA・駐車場・温泉を同じ地図で探せます。',
-                                          ['全国10万件以上の駐車場を収録し、料金を比較', 'EV充電スポットと、充電時間・料金の目安', '走った道を「旅ログ」として地図に残せる']),
+                                          ['入庫と出庫の時刻を指定して、駐車料金を比較', 'EV充電スポットと、充電時間・料金の目安', '走った道を「旅ログ」として地図に残せる']),
                           en=('Where to rest tonight,<br>on <mark>one map</mark>.', 'A road-trip app born from a parent-and-child drive around Hokkaido. Roadside stations, RV parks, service areas, parking and hot springs on a single map.',
                               ['Over 100,000 car parks with fee comparison', 'EV chargers with charging-time and cost estimates', 'Keep the roads you drove as a travel log'])),
     'reelmake': dict(bg='studio', ja=('写真を選ぶだけで、<br><mark>ナレーションつき</mark>の動画に。', 'スマホの写真と短い動画から、縦型のリール動画をAIが仕上げます。動画づくりの知識はいりません。',
@@ -138,7 +138,7 @@ def more_apps(lang):
 
 def trust(lang):
     t = tx(lang)
-    recent = sorted(((STORE[a['slug']]['updated'], a['slug']) for a in LIVE if a['group'] == 'main'), reverse=True)[:5]
+    recent = sorted(((STORE[a['slug']]['updated'], a['slug']) for a in LIVE if a['group'] == 'main' and a['slug'] in STORE), reverse=True)[:5]
     rows = ''.join(f'<li><span>{name(s, lang)}</span><time datetime="{d}">{d.replace("-", ".")}</time></li>' for d, s in recent)
     cards = [
         ('01', t('自分と家族が使うものから', 'We start from our own needs'),

@@ -58,7 +58,7 @@ def schema():
             'name': 'Gokaku Quest' if source['slug'] == 'quest' else a['name'],
             'description': 'Japanese Quest and English Quest are language-learning courses in Gokaku Quest. One download, then choose Japanese or English.' if source['slug'] == 'quest' else a['tag'],
             'url': BASE + a['path'],
-            'operatingSystem': 'iOS, Android' if source['android'] and slug != 'reelmake' else 'iOS',
+            'operatingSystem': 'watchOS, iOS' if slug == 'hacking-timer' else 'iOS, Android' if source['android'] and slug != 'reelmake' else 'iOS',
             'applicationCategory': 'EducationalApplication' if a['cat'] == 'learn' else 'GameApplication' if a['cat'] == 'play' else 'UtilitiesApplication',
             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
             'publisher': {'@id': BASE + '/#org'},

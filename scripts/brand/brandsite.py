@@ -1,7 +1,7 @@
 """Shared data and page chrome for the TrailFusion brand site (Japanese + English).
 
 App facts come from docs/brand/store-snapshot.json (App Store Japan lookup) and the Quest
-course stats; nothing here is invented. もちのへや is in App Store review: no store link.
+course stats; nothing here is invented. Current availability is independent of the historical ratings snapshot.
 """
 import json, html
 from pathlib import Path
@@ -41,7 +41,7 @@ APPS = [
         '/quest/', 'com.gokakushakaiquest.app', legal={'privacy': '/gokaku-quest-privacy.html', 'terms': '/gokaku-quest-terms.html', 'support': '/support/'}),
     app('mochi', 'heart', 'もちのへや', 'Mochi', 'もちもちの相棒と話して、気持ちをことばにする。毎日いっしょに過ごすペットアプリ。',
         'A soft companion to talk with. Put feelings into words and spend a little time together every day.',
-        '/mochi.html', status='review', legal={'privacy': '/mochi-privacy.html', 'support': '/mochi-support.html'}),
+        '/mochi.html', legal={'privacy': '/mochi-privacy.html', 'support': '/mochi-support.html'}),
     app('car-concierge', 'travel', '車旅コンシェルジュ', 'Car Concierge', '今夜休む場所、駐車場の料金、EV充電、次の目的地。車旅をひとつの地図で。',
         'Where to rest tonight, parking fees, EV charging and the next destination, on a single map for road trips in Japan.',
         '/car-concierge.html', legal={'privacy': '/car-concierge-privacy.html', 'terms': '/car-concierge-terms.html'}),
@@ -64,7 +64,7 @@ APPS = [
         'Words fly at you as enemies. A vocabulary shooter for 10 languages.', '/word-blaster.html', legal=SITE_LEGAL),
     app('wood-golem', 'play', '森のウッドゴーレム', 'Wood Golem', '棒取りゲームの読み合いと、ゴーレムの成長物語を楽しむ戦略パズル。',
         'A strategy puzzle built on the classic stick-taking game, with a golem who grows as you win.', '/wood-golem.html', legal=SITE_LEGAL),
-    app('hacking-timer', 'focus', 'ハッキングタイマー', 'Hacking Timer', 'Apple Watchで使うインターバルタイマー。集中と休憩のリズムをつくる。',
+    app('hacking-timer', 'focus', 'ハッキングタイマー', 'Hacking Timer', '30分・1時間ごとの時報をApple Watchの音や振動でお知らせ。曜日と時間帯を選べます。',
         'An interval timer for Apple Watch that keeps a rhythm of focus and rest.', '/hacking-timer.html', legal=SITE_LEGAL),
     app('rika-quest', 'learn', '合格理科クエスト', 'Gokaku Rika Quest', '以前の理科の単科アプリ。購入・学習記録の扱いはアプリ内の案内をご確認ください。',
         'The earlier single-subject science app. Check the in-app guidance for how purchases and progress are handled.',
@@ -74,11 +74,13 @@ APPS = [
         '/kokugo-quest.html', 'com.gokakukokugoquest.app', group='legacy', legal={'privacy': '/kokugo-quest-privacy.html', 'support': '/kokugo-quest-support.html'}),
 ]
 BY = {a['slug']: a for a in APPS}
+# Mochi was released after the dated store snapshot.
+BY['mochi']['ios'] = 6826491845
 # English Quest is already a course in Gokaku Quest, not a separate acquisition target.
 BY['english-quest'].update(parent='quest', group='course', detail='/quest/courses/english/',
     tag_ja='合格！クエスト内の英語教材。語彙・文法・実用英会話を、問題と図鑑で学べます。', legal=BY['quest']['legal'])
 LIVE = [a for a in APPS if a['status'] == 'live' and not a.get('parent')]
-RATINGS = sum(STORE[a['slug']]['ratings'] for a in LIVE)
+RATINGS = sum(STORE[a['slug']]['ratings'] for a in LIVE if a['slug'] in STORE)
 
 
 def esc(s):
@@ -124,8 +126,9 @@ def stores(slug, lang, place, small=False):
     if a['status'] != 'live':
         return f'<p class="status-pill">{t("App Store 審査中・まもなく公開", "In App Store review, coming soon")}</p>'
     region = 'jp/' if lang == 'ja' or slug in JP_ONLY else ''
+    device = 'Apple Watch' if slug == 'hacking-timer' else t('iPhone・iPad', 'iPhone & iPad')
     out = (f'<a class="store{" small" if small else ""}" href="https://apps.apple.com/{region}app/id{a["ios"]}" data-store="apple" data-app="{slug}" data-placement="{place}">'
-           f'{APPLE}<span><small>{t("iPhone・iPad", "iPhone & iPad")}</small><strong>App Store</strong></span></a>')
+           f'{APPLE}<span><small>{device}</small><strong>App Store</strong></span></a>')
     # Android buttons require a verified published listing in APPS.
     if a['android']:
         out += (f'<a class="store{" small" if small else ""}" href="https://play.google.com/store/apps/details?id={a["android"]}" data-store="google" data-app="{slug}" data-placement="{place}">'
@@ -134,7 +137,7 @@ def stores(slug, lang, place, small=False):
 
 
 def rating(slug, lang):
-    if BY[slug].get('parent'):
+    if BY[slug].get('parent') or slug not in STORE:
         return ''
     s, t = STORE[slug], tx(lang)
     if not s['ratings']:
@@ -233,7 +236,7 @@ def app_schema(lang):
         return schema()
     out = []
     for a in LIVE:
-        item = {'@type': 'MobileApplication', 'name': a['ja'] if lang == 'ja' else a['en'], 'operatingSystem': 'iOS' + (', Android' if a['android'] else ''),
+        item = {'@type': 'MobileApplication', 'name': a['ja'] if lang == 'ja' else a['en'], 'operatingSystem': 'watchOS, iOS' if a['slug'] == 'hacking-timer' else 'iOS' + (', Android' if a['android'] else ''),
                 'applicationCategory': 'EducationalApplication' if a['cat'] == 'learn' else 'TravelApplication' if a['cat'] == 'travel' else 'GameApplication' if a['cat'] == 'play' else 'UtilitiesApplication',
                 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY'}, 'publisher': {'@id': BASE + '/#org'},
                 'downloadUrl': f'https://apps.apple.com/jp/app/id{a["ios"]}'}
