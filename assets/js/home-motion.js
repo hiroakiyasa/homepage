@@ -115,6 +115,62 @@
     }));
   }
 
+  /* ---------- growth film: colour (top half) and transparency (bottom half) of one mp4, joined in WebGL ---------- */
+  const film = $('[data-film]');
+  if (film) {
+    const canvas = $('canvas', film), starts = film.dataset.starts.split(',').map(Number), length = +film.dataset.length, names = film.dataset.names.split('|');
+    const lv = $('[data-lv]'), lvName = $('[data-lv-name]'), bar = $('[data-lv-bar]');
+    let gl, video, raf = 0, near = true, shown = 0, broken = false;
+    const label = now => {
+      const t = (now + .32) % length;  // she changes just before the next stage begins
+      let i = starts.length - 1; while (i && starts[i] > t) i--;
+      const end = i + 1 < starts.length ? starts[i + 1] : length - 1.4, n = Math.min(100, i * 10 + 1 + Math.floor(10 * clamp((t - starts[i]) / (end - starts[i]), 0, .999)));
+      if (n === shown) return;
+      shown = n; lv.textContent = n; lvName.textContent = names[i]; set(bar, '--p', n / 100);
+    };
+    const setup = () => {
+      gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+      if (!gl) return false;
+      const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){float y=clamp(v.y,.002,.998)*.5;float a=smoothstep(.03,.97,texture2D(t,vec2(v.x,y+.5)).g);gl_FragColor=vec4(texture2D(t,vec2(v.x,y)).rgb*a,a);}'));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const at = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      return true;
+    };
+    let last = -1;
+    const draw = () => {
+      raf = 0;
+      if (video.paused) return;
+      if (video.readyState >= 2 && video.currentTime !== last) {
+        last = video.currentTime;
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        film.classList.add('playing'); label(last);
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    // Plays only while it is on screen, the tab is visible and motion is on. If the browser refuses, the still picture simply stays.
+    const sync = () => {
+      const on = near && moving() && !document.hidden && !broken && !(navigator.connection && navigator.connection.saveData);
+      if (on && !video) {
+        if (!setup()) { broken = true; return; }
+        video = document.createElement('video'); Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto', src: film.dataset.film });
+        video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true'); video.tabIndex = -1; film.append(video);  // Safari may not advance a video outside the page
+        video.addEventListener('playing', () => { if (!raf) raf = requestAnimationFrame(draw); });
+        canvas.addEventListener('webglcontextlost', () => { broken = true; film.classList.remove('playing'); video.pause(); });
+      }
+      if (!video) return;
+      if (on) video.play().catch(() => {}); else video.pause();
+    };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); }).observe(film);
+    document.addEventListener('visibilitychange', sync); new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
+
   /* ---------- scroll scenes ---------- */
   const u = $('[data-pin="units"]'), wallsEl = $('.walls', u), unitsEl = $('[data-units]', u), unitTotal = +unitsEl.textContent.replace(/,/g, '');
   const hs = $('[data-pin="hs"]'), hsCards = $$('.hs-card'), tabs = $$('.hs-tab');

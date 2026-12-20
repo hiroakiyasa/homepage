@@ -27,6 +27,9 @@ python3.13 scripts/home/validate.py                 # 1分以内。表示5サイ
 
 - 教材ロゴ、リカちゃんの動き、王国の建物、単元アイコン、問題画像：すべてアプリの素材
 - 英語の単元アイコン113点、`scene-hs-*`・`scene-lang-*`：アプリに絵が無いため、このサイト用に Codex で制作し目視で確認
+- リカちゃん（トップページ）：2026-12-20に作り直した3D。10段階を1体ずつ描いた設計画（Codex）→ TRELLIS.2（MIT）で3D化 → 骨格・表情をつけて Blender で描画。元データと手順は `/Users/user/rika3d-lab/README.md`
+  - 成長ムービー `assets/home/rika/growth.mp4`：上半分が色、下半分が透明度。`home-motion.js` が WebGL で合成する（SafariとChromeで同じ1ファイル）。作り直しは工房の `finish.sh`
+  - 動きのコマ：`python3.13 scripts/home/prepare-assets.py --jyuken … --app … --rika /Users/user/rika3d-lab/sh`（リカだけ作り直す）
 - コイン：アプリの絵が上半分で切れているため `prepare-assets.py` で描画
 
 ## 動きの決まり
@@ -35,3 +38,4 @@ python3.13 scripts/home/validate.py                 # 1分以内。表示5サイ
 - `html.mo`＝動かしてよい、`html.ready`＝JSが動いている。どちらも無ければ、最初から全部見える
 - OSの「視差効果を減らす」と、左下の「動きを止める」（`localStorage: tf-motion`）の両方に従う
 - 問題カードの答えは `<details>`。JSなしでも開く
+- 成長ムービーは画面内・タブ表示中・動きONのときだけ再生。WebGLや自動再生が使えない環境では静止画のまま

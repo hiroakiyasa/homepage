@@ -41,9 +41,12 @@ def pic(name, alt='', cls='', eager=False, extra=''):
             f'loading="{"eager" if eager else "lazy"}" decoding="async"{extra}>')
 
 
-def rika(sheet, cls='', loop=True, height=None):
+def rika(sheet, cls='', loop=True, height=None, lazy=False):
     """Sprite strip: the inner layer slides with steps(), so it animates on the compositor only."""
     a = ASSETS['rika/' + sheet]
+    if lazy:
+        return (f'<span class="rika {cls}" aria-hidden="true" style="--w:{a["fw"]};--h:{a["h"]};--n:{a["frames"]};--d:{a["frames"] / a["fps"]:.2f}s;--body:{a["body"]};--foot:{a["foot"]}">'
+                f'<i><img src="/assets/home/rika/{sheet}.webp" width="{a["w"]}" height="{a["h"]}" alt="" loading="lazy" decoding="async"></i></span>')
     return (f'<span class="rika {cls}" aria-hidden="true" style="--w:{a["fw"]};--h:{a["h"]};--n:{a["frames"]};--d:{a["frames"] / a["fps"]:.2f}s'
             f'{f";--rh:{height}px" if height else ""}"><i style="background-image:url(/assets/home/rika/{sheet}.webp)"></i></span>')
 
@@ -80,6 +83,27 @@ def letters(text, start=0):
     return ''.join(f'<span class="ch" style="--i:{start + i}">{c}</span>' for i, c in enumerate(text))
 
 
+# ---------------------------------------------------------------- Rika grows up
+STAGES = [('赤ちゃん', 'はじめの一歩', 't01_cheer'), ('幼稚園', 'なんでも、ふしぎ', 't02_wave'), ('小学生', '元気に登校', 't03_walk'), ('中学生', 'できる！がふえる', 't04_cheer'), ('高校生', '夢に向かって', 't05_wave'),
+          ('大学卒業', 'がんばった証', 't06_hop'), ('研究者', 'なぞを解く', 't07_look'), ('騎士隊長', 'たよれる存在', 't08_wave'), ('王さま', '国を、みちびく', 't09_stretch'), ('星の大賢者', 'ここが、てっぺん', 't10_cheer')]
+FILM = json.loads((ROOT / 'assets/home/rika/growth.json').read_text())
+
+
+def film():
+    """One continuous shot, baby to great sage. The mp4 holds colour above and transparency below; home-motion.js joins them in WebGL."""
+    names = '|'.join(n for n, _, _ in STAGES)
+    return (f'<div class="film" data-film="/assets/home/rika/growth.mp4?v={FILM["version"]}" data-starts="{",".join(str(v) for v in FILM["starts"])}" data-length="{FILM["seconds"]}" data-names="{names}" role="img" aria-label="リカちゃんが、赤ちゃんから学生、王さま、星の大賢者へと成長していくアニメーション">'
+            f'<img src="/assets/home/rika/growth.webp" width="720" height="864" alt="" decoding="async"><canvas width="720" height="864" aria-hidden="true"></canvas></div>'
+            f'<p class="film-lv" aria-hidden="true"><b>Lv.<i data-lv>1</i></b><span data-lv-name>{STAGES[0][0]}</span><em><i data-lv-bar></i></em></p>')
+
+
+def growth():
+    steps = ''.join(f'<li style="--i:{i};--c:{c}" data-rise><div class="g-fig">{rika(s, lazy=True)}</div><div class="g-step"><b>Lv.{i * 10 + 1}<small>〜{i * 10 + 10}</small></b><strong>{n}</strong><span>{t}</span></div></li>'
+                    for i, ((n, t, s), c) in enumerate(zip(STAGES, ('#157a73', '#2470b5', '#a35f00', '#46556f', '#2f519c', '#2857b5', '#2f6ca8', '#86600a', '#7a42b0', '#1d3f9a'))))
+    return (f'<section class="sec growth veil" id="growth">{bg("v3-sky2", "quest")}<div class="br-wrap">{head("リカちゃんの成長", "解くほどに、<br><mark>リカちゃんが大きくなる</mark>。", "正解した問題がふえるとレベルが上がり、赤ちゃんから学生、そして王さまへ。さいごは、星の大賢者。")}</div>'
+            f'<div class="g-scroll" tabindex="0" role="region" aria-label="リカちゃんの成長10段階"><ol class="g-stairs" data-live>{steps}</ol></div><p class="g-note br-wrap">合格！クエストの案内役、リカちゃんの新しいすがたです。アプリには、これからの更新でお届けします。</p></section>')
+
+
 # ---------------------------------------------------------------- hero
 def hero():
     isles = [('city/c_st_science_2', 'a', 26), ('city/c_w_himeji', 'b', 40), ('city/c_shop_rainbow', 'c', 18), ('city/c_rocket', 'd', 54), ('city/c_shop_balloons', 'e', 34)]
@@ -93,7 +117,7 @@ def hero():
 <h1 aria-label="毎日に、ちいさな冒険を。"><!-- 毎日に、ちいさな冒険を。 --><span aria-hidden="true">{letters("毎日に、")}<br>{letters("ちいさな", 4)}<b>{letters("冒険", 8)}</b>{letters("を。", 10)}</span></h1>
 <p class="lead">学ぶ、話す、旅する、つくる。暮らしの中の「むずかしい」「めんどう」を、つい続けたくなるアプリに変えています。</p>
 <div class="actions"><a class="btn btn-main" href="/quest/">合格！クエストを見る <b aria-hidden="true">→</b></a><a class="btn btn-sub" href="#highschool"><span class="new">NEW</span>高校受験の5教科</a></div>{hero_social()}</div>
-<div class="stage" data-stage>{floats}{coins}<div class="stage-rika" data-depth="10">{rika("t03_wave", "hero-rika")}<p class="say" aria-hidden="true"><span>いっしょに行こう！</span><span>高校受験もできたよ</span><span>きょうは何を学ぶ？</span></p></div>
+<div class="stage" data-stage>{floats}{coins}<div class="stage-rika" data-depth="10">{film()}</div>
 <a class="flagship-card" href="/quest/" data-tilt><span class="flag-ribbon">いちばんの自信作</span>
 <div class="flag-top"><img src="/assets/brand/quest/icon.webp" alt="合格！クエスト のアイコン" class="flag-icon" width="256" height="256" loading="eager" fetchpriority="high" decoding="async"><div><strong>合格！クエスト</strong><small>受験・資格・語学</small>{rating("quest")}</div></div>
 <dl class="flag-nums"><div><dt>中学受験</dt><dd>4教科</dd></div><div class="hot"><dt>高校受験</dt><dd>5教科</dd></div><div><dt>大学受験</dt><dd>10教材</dd></div></dl>
@@ -172,7 +196,7 @@ def quiz():
 <div class="wipe"><img src="{q["before"]}" alt="問題の絵" width="778" height="349" loading="lazy" decoding="async"><img src="{q["after"]}" alt="" class="after" width="778" height="349" loading="lazy" decoding="async"></div>
 <div class="try-opts">{opts}</div><div class="try-result" role="status" aria-live="polite" data-why="{esc(q["why"])}"></div></article>'''
     return f'''<section class="sec try veil" id="try">{bg("v3-confetti", "quest")}<div class="br-wrap">{head("やってみよう", "1問だけ、<mark>解いてみる？</mark>", "タップしたら、すぐ答え合わせ。アプリと同じ問題です。")}
-<div class="try-grid"><div class="try-rika"><div class="try-poses">{rika("t03_hop", "pose idle")}{rika("t05_cheer", "pose good")}{rika("t03_sad", "pose bad")}</div><p class="say static" data-say>まずは理科から！</p>
+<div class="try-grid"><div class="try-rika"><div class="try-poses">{rika("t03_hop", "pose idle")}{rika("t03_cheer", "pose good")}{rika("t03_sad", "pose bad")}</div><p class="say static" data-say>まずは理科から！</p>
 <div class="purse" aria-hidden="true">{pic("city/coin")}<b data-purse>0</b></div></div>
 <div class="try-deck" data-try>{cards}</div></div></div></section>'''
 
@@ -315,7 +339,7 @@ def companion():
 
 
 def home(text):
-    body = hero() + goals() + units() + highschool() + quiz() + kingdom() + proof() + apps() + trust() + maker() + follow() + ending() + companion()
+    body = hero() + goals() + units() + highschool() + quiz() + growth() + kingdom() + proof() + apps() + trust() + maker() + follow() + ending() + companion()
     start, end = text.index('<main id="main">') + len('<main id="main">'), text.index('<!-- tf-business-main:start -->')
     text = text[:start] + body + text[end:]
     text = text.replace('18教材の学習アプリ「合格！クエスト」を中心に', f'中学受験・高校受験・大学受験・資格・語学の{len(COURSES)}教材が入った学習アプリ「合格！クエスト」を中心に')

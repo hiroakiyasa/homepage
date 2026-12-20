@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw
 ap = argparse.ArgumentParser()
 ap.add_argument('--jyuken', type=Path, required=True)
 ap.add_argument('--app', type=Path, required=True)
+ap.add_argument('--rika', type=Path, help='folder with newer Rika sprite sheets and manifest.json; only the sprites are rebuilt')
 args = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets/home'
@@ -31,7 +32,8 @@ LOGOS = {
         'japanese': 'japanese-global-v2', 'driver': 'driver-license-v2'}.items()},
 }
 # sheet -> output height
-SPRITES = {**{f't{n}_walk': 112 for n in ('01', '03', '05', '08', '10')}, 't03_wave': 330, 't05_cheer': 300, 't10_cheer': 300, 't03_hop': 220, 't03_sad': 220}
+GROWTH = ('t01_cheer', 't02_wave', 't03_walk', 't04_cheer', 't05_wave', 't06_hop', 't07_look', 't08_wave', 't09_stretch', 't10_cheer')
+SPRITES = {**{name: 300 for name in GROWTH}, **{f't{n}_walk': 150 for n in ('01', '05', '08', '10')}, 't05_cheer': 330, 't03_cheer': 330, 't03_hop': 330, 't03_sad': 330}
 KINGDOM = ('c_school c_library c_castle c_ferris_wheel c_university c_w_himeji c_windmill c_st_science_2 c_st_social_2 c_st_math_2 '
            'c_st_kokugo_2 c_st_english_2 c_hr_cosmic_library c_shop_rainbow c_shop_balloons c_shop_carousel c_observatory c_sakura c_tree '
            'c_fountain c_lighthouse c_rocket c_w_horyuji c_clocktower c_cafe c_house c_bakery c_pagoda c_bookstore sym_1 sym_5 sym_10 sym_18 sym_30').split()
@@ -58,21 +60,23 @@ def logo(item):
     save(Image.open(path).convert('RGB').resize((224, 224), Image.LANCZOS), 'logo/' + name, 78)
 
 
-PIECES = json.loads((APP / 'board3d/piece/manifest.json').read_text())['sprites']
+SHEETS = args.rika or APP / 'board3d/piece'
+PIECES = json.loads((SHEETS / 'manifest.json').read_text())['sprites']
 
 
 def sprite(item):
     """Resize frame by frame so neighbouring frames never bleed into each other."""
     name, height = item
-    meta, path = PIECES[name], APP / f'board3d/piece/{name}.webp'
+    meta, path = PIECES[name], SHEETS / f'{name}.webp'
     sheet = Image.open(path).convert('RGBA')
     fw, n = meta['w'], meta['frames']
+    height = min(height, meta['h'])  # never enlarge
     w = round(fw * height / meta['h'])
     out = Image.new('RGBA', (w * n, height))
     for i in range(n):
         out.paste(sheet.crop((i * fw, 0, (i + 1) * fw, meta['h'])).resize((w, height), Image.LANCZOS), (i * w, 0))
     source('rika/' + name, path)
-    facts['rika/' + name].update(frames=n, fps=meta['fps'], fw=w)
+    facts['rika/' + name].update(frames=n, fps=meta['fps'], fw=w, body=round(.95 * .951 * meta['ppu'] / meta['h'], 4), foot=round(meta['ay'] / meta['h'], 4))
     save(out, 'rika/' + name, 74)
 
 
@@ -110,11 +114,16 @@ def question(item):
         save(im, f'q/{kind}-{side}', 82)
 
 
-jobs = [(logo, list(LOGOS.items())), (sprite, list(SPRITES.items())), (building, KINGDOM),
-        (question, [(s, k) for s, ks in QUESTIONS.items() for k in ks])]
-coin()
+FACTS = ROOT / 'docs/brand/home-assets.json'
+if args.rika:
+    facts.update({k: v for k, v in json.loads(FACTS.read_text()).items() if not k.startswith('rika/')})
+    jobs = [(sprite, list(SPRITES.items()))]
+else:
+    jobs = [(logo, list(LOGOS.items())), (sprite, list(SPRITES.items())), (building, KINGDOM),
+            (question, [(s, k) for s, ks in QUESTIONS.items() for k in ks])]
+    coin()
 with ThreadPoolExecutor(6) as pool:
     for fn, items in jobs:
         list(pool.map(fn, items))
-(ROOT / 'docs/brand/home-assets.json').write_text(json.dumps(dict(sorted(facts.items())), ensure_ascii=False, indent=1) + '\n')
+FACTS.write_text(json.dumps(dict(sorted(facts.items())), ensure_ascii=False, indent=1) + '\n')
 print(len(facts), 'files', sum(f['bytes'] for f in facts.values()) // 1024, 'KB')
