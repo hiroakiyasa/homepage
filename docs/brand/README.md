@@ -95,3 +95,7 @@ python3 scripts/brand/validate.py     # Chrome/WebKit・320/390/768/1440px・操
 - 共通ブランドフッター、トップ・つくり手・サポートに問い合わせ導線を配置。対応するOrganization構造化データにも同じ公開連絡先を反映する。
 - `build.py` の末尾で反映。問い合わせ情報だけを更新するときは `python scripts/brand/business_info.py` の後に `node scripts/add-social-links.mjs --write`。他の本文やストアリンクを再生成しない。
 - 非日本語ページの事業者欄は `lang="en" dir="ltr" translate="no"` として英語で表示し、固有名詞・正式住所・番号を機械翻訳しない。通常の各言語の本文は維持する。
+
+## 動くトップページ（2026-12-20）
+
+日本語のトップ、`/quest/highschool/`、単元ギャラリーの作り方は [home-motion.md](home-motion.md)。ほかの生成スクリプトを流したあとは、最後に `unit_gallery.py` と `scripts/home/build.py` を実行する。

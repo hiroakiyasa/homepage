@@ -11,14 +11,13 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-COUNTS = json.loads((ROOT / 'docs/quest/released-gallery-counts.json').read_text())['courses']
-GALLERY = json.loads((ROOT / 'docs/quest/material-gallery.json').read_text())
-day = date.fromisoformat(GALLERY['asOf'])
+RELEASED = json.loads((ROOT / 'docs/quest/released-gallery-counts.json').read_text())
+COUNTS = RELEASED['courses']
+day = date.fromisoformat(RELEASED['countsAsOf'])
 COUNT_DATE_JA = f'{day.year}年{day.month}月{day.day}日'
 MIGRATION_NOTE = '購入・学習記録の扱いはアプリや購入商品によって異なります。アプリ内の案内と料金・購入ガイドをご確認ください。'
 SCIENCE_DETAIL_NOTE = (
-    f'収録総数は{COUNT_DATE_JA}確認の統合版データです。'
-    '以下の単元名と各単元の問題数は2026年10月25日時点の一覧で、追加単元は含みません。'
+    f'{COUNT_DATE_JA}確認の統合版データです。単元の一覧も同じ日のものです。'
     '無料・Pro対象を含みます。問題数は教材内の重複IDを除いた件数、図鑑は収録ページ数です。'
     '配信版・OSにより利用範囲が異なる場合があります。'
 )

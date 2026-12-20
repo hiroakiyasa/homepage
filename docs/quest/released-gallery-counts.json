@@ -1,11 +1,11 @@
 {
-  "sourceCommit": "fb3473df88d2431a1b35b46f0f818ffdc0647693",
-  "releaseManifestSha256": "3bd30cb49707a2cd0cbd6105ad49888b51a41c66049727018a2d08a1571c4166",
+  "sourceCommit": "0f78bc1ef",
+  "releaseManifestSha256": "6713e39dc3b9d9800dbeccace7116c6687882e58571a4fb64352650ab009acfc",
   "releaseStructureSha256": "549bf0bca413b68c6797e3dcde489601d9316e3340f95a473993a27fb67b8b14",
   "courses": {
     "junior-science": {
-      "unitCount": 38,
-      "uniqueQuestionCount": 7964,
+      "unitCount": 59,
+      "uniqueQuestionCount": 8615,
       "pageCount": 539
     },
     "junior-social": {
@@ -93,5 +93,6 @@
       "uniqueQuestionCount": 6600,
       "pageCount": 259
     }
-  }
+  },
+  "countsAsOf": "2026-12-20"
 }

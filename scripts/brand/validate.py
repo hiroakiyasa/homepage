@@ -43,34 +43,16 @@ def check_page_header(page, route, label, origin):
 
 
 def check_home_sections(page, engine):
-    # Material cards have their own layout and background, not a brand picture.bg.
-    images = page.locator('main > section.material-entry img')
-    images.evaluate_all('(images)=>images.forEach(image=>image.loading="eager")')
-    images.evaluate_all('(images)=>Promise.all(images.map(image=>image.decode().catch(()=>{})))')
-    sections = page.evaluate('''()=>[...document.querySelectorAll('main > section')].map(section=>{
-        const material = section.classList.contains('material-entry');
-        if (!material) return {name:section.className, material, ok:!!section.querySelector(':scope > picture.bg img')};
-        const visible = element => {
-            if (!element) return false;
-            const rect = element.getBoundingClientRect(), style = getComputedStyle(element);
-            return rect.width > 0 && rect.height > 0 && style.display !== 'none'
-                && style.visibility !== 'hidden' && Number(style.opacity) > 0;
-        };
-        const heading = section.querySelector(':scope > .material-wrap > h2');
-        const cards = [...section.querySelectorAll('.material-art-card')];
-        const routes = ['/quest/juken/', '/quest/university/', '/quest/qualifications/'];
-        const cardsOK = cards.length === routes.length && cards.every((card, index)=>{
-            const title = card.querySelector('h3'), image = card.querySelector('picture img');
-            const link = card.querySelector(`a[href="${routes[index]}"]`);
-            return visible(title) && !!title.textContent.trim() && visible(image)
-                && image.complete && image.naturalWidth > 0 && visible(link);
-        });
-        return {name:section.className, material,
-            ok:visible(heading) && !!heading.textContent.trim() && cardsOK};
-    })''')
-    check(sum(row['material'] for row in sections) == 1 and all(row['ok'] for row in sections),
-          engine + ' top-page sections show backgrounds or visible material cards '
-          + str([row['name'] for row in sections if not row['ok']]))
+    """Animated home (scripts/home/build.py): required scenes, course logos and every unit tab."""
+    facts = page.evaluate('''()=>({
+        bare:[...document.querySelectorAll('main > section:not(.unit-book)')].filter(s=>!s.querySelector(':scope > picture.bg img')).map(s=>s.className),
+        missing:['learning-goals','units','highschool','try','kingdom','apps','maker'].filter(id=>!document.getElementById(id)),
+        goals:[...document.querySelectorAll('[data-goal] a.btn')].map(a=>a.getAttribute('href')),
+        logos:new Set([...document.querySelectorAll('.belts li:not([aria-hidden]) img')].map(i=>i.getAttribute('src'))).size,
+        unitTabs:document.querySelectorAll('.unit-book [data-qg-tab]').length})''')
+    routes = {'/quest/juken/', '/quest/highschool/', '/quest/university/', '/quest/qualifications/', '/quest/languages/'}
+    check(not facts['bare'] and not facts['missing'] and routes <= set(facts['goals']) and facts['logos'] >= 27 and facts['unitTabs'] == 5,
+          engine + ' home scenes, five goals, 27 course logos and unit tabs ' + str(facts))
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -87,6 +69,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             pass
 
 
+socketserver.ThreadingTCPServer.request_queue_size = 256  # pages load hundreds of small pictures at once
 server = socketserver.ThreadingTCPServer(('127.0.0.1', 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 origin = f'http://127.0.0.1:{server.server_address[1]}'
@@ -114,7 +97,13 @@ def tracked_page(ctx, js_errors):
 try:
     with sync_playwright() as pw:
         for engine in (['webkit'] if CAMPING_PROBE else ['chromium', 'webkit']):
-            browser = launch(pw, engine)
+            try:
+                browser = launch(pw, engine)
+            except Exception as error:
+                if engine != 'webkit' or CAMPING_PROBE or "Executable doesn't exist" not in str(error):
+                    raise
+                print('WebKit is not installed on this machine: WebKit checks were NOT run', flush=True)
+                continue
             ctx = browser.new_context(locale='ja-JP', reduced_motion='reduce')
             ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin) else r.abort())
             js = []
@@ -235,7 +224,7 @@ try:
             page.locator('.faq summary').first.click()
             check(page.locator('.faq details').first.get_attribute('open') is not None, engine + ' FAQ expands')
             page.evaluate('window.gtag=(...a)=>{window.captured=a};document.querySelectorAll("[data-store]").forEach(a=>a.addEventListener("click",e=>e.preventDefault()))')
-            page.locator('.flagship [data-store="apple"]').first.click()
+            page.locator('.closing [data-store="apple"]').first.click()
             ev = page.evaluate('window.captured')
             check(ev[1] == 'brand_store_click' and ev[2]['app'] == 'quest' and set(ev[2]) == {'store', 'app', 'placement', 'page_path'}, engine + ' store click sends only app metadata')
             page.goto(origin + '/apps.html', wait_until='load')

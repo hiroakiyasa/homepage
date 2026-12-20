@@ -121,3 +121,8 @@
   .growth-table tbody td:last-child{grid-column:1 / -1;line-height:1.9;border-top:1px solid #dce7f3}
   .growth-table .growth-mobile-label{display:block;font-size:12px;font-weight:800;color:#526780;margin-bottom:6px}
 }
+
+/* five audience routes (2026-12-20) */
+.growth-route-grid.growth-five-routes{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.growth-route-grid.growth-five-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.growth-route-grid.growth-five-routes{grid-template-columns:1fr}}

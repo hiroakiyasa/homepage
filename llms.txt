@@ -77,12 +77,13 @@ Sources: [Japanese product page](https://trailfusionai.com/buddytalk.html), [Eng
 ### 資格・語学（別セクション）
 合格！クエストでは宅建士・FP・日商簿記・ITパスポート・SPI3・日本語（JLPT・JFT-Basic対策）・英語（TOEIC・TOEFLなど）・運転免許（学科）も学べます。 [中学受験・資格・語学等の教材一覧](https://trailfusionai.com/quest/#courses)
 
-<!-- quest-growth:facts:start -->## 合格！クエストの学習目的別ガイド（2026-11-21確認）
+<!-- quest-growth:facts:start -->## 合格！クエストの学習目的別ガイド（2026-12-20確認）
 
-合格！クエストは、中学受験4科、大学受験6科目、資格・就職5教材、語学2教材、運転免許の18教材を選べる学習アプリです。ダウンロード無料、アプリ内課金あり。問題、図鑑、画像、読み上げ、プランの利用範囲は教材と配信版で異なるため、アプリ内の案内を確認してください。
+合格！クエストは、中学受験4科、高校受験5教科、大学受験10教材、資格・就職5教材、語学2教材、運転免許の27教材を選べる学習アプリです。ダウンロード無料、アプリ内課金あり。問題、図鑑、画像、読み上げ、プランの利用範囲は教材と配信版で異なるため、アプリ内の案内を確認してください。
 
 - [中学受験4科](https://trailfusionai.com/quest/juken/)：理科・社会・国語・算数。従来の教科別ページを継続。
-- [大学受験の6科目](https://trailfusionai.com/quest/university/)：情報Ⅰ・数学ⅠA・地理・日本史・化学・物理。独自作成の問題・解説を使う復習用教材で、過去問集ではありません。
+- [高校受験の5教科](https://trailfusionai.com/quest/highschool/)：数学・英語・国語・理科・社会、276単元・41,680問。中1の復習から難関校の発展まで。問題は自作で、過去問集ではありません。
+- [大学受験の10教材](https://trailfusionai.com/quest/university/)：英語・数学ⅠA・情報Ⅰ・物理・化学・生物・日本史・世界史・地理・公共／政治・経済。独自作成の問題・解説を使う復習用教材で、過去問集ではありません。
 - [資格・就職](https://trailfusionai.com/quest/qualifications/)：宅建士・FP・簿記・ITパスポート・SPI3。
 - [大学受験 情報Ⅰ](https://trailfusionai.com/quest/university/information/)：45単元。情報社会・情報デザイン・コンピュータ・データ活用。用語だけでなく、しくみや考え方を問題で確認します。
 - [大学受験 数学ⅠA](https://trailfusionai.com/quest/university/math-ia/)：52単元。数と式、関数、図形、データ、場合の数と確率。解き方の筋道を確かめながら、苦手な単元を復習します。
@@ -91,7 +92,7 @@ Sources: [Japanese product page](https://trailfusionai.com/buddytalk.html), [Eng
 - [大学受験 化学](https://trailfusionai.com/quest/university/chemistry/)：52単元。物質の構成と状態、化学反応、無機物質、有機化合物など。用語と現象をつなげ、単元ごとに理解を確かめます。
 - [大学受験 物理](https://trailfusionai.com/quest/university/physics/)：55単元。力学、熱、波、電気・磁気、原子など。現象と法則の関係を整理し、苦手な単元から問題で復習します。
 
-受験する試験の全範囲の網羅や合格・得点向上を保証するものではありません。以前の12教材・99,075問・6,074図鑑ページという数値は2026年10月25日の旧スナップショットであり、18教材の現在の合計ではありません。
+受験する試験の全範囲の網羅や合格・得点向上を保証するものではありません。以前の12教材・99,075問・6,074図鑑ページという数値は2026年10月25日の旧スナップショットであり、27教材の現在の合計ではありません。
 <!-- quest-growth:facts:end -->
 
 <!-- quest-expansion:language-facts:start -->## Global language-learning scope (2026-11-21)

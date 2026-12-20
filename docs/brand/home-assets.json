@@ -1,0 +1,633 @@
+{
+ "city/c_bakery": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_bakery.webp",
+  "sha256": "ac90cc10ae86b64ad6335bf91b190f4a636107d9344b62f16112413750e6db99",
+  "w": 199,
+  "h": 161,
+  "bytes": 4534
+ },
+ "city/c_bookstore": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_bookstore.webp",
+  "sha256": "4b38fd0de72089e73f0813763e7778b1860391912a593166674a4b6810e54e61",
+  "w": 187,
+  "h": 134,
+  "bytes": 4770
+ },
+ "city/c_cafe": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_cafe.webp",
+  "sha256": "54e7f379ea17dc8ba13e39e95d7da790667a1aade2bcd62768003f51f7f9f748",
+  "w": 187,
+  "h": 117,
+  "bytes": 4692
+ },
+ "city/c_castle": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_castle.webp",
+  "sha256": "f1f8cb5747ef709a7725ac3d7156678d653e8b1f8276d79f745300d6d6745e30",
+  "w": 543,
+  "h": 408,
+  "bytes": 15280
+ },
+ "city/c_clocktower": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_clocktower.webp",
+  "sha256": "978931ec60c67c5f78ba9f32fe22ae2b3771a1c380a3232a224cb00f67eba440",
+  "w": 187,
+  "h": 163,
+  "bytes": 4386
+ },
+ "city/c_ferris_wheel": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_ferris_wheel.webp",
+  "sha256": "3c25ed811e03abcba4df4a7aed7d8e830abee19c0577a21cefcc0d575c7cf259",
+  "w": 370,
+  "h": 356,
+  "bytes": 15560
+ },
+ "city/c_fountain": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_fountain.webp",
+  "sha256": "28baf25266e0f6e2f9742b9744be7f2bce9bb919793c661431e176588c707682",
+  "w": 364,
+  "h": 202,
+  "bytes": 6668
+ },
+ "city/c_house": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_house.webp",
+  "sha256": "5c648f6001472e9127db69360b346e451b152d154a3df1656d3e5645c6a464f7",
+  "w": 187,
+  "h": 112,
+  "bytes": 2880
+ },
+ "city/c_hr_cosmic_library": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_hr_cosmic_library.webp",
+  "sha256": "9bdf2054a63712fdff46bd6a3d27f7c61c235d83451cbe281ac63ee9bce33296",
+  "w": 543,
+  "h": 456,
+  "bytes": 18362
+ },
+ "city/c_library": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_library.webp",
+  "sha256": "47f0f8e1db12b44dbd9af54cf0f42a6f608b56bb3a9c75c3feaa70b6bbcf3b49",
+  "w": 365,
+  "h": 263,
+  "bytes": 8704
+ },
+ "city/c_lighthouse": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_lighthouse.webp",
+  "sha256": "713653acd3309e7870d19590af516995993cc29efe2334a290014bd8943897ac",
+  "w": 214,
+  "h": 236,
+  "bytes": 5784
+ },
+ "city/c_observatory": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_observatory.webp",
+  "sha256": "bdcce4c83290de33a447c64c3db16a1a95efbc705c509391a24d5dea3df7bea7",
+  "w": 410,
+  "h": 347,
+  "bytes": 7906
+ },
+ "city/c_pagoda": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_pagoda.webp",
+  "sha256": "f5824d1d9effef93c7e6cdf99834f15cd174fe9f34dd2f5845faa064079d4f6e",
+  "w": 187,
+  "h": 181,
+  "bytes": 5440
+ },
+ "city/c_rocket": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_rocket.webp",
+  "sha256": "849d80ebb04c14bbf81aea8aba4299468ce6323fe017180cc973962081772c00",
+  "w": 543,
+  "h": 562,
+  "bytes": 22482
+ },
+ "city/c_sakura": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_sakura.webp",
+  "sha256": "59f3cb4b730a5ffee8e8ee02dae3b3a7afc78b5c62265b0e94b8c781085496ba",
+  "w": 231,
+  "h": 210,
+  "bytes": 4744
+ },
+ "city/c_school": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_school.webp",
+  "sha256": "eebf5e8cfb6c5fbfdad763908f1216eaa670faf12a8974d2d1c8d794f9151671",
+  "w": 365,
+  "h": 272,
+  "bytes": 8626
+ },
+ "city/c_shop_balloons": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_shop_balloons.webp",
+  "sha256": "73f20aa79ca3119f3fe593f3db0752a10a5ede8553c5ccac93b4d34669efc8de",
+  "w": 184,
+  "h": 151,
+  "bytes": 4238
+ },
+ "city/c_shop_carousel": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_shop_carousel.webp",
+  "sha256": "0b74ee5de85d4c7ba85ffdbb1226deea6bd8e4f7059b0766bdb0f1a637385475",
+  "w": 380,
+  "h": 286,
+  "bytes": 10634
+ },
+ "city/c_shop_rainbow": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_shop_rainbow.webp",
+  "sha256": "dc5c94b33ceb69c8cab9f71abb7c2abfe956484d20f772c679f6ebacfa004164",
+  "w": 365,
+  "h": 230,
+  "bytes": 9566
+ },
+ "city/c_st_english_2": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_st_english_2.webp",
+  "sha256": "0637ff9d8549dfcbaa742929190455451936f8eac4daa2491db2576706ad97b8",
+  "w": 365,
+  "h": 199,
+  "bytes": 7224
+ },
+ "city/c_st_kokugo_2": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_st_kokugo_2.webp",
+  "sha256": "ecdd1299b88f689b3e292cea42a356ce6a967985c27d90494e8a6dcc08a195df",
+  "w": 365,
+  "h": 268,
+  "bytes": 11864
+ },
+ "city/c_st_math_2": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_st_math_2.webp",
+  "sha256": "167181bfbeb9664f5474fca92e1ae92f8b4ba22a375c430cde9c2b4f33f3fa25",
+  "w": 365,
+  "h": 293,
+  "bytes": 8918
+ },
+ "city/c_st_science_2": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_st_science_2.webp",
+  "sha256": "c7b9d7e09cf6870cb1894dfb57fb63a427d2df2b54d0936d8298a597ffb60b73",
+  "w": 365,
+  "h": 281,
+  "bytes": 8600
+ },
+ "city/c_st_social_2": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_st_social_2.webp",
+  "sha256": "fc465a1c21a4433f50782488e3f5931ed92026082d87d5d05d6f3244dd713bbe",
+  "w": 365,
+  "h": 269,
+  "bytes": 8766
+ },
+ "city/c_tree": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_tree.webp",
+  "sha256": "ba94d2ad2b5c2f8449624ebc38d659ffd007bdffba00335cd70c15ba38a23856",
+  "w": 258,
+  "h": 235,
+  "bytes": 6674
+ },
+ "city/c_university": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_university.webp",
+  "sha256": "9c18e1fddf036ed5d7ca0d1f5b36dfef324da037f2889c82972e3b714044dc9f",
+  "w": 543,
+  "h": 383,
+  "bytes": 13316
+ },
+ "city/c_w_himeji": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_w_himeji.webp",
+  "sha256": "5a4a01c39819fababdb68453fc68fe92b9035be653fa2ccb150a9e91081f409a",
+  "w": 543,
+  "h": 349,
+  "bytes": 16994
+ },
+ "city/c_w_horyuji": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_w_horyuji.webp",
+  "sha256": "c73f1c124a6f611d4fd959de124ac7effc7efc122a8ee3c96dd7f356def9d505",
+  "w": 719,
+  "h": 370,
+  "bytes": 25050
+ },
+ "city/c_windmill": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_windmill.webp",
+  "sha256": "e7f80e5ac749d1194c95d46f4aa582677328e4d1b32465b287ca7fce2419a710",
+  "w": 225,
+  "h": 199,
+  "bytes": 5366
+ },
+ "city/coin": {
+  "source": "drawn by scripts/home/prepare-assets.py",
+  "w": 96,
+  "h": 96,
+  "bytes": 3842
+ },
+ "city/sym_1": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/sym_1.webp",
+  "sha256": "4b1c632827efb83de0c39587914791f178159d222092f5bb92a54fbb9fbef16d",
+  "w": 724,
+  "h": 376,
+  "bytes": 19530
+ },
+ "city/sym_10": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/sym_10.webp",
+  "sha256": "1628a78913e7b792b19def0b405ffeaeeb038b76f1fceba6d5dbd6022fb2a7a7",
+  "w": 760,
+  "h": 453,
+  "bytes": 31976
+ },
+ "city/sym_18": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/sym_18.webp",
+  "sha256": "24bdae65340a2faf49ec67905a87f69f88f57f26d53e9cf59eeea9db237dad61",
+  "w": 760,
+  "h": 495,
+  "bytes": 41750
+ },
+ "city/sym_30": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/sym_30.webp",
+  "sha256": "50fc24912ade6d9301b7ccd4c97d51824f1fe0015bd4ce5fa79d9d67ca96335c",
+  "w": 760,
+  "h": 759,
+  "bytes": 73262
+ },
+ "city/sym_5": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/sym_5.webp",
+  "sha256": "ec4d8850b3a1b9b19ddc0ae60cbea32c1b6cbdf53126c54dac07f7222c1d426c",
+  "w": 724,
+  "h": 455,
+  "bytes": 19628
+ },
+ "logo/boki": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/bookkeeping-v2.png",
+  "sha256": "9ca45e430db4054c104e025e82bbd1c8407ae840fddeff6ef8bd346442bf4eb4",
+  "w": 224,
+  "h": 224,
+  "bytes": 24446
+ },
+ "logo/driver": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/driver-license-v2.png",
+  "sha256": "547da9147185ebe120372eebc30c6b4dae1496ad2cd09476fd723debff39dd10",
+  "w": 224,
+  "h": 224,
+  "bytes": 22288
+ },
+ "logo/english": {
+  "source": "eigo-app/assets/images/icon.png",
+  "sha256": "c347693ccaaa77411c7156935b1b4e1a74eedae169668199c584392609fd26b6",
+  "w": 224,
+  "h": 224,
+  "bytes": 19264
+ },
+ "logo/fp": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/fp.png",
+  "sha256": "ad4e7f68d7d0e4ab7dc07a2fe4aaab386e56624c89455c586e353563076a8a18",
+  "w": 224,
+  "h": 224,
+  "bytes": 24340
+ },
+ "logo/h-english": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/english-koukou-v1.png",
+  "sha256": "f640b09de63286444686425d5f4ad578fb5c1c35bda8374af819fb3f3423233d",
+  "w": 224,
+  "h": 224,
+  "bytes": 25348
+ },
+ "logo/h-kokugo": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/kokugo-koukou-v1.png",
+  "sha256": "02d03da7b989d9294ea70291e5f42f370c1084f3728175dc590374554aacf5b3",
+  "w": 224,
+  "h": 224,
+  "bytes": 24040
+ },
+ "logo/h-math": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/math-koukou-v1.png",
+  "sha256": "10c269acb4c62bb8a83964d4a2ba220e304b5372547cd35197fc1e41a6c5edbe",
+  "w": 224,
+  "h": 224,
+  "bytes": 23816
+ },
+ "logo/h-science": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/science-koukou-v1.png",
+  "sha256": "382f84024d371ed38d637519088ee7af87ba3ec4d4d582230da31bf4e5ac6f4e",
+  "w": 224,
+  "h": 224,
+  "bytes": 22322
+ },
+ "logo/h-social": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/social-koukou-v1.png",
+  "sha256": "d9543c4a095228e3b94232c88586e4a7f5974d60478ce83806ac80ed241fd335",
+  "w": 224,
+  "h": 224,
+  "bytes": 26086
+ },
+ "logo/itpass": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/it-passport.png",
+  "sha256": "a962b31236ca4855e29ee2ce26194c3f88ff14db720fc54410390e27ec49bd52",
+  "w": 224,
+  "h": 224,
+  "bytes": 24980
+ },
+ "logo/j-kokugo": {
+  "source": "kokugo-app/assets/images/icon.png",
+  "sha256": "b5ec7fe8e3d5c78a54f4f06921726fbb8b68b1794f129b7dfab5cc1989920b10",
+  "w": 224,
+  "h": 224,
+  "bytes": 21822
+ },
+ "logo/j-math": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/math.png",
+  "sha256": "cc35416cf08ae0fe420cdef7f427a9252e2c227f9d2b074aa9a4123023b7ada3",
+  "w": 224,
+  "h": 224,
+  "bytes": 24806
+ },
+ "logo/j-science": {
+  "source": "rika-app/assets/images/icon.png",
+  "sha256": "752cc63ed88a4b637d47131b3ac7b50b14c42cd294f1f5ee22966af0b6b56024",
+  "w": 224,
+  "h": 224,
+  "bytes": 17958
+ },
+ "logo/j-social": {
+  "source": "shakai-app/assets/images/icon.png",
+  "sha256": "ea446976473a7fe4e2c2d64a6ac383fc1d30d05b483e5167dfbb49830e6899b6",
+  "w": 224,
+  "h": 224,
+  "bytes": 23768
+ },
+ "logo/japanese": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/japanese-global-v2.png",
+  "sha256": "92e4520e9c6be6eadd9818a91b77472c86498044f0b5a23bb040195161a6d02f",
+  "w": 224,
+  "h": 224,
+  "bytes": 23172
+ },
+ "logo/spi3": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/spi3-v2.png",
+  "sha256": "8ba61016840f30256ae14ba401b7e2aa180423ce381dba8177a189b76f4deea2",
+  "w": 224,
+  "h": 224,
+  "bytes": 21034
+ },
+ "logo/takken": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/takken.png",
+  "sha256": "c7530204598725b73f3c2ef240477f920be28fc3d2bf325112e8c4cc5b8362cd",
+  "w": 224,
+  "h": 224,
+  "bytes": 25086
+ },
+ "logo/u-bio": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/biology-kyotsu-v2.png",
+  "sha256": "50105073faa84ed84d304774a7303e49a17161c94f3beda4760357db68b0010d",
+  "w": 224,
+  "h": 224,
+  "bytes": 21728
+ },
+ "logo/u-chem": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/chemistry-kyotsu-v2.png",
+  "sha256": "ea99f1a4e83eaf45d69f14764262070bbe31a76835f05ed8b2c059132080e017",
+  "w": 224,
+  "h": 224,
+  "bytes": 21396
+ },
+ "logo/u-civics": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/civics-kyotsu-v2.png",
+  "sha256": "377b9bd9c5ccdddc6d09bc3fb67f6605964a3fbf472c37ddbb74895cb8abc498",
+  "w": 224,
+  "h": 224,
+  "bytes": 19976
+ },
+ "logo/u-eng": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/univenglish-v1.png",
+  "sha256": "b03f1310844c924aa1cc02017b225929c7ca93a8a22e6dc0569fbede4b1734b7",
+  "w": 224,
+  "h": 224,
+  "bytes": 24098
+ },
+ "logo/u-geo": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/chiri-kyotsu-v2.png",
+  "sha256": "536e7db8317d78c95bc1f33d80bfeb7c87f433b5d28bef4b4d53fb68fc07f95a",
+  "w": 224,
+  "h": 224,
+  "bytes": 22926
+ },
+ "logo/u-info": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/joho1-v2.png",
+  "sha256": "a84bd38dee3f49b7b5daf2be495b6ac46d20aeec6ab96445650b8adaeb13664e",
+  "w": 224,
+  "h": 224,
+  "bytes": 18766
+ },
+ "logo/u-jhist": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/japanhistory-kyotsu-v2.png",
+  "sha256": "14b77d7d7fc96176a766466f39b70f42a28c23ede4b4476ef729496964fc0205",
+  "w": 224,
+  "h": 224,
+  "bytes": 22308
+ },
+ "logo/u-math": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/math1a-kyotsu-v2.png",
+  "sha256": "214b8be3e725fd1950919bd0119f434d94afba58ffab67981462654c0ff658eb",
+  "w": 224,
+  "h": 224,
+  "bytes": 18508
+ },
+ "logo/u-phys": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/physics-kyotsu-v2.png",
+  "sha256": "18a989c6be9ca57c45882f6da5d6ffc4c5c1f264626e411bba4301f20afc312c",
+  "w": 224,
+  "h": 224,
+  "bytes": 20928
+ },
+ "logo/u-whist": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/course-logos/worldhistory-kyotsu-v2.png",
+  "sha256": "49bbd9463e89b7c9d228e2c4db9b18e1517b876b9c6d420ff906a5735879f10c",
+  "w": 224,
+  "h": 224,
+  "bytes": 21150
+ },
+ "q/hsc-bio-photosynthesis-l40-q01-after": {
+  "source": "koukou_science_quest/content/science-koukou-quiz-images/grid-v1/hsc-bio-photosynthesis/hsc-bio-photosynthesis-l40-q01-after.webp",
+  "sha256": "9ce74766da07039ca5d2d0d0ca951bb11d138adc59b03d5b852a3473cfc81eb6",
+  "w": 778,
+  "h": 350,
+  "bytes": 22538
+ },
+ "q/hsc-bio-photosynthesis-l40-q01-before": {
+  "source": "koukou_science_quest/content/science-koukou-quiz-images/grid-v1/hsc-bio-photosynthesis/hsc-bio-photosynthesis-l40-q01-before.webp",
+  "sha256": "2c550b58e3abb2452bef61d70a3b6d0dc4965933d106bb4e9baced49ee085c42",
+  "w": 778,
+  "h": 350,
+  "bytes": 20724
+ },
+ "q/hsc-earth-diurnal-l40-q09-after": {
+  "source": "koukou_science_quest/content/science-koukou-quiz-images/grid-v1/hsc-earth-diurnal/hsc-earth-diurnal-l40-q09-after.webp",
+  "sha256": "25a088f2de0cdeb24358430d338e1b69efa716c58fc7027dbe46b6bb02a81f4a",
+  "w": 778,
+  "h": 350,
+  "bytes": 17670
+ },
+ "q/hsc-earth-diurnal-l40-q09-before": {
+  "source": "koukou_science_quest/content/science-koukou-quiz-images/grid-v1/hsc-earth-diurnal/hsc-earth-diurnal-l40-q09-before.webp",
+  "sha256": "3eea3de79f26f30fde1f55aa85f1551ce47bd02cdc6c1a1f829545d86ddf020f",
+  "w": 778,
+  "h": 350,
+  "bytes": 7354
+ },
+ "q/hse-first-progressive-l40-q01-after": {
+  "source": "koukou_english_quest/content/english-koukou-quiz-images/grid-v1/hse-first-progressive/hse-first-progressive-l40-q01-after.webp",
+  "sha256": "873789384fec92181b8661a83cb383546eeb5c50b6a83cbc1e3fe4739aadaae5",
+  "w": 778,
+  "h": 350,
+  "bytes": 33030
+ },
+ "q/hse-first-progressive-l40-q01-before": {
+  "source": "koukou_english_quest/content/english-koukou-quiz-images/grid-v1/hse-first-progressive/hse-first-progressive-l40-q01-before.webp",
+  "sha256": "3f9622b780c228a17974ffc7cb061fede8206091e61147d38df5c2edfcf377d1",
+  "w": 778,
+  "h": 350,
+  "bytes": 38662
+ },
+ "q/hsj-goi-kanyo-l40-q21-after": {
+  "source": "koukou_kokugo_quest/content/kokugo-koukou-quiz-images/grid-v1/hsj-goi-kanyo/hsj-goi-kanyo-l40-q21-after.webp",
+  "sha256": "c3fa8891c6df16ea6568d68bd4c4acf43ad3b75c8c431ed3b10b448491402bb0",
+  "w": 778,
+  "h": 350,
+  "bytes": 31014
+ },
+ "q/hsj-goi-kanyo-l40-q21-before": {
+  "source": "koukou_kokugo_quest/content/kokugo-koukou-quiz-images/grid-v1/hsj-goi-kanyo/hsj-goi-kanyo-l40-q21-before.webp",
+  "sha256": "af5541460132b6e2617f2bda3afac1fea7c1574828c7704530325409bc37990d",
+  "w": 778,
+  "h": 350,
+  "bytes": 24252
+ },
+ "q/hsm-linear-function-l40-q07-after": {
+  "source": "koukou_math_quest/content/math-koukou-quiz-images/grid-v1/hsm-linear-function/hsm-linear-function-l40-q07-after.webp",
+  "sha256": "01877f16cbe7d65b3f41fc8eb1f167ed9f7e979038a63392e87e83e7a2ec2112",
+  "w": 778,
+  "h": 350,
+  "bytes": 13062
+ },
+ "q/hsm-linear-function-l40-q07-before": {
+  "source": "koukou_math_quest/content/math-koukou-quiz-images/grid-v1/hsm-linear-function/hsm-linear-function-l40-q07-before.webp",
+  "sha256": "f73d59f7e417674fd1c3449fdf0542ffdc86b176100c13f45f3a46926b900465",
+  "w": 778,
+  "h": 350,
+  "bytes": 6718
+ },
+ "q/hss-his-edo-industry-culture-l40-q29-after": {
+  "source": "koukou_social_quest/content/social-koukou-quiz-images/grid-v1/hss-his-edo-industry-culture/hss-his-edo-industry-culture-l40-q29-after.webp",
+  "sha256": "42b4931a02a8079e6ccea4c95537f2e533ff0c089745568b748a55ceeb0cde91",
+  "w": 778,
+  "h": 350,
+  "bytes": 49414
+ },
+ "q/hss-his-edo-industry-culture-l40-q29-before": {
+  "source": "koukou_social_quest/content/social-koukou-quiz-images/grid-v1/hss-his-edo-industry-culture/hss-his-edo-industry-culture-l40-q29-before.webp",
+  "sha256": "73258b25f2562a13973d98556f48209fa313e5b25ccefc78fba9e75ec8fef905",
+  "w": 778,
+  "h": 350,
+  "bytes": 40410
+ },
+ "q/hss-his-europe-unification-l40-q18-after": {
+  "source": "koukou_social_quest/content/social-koukou-quiz-images/grid-v1/hss-his-europe-unification/hss-his-europe-unification-l40-q18-after.webp",
+  "sha256": "8085c76c98da266b239b9047c65a09e5a20afc615a9a8689775b1cb1517483db",
+  "w": 778,
+  "h": 350,
+  "bytes": 42468
+ },
+ "q/hss-his-europe-unification-l40-q18-before": {
+  "source": "koukou_social_quest/content/social-koukou-quiz-images/grid-v1/hss-his-europe-unification/hss-his-europe-unification-l40-q18-before.webp",
+  "sha256": "96ba6bed3b7bc0af57fa9e85e4b42de981cf67209353b2dbaf89facd7333e356",
+  "w": 778,
+  "h": 350,
+  "bytes": 41296
+ },
+ "rika/t01_walk": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t01_walk.webp",
+  "sha256": "4564d0a9d95fa7caa85949dc9b10125055c1ec3f5449d8e07bde8090eaf851d2",
+  "frames": 16,
+  "fps": 30,
+  "fw": 94,
+  "w": 1504,
+  "h": 112,
+  "bytes": 30008
+ },
+ "rika/t03_hop": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t03_hop.webp",
+  "sha256": "84ec6d70ea82d99dfd0e6673f7dde30178c902088a51e10583c0aed2078f073c",
+  "frames": 19,
+  "fps": 30,
+  "fw": 155,
+  "w": 2945,
+  "h": 220,
+  "bytes": 98224
+ },
+ "rika/t03_sad": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t03_sad.webp",
+  "sha256": "24705b29d0a691daf5cac97ff58857d14c1896014b15c693f293a20e0daaf9b1",
+  "frames": 20,
+  "fps": 20,
+  "fw": 147,
+  "w": 2940,
+  "h": 220,
+  "bytes": 96008
+ },
+ "rika/t03_walk": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t03_walk.webp",
+  "sha256": "4565bd3ca8ba49881a092c3d26b98a9bba9afed5c875b3d591c0bb0655624708",
+  "frames": 16,
+  "fps": 30,
+  "fw": 91,
+  "w": 1456,
+  "h": 112,
+  "bytes": 30798
+ },
+ "rika/t03_wave": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t03_wave.webp",
+  "sha256": "dfe01e980fcfbacade4c4b988ac8aa60043d58a0e43cc80d23163d300281783d",
+  "frames": 24,
+  "fps": 15,
+  "fw": 233,
+  "w": 5592,
+  "h": 330,
+  "bytes": 196912
+ },
+ "rika/t05_cheer": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t05_cheer.webp",
+  "sha256": "8cd206c7e2b9c4f2f45a6ca71444304758cfc7f416ba10481edc5fdb08ae4959",
+  "frames": 24,
+  "fps": 20,
+  "fw": 203,
+  "w": 4872,
+  "h": 300,
+  "bytes": 169582
+ },
+ "rika/t05_walk": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t05_walk.webp",
+  "sha256": "f0485867cb04f3bc2e9d75e5b59e08f0b0e06541a5745a7ecf6a6b2fde36f575",
+  "frames": 16,
+  "fps": 30,
+  "fw": 82,
+  "w": 1312,
+  "h": 112,
+  "bytes": 31962
+ },
+ "rika/t08_walk": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t08_walk.webp",
+  "sha256": "a004238afa8a2cea5dab60f00fe8ea094d5676a4161893d47021ae8e29ff1ec6",
+  "frames": 16,
+  "fps": 30,
+  "fw": 87,
+  "w": 1392,
+  "h": 112,
+  "bytes": 29938
+ },
+ "rika/t10_cheer": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t10_cheer.webp",
+  "sha256": "94e6ec662a9aa25641d89a4cf0352a221c25370c0d8a2e2dc5f3119f0c7dcc13",
+  "frames": 24,
+  "fps": 20,
+  "fw": 222,
+  "w": 5328,
+  "h": 300,
+  "bytes": 180768
+ },
+ "rika/t10_walk": {
+  "source": "quest_platform_noswipe_20261212/apps/mobile/assets/board3d/piece/t10_walk.webp",
+  "sha256": "6fcf7cfec9580c4705444b81dc81fff354bfaa4770de7be33cf7243d27798f9e",
+  "frames": 16,
+  "fps": 30,
+  "fw": 91,
+  "w": 1456,
+  "h": 112,
+  "bytes": 35680
+ }
+}

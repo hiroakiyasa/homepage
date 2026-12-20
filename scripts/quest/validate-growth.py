@@ -82,6 +82,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+socketserver.ThreadingTCPServer.request_queue_size = 256  # pages load hundreds of small pictures at once
 server = socketserver.ThreadingTCPServer(('127.0.0.1', 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 origin = 'http://127.0.0.1:' + str(server.server_address[1])
@@ -139,7 +140,7 @@ try:
             nojs.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin) else r.abort())
             p = nojs.new_page()
             p.goto(origin + '/quest/university/', wait_until='load')
-            check(p.locator('.growth-course').count() == 6, engine + ' six courses available without JavaScript')
+            check(p.locator('.growth-course').count() == 10, engine + ' ten courses available without JavaScript')
             p.goto(origin + '/quest/university/chemistry/', wait_until='load')
             check(p.locator('.unit-groups li').count() == 52, engine + ' full chemistry units available without JavaScript')
             browser.close()
