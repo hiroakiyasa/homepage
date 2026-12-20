@@ -7,40 +7,32 @@ const sample = (header = '<header class="br-header">Menu</header>',
   '<!doctype html><html lang="ja"><head><title>Sample</title></head>' +
   '<body>' + header + '<main>Content</main>' + footer + '</body></html>';
 
-test('all five official links are directly accessible in a quick menu and in the footer', () => {
-  const original = sample();
-  const actual = installSocialLinks(original);
-  assert.notEqual(actual, original);
-  assert.match(actual, /data-tf-social-styles/);
-  assert.match(actual, /<details class="tf-social-quick"/);
-  assert.match(actual, /<nav class="tf-social-footer"/);
-  assert.match(actual, /target="_blank" rel="noopener noreferrer"/);
-  assert.match(actual, /aria-label="公式SNSリンクを表示"/);
+test('all five official logos are in the footer, once, and the old floating menu is gone', () => {
+  const old = sample().replace('<main>', '<!-- tf-social-quick:start --><details data-tf-social-quick></details><!-- tf-social-quick:end --><main>');
+  const actual = installSocialLinks(old);
+  assert.doesNotMatch(actual, /tf-social-quick/);
   for (const [label, id, url] of SOCIALS) {
-    assert.equal(actual.split(`href="${url}"`).length - 1, 2, label);
-    assert.equal(actual.split(`data-platform="${id}"`).length - 1, 2, label);
+    assert.equal(actual.split(`href="${url}"`).length - 1, 1, label);
+    assert.ok(actual.includes(`social.svg#${id}`), label);
   }
-  assert.equal(installSocialLinks(actual), actual, 'injection must be idempotent');
-  assert.ok(actual.indexOf('tf-social-quick:start') > actual.indexOf('</header>'));
+  assert.match(actual, /target="_blank" rel="noopener noreferrer"/);
   assert.ok(actual.indexOf('tf-social-footer:start') < actual.indexOf('</footer>'));
+  assert.equal(installSocialLinks(actual), actual, 'injection must be idempotent');
 });
 
-test('pages without a site header or footer still get social navigation', () => {
-  const actual = installSocialLinks(sample('', ''));
-  assert.match(actual, /<body><!\-\- tf-social-quick:start/);
+test('pages without a footer still get the links, and wording follows the page language', () => {
+  const actual = installSocialLinks(sample('', '').replace('lang="ja"', 'lang="fr"'));
   assert.match(actual, /<footer class="tf-social-standalone-footer"/);
-  assert.match(actual, /Instagram/);
+  assert.match(actual, /Follow the adventure/);
   assert.equal(installSocialLinks(actual), actual);
+  assert.match(installSocialLinks(sample()), /フォローして/);
 });
 
-test('partial installations are rejected rather than silently duplicated', () => {
-  assert.throws(() => installSocialLinks(sample() + '<span data-tf-social-quick>'), /Partial/);
-});
-
-test('installed links must still point to verified accounts on both navigation surfaces', () => {
+test('a tampered or partial installation never survives', () => {
   const valid = installSocialLinks(sample());
   const tampered = valid.replace('https://www.tiktok.com/@trailfusionai', 'https://www.tiktok.com/@somebody-else');
-  assert.throws(() => installSocialLinks(tampered), /incorrect destination: TikTok/);
+  assert.equal(installSocialLinks(tampered), valid);
+  assert.throws(() => installSocialLinks(sample() + '<span data-tf-social-quick>'), /Partial/);
 });
 
 test('redirects and error pages are excluded from the public content-page contract', () => {

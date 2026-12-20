@@ -136,7 +136,7 @@ def overview():
     tabs, panels = '', ''
     for i, (g, (name, url, color)) in enumerate(GROUPS.items()):
         keys = MEMBERS[g]; u = sum(COURSES[k]['units'] for k in keys)
-        tabs += f'<button type="button" data-qg-tab="{g}" aria-pressed="{"true" if i == 1 else "false"}" style="--c:{color}">{name}<small>{u:,}単元</small></button>'
+        tabs += f'<button type="button" data-qg-tab="{g}" aria-pressed="{"true" if i == 0 else "false"}" style="--c:{color}">{name}<small>{u:,}単元</small></button>'
         rows = ''
         for k in keys:
             c = COURSES[k]; pool = [x for d in c['domains'] if d['name'] not in TESTS for x in d['units']]; n = 12
@@ -145,7 +145,7 @@ def overview():
             rows += (f'<article class="qg-line"><a class="qg-line-head" href="{PAGE.get(k) or f"{url}#units-{k}"}"><img src="/assets/home/logo/{k}.webp" alt="" width="224" height="224" loading="lazy" decoding="async"><span><strong>{NAMES[k]}</strong><small>{c["units"]}単元・{c["questions"]:,}問</small></span></a>'
                      f'<ul>{chips}</ul><a class="qg-more" href="{url}#units-{k}">のこり{c["units"] - n}単元も見る<b aria-hidden="true"> →</b></a></article>')
         panels += f'<section class="qg-goal" data-qg-course="{g}" style="--c:{color}" aria-label="{name}の教材と単元"><h3>{name}</h3>{rows}</section>'
-    return f'<div class="qg qg-over" data-qg data-qg-first="high"><div class="qg-wrap"><div class="qg-tools"><div class="qg-tabs text" role="group" aria-label="目的を選ぶ">{tabs}</div></div>{panels}</div></div>'
+    return f'<div class="qg qg-over" data-qg data-qg-first="junior"><div class="qg-wrap"><div class="qg-tools"><div class="qg-tabs text" role="group" aria-label="目的を選ぶ">{tabs}</div></div>{panels}</div></div>'
 
 
 def head_assets():

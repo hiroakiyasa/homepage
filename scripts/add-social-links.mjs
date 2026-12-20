@@ -1,12 +1,10 @@
 #!/usr/bin/env node
 /**
- * Place static, keyboard-accessible links to TrailFusion AI's five official social
- * profiles on every browsable HTML page. The quick menu stays visible while
- * scrolling; each page also has directly clickable links in its footer.
+ * One row of real logo links to TrailFusion AI's five official profiles, in the
+ * footer of every browsable HTML page (Japanese wording on Japanese pages, English
+ * elsewhere). The Japanese home page adds its own larger "follow" section.
  *
- * Usage:
- *   node scripts/add-social-links.mjs --write
- *   node scripts/add-social-links.mjs --check
+ *   node scripts/add-social-links.mjs --write | --check
  *
  * Like add-visitor-counters.mjs, immediate redirects and 404 aren't content pages.
  */
@@ -18,67 +16,40 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'archive', 'output', 'dist', 'build', '.cache', '.venv', 'reports']);
 export const SOCIALS = Object.freeze([
   ['Instagram', 'instagram', 'https://www.instagram.com/trailfusionai/'],
-  ['Threads', 'threads', 'https://www.threads.com/@shevchenkofun'],
-  ['X', 'x', 'https://x.com/trailfusionai'],
-  ['YouTube', 'youtube', 'https://www.youtube.com/@VAN_OASIS'],
   ['TikTok', 'tiktok', 'https://www.tiktok.com/@trailfusionai'],
+  ['X', 'x', 'https://x.com/trailfusionai'],
+  ['Threads', 'threads', 'https://www.threads.com/@shevchenkofun'],
+  ['YouTube', 'youtube', 'https://www.youtube.com/@VAN_OASIS'],
 ]);
-const CSS = '<link rel="stylesheet" href="/assets/css/social-nav.css?v=20261122" data-tf-social-styles>';
-const external = ([label, id, href]) =>
-  `<a class="tf-social-link" data-platform="${id}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}の公式プロフィールを新しいタブで開く">${label}</a>`;
-const socialLinks = SOCIALS.map(external).join('');
-const QUICK = '<!-- tf-social-quick:start -->' +
-  '<details class="tf-social-quick" data-tf-social-quick>' +
-  '<summary aria-label="公式SNSリンクを表示">SNS</summary>' +
-  '<nav aria-label="TrailFusion AIの公式SNS">' + socialLinks + '</nav>' +
-  '</details><!-- tf-social-quick:end -->';
-const FOOTER = '<!-- tf-social-footer:start -->' +
-  '<nav class="tf-social-footer" aria-label="TrailFusion AI公式SNS一覧">' +
-  '<span class="tf-social-heading">公式SNS</span>' + socialLinks +
-  '</nav><!-- tf-social-footer:end -->';
+const CSS = '<link rel="stylesheet" href="/assets/css/social-nav.css?v=20261220" data-tf-social-styles>';
+const logo = id => `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/icons/social.svg#${id}"/></svg>`;
+const footer = ja => '<!-- tf-social-footer:start -->' +
+  `<nav class="tf-social-footer" aria-label="${ja ? 'TrailFusion AIの公式SNS' : 'TrailFusion AI on social media'}">` +
+  `<p class="tf-social-heading">${ja ? '<strong>フォローして、いっしょに冒険しよう。</strong>新しいアプリと、つくる毎日を届けます。' : '<strong>Follow the adventure.</strong> New apps and the story behind them.'}</p><span class="tf-social-row">` +
+  SOCIALS.map(([label, id, href]) =>
+    `<a class="tf-social-link" data-platform="${id}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${ja ? `${label}の公式プロフィールを新しいタブで開く` : `Open our ${label} profile in a new tab`}">${logo(id)}<span>${label}</span></a>`).join('') +
+  '</span></nav><!-- tf-social-footer:end -->';
 
 export function shouldSkip(rel, source) {
   return rel === '404.html' || /<meta\b[^>]*http-equiv=["']?refresh\b/i.test(source);
 }
 
 export function installSocialLinks(source) {
-  const complete = [source.includes('data-tf-social-styles'),
-                    source.includes('data-tf-social-quick'),
-                    source.includes('class="tf-social-footer"')];
-  if (complete.every(Boolean)) {
-    const quick = source.match(/<!-- tf-social-quick:start -->([\s\S]*?)<!-- tf-social-quick:end -->/);
-    const footer = source.match(/<!-- tf-social-footer:start -->([\s\S]*?)<!-- tf-social-footer:end -->/);
-    if (!quick || !footer) throw new Error('Official social navigation markers missing');
-    for (const [label, id, url] of SOCIALS) {
-      const link = external([label, id, url]);
-      if (!quick[1].includes(link) || !footer[1].includes(link)) {
-        throw new Error('Official social navigation has an incorrect destination: ' + label);
-      }
-    }
-    return source;
-  }
-  if (complete.some(Boolean)) throw new Error('Partial or inconsistent social-link installation');
-  if (!/<\/head\s*>/i.test(source) || !/<body\b/i.test(source) || !/<\/body\s*>/i.test(source)) {
+  // Replace whatever an earlier version installed, then add the current row once.
+  let out = source
+    .replace(/<link\b[^>]*data-tf-social-styles[^>]*>/, CSS) // stay where a page generator expects it
+    .replace(/<!-- tf-social-quick:start -->[\s\S]*?<!-- tf-social-quick:end -->/g, '')
+    .replace(/<footer class="tf-social-standalone-footer"><!-- tf-social-footer:start -->[\s\S]*?<!-- tf-social-footer:end --><\/footer>/g, '')
+    .replace(/<!-- tf-social-footer:start -->[\s\S]*?<!-- tf-social-footer:end -->/g, '');
+  if (/data-tf-social-quick|class="tf-social-footer"/.test(out)) throw new Error('Partial or inconsistent social-link installation');
+  if (!/<\/head\s*>/i.test(out) || !/<body\b/i.test(out) || !/<\/body\s*>/i.test(out)) {
     throw new Error('HTML must have head, body and closing body');
   }
-
-  let out = source.replace(/<\/head\s*>/i, CSS + '</head>');
-  const top = /<header\b[^>]*>[\s\S]*?<\/header\s*>/i;
-  if (top.test(out)) {
-    out = out.replace(top, match => match + QUICK);
-  } else {
-    out = out.replace(/<body\b[^>]*>/i, match => match + QUICK);
-  }
-
-  const lastFooter = [...out.matchAll(/<\/footer\s*>/gi)].at(-1);
-  if (lastFooter) {
-    const index = lastFooter.index;
-    out = out.slice(0, index) + FOOTER + out.slice(index);
-  } else {
-    out = out.replace(/<\/body\s*>/i,
-      '<footer class="tf-social-standalone-footer">' + FOOTER + '</footer></body>');
-  }
-  return out;
+  const row = footer(/<html\b[^>]*\blang=["']?ja/i.test(out));
+  if (!out.includes(CSS)) out = out.replace(/<\/head\s*>/i, CSS + '</head>');
+  const last = [...out.matchAll(/<\/footer\s*>/gi)].at(-1);
+  return last ? out.slice(0, last.index) + row + out.slice(last.index)
+    : out.replace(/<\/body\s*>/i, '<footer class="tf-social-standalone-footer">' + row + '</footer></body>');
 }
 
 function* htmlFiles(dir) {

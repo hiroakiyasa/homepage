@@ -64,7 +64,7 @@
   /* ---------- goals deck ---------- */
   const deck = $('[data-goals]');
   if (deck) {
-    const goals = $$('.goal', deck); let active = 1, timer = 0, touched = false, inView = false;
+    const goals = $$('.goal', deck); let active = 0, timer = 0, touched = false, inView = false;
     const show = k => {
       active = k;
       goals.forEach((g, i) => {
@@ -72,7 +72,7 @@
         const tab = $('.goal-tab', g); tab.setAttribute('aria-expanded', String(i === k)); tab.tabIndex = i === k ? -1 : 0;
       });
     };
-    deck.classList.add('deck-on'); show(1);
+    deck.classList.add('deck-on'); show(0);
     goals.forEach((g, i) => $('.goal-tab', g).addEventListener('click', () => { touched = true; show(i); $('.btn', g).focus({ preventScroll: true }); }));
     deck.addEventListener('pointerenter', () => { touched = true; });
     deck.addEventListener('focusin', () => { touched = true; });

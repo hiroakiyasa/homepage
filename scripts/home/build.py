@@ -92,7 +92,7 @@ def hero():
 <div class="br-wrap hero-grid"><div class="hero-copy"><span class="tag">TrailFusion のアプリ</span>
 <h1 aria-label="毎日に、ちいさな冒険を。"><!-- 毎日に、ちいさな冒険を。 --><span aria-hidden="true">{letters("毎日に、")}<br>{letters("ちいさな", 4)}<b>{letters("冒険", 8)}</b>{letters("を。", 10)}</span></h1>
 <p class="lead">学ぶ、話す、旅する、つくる。暮らしの中の「むずかしい」「めんどう」を、つい続けたくなるアプリに変えています。</p>
-<div class="actions"><a class="btn btn-main" href="/quest/">合格！クエストを見る <b aria-hidden="true">→</b></a><a class="btn btn-sub" href="#highschool"><span class="new">NEW</span>高校受験の5教科</a></div></div>
+<div class="actions"><a class="btn btn-main" href="/quest/">合格！クエストを見る <b aria-hidden="true">→</b></a><a class="btn btn-sub" href="#highschool"><span class="new">NEW</span>高校受験の5教科</a></div>{hero_social()}</div>
 <div class="stage" data-stage>{floats}{coins}<div class="stage-rika" data-depth="10">{rika("t03_wave", "hero-rika")}<p class="say" aria-hidden="true"><span>いっしょに行こう！</span><span>高校受験もできたよ</span><span>きょうは何を学ぶ？</span></p></div>
 <a class="flagship-card" href="/quest/" data-tilt><span class="flag-ribbon">いちばんの自信作</span>
 <div class="flag-top"><img src="/assets/brand/quest/icon.webp" alt="合格！クエスト のアイコン" class="flag-icon" width="256" height="256" loading="eager" fetchpriority="high" decoding="async"><div><strong>合格！クエスト</strong><small>受験・資格・語学</small>{rating("quest")}</div></div>
@@ -117,9 +117,9 @@ def goals():
     for i, g in enumerate(GOALS):
         more = ''.join(f'<a class="goal-sub" href="{u}">{t} →</a>' for u, t in g['extra'])
         talk = '<span class="talk t1">Hello!</span><span class="talk t2">こんにちは</span><span class="talk t3">Nice to<br>meet you!</span>' if g['id'] == 'lang' else ''
-        cards += (f'<article class="goal{" on" if i == 1 else ""}" style="--c:{g["color"]};--i:{i}" data-goal="{g["id"]}">'
+        cards += (f'<article class="goal{" on" if i == 0 else ""}" style="--c:{g["color"]};--i:{i}" data-goal="{g["id"]}">'
                   f'<div class="goal-art"><img src="{g["img"]}-1536.webp" srcset="{g["img"]}-768.webp 768w, {g["img"]}-1536.webp 1536w" sizes="(max-width:860px) 100vw, 700px" width="1536" height="1024" alt="" loading="lazy" decoding="async">{talk}</div>'
-                  f'<button type="button" class="goal-tab" aria-expanded="{"true" if i == 1 else "false"}" aria-controls="goal-{g["id"]}"><small>{g["sub"]}</small><strong>{g["name"]}</strong></button>'
+                  f'<button type="button" class="goal-tab" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="goal-{g["id"]}"><small>{g["sub"]}</small><strong>{g["name"]}</strong></button>'
                   f'<div class="goal-body" id="goal-{g["id"]}"><h3>{"<span class=new>NEW</span>" if g.get("new") else ""}{g["name"]}</h3><p>{g["text"]}</p>'
                   f'<a class="btn btn-main" href="{g["href"]}" data-growth-route="{g["route"]}">{g["name"]}の教材を見る <b aria-hidden="true">→</b></a>{more}</div></article>')
     return f'''<section class="sec goals veil" id="learning-goals" aria-label="学習の目的から選ぶ">{bg("v3-sky2", "quest")}
@@ -285,6 +285,22 @@ FAQ = [('TrailFusion AI はだれが運営していますか？', '湯浅 浩章
        ('以前の理科・国語のアプリを使っています。', '購入・学習記録の扱いはアプリや購入商品によって異なります。アプリ内の案内と料金・購入ガイドをご確認ください。')]
 
 
+# What each account is for; addresses come from scripts/add-social-links.mjs.
+FOLLOW = [('instagram', 'Instagram', 'https://www.instagram.com/trailfusionai/', '受験の一問一答を、<br>短い動画で。'), ('tiktok', 'TikTok', 'https://www.tiktok.com/@trailfusionai', 'すきま時間に、<br>ちいさなクイズ。'),
+          ('x', 'X（Twitter）', 'https://x.com/trailfusionai', 'アプリの最新情報を、<br>いちはやく。'), ('threads', 'Threads', 'https://www.threads.com/@shevchenkofun', 'つくり手の、<br>ふだんのひとこと。'),
+          ('youtube', 'YouTube', 'https://www.youtube.com/@VAN_OASIS', '車旅とものづくりを、<br>動画でゆっくり。')]
+
+
+def follow():
+    link = lambda i, n, u, body: f'<a class="{{}}" data-platform="{i}" href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n}の公式プロフィールを新しいタブで開く">{body}</a>'
+    cards = ''.join(f'<li data-rise style="--i:{k}">' + link(i, n, u, f'<i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/social.svg#{i}"/></svg></i><strong>{n}</strong><span>{t}</span><b>フォローする</b>').format('f-card') + '</li>' for k, (i, n, u, t) in enumerate(FOLLOW))
+    return f'<section class="sec follow veil" id="follow">{bg("planes")}<div class="br-wrap">{head("公式SNS", "つづきは、<br><mark>SNSで会おう</mark>。", "クイズも、新しいアプリも、旅のことも。好きな場所でフォローしてください。")}<ul class="f-cards" data-live>{cards}</ul></div></section>'
+
+
+def hero_social():
+    return '<p class="hero-social"><span>フォローする</span>' + ''.join(f'<a class="tf-social-link" data-platform="{i}" href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n}の公式プロフィールを新しいタブで開く"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/social.svg#{i}"/></svg></a>' for i, n, u, _ in FOLLOW) + '</p>'
+
+
 def ending():
     items = ''.join(f'<details data-rise style="--i:{i}"><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ))
     return f'''<section class="sec faq-sec veil">{bg("mailbox")}<div class="br-wrap narrow">{head("よくある質問", "はじめての方へ。")}<div class="faq">{items}</div></div></section>
@@ -299,7 +315,7 @@ def companion():
 
 
 def home(text):
-    body = hero() + goals() + units() + highschool() + quiz() + kingdom() + proof() + apps() + trust() + maker() + ending() + companion()
+    body = hero() + goals() + units() + highschool() + quiz() + kingdom() + proof() + apps() + trust() + maker() + follow() + ending() + companion()
     start, end = text.index('<main id="main">') + len('<main id="main">'), text.index('<!-- tf-business-main:start -->')
     text = text[:start] + body + text[end:]
     text = text.replace('18教材の学習アプリ「合格！クエスト」を中心に', f'中学受験・高校受験・大学受験・資格・語学の{len(COURSES)}教材が入った学習アプリ「合格！クエスト」を中心に')
