@@ -320,7 +320,7 @@ def faq_page(ctx):
     body = (crumbs(trail) + hero + f'<section class="section white"><div class="wrap">{faq(uniq)}</div></section>' + other_links('faq')
             + '<section class="section"><div class="wrap"><p class="fine">価格はアプリの購入画面の表示が正です。内容は2026年10月27日時点。問い合わせは<a href="/support/">サポート</a>へ。</p></div></section>')
     return dict(path='/quest/faq/', title='よくある質問｜対象・料金・対応端末・単体アプリとの関係｜合格！クエスト',
-                desc='合格！クエストのよくある質問。中学受験・大学受験・資格・語学など18教材、無料とProの違い、対応端末、合格理科クエスト・合格！国語クエストとの関係。',
+                desc='合格！クエストのよくある質問。中学受験・高校受験・大学受験・資格・語学など27教材、無料とProの違い、対応端末、合格理科クエスト・合格！国語クエストとの関係。',
                 body=body, faqs=uniq, extra=[breadcrumb(trail)])
 
 
