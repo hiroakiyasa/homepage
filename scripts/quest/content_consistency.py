@@ -108,6 +108,20 @@ def transform(rel, text):
         text = re.sub(r'(<a href="/quest/juken/science/">理科</a></th><td>)\d+単元</td><td>[\d,]+問',
                       lambda m: m[1] + f'{units}単元</td><td>{q}問', text)
         text = text.replace('合格！クエストの中学受験4科（2026年10月25日確認', f'合格！クエストの中学受験4科（{COUNT_DATE_JA}確認')
+    if rel == 'quest/faq/index.html':
+        # The 2026-12-20 unit-gallery inventory has 27 courses, including high school.
+        # Keep the visible FAQ, metadata and FAQPage JSON-LD in sync on regeneration.
+        for old, new in {
+            '中学受験・大学受験・資格・語学など18教材': '中学受験・高校受験・大学受験・資格・語学など27教材',
+            '中学受験の理科・社会・国語・算数、大学受験の情報Ⅰ・数学ⅠA・地理・日本史・化学・物理に加え、ITパスポート・FP・簿記・宅建士・SPI3・日本語・英語・運転免許まで、全18教材を1つのアプリで学べる学習アプリです。': '中学受験4科、高校受験5教科、大学受験10教材、資格・就職・語学・運転免許の全27教材を1つのアプリで学べる学習アプリです。',
+            '中学受験の理科・社会・国語・算数に加え、ITパスポート・FP・簿記・宅建士・SPI3・日本語・英語・運転免許まで、全12教材を1つのアプリで学べる学習アプリです。すべての教材にイラスト図鑑があり、': '中学受験4科、高校受験5教科、大学受験10教材、資格・就職・語学・運転免許の全27教材を1つのアプリで学べる学習アプリです。図鑑・画像の対応は教材や問題により異なります。',
+            'そのほか、大学受験に取り組む高校生や、資格試験・語学・運転免許の学習者も': 'そのほか、高校受験に取り組む中学生、大学受験に取り組む高校生、資格試験・語学・運転免許の学習者も',
+            'そのほか、資格試験・語学・運転免許の学習者も': 'そのほか、高校受験に取り組む中学生、大学受験に取り組む高校生、資格試験・語学・運転免許の学習者も',
+            '18教材のどれからでも。': '27教材のどれからでも。',
+            '18教材を見る': '教材一覧を見る',
+        }.items():
+            text = text.replace(old, new)
+
     if rel.startswith('quest/juken/') or rel == 'quest/faq/index.html':
         # These are in-app difficulty labels, not measured mock-exam scores.
         text = text.replace('難易度は偏差値の目安で40・50・60・70に分かれており', '難易度は40・50・60・70の4段階を目安としており')
