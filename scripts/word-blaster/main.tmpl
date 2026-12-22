@@ -1,0 +1,127 @@
+<main id="main" class="wb">
+<section class="wb-play" data-play data-state="ready" aria-labelledby="wb-title">
+  <picture class="wb-space" aria-hidden="true"><source media="(max-width:720px)" srcset="/assets/word-blaster-motion/space-m.webp"><img src="/assets/word-blaster-motion/space.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></picture>
+  <div class="wb-still" aria-hidden="true"><img src="/assets/word-blaster-motion/enemy-2.webp" alt="" width="{{w_enemy2}}" height="{{h_enemy2}}"><b lang="en">harvest</b><img class="me" src="/assets/word-blaster-motion/ship.webp" alt="" width="520" height="{{h_ship}}"></div>
+  <canvas class="wb-canvas" data-stage aria-hidden="true"></canvas>
+  <div class="wb-wrap wb-hero" data-hero>
+    <div class="wb-hero-top">
+      <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> / <a href="/apps.html">アプリ</a> / <span>ワードブラスター</span></nav>
+      <div class="wb-id"><img src="/assets/brand/word-blaster/icon.webp" alt="" width="256" height="256"><div><h1 id="wb-title">ワードブラスター</h1><p>単語を覚えるシューティングゲーム</p></div></div>
+      <p class="wb-catch">単語が、<br class="wb-wide"><em>敵になって</em><br>飛んでくる。</p>
+    </div>
+    <div class="wb-hero-go">
+      <p class="wb-lead">正しい訳を選ぶと、撃ち落とせる。10言語の単語を、遊びながら覚えるアプリです。</p>
+      <div class="wb-go"><button type="button" class="wb-start" data-start hidden><span>ここで遊んでみる</span><small>約1分・サイト用の体験</small></button>{{store:detail-hero}}</div>
+      <fieldset class="wb-lang" data-langs hidden><legend>遊ぶ単語</legend>{{langs}}</fieldset>
+      <p class="wb-fine">無料（広告あり）・iPhone / iPad<span>・バージョン {{version}}</span></p>
+    </div>
+  </div>
+  <div class="wb-hud" data-hud hidden>
+    <div class="wb-hud-top"><p class="wb-time"><span class="wb-sr">残り時間</span><b data-time>60</b>秒</p><p class="wb-bar" aria-hidden="true"><i data-bar></i></p><p class="wb-score">撃った単語 <b data-score>0</b></p><button type="button" data-pause>一時停止</button><button type="button" data-quit>やめる</button></div>
+    <p class="wb-target"><span class="wb-sr">この単語の意味は？ </span><b data-word></b></p>
+    <p class="wb-say" data-say aria-live="polite"></p>
+    <div class="wb-answers" data-answers role="group" aria-label="意味を選ぶ"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
+    <button type="button" class="wb-next" data-next hidden>次の単語へ</button>
+    <p class="wb-keys">キーボードは 1〜4 で撃つ、Esc でやめる</p>
+  </div>
+  <div class="wb-result" data-result hidden tabindex="-1" role="group" aria-labelledby="wb-result-h">
+    <h2 id="wb-result-h" data-result-h>結果</h2>
+    <p data-result-p></p>
+    <ul data-result-list></ul>
+    <div class="wb-result-go"><button type="button" class="wb-start" data-again><span>もう一度</span></button>{{store:game-result}}<button type="button" class="wb-ghost" data-close>とじる</button></div>
+  </div>
+</section>
+
+<section class="wb-shot" data-pin="shot">
+  <div class="wb-pin">
+    <canvas class="wb-canvas" data-shot aria-hidden="true"></canvas>
+    <div class="wb-wrap wb-shot-copy">
+      <h2>1発ごとに、<br>意味が残る。</h2>
+      <ol class="wb-steps"><li><b>見る</b><p>単語をのせた敵が、奥から近づいてくる。</p></li><li><b>選ぶ</b><p>4つの訳から、正しいものを選ぶ。</p></li><li><b>撃つ</b><p>当たると単語がくだけて、意味があらわれる。</p></li></ol>
+    </div>
+    <p class="wb-shot-still"><span lang="en">harvest</span><b>収穫</b></p>
+  </div>
+</section>
+
+<section class="wb-langs" data-live>
+  {{stray:orbit}}
+  <div class="wb-wrap">
+    <div class="wb-langs-head"><h2>おなじ星を、<br>10の言葉で撃つ。</h2><p class="wb-lead">学ぶ言語も、画面の言語も、10言語から選べます。たとえば画面は日本語のまま、ドイツ語の単語を。</p></div>
+    <div class="wb-word"><canvas data-morph aria-hidden="true"></canvas><p data-star lang="en">star</p></div>
+    <p class="wb-star-say" data-star-say aria-live="off">「星」は{{first_ja}}で star</p>
+    <div class="wb-pick" data-pick role="group" aria-label="学ぶ言語">{{picks}}</div>
+    <div class="wb-ladder"><p><b data-test>CEFR</b><span>のレベルにそって、一歩ずつ。</span></p><ol data-ladder>{{ladder}}</ol></div>
+    <noscript><ul class="wb-all">{{all}}</ul></noscript>
+  </div>
+</section>
+
+<section class="wb-eye" data-live data-eye>
+  {{stray:planet}}
+  <div class="wb-wrap wb-eye-grid">
+    <div class="wb-eye-copy"><h2>どこを見ても、<br>単語の練習。</h2><p class="wb-lead">気になるところに、照準を合わせてみてください。</p>
+      <div class="wb-spots" data-spots role="group" aria-label="画面の説明">{{spots}}</div></div>
+    <div class="wb-eye-view"><div class="wb-phone"><div class="wb-screen"><img src="/assets/word-blaster-motion/s-play.webp" alt="ワードブラスターのプレイ画面。commerce という単語をのせた敵を、下の訳のボタンから「商業」を選んで撃っている" width="800" height="1722" loading="lazy"><i class="wb-aim" data-aim aria-hidden="true"></i></div></div>
+      <figure class="wb-lens" data-lens><div><img src="/assets/word-blaster-motion/s-play.webp" alt="" width="800" height="1722" loading="lazy"></div><figcaption data-lens-say><b>{{first_spot}}</b><span>{{first_spot_say}}</span></figcaption></figure></div>
+  </div>
+</section>
+
+<section class="wb-stages" data-live>
+  {{stray:gravity}}
+  <div class="wb-wrap">
+    <h2>レベルを選ぶ。<br>ステージを選ぶ。出撃。</h2>
+    <div class="wb-panels">
+      <figure class="wb-panel a" data-rise><div class="wb-tablet"><img src="/assets/word-blaster-motion/s-ipad.webp" alt="iPadのレベル選択画面。左にレベル、右にステージの一覧が並ぶ" width="1000" height="1333" loading="lazy"></div><figcaption><b>進み具合が見える</b>ステージごとの進捗、覚えた単語、間違えた単語の数を記録します。</figcaption></figure>
+      <figure class="wb-panel b" data-rise><div class="wb-phone"><div class="wb-screen"><img src="/assets/word-blaster-motion/s-level.webp" alt="iPhoneのレベル選択画面。ゲームスタートのボタンが下にある" width="720" height="1464" loading="lazy"></div></div><figcaption><b>レベル別</b>やさしいレベルから順に、無理なく上がれます。</figcaption></figure>
+      <figure class="wb-panel c" data-rise><div class="wb-phone"><div class="wb-screen"><img src="/assets/word-blaster-motion/s-ja.webp" alt="画面を英語にして日本語の単語を学ぶ画面。「好み」という単語をのせた敵が飛んでいる" width="720" height="1564" loading="lazy"></div></div><figcaption><b>日本語も学べる</b>画面を英語にして、日本語の単語を撃つこともできます。</figcaption></figure>
+    </div>
+    <p class="wb-fine">画面は App Store に掲載しているものです。レベル名の表示は、選んだ言語によって変わります。</p>
+  </div>
+</section>
+
+<section class="wb-boss" data-pin="boss">
+  <div class="wb-pin">
+    <div class="wb-boss-ship" data-boss aria-hidden="true"><img src="/assets/word-blaster-motion/boss.webp" alt="" width="1300" height="{{h_boss}}" loading="lazy"><b lang="en">BOSS</b></div>
+    <i class="wb-hit" data-hit aria-hidden="true"></i><i class="wb-hit" data-hit aria-hidden="true"></i><i class="wb-hit" data-hit aria-hidden="true"></i>
+    <div class="wb-wrap wb-boss-copy"><div><h2>ステージの最後に、<br>ボスが来る。</h2><p class="wb-lead">各レベルには複数のステージ。最後に待つ手ごわいボスを倒せば、ステージクリアです。</p><div class="wb-hp" aria-hidden="true"><span>HP</span><i><b data-hp></b></i></div></div>
+      <p class="wb-clear" data-clear><b>ステージ<br>クリア！</b></p><div class="wb-phone" data-boss-phone><div class="wb-screen"><img src="/assets/word-blaster-motion/s-boss.webp" alt="ボス戦の画面。ボスの残りHPが表示され、弾をよけながら戦っている" width="720" height="1564" loading="lazy"></div></div></div>
+  </div>
+</section>
+
+<section class="wb-review" data-live data-review>
+  {{stray:comet}}
+  <div class="wb-wrap wb-review-grid">
+    <div><h2>撃ちもらした単語は、<br>もう一度やってくる。</h2><p class="wb-lead">間違えた単語は「復習モード」に集まります。その数に合わせて、ステージの数も自動で変わります。</p>
+      <figure class="wb-mistake"><div><img src="/assets/word-blaster-motion/s-mistakes.webp" alt="レベル選択画面の下の部分。Words 200、Mistakes 3 と表示されている" width="960" height="{{h_mistakes}}" loading="lazy"></div><figcaption>アプリの画面。間違えた単語（Mistakes）の数が出ます。</figcaption></figure></div>
+    <div class="wb-note"><p class="wb-note-h"><b data-note-h>撃ちもらした単語</b><span data-note-tag>例</span></p><ul data-note><li><b lang="en">whisper</b><span>ささやく</span></li><li><b lang="en">ancient</b><span>古代の</span></li><li><b lang="en">borrow</b><span>借りる</span></li></ul><button type="button" class="wb-start" data-review-go hidden><span>この単語だけで遊ぶ</span></button><p class="wb-fine">サイト用の体験です。記録はこのページを閉じると消えます。</p></div>
+  </div>
+</section>
+
+<section class="wb-sound" data-live>
+  {{stray:signal}}
+  <div class="wb-wrap">
+    <h2>静かに撃つ夜も、<br>声に出す朝も。</h2>
+    <div class="wb-mix" data-mix>
+      {{mixers}}
+    </div>
+    <p class="wb-fine">見本です。このページでは音は鳴りません。</p>
+    <div class="wb-rank" data-rise><div class="wb-rank-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><h3>世界中のプレイヤーと、<br>スコアを競う。</h3><p>グローバルランキングの上位をねらえます。</p></div></div>
+  </div>
+</section>
+
+<section class="wb-info">
+  <div class="wb-wrap wb-info-grid">
+    <div><h2>出撃の前に</h2><div class="wb-faq">{{faq}}</div></div>
+    <div class="wb-info-side"><h3>リンク</h3><div class="wb-links"><a href="/privacy-policy.html">プライバシーポリシー</a><a href="/terms-of-service.html">利用規約</a><a href="/support/">お問い合わせ・サポート</a></div><p class="wb-fine">ダウンロードは無料です。価格・内容はアプリの購入画面が優先されます。</p>
+      <h3>ほかのアプリ</h3><div class="wb-others">{{others}}</div><a class="wb-more" href="/apps.html">すべてのアプリ</a></div>
+  </div>
+</section>
+
+<section class="wb-end" data-end data-live>
+  <picture class="wb-space" aria-hidden="true"><source media="(max-width:720px)" srcset="/assets/word-blaster-motion/space-m.webp"><img src="/assets/word-blaster-motion/space.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture>
+  <ul class="wb-sky" data-sky aria-label="このページで撃った単語"></ul>
+  <div class="wb-end-foes" aria-hidden="true"><span><img src="/assets/word-blaster-motion/enemy-3.webp" alt="" width="{{w_enemy3}}" height="{{h_enemy3}}" loading="lazy"><b lang="en">tomorrow</b></span><span><img src="/assets/word-blaster-motion/enemy-2.webp" alt="" width="{{w_enemy2}}" height="{{h_enemy2}}" loading="lazy"><b lang="ko">내일</b></span></div>
+  <img class="wb-end-ship" src="/assets/word-blaster-motion/ship.webp" alt="" width="520" height="{{h_ship}}" loading="lazy">
+  <div class="wb-wrap"><h2>つぎの単語が、<br>もう近づいている。</h2><p class="wb-lead" data-end-say>ダウンロードは無料です。</p>{{store:detail-closing}}</div>
+</section>
+<div class="wb-dock"><button type="button" data-motion hidden><i aria-hidden="true"></i><b>動きを止める</b></button><p data-bag hidden>撃った単語 <b>0</b></p></div>
+</main>

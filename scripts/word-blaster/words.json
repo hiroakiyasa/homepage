@@ -1,0 +1,21 @@
+{
+  "game": {
+    "en": {"name": "英語", "words": [["borrow", "借りる"], ["arrive", "到着する"], ["harvest", "収穫"], ["ancient", "古代の"], ["whisper", "ささやく"], ["island", "島"], ["forecast", "予報"], ["invent", "発明する"], ["shadow", "影"], ["bridge", "橋"], ["hungry", "空腹の"], ["journey", "旅"]]},
+    "es": {"name": "スペイン語", "words": [["agua", "水"], ["libro", "本"], ["gato", "猫"], ["ventana", "窓"], ["leche", "牛乳"], ["amigo", "友だち"], ["lluvia", "雨"], ["caminar", "歩く"], ["rojo", "赤い"], ["ciudad", "都市"], ["zapato", "靴"], ["dormir", "眠る"]]},
+    "fr": {"name": "フランス語", "words": [["eau", "水"], ["livre", "本"], ["pain", "パン"], ["maison", "家"], ["neige", "雪"], ["fleur", "花"], ["oiseau", "鳥"], ["clé", "鍵"], ["manger", "食べる"], ["soleil", "太陽"], ["école", "学校"], ["rouge", "赤い"]]},
+    "ko": {"name": "韓国語", "words": [["물", "水"], ["책", "本"], ["하늘", "空"], ["바다", "海"], ["친구", "友だち"], ["학교", "学校"], ["고양이", "猫"], ["먹다", "食べる"], ["시간", "時間"], ["사랑", "愛"], ["꽃", "花"], ["나무", "木"]]}
+  },
+  "star": [
+    {"code": "en", "native": "English", "ja": "英語", "word": "star", "test": "CEFR", "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    {"code": "ja", "native": "日本語", "ja": "日本語", "word": "星", "test": "JLPT", "levels": ["N5", "N4", "N3", "N2", "N1"]},
+    {"code": "zh-Hans", "native": "简体中文", "ja": "中国語（簡体字）", "word": "星星", "test": "HSK", "levels": ["1級", "2級", "3級", "4級", "5級", "6級"]},
+    {"code": "hi", "native": "हिन्दी", "ja": "ヒンディー語", "word": "तारा", "test": "CEFR", "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    {"code": "es", "native": "Español", "ja": "スペイン語", "word": "estrella", "test": "DELE / SIELE", "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    {"code": "pt-BR", "native": "Português", "ja": "ポルトガル語（ブラジル）", "word": "estrela", "test": "Celpe-Bras / CEFR", "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    {"code": "ko", "native": "한국어", "ja": "韓国語", "word": "별", "test": "TOPIK", "levels": ["1級", "2級", "3級", "4級", "5級", "6級"]},
+    {"code": "fr", "native": "Français", "ja": "フランス語", "word": "étoile", "test": "DELF / DALF", "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    {"code": "de", "native": "Deutsch", "ja": "ドイツ語", "word": "Stern", "test": "Goethe-Zertifikat", "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    {"code": "ru", "native": "Русский", "ja": "ロシア語", "word": "звезда", "test": "TORFL / TRKI", "levels": ["A1", "A2", "B1", "B2", "C1", "C2"]}
+  ],
+  "strays": {"orbit": "軌道", "planet": "惑星", "gravity": "重力", "comet": "彗星", "signal": "信号"}
+}
