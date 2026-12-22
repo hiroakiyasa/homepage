@@ -17,6 +17,8 @@ python3 scripts/quest/seo_pages.py
 python3 scripts/quest/seo_pages.py --selftest   # まとめページの計算と年表の検算
 ```
 
+`/quest/` は `scripts/home/build.py`（中身は `scripts/home/quest_page.py`）が組み立てる。直し方は [home-motion.md](../brand/home-motion.md)。`unit_gallery.py` と `seo_pages.py` は `/quest/` を書かない。
+
 ## 構成と意図
 
 - `/quest/`：図鑑と王国を同時に見せるトップ。学び方、12教材、王国、体験問題、家庭での使い方、FAQ、ダウンロード。

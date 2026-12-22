@@ -79,7 +79,7 @@ PAGES = {
     ],
     'sitemap.xml': [('  <url><loc>https://trailfusionai.com/quest/university/</loc>', '  <url><loc>https://trailfusionai.com/quest/highschool/</loc><lastmod>2026-12-20</lastmod></url>\n  <url><loc>https://trailfusionai.com/quest/university/</loc>')],
 }
-DONE = {'sitemap.xml': 'quest/highschool/</loc>', 'quest/index.html': 'growth-five-routes', 'quest/university/index.html': '10教材を単元別に復習', 'llms.txt': '高校受験の5教科'}
+DONE = {'sitemap.xml': 'quest/highschool/</loc>', 'quest/index.html': 'quest-keep:hero-copy:start', 'quest/university/index.html': '10教材を単元別に復習', 'llms.txt': '高校受験の5教科'}
 
 
 def transform(rel, text):

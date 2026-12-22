@@ -184,7 +184,7 @@ def overview_section():
 
 def main():
     stale = []
-    for rel in [*HUBS, *SINGLE, 'quest']:
+    for rel in [*HUBS, *SINGLE]:  # /quest/ itself is composed by scripts/home/quest_page.py
         p = ROOT / rel / 'index.html'; old = p.read_text(); new = transform(rel, old)
         if new != old:
             stale.append(rel)

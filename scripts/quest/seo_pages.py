@@ -436,7 +436,6 @@ def build():
     for slug, spec in X.ADD.items(): out[page('quest/juken/' + slug)] = exam_page(read(page('quest/juken/' + slug)), slug, spec)
     for rel, spec in C.UNI.items(): out[page(rel)] = university(read(page(rel)), rel, spec)
     out[page('quest/university')] = hub_links(read(page('quest/university')))
-    out[page('quest')] = swap(hub_links(read(page('quest'))), '>18教材の問題・図鑑を大きく見る</a>', '>問題・図鑑の見本を大きく見る</a>')
     out[page('quest/how-we-make')] = how(read(page('quest/how-we-make')), C.OTHER['quest/how-we-make'])
     out[page('quest/materials')] = materials(read(page('quest/materials')), C.OTHER['quest/materials'])
     out[page('quest/plans')] = plans(read(page('quest/plans')))
