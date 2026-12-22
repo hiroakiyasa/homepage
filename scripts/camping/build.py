@@ -73,7 +73,7 @@ fill = lambda name: re.sub(r'>\n\s*<', '><', re.sub(r'\{\{(\w+)\}\}', lambda m: 
 story, after = fill('story.tmpl'), fill('after.tmpl').replace('<li id="galley">', '<li id="galley"><span id="furniture"></span>')
 
 # ---- head
-mine = ('<!-- camping-motion:head --><script>(function(d){try{var s=localStorage.getItem("tf-motion");if(s?s==="on":!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("mo")}catch(e){d.classList.add("mo")}})(document.documentElement)</script>'
+mine = ('<!-- camping-motion:head --><script>(function(d){try{var s=localStorage.getItem("tf-motion");if(s?s==="on":!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("mo","ca-on")}catch(e){d.classList.add("mo","ca-on")}})(document.documentElement)</script>'
         '<link rel="preload" as="image" media="(min-width:768px)" href="/assets/media/ffba92eed86e975c78-1400.webp">'
         '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;text=0123456789&amp;display=swap" rel="stylesheet">'
         f'<link rel="stylesheet" href="/assets/css/camping-motion.css?v={V}"><script defer src="/assets/js/camping-motion.js?v={V}"></script><!-- /camping-motion:head -->')

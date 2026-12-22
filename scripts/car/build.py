@@ -3,16 +3,18 @@
   python3 scripts/car/build.py
 The shared header, footer and analytics are kept from the existing page; this file owns <head> metadata and <main>.
 """
-import html, json, math, re
+import html, json, math, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts/seo'))
+from parking_links import anchors
 PAGE = ROOT / 'car-concierge.html'
 V = '20261222-1'
 # App Store (Japan), read on 2026-12-22: average 4.875 from 8 ratings.
 FACTS = {'rating': '4.9', 'count': '8', 'version': '1.0.13', 'updated': '2026.12.16'}
-TITLE = '車旅コンシェルジュ｜車中泊・道の駅・駐車場・EV充電をひとつの地図で｜TrailFusion AI'
-DESC = '道の駅やSA・PAなどの休憩場所、RVパーク、駐車場の料金比較、EV充電、絶景ロードをひとつの地図で探せる車旅アプリ。走った道は旅ログに光って残ります。無料・広告なし、iPhone / iPad対応。'
+TITLE = '車旅コンシェルジュ｜車中泊・車旅の場所探しと駐車場料金の比較アプリ｜TrailFusion AI'
+DESC = '車中泊や車旅の場所探しに使える、無料・広告なしのiPhone / iPadアプリ。RVパークや道の駅、温泉、EV充電、絶景ロードを地図で探し、駐車場8万件以上の料金を停める時間で比べられます。'
 OG = 'https://trailfusionai.com/assets/car/og.jpg'
 
 VAN = '<span class="van"><img src="/assets/car/van.webp" alt="" width="900" height="616" loading="lazy"><img class="rim a" src="/assets/car/rim.webp" alt="" width="108" height="108" loading="lazy"><img class="rim b" src="/assets/car/rim.webp" alt="" width="108" height="108" loading="lazy"></span>'
@@ -24,7 +26,10 @@ STAMPS = [('michinoeki', '道の駅'), ('hyakusen', '百選'), ('road', '絶景�
 SCREENS = [('ranking', '快適度ランキング', '休みやすい順にTOP20'), ('detail', 'スポットの詳細', '平坦さ・トイレ・夜間料金を採点'), ('price', '駐車料金の比較', '停める時間で計算して並べる'),
            ('find', '旅の発見', '絵のボタンから探す'), ('onsen', '温泉さがし', '箱根湯本の温泉を地図で'), ('ev', 'EV充電', 'プラグの種類と充電量を選ぶ'),
            ('hyakusen', '百選と絶景ルート', '次の目的地を見つける'), ('log', '旅ログ', '走った道が光って残る'), ('note', '旅の手帳', '今週のクエストとスタンプ'), ('rank', '日本ランキング', '10の指標で記録をくらべる')]
-FAQ = [('無料でどこまで使えますか。', '地図、駐車場検索、料金比較、EV充電や温泉などの表示、旅の発見、旅の手帳、基本の旅ログは無料です。快適度ランキングは月5回まで使えます。広告は表示しません。'),
+FAQ = [('車中泊できる場所は、どう探しますか。', '地図でRVパークやキャンプ場を選ぶと、泊まる場所の候補が出ます。温泉、公共トイレ、コンビニも同じ地図に重ねられます。宿泊できるかどうかは、各施設の案内で確かめてください。'),
+       ('駐車場の料金は比べられますか。', '比べられます。停める日時と時間を選ぶと、8万件以上の駐車場から料金を計算して並べます。計算結果は目安なので、入庫前に現地の看板で確かめてください。'),
+       ('Androidでも使えますか。', 'いま使えるのはiPhoneとiPadです。Google Play版は準備中です。'),
+       ('無料でどこまで使えますか。', '地図、駐車場検索、料金比較、EV充電や温泉などの表示、旅の発見、旅の手帳、基本の旅ログは無料です。快適度ランキングは月5回まで使えます。広告は表示しません。'),
        ('快適度は、どうやって決まりますか。', 'トイレ・コンビニ・温泉までの近さ、地面の平坦さ、夜間の料金などから100点満点で計算します。参考の目安なので、現地の状況もあわせて確認してください。'),
        ('道の駅やSA・PAで車中泊できますか。', '道の駅とSA・PAは休憩施設です。仮眠・休憩の範囲で利用し、各施設の案内に従ってください。宿泊には、RVパークやキャンプ場を探せます。'),
        ('走った記録は、勝手に取られませんか。', '旅ログの記録は、アプリ内の説明を確認して同意したときだけ始まります。走行ルートと訪れた場所は端末に記録します。くわしくはプライバシーポリシーをご覧ください。'),
@@ -54,6 +59,7 @@ def body():
         'stops': ''.join(f'<li data-stop><img src="/assets/car/p-{k}.webp" alt="" width="{w}" height="{h}" loading="lazy" style="--w:{w}"><div><h3>{t}</h3><p>{p}</p><small>{c}</small></div></li>' for k, w, h, t, p, c in STOPS),
         'stamps': ''.join(f'<button type="button" data-stamp aria-pressed="false" style="--r:{r}deg"><img src="/assets/car/stamp-{k}.webp" alt="" width="320" height="320" loading="lazy"><span>{t}</span></button>' for (k, t), r in zip(STAMPS, (-9, 6, -4, 11, -7))),
         'screens': ''.join(f'<figure data-t="{t}" data-d="{d}"><div class="cc-phone"><div class="cc-screen"><img src="/assets/car/s-{k}.webp" alt="{t}の画面" width="640" height="1391" loading="lazy"></div></div><figcaption><b>{t}</b>{d}</figcaption></figure>' for k, t, d in SCREENS),
+        'parking': f'<p class="cc-links">{anchors()}</p>',
         'faq': ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ),
         'web': ''.join(f'<polygon points="{" ".join(pt(i, r) for i in range(6))}"/>' for r in (18, 36, 54, 72, 90)) + ''.join(f'<path d="M0 0L{pt(i, 90)}"/>' for i in range(6)),
         'radar': ' '.join(pt(i, 90 * v) for i, v in enumerate(RADAR)),

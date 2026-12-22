@@ -16,13 +16,13 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = json.loads((ROOT / 'scripts/about/story-data.json').read_text(encoding='utf-8'))
 PAGE = ROOT / 'about/index.html'
 V = '20261222-1'
-UPDATED = '2026-12-22'
+UPDATED = '2026-12-23'
 START = '<!-- BEGIN ABOUT FOUNDER STORY : generated from scripts/about/story-data.json -->'
 END = '<!-- END ABOUT FOUNDER STORY -->'
 ART = '/assets/brand/about/'
 MO = '/assets/about-motion/'
 SITE = 'https://trailfusionai.com'
-TITLE = '開発者について｜親子の学びから始まった12の物語｜TrailFusion AI'
+TITLE = '開発者・湯浅浩章について｜親子の学びから始まった12の物語｜TrailFusion AI'
 DESC = ('「勉強しなさい」を「もう1問！」へ。40代でAIを使ったアプリ開発に挑んだTrailFusion AIの開発者が、息子の中学受験、最初の失敗、教材の工夫、'
         '利用者の声から学んだ4か月を12枚のイラストで語ります。')
 INTRO = ('息子に「勉強しなさい」と言うたびに、親として何か違うと思っていました。'

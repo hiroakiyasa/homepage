@@ -6,7 +6,7 @@ import {PARTS, SOURCES, CATEGORIES} from '../../assets/js/maintenance-data.js';
 import {CATALOG, LESSONS} from '../../assets/js/maintenance-knowledge.js';
 
 const at = p => new URL('../../' + p, import.meta.url);
-const V = '20261222-1';
+const V = '20261223-1';
 const PAGE = at('maintenance.html');
 const ACTS = [['a-hero', '図面', ''], ['studio', '外観', ''], ['a-open', '座席の下', ''], ['a-crank', '燃焼', 'fire'], ['a-transfer', '駆動', 'power'], ['a-front-suspension', '足まわり', 'brake'], ['a-oil-pump', '油と水', 'oil'], ['a-exhaust-fittings', '吸排気', 'air'], ['a-battery', '電装', 'volt'], ['a-explode', '分解', ''], ['catalog', '部品表', ''], ['guide', '点検', ''], ['journal', '記録', '']];
 const TINT = Object.fromEntries(ACTS.map(a => [a[0].slice(2), a[2]]));

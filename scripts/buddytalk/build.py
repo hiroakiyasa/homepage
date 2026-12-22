@@ -12,7 +12,7 @@ V = '20261222-1'
 A = '/assets/buddytalk-motion'
 # App Store (Japan), read on 2026-12-22.
 FACTS = {'rating': '5.0', 'count': '6', 'version': '2.0.1', 'updated': '2026.11.7'}
-TITLE = 'BuddyTalk｜「Hi!」から始めるAI英会話。500場面は無料｜TrailFusion AI'
+TITLE = 'BuddyTalk｜無料で500場面を話せるAI英会話アプリ・初心者向け｜TrailFusion AI'
 DESC = 'AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応。'
 OG = f'https://trailfusionai.com{A}/og.jpg'
 
@@ -104,7 +104,7 @@ def head(page):
     graph = [g for g in ld['@graph'] if g['@type'] != 'FAQPage']
     for g in graph:
         if g['@type'] == 'WebPage':
-            g.update(name=TITLE, description=DESC, dateModified='2026-12-22')
+            g.update(name=TITLE, description=DESC, dateModified='2026-12-23')
         if g['@type'] == 'MobileApplication':
             g.update(description=DESC, softwareVersion=FACTS['version'], image='https://trailfusionai.com/assets/brand/buddytalk/icon.webp')
     graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]})

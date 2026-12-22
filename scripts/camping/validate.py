@@ -24,7 +24,7 @@ old_raw = subprocess.run(['git', 'show', f'{BASE}:camping.html'], cwd=ROOT, capt
 old, new = strip(old_raw), strip(new_raw); items = 0
 for what, pattern in (('link', r'<a\b[^>]*href="([^"]+)"'), ('id', r'\bid="([^"]+)"'), ('button', r'<button\b([^>]*)>'), ('select option', r'(<option[^>]*>[^<]*)'), ('meta', r'(<meta\b[^>]*>)'), ('head link', r'(<link\b[^>]*>)'), ('image', r'<img\b[^>]*src="([^"]+)"')):
     for item in sorted(set(re.findall(pattern, old))):
-        if 'property="og:image"' in item: continue
+        if re.search(r'"(?:og:(?:image|title|description)|description)"', item): continue  # rewritten on purpose (scripts/seo/pages.py)
         items += 1; check(item in new, f'missing {what}: {item[:120]}')
 words = lambda s: {t.strip() for t in re.split(r'<[^>]+>', re.sub(r'<style.*?</style>', '', s, flags=re.S)) if len(t.strip()) > 1}
 for text in sorted(words(old[old.index('<body'):])): items += 1; check(text in new, f'missing text: {text[:60]}')

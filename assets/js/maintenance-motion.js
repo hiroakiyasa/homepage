@@ -29,7 +29,7 @@
   };
   const acts = $$('[data-act]').filter(e => ACTS[e.dataset.act]).map(el => ({ el, key: el.dataset.act, ...ACTS[el.dataset.act] }));
   const mix = { oil: 1, water: 1, intake: 1, exhaust: 1, start: 1, charge: 0 };
-  const name = key => { const h = $(`[data-act="${key}"] h1, [data-act="${key}"] h2`); return h ? h.innerText.replace(/\s+/g, '') : ''; };
+  const name = key => { const h = $(`[data-act="${key}"] h1, [data-act="${key}"] h2`); if (!h) return ''; const c = h.cloneNode(true); c.querySelector('small')?.remove(); return c.textContent.replace(/\s+/g, ''); };
   const tabs = $$('.mt-tabs a').map(a => ({ a, to: document.getElementById(a.hash.slice(1)) }));
 
   /* ---------- where the van sits on the sheet ---------- */

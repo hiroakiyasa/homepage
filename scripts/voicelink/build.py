@@ -13,7 +13,7 @@ A = '/assets/voicelink-motion'
 V = '20261222-1'
 # App Store (Japan), read on 2026-12-22.
 FACTS = {'rating': '5.0', 'count': '3', 'version': '2.0.1', 'updated': '2026.10.21'}
-TITLE = 'VoiceLink AI通訳｜話した声が端末の外に出ない、オフライン通訳アプリ｜TrailFusion AI'
+TITLE = 'VoiceLink AI通訳｜オフラインで使える20言語の通訳アプリ・マイク無料｜TrailFusion AI'
 DESC = '音声認識・翻訳・要約がiPhone・iPadの中だけで動く、20言語のリアルタイム通訳アプリ。言語のデータを一度ダウンロードすれば機内モードでも使えます。マイクでの通訳は無料、アカウント登録も広告もありません。'
 OG = 'https://trailfusionai.com/assets/voicelink-motion/og.jpg'
 # The 20 languages listed on the App Store. The example sentences were written for this page.

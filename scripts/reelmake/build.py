@@ -12,8 +12,8 @@ V = '20261222-1'
 A = '/assets/reelmake-motion/'
 # App Store (Japan), read on 2026-12-22: average 4.625 from 8 ratings.
 FACTS = {'rating': '4.6', 'count': '8', 'version': '0.2.8', 'updated': '2026.12.17'}
-TITLE = 'Reel Make｜写真を選ぶだけで、ナレーションつきの縦動画に｜TrailFusion AI'
-DESC = '写真や短い動画を選ぶと、AIが構成・台本・ナレーション・字幕・BGMまで組み立てて、SNS向けの縦動画に仕上げるアプリ。字幕の見た目や動き、声も選べます。ダウンロード無料、iPhone / iPad対応。'
+TITLE = 'Reel Make｜写真からナレーション付き動画を自動で作るAIアプリ｜TrailFusion AI'
+DESC = '写真や短い動画を選ぶと、AIが台本・ナレーション・字幕・BGMを自動で付けて、SNS向けの縦動画に仕上げるアプリ。無料で最大30秒の動画を作れます。声は最大60種類、iPhone / iPad対応。'
 OG = 'https://trailfusionai.com' + A + 'og.jpg'
 # The sample reel: (picture, seconds, caption, narration, alt)
 CLIPS = [('shop', 5.2, '朝5時、|灯りがつく。', '朝5時。まだ暗い通りに、パン屋の灯りがつきます。', '夜明け前の通りに灯りをともすパン屋'),
@@ -36,7 +36,8 @@ PURPOSES = [('shippori', 'エモ・思い出', 'あの朝のこと', '太明朝�
 LANGS = ['日本語', 'English', 'Português', '中文', '한국어', 'Deutsch', 'Español', 'Français', 'हिन्दी', 'العربية', 'Русский', 'Türkçe', 'Tiếng Việt', 'ไทย', 'Italiano']
 SCREENS = [('source', '素材を選ぶ', '写真と動画を、あわせて25個まで'), ('story', '台本を直す', '読み上げ文も字幕も、場面ごとに'), ('look', '動きを選ぶ', '切り替えやエフェクトも同じ画面で'),
            ('voice', '声を選ぶ', '話し手を試聴してから決める'), ('progress', '待つ', '画面を閉じても生成は続く'), ('result', '完成', '保存とシェアはここから'), ('post', '投稿文をコピー', 'SNSごとのタイトルと文章つき')]
-FAQ = [('無料でどこまで使えますか。', 'ダウンロードは無料です。Freeでは最大30秒の動画を作れます。Proは最大45秒・1080p・透かしなし、MAXは最大90秒で、対応する長さでは4Kも選べます。'),
+FAQ = [('ナレーションは自分で録音しますか。', '録音しなくても作れます。AIが写真に合わせて台本を書き、選んだ声で読み上げます。字幕は声に合わせて表示されます。'),
+       ('無料でどこまで使えますか。', 'ダウンロードは無料です。Freeでは最大30秒の動画を作れます。Proは最大45秒・1080p・透かしなし、MAXは最大90秒で、対応する長さでは4Kも選べます。'),
        ('写真だけでも動画になりますか。', 'なります。写真に寄る・横に流れるなどの動きを付けられます。「3Dズーム」と「AIモーション」はiPhone 12以降で使え、奥行きの変換は端末の中で行います。'),
        ('AIが書いた台本は直せますか。', '直せます。場面ごとに読み上げ文と字幕を書き換えられます。字幕のフォント・色・大きさ・位置も変えられます。'),
        ('選んだ写真はどこへ送られますか。', '台本づくりのために、選んだ写真や動画のコマと入力した文章を外部のAIサービスへ送ります。送り先と扱いはプライバシーポリシーに載せています。'),
@@ -68,7 +69,7 @@ def img(name, alt='', lazy=True, w=648, h=1152):
 
 
 def reel(name, lazy=True, first=0):
-    frames = ''.join(f'<i class="rm-f{" on" if i == first else ""}">{img(c[0], "", lazy)}</i>' for i, c in enumerate(CLIPS))
+    frames = ''.join(f'<i class="rm-f{" on" if i == first else ""}">{img(c[0], "", lazy).replace(' decoding', ' decoding' if lazy else f' fetchpriority="{"high" if i == first else "low"}" decoding')}</i>' for i, c in enumerate(CLIPS))  # the first frame is the largest picture of the first screen
     return f'<div class="rm-reel" data-reel="{name}" role="img" aria-label="見本の動画。パン屋の朝を6枚の写真でつないだもの">{frames}<i class="rm-flash"></i><p class="rm-cap" data-style="hormozi" aria-hidden="true">{cap(CLIPS[first][2])}</p></div>'
 
 

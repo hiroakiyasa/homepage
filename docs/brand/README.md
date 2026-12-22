@@ -108,5 +108,7 @@ python3 scripts/brand/validate.py     # Chrome/WebKit・320/390/768/1440px・操
 | `/about/` | `python3 scripts/about/build-story.py` | `about-motion.md` |
 | `/camping.html` | `python3 scripts/camping/build.py` | `camping-motion.md` |
 | `/maintenance.html` | `node scripts/maintenance/build.mjs` | `maintenance-motion.md` |
+| `/drive-routes/list/` と地図の一覧 | `python3.13 scripts/seo/drive_routes.py` | スクリプトの冒頭 |
+| **最後に必ず** | `python3.13 scripts/seo/pages.py` | 検索向けの title・説明・FAQ・リンク節・運営者の構造化データ。文言は `scripts/seo/pages_content.py`。`scripts/brand/build.py` や上の各コマンドの後に流す |
 
 配信が「artifact が見つからない／複数ある」で失敗したら、失敗分の再実行はせず、1〜2分おいて `gh workflow run deploy.yml --ref master` で新しく流す。
