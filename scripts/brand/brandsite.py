@@ -175,6 +175,9 @@ def footer(lang):
     p = '' if lang == 'ja' else '/en'
     apps = ''.join(f'<li><a href="{a["detail"] or p + "/apps.html#" + a["slug"]}">{a["ja"] if lang == "ja" else a["en"]}</a></li>'
                    for a in APPS[:5])
+    if lang == 'ja':
+        mochi = '<li><a href="/mochi.html">もちのへや</a></li>'
+        apps = apps.replace(mochi, mochi + '<li><a href="/real-mochi/">リアルもち（開発中）</a></li>', 1)
     if lang == 'en':
         from global_content import footer_apps
         apps = footer_apps()

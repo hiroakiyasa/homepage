@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sitewide search fixes applied to committed HTML. Idempotent; standard library only.
 
-1. Every Japanese brand footer links to the nationwide parking-fee pages, so that
+1. Every Japanese brand footer links to /real-mochi/ and to the nationwide parking-fee pages, so that
    section is never an island again (scripts/brand/brandsite.py has the same row).
 2. Internal tools, a retired page copy and an API demo stay reachable but noindex.
 3. Indexable pages without Open Graph data get it from their own title/description.
@@ -19,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = 'https://trailfusionai.com'
 ROADS = '<li><a href="/drive-routes/">絶景ロード図鑑</a></li>'
+MOCHI = '<li><a href="/mochi.html">もちのへや</a></li>'
+REAL_MOCHI = '<li><a href="/real-mochi/">リアルもち（開発中）</a></li>'
 PARKING = '<li><a href="/car-concierge/parking/">全国の駐車場 料金相場</a></li>'
 NOINDEX = {'archive/apps-pre-restructure.html', 'demo-tiktok-integration.html',
            'document/index.html', 'document/viewer.html'}
@@ -31,6 +33,8 @@ def url_of(rel: str) -> str:
 def fix(rel: str, text: str) -> str:
     if PARKING not in text:
         text = text.replace(ROADS, ROADS + PARKING, 1)
+    if REAL_MOCHI not in text:
+        text = text.replace(MOCHI, MOCHI + REAL_MOCHI, 1)
     if rel in NOINDEX:
         text = re.sub(r'\s*<meta name="robots"[^>]*>', '', text)
         return text.replace('</title>', '</title>\n<meta name="robots" content="noindex,follow">', 1)

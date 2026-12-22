@@ -24,7 +24,7 @@ COUNTS = json.loads((ROOT / 'docs/quest/released-gallery-counts.json').read_text
 AS_OF = COUNTS['countsAsOf']
 SKIP = re.compile(r'privacy|terms|legal|account-deletion|/buddy-health/')
 LANG = re.compile(r'^/([a-z]{2,3}(?:-[a-z]+)?)/')
-JA_SECTIONS = {'about', 'apps', 'quest', 'study', 'choose', 'parents', 'garage', 'travel', 'partners', 'business', 'support', 'maintenance', 'car-concierge', 'drive-routes'}
+JA_SECTIONS = {'about', 'apps', 'real-mochi', 'quest', 'study', 'choose', 'parents', 'garage', 'travel', 'partners', 'business', 'support', 'maintenance', 'car-concierge', 'drive-routes'}
 JUNIOR = [('junior-science', '理科', 'science'), ('junior-social', '社会', 'social'),
           ('junior-kokugo', '国語', 'kokugo'), ('junior-math', '算数', 'math')]
 
@@ -91,7 +91,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 '''
 
 
-APPS = ['/quest/', '/car-concierge.html', '/mochi.html', '/reelmake.html', '/voicelink.html', '/buddytalk.html',
+APPS = ['/quest/', '/car-concierge.html', '/mochi.html', '/real-mochi/', '/reelmake.html', '/voicelink.html', '/buddytalk.html',
         '/word-blaster.html', '/hacking-timer.html', '/wood-golem.html', '/eigo-quest.html', '/fp-quest.html',
         '/rika-quest.html', '/kokugo-quest.html']
 OTHER = ['/apps.html', '/about/', '/partners/', '/support/', '/garage/', '/camping.html', '/camping-guide.html',

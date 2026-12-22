@@ -102,6 +102,7 @@ python3 scripts/brand/validate.py     # Chrome/WebKit・320/390/768/1440px・操
 |---|---|---|
 | `/car-concierge.html` | `python3 scripts/car/build.py` | `car-motion.md` |
 | `/reelmake.html` | `python3 scripts/reelmake/build.py` | `reelmake-motion.md` |
+| `/real-mochi/` | `python3 scripts/real-mochi/build.py` | `real-mochi.md` |
 | `/voicelink.html` | `python3 scripts/voicelink/build.py` | `voicelink-motion.md` |
 | `/buddytalk.html` | `python3 scripts/buddytalk/build.py` | `buddytalk-motion.md` |
 | `/word-blaster.html` | `python3 scripts/word-blaster/build.py` | `word-blaster-motion.md` |

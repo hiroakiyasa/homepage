@@ -29,6 +29,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 - [合格！クエスト｜中学受験・高校受験・大学受験・資格・語学を学ぶアプリ](https://trailfusionai.com/quest/): 中学受験4科、高校受験5教科、大学受験10教材、資格・就職、語学の27教材をひとつのアプリで。問題と解説、まちがい直しで、自分の目標に合う学びを続けられます。
 - [車旅コンシェルジュ｜車中泊・道の駅・駐車場・EV充電をひとつの地図で](https://trailfusionai.com/car-concierge.html): 道の駅やSA・PAなどの休憩場所、RVパーク、駐車場の料金比較、EV充電、絶景ロードをひとつの地図で探せる車旅アプリ。走った道は旅ログに光って残ります。無料・広告なし、iPhone / iPad対応。
 - [もちのへや｜話すと、気持ちがことばになる。](https://trailfusionai.com/mochi.html): もちもちの小さな相棒「もち」が、あなたのおへやで待っています。今日あったこと、うれしかったこと、モヤモヤしたこと。声で話しかけると、表情と動きでいっしょに喜んだり、うなずいたりしながら聞いてくれます。
+- [リアルもち｜話して動く手のひらサイズの相棒ロボット｜2027年発売予定](https://trailfusionai.com/real-mochi/): リアルもちは、iPhoneアプリ「もちのへや」のもちが体を持つ、高さ約9cmの相棒ロボット。19種類の表情と手のしぐさで、見て、聞いて、話します。2027年発売予定、開発中。お金のかからない先行予約を受付中です。
 - [Reel Make｜写真を選ぶだけで、ナレーションつきの縦動画に](https://trailfusionai.com/reelmake.html): 写真や短い動画を選ぶと、AIが構成・台本・ナレーション・字幕・BGMまで組み立てて、SNS向けの縦動画に仕上げるアプリ。字幕の見た目や動き、声も選べます。ダウンロード無料、iPhone / iPad対応。
 - [VoiceLink AI通訳｜話した声が端末の外に出ない、オフライン通訳アプリ](https://trailfusionai.com/voicelink.html): 音声認識・翻訳・要約がiPhone・iPadの中だけで動く、20言語のリアルタイム通訳アプリ。言語のデータを一度ダウンロードすれば機内モードでも使えます。マイクでの通訳は無料、アカウント登録も広告もありません。
 - [BuddyTalk｜「Hi!」から始めるAI英会話。500場面は無料](https://trailfusionai.com/buddytalk.html): AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応。
