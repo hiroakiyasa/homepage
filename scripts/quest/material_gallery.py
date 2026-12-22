@@ -66,7 +66,7 @@ def art_entry(data):
     for a in data['decorativeArt']:
         name, desc, route, sample, label = descriptions[a['group']]
         cards.append('<article class="material-art-card">' + art_picture(a) + '<div class="material-art-copy"><h3>' + name + '</h3><p>' + desc + '</p><a href="' + route + '">' + name + 'の教材を見る →</a><a href="' + sample + '">' + label + ' →</a></div></article>')
-    return '<section class="material-section material-entry" aria-label="問題を見て学習の目的から選ぶ"><div class="material-wrap"><h2>いまの目標に、学ぶ楽しさを。</h2><p class="material-section-lead">中学受験をめざす子どもから、高校生、資格を学ぶ大人まで。まずは実際の教材と例題を見て、自分に合う学び方を確かめてください。</p><div class="material-art-grid">' + ''.join(cards) + '</div><div class="material-actions">' + link('18教材の問題・図鑑を大きく見る', '/quest/materials/', True) + link('日本語・英語の教材を見る', '/quest/languages/') + '</div></div></section>'
+    return '<section class="material-section material-entry" aria-label="問題を見て学習の目的から選ぶ"><div class="material-wrap"><h2>いまの目標に、学ぶ楽しさを。</h2><p class="material-section-lead">中学受験をめざす子どもから、高校生、資格を学ぶ大人まで。まずは実際の教材と例題を見て、自分に合う学び方を確かめてください。</p><div class="material-art-grid">' + ''.join(cards) + '</div><div class="material-actions">' + link('問題・図鑑の見本を大きく見る', '/quest/materials/', True) + link('日本語・英語の教材を見る', '/quest/languages/') + '</div></div></section>'
 
 
 def study_links(copy):
@@ -125,9 +125,9 @@ def render(route, title, description, body, faqs, image_src, course=None):
 
 
 def gallery(data, copy):
-    title = '中学受験・大学受験・資格の実際の問題と図鑑｜18教材の合格！クエスト'
-    description = '中学受験4科、大学受験6科目、資格・就職・語学など18教材の実際の問題図解と図鑑を大きく掲載。例題と解説で学び方を確認してから、合格！クエストを始められます。'
-    body = '<section class="material-hero"><div class="material-wrap"><nav class="material-breadcrumb" aria-label="パンくず"><a href="/quest/">合格！クエスト</a><span>›</span><span>実際の問題と図鑑</span></nav><p class="material-eyebrow">18教材の実教材を、じっくり確認</p><h1>実際の問題と図鑑で、<br>学び方を見てみよう。</h1><p class="material-lead">中学受験の4科も、大学受験の6科目も、資格・就職・語学の学習も。教材で使う図解と図鑑を、大きな画像で紹介します。</p><nav class="material-nav" aria-label="教材の分野">' + ''.join('<a href="#' + group + '">' + label + '</a>' for group, label, route in GROUPS) + '</nav><p class="material-note">掲載する画像は実際の教材素材です。アプリの画面全体ではありません。問題・図鑑の対応と無料・有料の利用範囲は、教材や配信版で異なります。</p></div></section>'
+    title = '問題と図鑑の見本｜中学受験・大学受験・資格の18教材を掲載｜合格！クエスト'
+    description = '合格！クエストの27教材のうち、中学受験4科・大学受験6科目・資格・就職・語学など18教材の実際の問題図解と図鑑を大きく掲載。例題3問の解説で、学び方を始める前に確かめられます。'
+    body = '<section class="material-hero"><div class="material-wrap"><nav class="material-breadcrumb" aria-label="パンくず"><a href="/quest/">合格！クエスト</a><span>›</span><span>実際の問題と図鑑</span></nav><p class="material-eyebrow">27教材のうち18教材の見本を掲載</p><h1>実際の問題と図鑑で、<br>学び方を見てみよう。</h1><p class="material-lead">中学受験の4科も、大学受験の6科目も、資格・就職・語学の学習も。教材で使う図解と図鑑を、大きな画像で紹介します。</p><nav class="material-nav" aria-label="教材の分野">' + ''.join('<a href="#' + group + '">' + label + '</a>' for group, label, route in GROUPS) + '</nav><p class="material-note">掲載する画像は実際の教材素材です。アプリの画面全体ではありません。問題・図鑑の対応と無料・有料の利用範囲は、教材や配信版で異なります。</p></div></section>'
     body += study_links(copy)
     for group, label, route in GROUPS:
         body += '<section class="material-section" id="' + group + '"><div class="material-wrap"><h2>' + label + '</h2><p class="material-section-lead"><a href="' + route + '">' + label + 'の教材ガイドを見る →</a></p><div class="material-grid">' + ''.join(material_card(c) for c in data['courses'] if c['group'] == group) + '</div></div></section>'
@@ -231,7 +231,7 @@ def minimal_factual_corrections():
     for rel in ['quest/faq/index.html', 'quest/plans/index.html']:
         path = ROOT / rel
         text = path.read_text().replace(old_answer, new_answer)
-        text = text.replace('12教材のどれからでも。', '18教材のどれからでも。').replace('12教材を見る', '18教材を見る')
+        text = text.replace('12教材のどれからでも。', '27教材のどれからでも。').replace('12教材を見る', '教材一覧を見る')
         if rel == 'quest/faq/index.html':
             text = text.replace('そのほか、資格試験・語学・運転免許の学習者も', 'そのほか、大学受験に取り組む高校生や、資格試験・語学・運転免許の学習者も')
             text = text.replace('理科（36単元7,742問）', '理科（38単元7,964問）')
