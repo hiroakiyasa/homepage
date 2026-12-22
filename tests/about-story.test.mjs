@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'about/index.html'), 'utf8');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'scripts/about/story-data.json'), 'utf8'));
-const style = fs.readFileSync(path.join(root, 'assets/css/about-story.css'), 'utf8');
+const style = fs.readFileSync(path.join(root, 'assets/css/about-motion.css'), 'utf8');
 
 test('12 numbered original artworks are represented exactly once and each file exists', () => {
   assert.equal(data.episodes.length, 12);
@@ -27,11 +27,14 @@ test('12 numbered original artworks are represented exactly once and each file e
 test('narrative has four chapters and all interview-derived paragraphs', () => {
   for(const chapter of data.chapters){
     assert.match(html,new RegExp('id="'+chapter.id+'"'));
-    assert.ok(html.includes(chapter.title));
+    assert.ok(html.replaceAll('<wbr>','').includes(chapter.title));
   }
   assert.equal((html.match(/<article class="about-story__entry/g)||[]).length,12);
+  const escaped=t=>t.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;').replaceAll('<','&lt;');
+  assert.equal((html.match(/<details class="ab-full" open>/g)||[]).length,12,'every text is readable without JavaScript');
   for(const episode of data.episodes){
     assert.equal(episode.paragraphs.length >= 4,true);
+    for(const text of [...episode.paragraphs,episode.subtitle,episode.insight,episode.caption]) assert.ok(html.includes(escaped(text)),text.slice(0,40));
     assert.ok(html.includes(episode.title.replaceAll('"','&quot;')) || html.includes(episode.title),episode.title);
   }
 });
@@ -49,7 +52,7 @@ test('stays on the existing brand website with correct SEO', () => {
   assert.equal((html.match(/<main id="main">/g)||[]).length,1);
   assert.equal((html.match(/<footer class="br-footer">/g)||[]).length,1);
   assert.equal((html.match(/<section class="about-story"/g)||[]).length,1);
-  assert.ok(html.includes('<link rel="stylesheet" href="/assets/css/about-story.css?v=20261107">'));
+  assert.ok(/<link rel="stylesheet" href="\/assets\/css\/about-motion\.css\?v=[\d-]+">/.test(html));
   assert.ok(style.includes('@media (max-width: 780px)'));
   assert.ok(html.includes('https://trailfusionai.com/about/'));
   assert.ok(html.includes('https://apps.apple.com/jp/app/id6775411516'));
@@ -64,6 +67,6 @@ test('stays on the existing brand website with correct SEO', () => {
 
 test('sitemap includes updated page date without removing other routes', () => {
   const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
-  assert.ok(xml.includes('<loc>https://trailfusionai.com/about/</loc><lastmod>2026-11-07</lastmod>'));
+  assert.ok(xml.includes('<loc>https://trailfusionai.com/about/</loc><lastmod>2026-12-22</lastmod>'));
   assert.ok(xml.includes('https://trailfusionai.com/quest/'));
 });
