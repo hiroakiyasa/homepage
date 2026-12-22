@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
 from faces import DEFS, FACES, svg  # noqa: E402
 
-ROOT = HERE.parents[1]; OUT = ROOT / 'real-mochi'; A = '/assets/real-mochi/'; V = '20261223-1'; URL = 'https://trailfusionai.com/real-mochi/'
+ROOT = HERE.parents[1]; OUT = ROOT / 'real-mochi'; A = '/assets/real-mochi/'; V = '20261223-2'; URL = 'https://trailfusionai.com/real-mochi/'
 API = 'https://reserve.trailfusionai.com/v1/'
 NOTE = '開発中の製品です。画像は設計データから作ったイメージで、名称・外観・仕様・機能・発売時期は変わることがあります。'
 TITLE = 'リアルもち｜話して動く手のひらサイズの相棒ロボット｜2027年発売予定'
@@ -102,7 +102,7 @@ PRIVACY = [('集める項目', '<ul><li>メールアドレス</li><li>希望す�
            ('第三者への提供', '<p>売りません。法令で求められた場合を除き、保存を任せる上記の事業者のほかには渡しません。</p>'),
            ('保存する期間', '<p>発売のご案内が終わってから6か月以内、または2028年12月31日の、どちらか早い日までに削除します。</p>'),
            ('取り消し・削除の方法', '<p>申し込みのあとに表示される取り消し用リンクから、いつでも取り消せます。リンクをなくしたとき、内容の確認・訂正・削除をご希望のときは、下の連絡先へお知らせください。</p>'),
-           ('IPアドレス', '<p>連続した送信を防ぐために一時的に使います。予約の情報とは保存しません。</p>'),
+           ('IPアドレス', '<p>IPアドレスそのものは保存しません。連続した送信を防ぐため、IPアドレスから作った照合用の値と送信の回数を、予約とは別に保存します。この記録は、日付が変わったあと、次に申し込みを受け付けたときに消します。</p>'),
            ('アクセスの計測', '<p>サイトの利用状況の計測には Google Analytics を使っています。メールアドレスなど、フォームに書いた内容は計測へ送りません。くわしくは<a href="/privacy-policy.html">サイトのプライバシーポリシー</a>をご覧ください。</p>'),
            ('連絡先', '<p>TrailFusion AI（個人事業主：湯浅 浩章）<br><a href="mailto:trailfusionai@gmail.com">trailfusionai@gmail.com</a><br><a href="/business/">事業者情報・お問い合わせ</a></p>')]
 

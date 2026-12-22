@@ -187,7 +187,7 @@
     busy = false; send.disabled = false; form.removeAttribute('aria-busy'); hint.textContent = '';
     if (!r.ok || !r.code) {
       if (r.error === 'invalid_email') { bad(F.email, 'このメールアドレスは受け付けられませんでした。もう一度確かめてください。').focus(); return; }
-      fail({ network: '通信できませんでした。入力はそのまま残っています。電波を確かめて、もう一度送ってください。', rate_limited: '続けて送信されたため、いまは受け付けられません。少し時間をおいて、もう一度送ってください。', invalid: '受け付けられない内容がありました。入力を確かめて、もう一度送ってください。', closed: '先行予約の受付は、いま止まっています。' }[r.error] || 'いま受け付けができません。入力はそのまま残っています。時間をおいて、もう一度送ってください。'); err.focus(); return;
+      fail({ network: '通信できませんでした。入力はそのまま残っています。電波を確かめて、もう一度送ってください。', rate_limited: '申し込みの回数が上限に達したため、いまは受け付けられません。時間をおいて、もう一度送ってください。', invalid: '受け付けられない内容がありました。入力を確かめて、もう一度送ってください。', closed: 'いまは受付を止めています。' }[r.error] || 'いま受け付けができません。入力はそのまま残っています。時間をおいて、もう一度送ってください。'); err.focus(); return;
     }
     const done = $('[data-done]'), link = $('[data-cancel]'); $('[data-code]').textContent = r.code; $('[data-done-t]').textContent = r.updated ? '予約の内容を更新しました。' : '予約を受け付けました。';
     if (r.cancelToken) { link.href = `/real-mochi/cancel.html#t=${encodeURIComponent(r.cancelToken)}`; link.textContent = link.href; } else link.closest('p').hidden = true;

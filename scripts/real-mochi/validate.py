@@ -87,12 +87,13 @@ with sync_playwright() as pw:
     p.click('.rl-ans [data-a="8"]'); ok('おしい' in p.inner_text('[data-quiz-re]'), 'quiz wrong'); p.click('.rl-ans [data-a="6"]'); ok('せいかい' in p.inner_text('[data-quiz-re]'), 'quiz right')
     p.evaluate('scrollTo(0,document.body.scrollHeight)'); p.wait_for_timeout(500)
     ok(p.evaluate('document.getAnimations().filter(a=>a.playState==="running"&&a.effect.getTiming().iterations===Infinity&&a.effect.target&&a.effect.target.closest(".rl")).every(a=>{const r=a.effect.target.getBoundingClientRect();return r.bottom>-120&&r.top<innerHeight+120})'), 'animation runs off screen')
-    # the form
+    # the form (the top page links to /real-mochi/#reserve)
+    ok(p.locator('section#reserve #reserve-form').count() == 1, 'section id must stay "reserve"')
     form = p.locator('#reserve-form'); form.scroll_into_view_if_needed(); submit = p.locator('#reserve-form [type=submit]')
     submit.click(); ok(not sent and p.evaluate('document.activeElement.id') == 'r-email', 'empty form must stop at the address')
     fill(p); p.fill('#r-email', 'hanako@example'); submit.click(); ok(not sent and p.locator('#r-email-e').is_visible(), 'bad address')
     p.fill('#r-email', 'hanako@example.com')
-    for name, r, word in (('400', dict(status=400, body={'ok': False, 'error': 'invalid_email'}), None), ('429', dict(status=429, body={'ok': False, 'error': 'rate_limited'}), '時間をおいて'), ('500', dict(status=500, body={'ok': False, 'error': 'server'}), '受け付けができません'), ('closed', dict(status=403, body={'ok': False, 'error': 'closed'}), '止まって'), ('drop', dict(drop=1), '通信できません')):
+    for name, r, word in (('400', dict(status=400, body={'ok': False, 'error': 'invalid_email'}), None), ('429', dict(status=429, body={'ok': False, 'error': 'rate_limited'}), '時間をおいて'), ('500', dict(status=500, body={'ok': False, 'error': 'server'}), '受け付けができません'), ('closed 410', dict(status=410, body={'ok': False, 'error': 'closed'}), '受付を止めています'), ('closed 503', dict(status=503, body={'ok': False, 'error': 'closed'}), '受付を止めています'), ('drop', dict(drop=1), '通信できません')):
         reply.clear(); reply.update(r); n = len(sent); submit.click(); p.wait_for_function('!document.querySelector("#reserve-form [type=submit]").disabled')
         ok(len(sent) == n + 1, name + ' not sent once'); ok(p.input_value('#r-email') == 'hanako@example.com' and p.is_checked('[name=adult]'), name + ' lost input')
         ok(p.locator('#r-email-e').is_visible() if word is None else word in p.inner_text('[data-err]'), name + ' message')
