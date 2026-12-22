@@ -189,7 +189,7 @@
   const turn = () => {
     flowRaf = 0;
     const at = flow.scrollLeft / pitch(), now = clamp(Math.round(at), 0, figs.length - 1);
-    figs.forEach((f, i) => { const d = clamp(i - at, -3, 3), a = Math.abs(d); f.style.transform = moving() ? `translateX(${(-d * 34).toFixed(1)}px) translateZ(${(-a * 110).toFixed(1)}px) rotateY(${(-clamp(d, -1, 1) * 32).toFixed(2)}deg)` : ''; f.style.zIndex = 10 - Math.round(a); });
+    figs.forEach((f, i) => { const d = clamp(i - at, -3, 3), a = Math.abs(d); f.style.transform = moving() ? `perspective(1400px) translateX(${(-d * 34).toFixed(1)}px) translateZ(${(-a * 110).toFixed(1)}px) rotateY(${(-clamp(d, -1, 1) * 32).toFixed(2)}deg)` : ''; f.style.zIndex = 10 - Math.round(a); });
     if (now !== cur) { cur = now; const b = document.createElement('b'); b.textContent = figs[now].dataset.t; cap.replaceChildren(b, figs[now].dataset.d); }
   };
   const showScreen = i => flow.scrollTo({ left: pitch() * clamp(i, 0, figs.length - 1), behavior: moving() ? 'smooth' : 'instant' });
