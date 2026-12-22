@@ -22,7 +22,7 @@ EVERYWHERE = [
 ROUTE = ('<a class="growth-route" style="--route-accent:#c23a6b" href="/quest/highschool/" data-growth-route="highschool"><strong>高校受験<span aria-hidden="true"> →</span></strong>'
          '<small>数学・英語・国語・理科・社会</small></a>')
 UNI_ROUTE = '<a class="growth-route" style="--route-accent:#11796d" href="/quest/university/"'
-NEW_LINKS = ''.join(f'<a href="/quest/university/#units-{k}" data-growth-route="university">{n}</a>' for k, n in (('u-eng', '英語'), ('u-bio', '生物'), ('u-whist', '世界史'), ('u-civics', '公共・政経')))
+NEW_LINKS = ''.join(f'<a href="/quest/university/{k}/" data-growth-route="university">{n}</a>' for k, n in (('english', '英語'), ('biology', '生物'), ('world-history', '世界史'), ('civics', '公共・政経')))
 PAGES = {
     'quest/index.html': [
         ('中学受験4科、大学受験6科目、資格・就職、語学の18教材をひとつのアプリで。', '中学受験4科、高校受験5教科、大学受験10教材、資格・就職、語学の27教材をひとつのアプリで。'),
@@ -51,18 +51,18 @@ PAGES = {
          '<h2>10教材の収録範囲を比べる</h2><p class="growth-section-lead">538の学習単元と、4回の数学ⅠAオリジナル模試があります。</p>'),
         (f'<caption>学べる科目と収録内容（{OLD_DAY}確認）</caption>', f'<caption>学べる科目と収録内容（{DAY}確認）</caption>'),
         ('物理と社会</td></tr></tbody>', '物理と社会</td></tr>' + ''.join(
-            f'<tr><th scope="row"><a href="#units-{k}">{n}</a></th><td>{u}単元</td><td><span class="growth-mobile-label">主な分野</span>{d}</td></tr>' for k, n, u, d in (
-                ('u-eng', '英語', 54, 'リーディング第1〜8問・リスニング第1〜6問に対応した読解と聞き取り、発音・語彙・文法の基礎'),
-                ('u-bio', '生物', 50, '生命現象と物質・遺伝情報の発現と発生・環境応答・生態と環境・生物の進化'),
-                ('u-whist', '世界史', 60, '古代文明と帝国・諸地域世界の形成・近世・近代世界と大戦・現代世界の課題・歴史総合'),
-                ('u-civics', '公共・政経', 59, '公共の扉・憲法と政治・法と司法・日本の経済・国際政治・国際経済'))) + '</tbody>'),
+            f'<tr><th scope="row"><a href="/quest/university/{k}/">{n}</a></th><td>{u}単元</td><td><span class="growth-mobile-label">主な分野</span>{d}</td></tr>' for k, n, u, d in (
+                ('english', '英語', 54, 'リーディング第1〜8問・リスニング第1〜6問に対応した読解と聞き取り、発音・語彙・文法の基礎'),
+                ('biology', '生物', 50, '生命現象と物質・遺伝情報の発現と発生・環境応答・生態と環境・生物の進化'),
+                ('world-history', '世界史', 60, '古代文明と帝国・諸地域世界の形成・近世・近代世界と大戦・現代世界の課題・歴史総合'),
+                ('civics', '公共・政経', 59, '公共の扉・憲法と政治・法と司法・日本の経済・国際政治・国際経済'))) + '</tbody>'),
         ('この6科目は日本語で学ぶ教材です。', 'この10教材は、日本語の解説で学ぶ教材です。'),
         ('physics-kyotsu-japan">物理の収録単元を見る →</a></article></div>', 'physics-kyotsu-japan">物理の収録単元を見る →</a></article>' + ''.join(
-            f'<article class="growth-course"><span class="growth-topic">大学受験・高校の復習</span><h3>{n}</h3><p>{d}</p><a class="growth-text-link" href="#units-{k}" data-growth-route="university">{n}の収録単元を見る →</a></article>' for k, n, d in (
-                ('u-eng', '英語', '発音・語彙・文法の基礎から、長文読解とリスニングまで。共通テストの大問ごとに単元を分けています。'),
-                ('u-bio', '生物', '細胞・代謝・遺伝・環境応答・生態・進化。実験や図の読み取りを、絵で確かめながら復習します。'),
-                ('u-whist', '世界史', '古代文明から現代まで、歴史総合も。地域と時代のつながりを、場面の絵と問題で整理します。'),
-                ('u-civics', '公共・政経', '公共の扉、憲法と政治、日本の経済、国際社会。制度の関係を図で見て、問題で確かめます。'))) + '</div>'),
+            f'<article class="growth-course"><span class="growth-topic">大学受験・高校の復習</span><h3>{n}</h3><p>{d}</p><a class="growth-text-link" href="/quest/university/{k}/" data-growth-route="university">{n}の収録単元を見る →</a></article>' for k, n, d in (
+                ('english', '英語', '発音・語彙・文法の基礎から、長文読解とリスニングまで。共通テストの大問ごとに単元を分けています。'),
+                ('biology', '生物', '細胞・代謝・遺伝・環境応答・生態・進化。実験や図の読み取りを、絵で確かめながら復習します。'),
+                ('world-history', '世界史', '古代文明から現代まで、歴史総合も。地域と時代のつながりを、場面の絵と問題で整理します。'),
+                ('civics', '公共・政経', '公共の扉、憲法と政治、日本の経済、国際社会。制度の関係を図で見て、問題で確かめます。'))) + '</div>'),
     ],
     'quest/materials/index.html': [
         ('情報Ⅰ・数学ⅠA・地理・日本史・化学・物理の6科目です。高校の授業', f'{U10}の10教材です。このページでは、そのうち6科目の画像を紹介しています。高校の授業'),
