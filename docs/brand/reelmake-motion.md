@@ -1,0 +1,32 @@
+# Reel Make のページ（2026-12-22 刷新）
+
+`/reelmake.html` は1本の編集タイムライン。スクロールが再生ヘッドで、下の帯（`.rm-dock`）がページの目次と進み具合を兼ねる。外部ライブラリなし（素のCSSとJS）。
+
+## 直すところ
+
+| 何 | どこ |
+|---|---|
+| 文章・構成 | `scripts/reelmake/main.tmpl` |
+| 事実（評価・版・プラン・質問）、見本の写真と台本 | `scripts/reelmake/build.py` の `FACTS` `CLIPS` `PLANS` `FAQ` ほか |
+| 見た目・動き | `assets/css/reelmake-motion.css`・`assets/js/reelmake-motion.js`（変えたら build.py の `V` も上げる） |
+| 画像・字体 | `scripts/reelmake/prepare-assets.py` → `assets/reelmake-motion/` |
+
+```
+python3 scripts/reelmake/build.py                      # HTMLを作る（何度流しても同じ）
+python3.13 scripts/reelmake/validate.py --perf         # 7サイズと全操作、重さ。--og で共有画像も作り直す
+```
+
+見出しの文字を変えたら `prepare-assets.py --fonts <reel-app>/worker/engine/assets/fonts` も流す（見出しの字体は使う文字だけに切り詰めてある）。
+`scripts/brand/build.py` はこのページを昔の雛形で上書きする。流したあとは最後に `scripts/reelmake/build.py` を実行する。
+
+## 決まり
+
+- `html.mo`＝動かしてよい、`html.ready`＝JSが動いている。どちらも無ければ、全部が見える静止ページ。設定はトップと共通（`localStorage: tf-motion`）
+- 字幕8種・色8色・動き・切り替え・目的10種の名前は、アプリの選択肢そのまま（`packages/shared` の `CAPTION_STYLES` `MOTION_PRESETS` `TRANSITIONS` と `creative.ts`、2026-12-16の版）。アプリに無い選択肢を足さない
+- 見出しと見本の字体は、アプリの字幕に入っている字体（すべて SIL OFL）
+- 見本の動画（パン屋の朝）の写真6枚と、奥行きの説明に使う3層の絵は、このページ用に Codex で制作し目視で確認（人の顔・文字・ロゴなし）。台本と字幕も見本
+- 画面7枚は、アプリ本体（2026-12-16の版 1122ca2）を Web で動かして撮影（`capture-screens.py`）。写真・文章・進み具合・完成した動画は見本の値を入れた。画面の部品は描き足していない
+- 音は出さない。入力や送信はない
+- 英語版などほかの言語のページは以前のデザインのまま
+
+元の画像は `output/reelmake-motion/`（git には入れない）。

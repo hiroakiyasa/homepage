@@ -1,0 +1,136 @@
+<main id="main" class="bt">
+<section class="bt-hero" data-hero aria-labelledby="bt-name">
+  <div class="bt-back" data-depth="-.06" aria-hidden="true"><img src="/assets/buddytalk-motion/place-home.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
+  <div class="bt-wrap bt-hero-grid">
+    <div class="bt-hero-copy">
+      <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> / <a href="/apps.html">アプリ</a> / <span>BuddyTalk</span></nav>
+      <div class="bt-id"><img src="/assets/brand/buddytalk/icon.webp" alt="BuddyTalkのアイコン" width="256" height="256"><div><h1 id="bt-name">BuddyTalk</h1><p>AI英会話・英語学習</p></div><p class="bt-star" title="App Store（日本）の評価"><b><i aria-hidden="true">★</i> {{rating}}</b><small>App Store・{{count}}件の評価</small></p></div>
+      <p class="bt-catch"><span class="hi" lang="en">Hi!</span> から、<br>話しはじめよう。</p>
+      <p class="bt-lead">AIの相手に、短い返事を話すか入力する英会話アプリです。あいさつから始まる500の場面は、無料で練習できます。</p>
+      <div class="bt-get">{{store:detail-hero}}<p>広告なし<br>iPhone・iPad対応</p></div>
+    </div>
+    <div class="bt-hero-talk">
+      <div class="bt-actor hello" data-actor="f" data-name="hero"><img src="/assets/buddytalk-motion/f-portrait.webp" alt="AIの会話相手、エミリー" width="720" height="778" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+      <div class="bt-hero-chat">
+        <div class="bt-say big" data-hero-say><b>Emily</b><p lang="en">Hello there! It’s a pleasure to meet you. My name is Emily.</p><small>こんにちは。お会いできてうれしいです。エミリーといいます。</small></div>
+        <div class="bt-hero-reply" data-hero-reply hidden><p id="bt-reply-h">エミリーに返事をしてみる<small>サイト用の体験・音は出ません</small></p><div role="group" aria-labelledby="bt-reply-h">{{hellos}}</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bt-places" data-places aria-labelledby="bt-places-h">
+  <div class="bt-pin">
+    <div class="bt-places-head"><h2 id="bt-places-h">今日は、どこで話す？</h2><p>場所が変わると、使う英語も変わります。</p></div>
+    {{places}}
+    <div class="bt-place gather" data-place="4">
+      <div class="bt-place-bg" aria-hidden="true"><img src="/assets/buddytalk-motion/place-lounge.webp" alt="" width="1600" height="900" loading="lazy"></div>
+      <div class="bt-gather">
+        <h2>返事に迷ったら、<br>4つの手助け。</h2>
+        <div class="bt-dock" data-cards>{{helps}}</div>
+        <p>相手の言葉の意味も、自分の英語の直し方も、次のひとことも、会話の下に並びます。無料版は各会話の最初の3回、Proは毎回の返答に付きます。</p>
+      </div>
+    </div>
+    <ol class="bt-stops" aria-hidden="true">{{stops}}</ol>
+    <p class="bt-tag-note">会話はサイト用の例です</p>
+  </div>
+</section>
+
+<section class="bt-play" data-play aria-labelledby="bt-play-h">
+  <div class="bt-wrap">
+    <div class="bt-play-head"><h2 id="bt-play-h" data-rise>返事をえらんで、<br>会話をつづけてみる。</h2><p class="bt-lead" data-rise>となりに引っ越してきた人と、はじめて話す場面です。どの返事を選ぶかで、相手の言葉も手助けの中身も変わります。</p></div>
+    <div class="bt-room" data-rise>
+      <div class="bt-stage"><img class="set" src="/assets/buddytalk-motion/place-home-s.webp" alt="" width="960" height="540" loading="lazy">
+        <div class="bt-actor" data-actor="f" data-name="play"><img src="/assets/buddytalk-motion/f-portrait.webp" alt="新しい隣人を演じるAIの相手、エミリー" width="720" height="778" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+        <div class="bt-goals"><p>目標 <span data-goal-n>0</span>/3</p><ul>{{goals}}</ul></div>
+      </div>
+      <div class="bt-chat"><div class="bt-log" data-log role="log" aria-live="polite" aria-label="会話" tabindex="0"><div class="bt-say"><b>Emily</b><p lang="en">{{first}}</p></div></div>
+        <div class="bt-choices" data-choices><p class="bt-need-js">アプリでは、ここで声か文字の返事をします。</p></div></div>
+      <div class="bt-dock" data-dock aria-label="学習サポート">{{dock}}</div>
+    </div>
+    <p class="bt-small center">サイト用の体験です。用意した台本で動き、音声の録音や入力内容の送信はしません。アプリでは、あなたの返事に合わせてAIが答えます。</p>
+  </div>
+</section>
+
+<section class="bt-many" data-many aria-labelledby="bt-many-h">
+  <div class="bt-wrap bt-many-grid">
+    <div class="bt-many-head"><h2 id="bt-many-h" data-rise>この吹き出しに、<br>1,500の場面。</h2><p class="bt-lead" data-rise>ひと粒が、ひとつの会話です。AIの相手1人と話す場面が750、2人と話す場面が750。レベルは10段階で、1〜5の500場面は無料です。</p></div>
+    <div class="bt-cloud" data-cloud-box><img class="still" src="/assets/buddytalk-motion/cloud-still.webp" alt="1,500の会話の場面を、ひと粒ずつ並べた大きな吹き出し" width="598" height="550" loading="lazy"><canvas data-cloud role="img" aria-label="1,500の会話の場面を、ひと粒ずつ並べた大きな吹き出し"></canvas></div>
+    <div class="bt-pick">
+      <div class="bt-stage duo"><img class="set" data-pick-bg src="/assets/buddytalk-motion/place-lounge-s.webp" alt="" width="960" height="540" loading="lazy">
+        <div class="bt-actor one" data-actor="f" data-name="pick1"><img src="/assets/buddytalk-motion/f-portrait.webp" alt="AIの会話相手の女性" width="720" height="778" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+        <div class="bt-actor two" data-actor="m" data-name="pick2"><img src="/assets/buddytalk-motion/m-portrait.webp" alt="AIの会話相手の男性" width="720" height="647" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+        <p class="bt-names" data-pick-names><i>Maya</i><i>Leo</i></p>
+      </div>
+      <div class="bt-pick-card" aria-live="polite"><p class="t" data-pick-t>はじめてのこんにちは：初めての語学クラブ</p><div class="row"><div class="bt-say" data-pick-say><p lang="en">Hi!</p><small>こんにちは！</small></div><div class="bt-you" data-pick-you><p lang="en">Hi!</p><small>最初の返事の例</small></div></div></div>
+    </div>
+    <div class="bt-level"><label for="bt-level"><b data-level-n>レベル1</b><span data-level-t>はじめのひとこと</span><em data-level-c>100場面・無料</em></label><input id="bt-level" type="range" min="1" max="10" value="1" step="1"><button type="button" class="bt-btn" data-draw hidden>場面をひとつ選ぶ</button></div>
+    <p class="bt-small">場面の名前、相手の最初の言葉、返事の例は、アプリに入っているものです。相手はAIで、ほかの利用者とのチャットではありません。</p>
+  </div>
+</section>
+
+<section class="bt-story" data-story aria-labelledby="bt-story-h">
+  <div class="bt-back" aria-hidden="true"><img src="/assets/buddytalk-motion/place-mystery.webp" alt="" width="1600" height="900" loading="lazy"></div>
+  <div class="bt-wrap bt-story-grid">
+    <div class="bt-story-head"><h2 id="bt-story-h" data-rise>物語のなかで、英語に出会う。</h2><p class="bt-lead" data-rise>カップに描かれた星をたどると、小さな贈り物が見つかります。初級ストーリー「The Map on the Cup」を、ここで少し読めます。</p></div>
+    <div class="bt-theatre">
+      <div class="bt-actor one" data-actor="f" data-name="emma"><img src="/assets/buddytalk-motion/f-portrait.webp" alt="物語の登場人物、エマ" width="720" height="778" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+      <div class="bt-actor two" data-actor="m" data-name="mike"><img src="/assets/buddytalk-motion/m-portrait.webp" alt="物語の登場人物、マイク" width="720" height="647" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+    </div>
+    <div class="bt-caption"><ol data-lines>{{story}}</ol>
+      <div class="bt-story-nav" data-story-nav hidden><button type="button" data-s="-1" aria-label="前のせりふ">{{i:prev}}</button><button type="button" class="main" data-s="0" aria-label="再生">{{i:play}}{{i:pause}}</button><button type="button" data-s="1" aria-label="次のせりふ">{{i:next}}</button><button type="button" class="ja" data-ja aria-pressed="true">訳</button><span data-line-n>1 / 6</span></div></div>
+  </div>
+</section>
+
+<section class="bt-screens" aria-labelledby="bt-screens-h">
+  <div class="bt-wrap">
+    <h2 id="bt-screens-h" data-rise>アプリの中も、<br>見てみよう。</h2>
+    <ul class="bt-counts" data-rise>{{counts}}</ul>
+    <div class="bt-thread">{{screens}}</div>
+    <p class="bt-small center">実際のアプリの画面です。押すと大きく見られます。</p>
+  </div>
+</section>
+
+<section class="bt-safe" data-safe aria-labelledby="bt-safe-h">
+  <div class="bt-wrap bt-safe-grid">
+    <div class="bt-safe-copy"><h2 id="bt-safe-h" data-rise>あなたの声は、<br>送りません。</h2>
+      <div class="bt-switch" role="group" aria-label="会話AIの動かし方" data-mode-switch hidden><button type="button" data-mode="cloud" aria-pressed="true">クラウド</button><button type="button" data-mode="offline" aria-pressed="false">オフライン</button></div>
+      <div class="bt-modes"><div data-for="cloud"><h3>ふだんは、クラウドのAIと</h3><p>声は端末の中で文字に変わります。文字になった会話と場面の情報が、BuddyTalkのサーバーを通じてクラウドAIに届き、返事が戻ります。プロフィールの入力を終えている場合は、その内容も会話の参考に使います。</p></div>
+      <div data-for="offline"><h3>電波がない場所でも</h3><p>対応する高性能な端末では、AIのモデル（約1.6〜5.7GB）を先にダウンロードすると、端末の中だけで会話できます。会話のための送信はありません。</p></div></div>
+      <ul class="bt-facts"><li>最初に送る前に、送る内容と送信先を説明します。同意するまで会話を送りません。</li><li>BuddyTalkのサーバーは、会話の内容を保存しません。</li><li>広告は表示しません。</li></ul>
+      <p class="bt-small">学習の利用状況など、会話以外のデータの扱いは<a href="/buddytalk-privacy.html">プライバシーポリシー</a>をご覧ください。</p></div>
+    <div class="bt-flow" data-flow aria-hidden="true">
+      <div class="device"><b class="lab">あなたの端末</b><span class="wave">{{wave}}</span><span class="down"></span><span class="text" lang="en">Good morning!</span><span class="model">端末の中のAI</span></div>
+      <div class="wire"><i class="out"></i><i class="back"></i></div>
+      <div class="cloud"><b class="lab">クラウドAI</b><span class="puff"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bt-plan" aria-labelledby="bt-plan-h">
+  <div class="bt-wrap">
+    <h2 id="bt-plan-h" data-rise>最初の500場面は、<br>無料です。</h2>
+    <div class="bt-plans">
+      <article class="free" data-rise><h3>無料</h3><ul><li>コミュニティートーク レベル1〜5（500場面）</li><li>会話レッスン1〜2、文法ステップ1</li><li>初級ストーリー</li><li>学習サポートは、各会話の最初の3回の返答に</li></ul></article>
+      <article class="pro" data-rise><img src="/assets/buddytalk-motion/premium.webp" alt="" width="320" height="320" loading="lazy"><h3>BuddyTalk Pro</h3><ul><li>コミュニティートーク 全10レベル（1,500場面）</li><li>すべての会話レッスン・文法・ストーリー</li><li>学習サポートを、毎回の返答に</li><li>返事をAIに任せる「パス」と、せりふの翻訳</li></ul><p>月額または年額の自動更新プラン</p></article>
+    </div>
+    <p class="bt-small center">ダウンロードは無料です。最新の価格はApp Storeとアプリの購入画面で確認でき、購入画面の内容が優先されます。期間終了の24時間前までに解約しない限り、自動で更新されます。以前の買い切り購入は引き続き使えて、復元もできます。</p>
+    <div class="bt-ask"><div class="bt-faq" id="faq"><h2>よくある質問</h2>{{faq}}</div>
+    <div class="bt-notes"><h2>ご利用の前に</h2><ul><li>iOS・iPadOS 17.6以降。クラウドAIでの会話にはインターネット接続が必要です。</li><li>音声機能は、端末の音声・言語の設定によって変わります。</li><li>AIの返答・翻訳・修正には誤りが含まれることがあります。</li></ul>
+    <p class="bt-links"><a href="/buddytalk-legal.html">サポート・規約</a><a href="/buddytalk-privacy.html">プライバシーポリシー</a><a href="/buddytalk-terms.html">利用規約</a></p></div></div>
+  </div>
+</section>
+
+<section class="bt-end" data-end aria-labelledby="bt-end-h">
+  <div class="bt-back" aria-hidden="true"><img src="/assets/buddytalk-motion/place-city.webp" alt="" width="1600" height="900" loading="lazy"></div>
+  <div class="bt-wrap bt-end-grid"><div class="bt-end-card"><h2 id="bt-end-h">つづきは、<br>あなたの返事から。</h2><div class="bt-get">{{store:detail-closing}}<figure><img src="/assets/buddytalk-motion/qr.svg" alt="App StoreのBuddyTalkを開くQRコード" width="112" height="112" loading="lazy"><figcaption>iPhoneのカメラで</figcaption></figure></div></div>
+  <div class="bt-end-pair"><div class="bt-say big" data-end-say><p lang="en">See you in the next scene!</p><small>次の場面で会いましょう。</small></div>
+    <div class="bt-actor one" data-actor="f" data-name="end1"><img src="/assets/buddytalk-motion/f-portrait.webp" alt="AIの会話相手の女性" width="720" height="778" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+    <div class="bt-actor two" data-actor="m" data-name="end2"><img src="/assets/buddytalk-motion/m-portrait.webp" alt="AIの会話相手の男性" width="720" height="647" loading="lazy"><canvas aria-hidden="true"></canvas></div></div></div>
+</section>
+<section class="bt-more" aria-labelledby="bt-more-h"><div class="bt-wrap"><h2 id="bt-more-h">ほかのアプリ</h2><div class="bt-apps"><a href="/quest/"><img src="/assets/brand/quest/icon.webp" alt="" width="256" height="256" loading="lazy"><span><b>合格！クエスト</b>受験・資格・語学の勉強に</span></a><a href="/mochi.html"><img src="/assets/brand/mochi/icon.webp" alt="" width="256" height="256" loading="lazy"><span><b>もちのへや</b>もちもちの相棒と話す</span></a><a href="/car-concierge.html"><img src="/assets/brand/car-concierge/icon.webp" alt="" width="256" height="256" loading="lazy"><span><b>車旅コンシェルジュ</b>車旅をひとつの地図で</span></a></div>
+  <p class="bt-small">BuddyTalk バージョン {{version}}（{{updated}} 更新）・App Store（日本）で配信 <a href="/apps.html">すべてのアプリを見る</a></p></div></section>
+<div class="bt-bar" data-bar hidden><img src="/assets/brand/buddytalk/icon.webp" alt="" width="256" height="256" loading="lazy"><b>BuddyTalk<small>500場面が無料</small></b><a href="https://apps.apple.com/jp/app/id6744263274" data-store="apple" data-app="buddytalk" data-placement="detail-sticky">入手</a></div>
+<button type="button" class="bt-motion" data-motion hidden><span aria-hidden="true"></span><b>動きを止める</b></button>
+<dialog class="bt-zoom" data-zoom aria-label="アプリの画面"><button type="button" aria-label="閉じる">{{i:close}}</button><img src="/assets/buddytalk-motion/screen-2.webp" alt="" width="720" height="1565" loading="lazy"></dialog>
+</main>

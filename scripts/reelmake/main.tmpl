@@ -1,0 +1,165 @@
+<main id="main" class="rm">
+<section class="rm-hero" data-live data-seg="はじめ" id="rm-top" aria-labelledby="rm-h1">
+  <div class="rm-wrap rm-hero-grid">
+    <div class="rm-hero-copy">
+      <div class="rm-id"><img src="/assets/brand/reelmake/icon.webp" alt="" width="256" height="256"><div><h1 id="rm-h1">Reel Make</h1><p><span aria-hidden="true">★</span> {{rating}}<small>App Store 日本・{{count}}件の評価</small></p></div></div>
+      <p class="rm-catch">写真を選ぶだけで、<br><mark>ナレーションつき</mark>の<br>動画に。</p>
+      <p class="rm-lead">構成、台本、声、字幕、音楽。編集の手間をAIが引き受けて、SNS向けの縦動画に仕上げます。</p>
+      <div class="rm-get">{{store:detail-hero}}<p>ダウンロード無料</p></div>
+    </div>
+    <div class="rm-hero-stage">
+      <div class="rm-hero-prints" aria-hidden="true">{{hero-prints}}</div>
+      <div class="rm-mon">{{reel:hero:3}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="rm-build" data-pin="build" data-seg="できるまで" id="rm-build" aria-labelledby="rm-build-h">
+  <div class="rm-pin">
+    <div class="rm-wrap rm-build-grid">
+      <div class="rm-build-copy">
+        <h2 id="rm-build-h">6枚の写真が、<br>30秒の1本になるまで。</h2>
+        <ol class="rm-steps">
+          <li><b>写真を選ぶ</b><p>スマホの中の写真と動画を選びます。動画は使うところだけ切り取れます。</p></li>
+          <li><b>順番が決まる</b><p>AIが写真を見て、つながりのある流れに組み立てます。</p></li>
+          <li><b>台本ができる</b><p>写真に合わせて、読み上げる文章と字幕を書きます。</p></li>
+          <li><b>声が入る</b><p>台本をナレーションに。声に合わせて字幕の色が変わります。</p></li>
+          <li><b>音楽がのる</b><p>BGMを重ね、カットのつなぎ目を整えます。</p></li>
+          <li><b>1本の動画に</b><p>あとは保存して、好きな場所へ。</p></li>
+        </ol>
+      </div>
+      <div class="rm-mon small">{{reel:build}}</div>
+      <ol class="rm-script" aria-label="見本の台本">{{script}}</ol>
+    </div>
+    <div class="rm-tl rm-wrap" style="--cols:{{cols}}">
+      <div class="rm-ruler" aria-hidden="true">{{ruler}}</div>
+      <div class="rm-tk v"><b>映像</b><ol>{{clips}}</ol></div>
+      <div class="rm-tk t"><b>字幕</b><ol>{{caps}}</ol></div>
+      <div class="rm-tk n"><b>声</b><div>{{wave}}</div></div>
+      <div class="rm-tk m"><b>BGM</b><div><svg viewBox="0 0 960 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4">{{beat}}</g></svg></div></div>
+      <div class="rm-head" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="rm-prints" aria-hidden="true">{{prints}}</div>
+  </div>
+</section>
+
+<section class="rm-bench" data-seg="さわる" id="rm-bench" aria-labelledby="rm-bench-h">
+  <div class="rm-wrap">
+    <div class="rm-bench-top" data-rise><h2 id="rm-bench-h">あなたなら、<br>どう仕上げる？</h2><p class="rm-lead">選んだとたんに、動画が変わります。どれもアプリにある選択肢です。</p></div>
+    <div class="rm-bench-grid">
+      <div class="rm-mon">{{reel:bench}}</div>
+      <div class="rm-desk" data-desk>
+        <div class="rm-tabs" role="tablist" aria-label="仕上げの項目">
+          <button type="button" role="tab" id="rm-t0" aria-controls="rm-p0" aria-selected="true">並び順</button><button type="button" role="tab" id="rm-t1" aria-controls="rm-p1" aria-selected="false" tabindex="-1">字幕</button><button type="button" role="tab" id="rm-t2" aria-controls="rm-p2" aria-selected="false" tabindex="-1">動き</button><button type="button" role="tab" id="rm-t3" aria-controls="rm-p3" aria-selected="false" tabindex="-1">切り替え</button>
+        </div>
+        <div class="rm-panel" role="tabpanel" id="rm-p0" aria-labelledby="rm-t0">
+          <p>写真をつまんで動かすと、その順番で再生します。</p>
+          <ol class="rm-order" data-order>{{order}}</ol>
+          <div class="rm-move" data-move><button type="button" data-shift="-1">前へ動かす</button><button type="button" data-shift="1">後ろへ動かす</button><button type="button" data-reset>元の順番</button></div>
+        </div>
+        <div class="rm-panel" role="tabpanel" id="rm-p1" aria-labelledby="rm-t1">
+          <p>文字の見た目と色を組み合わせられます。</p>
+          <div class="rm-pick styles" role="group" aria-label="字幕のスタイル">{{styles}}</div>
+          <div class="rm-colors" role="group" aria-label="字幕の色">{{colors}}</div>
+        </div>
+        <div class="rm-panel" role="tabpanel" id="rm-p2" aria-labelledby="rm-t2">
+          <p>止まった写真に、カメラの動きをつけます。</p>
+          <div class="rm-pick" role="group" aria-label="写真の動き">{{motions}}</div>
+        </div>
+        <div class="rm-panel" role="tabpanel" id="rm-p3" aria-labelledby="rm-t3">
+          <p>写真から写真への移り方です。押すとすぐに見られます。</p>
+          <div class="rm-pick" role="group" aria-label="写真の切り替え">{{trans}}</div>
+        </div>
+        <p class="rm-small">サイト用の体験です。写真と文章は見本で、アプリの仕上がりとは細部が異なります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rm-depth" data-pin="depth" data-seg="3D" id="rm-depth" aria-labelledby="rm-depth-h">
+  <div class="rm-pin" data-look>
+    <h2 id="rm-depth-h"><span>止まった1枚が、</span><span>奥行きを得て、</span><span>カメラが入っていく。</span></h2>
+    <div class="rm-layers">
+      <div class="rm-l back"><img src="/assets/reelmake-motion/layer-back.webp" alt="パン屋のカウンターに積まれたクロワッサンの写真" width="860" height="1404" loading="lazy"></div>
+      <div class="rm-l main"><img src="/assets/reelmake-motion/layer-main.webp" alt="" width="860" height="1404" loading="lazy"></div>
+      <div class="rm-l front"><img src="/assets/reelmake-motion/layer-front.webp" alt="" width="860" height="1404" loading="lazy"></div>
+    </div>
+    <div class="rm-depth-note"><p>「3Dズーム」と「AIモーション」は、写真の奥行きを読み取って立体的な映像に変えます。変換はiPhoneの中で行います。</p><p class="rm-small">iPhone 12以降。絵はしくみを見せるための例です。</p></div>
+  </div>
+</section>
+
+<section class="rm-voice" data-live data-seg="声" id="rm-voice" aria-labelledby="rm-voice-h">
+  <div class="rm-wrap">
+    <h2 id="rm-voice-h" data-rise>声は、最大<strong>60</strong>種類。</h2>
+    <div class="rm-bars" aria-hidden="true">{{bars}}</div>
+    <div class="rm-voice-grid">
+      <div class="rm-pace" data-pace>
+        <div class="rm-seg" role="group" aria-label="読み上げの速さ"><button type="button" data-speed="0" aria-pressed="false">ゆっくり</button><button type="button" data-speed="1" aria-pressed="true">標準</button><button type="button" data-speed="2" aria-pressed="false">速い</button></div>
+        <p class="rm-line" data-line aria-live="polite">石窯の中で、皮がぱちぱちと音を立てはじめました。</p>
+        <p class="rm-small">速さで台本の長さが変わる例です。音は出ません。</p>
+      </div>
+      <div class="rm-voice-copy" data-rise><p class="rm-lead">話し手とトーンを選び、試聴してから書き出せます。速く読むほど情報の多い台本に、ゆっくり読むほど短い台本に、AIが合わせます。</p></div>
+    </div>
+  </div>
+  <div class="rm-langs"><p>15の言語で、台本と声を作れます。</p><ul>{{langs}}</ul></div>
+</section>
+
+<section class="rm-purpose" data-seg="目的" id="rm-purpose" aria-labelledby="rm-purpose-h">
+  <div class="rm-wrap" data-rise><h2 id="rm-purpose-h">目的を選ぶと、<br>雰囲気がそろう。</h2><p class="rm-lead">10の目的から選ぶだけで、文字・動き・BGMの組み合わせが決まります。</p></div>
+  <div class="rm-bin">{{purposes}}</div>
+</section>
+
+<section class="rm-screens" data-seg="画面" id="rm-screens" aria-labelledby="rm-screens-h">
+  <div class="rm-wrap rm-screens-top" data-rise><h2 id="rm-screens-h"><span style="display:inline-block">選んで、</span><span style="display:inline-block">直して、</span><span style="display:inline-block">待つ。</span></h2><div class="rm-nav" hidden><button type="button" data-go="-1" aria-label="前の画面">←</button><button type="button" data-go="1" aria-label="次の画面">→</button></div></div>
+  <div class="rm-film" data-film tabindex="0" role="group" aria-label="アプリの画面。横に動かせます">{{screens}}</div>
+  <p class="rm-wrap rm-small">アプリの実際の画面です。写真・文章・進み具合は見本です。</p>
+</section>
+
+<section class="rm-send" data-seg="投稿" id="rm-send" aria-labelledby="rm-send-h">
+  <div class="rm-wrap rm-send-grid">
+    <div class="rm-frame" data-frame><img src="/assets/reelmake-motion/shelf.webp" alt="棚に並んだパンの写真を、選んだ比率で切り取ったところ" width="648" height="1152" loading="lazy"><i></i></div>
+    <div data-rise>
+      <h2 id="rm-send-h">出す場所に、<br>形を合わせる。</h2>
+      <div class="rm-seg" role="group" aria-label="動画の比率"><button type="button" data-ratio="v" aria-pressed="true">縦 9:16</button><button type="button" data-ratio="f" aria-pressed="false">フィード 4:5</button><button type="button" data-ratio="h" aria-pressed="false">横 16:9</button></div>
+      <ul class="rm-ticks"><li>端末に保存して、ほかのアプリへ共有</li><li>SNSごとの投稿文を、ワンタップでコピー</li><li>アカウントを連携すると、直接投稿と予約投稿も</li></ul>
+      <p class="rm-small">SNSへの直接投稿・予約投稿は、利用者が任意でアカウントを連携した場合のみです。</p>
+    </div>
+  </div>
+</section>
+
+<section class="rm-plans" data-seg="料金" id="rm-plans" aria-labelledby="rm-plans-h">
+  <div class="rm-wrap">
+    <h2 id="rm-plans-h" data-rise>長さで選ぶ、3つのプラン。</h2>
+    <ul class="rm-lens" data-rise>{{plans}}</ul>
+    <p class="rm-small">ProとMAXは月額・年額の自動更新サブスクリプションです。価格と内容はアプリの購入画面でご確認ください。購入画面の表示が優先されます。</p>
+  </div>
+</section>
+
+<section class="rm-qa" data-seg="質問" id="rm-qa" aria-labelledby="rm-qa-h">
+  <div class="rm-wrap rm-qa-grid">
+    <div data-rise><h2 id="rm-qa-h">気になること</h2>
+      <h3>こんなときに</h3><ul class="rm-ticks"><li>旅行やイベントの思い出をまとめたい</li><li>お店や商品の紹介を手早く作りたい</li><li>ショート動画を続けたいけれど、編集が面倒</li><li>ナレーションつきの解説動画を作りたい</li></ul>
+      <div class="rm-links"><a href="/reelmake-support.html">使い方とサポート</a><a href="/reelmake-privacy.html">プライバシーポリシー</a><a href="/reelmake-terms.html">利用規約</a></div></div>
+    <div class="rm-faq">{{faq}}</div>
+  </div>
+</section>
+
+<section class="rm-end" data-live data-seg="おわり" id="rm-end" aria-labelledby="rm-end-h">
+  <div class="rm-end-bg" aria-hidden="true"><img src="/assets/reelmake-motion/oven.webp" alt="" width="648" height="1152" loading="lazy"><img src="/assets/reelmake-motion/shop.webp" alt="" width="648" height="1152" loading="lazy"><img src="/assets/reelmake-motion/toast.webp" alt="" width="648" height="1152" loading="lazy"><img src="/assets/reelmake-motion/shelf.webp" alt="" width="648" height="1152" loading="lazy"><img src="/assets/reelmake-motion/dough.webp" alt="" width="648" height="1152" loading="lazy"><img src="/assets/reelmake-motion/bag.webp" alt="" width="648" height="1152" loading="lazy"></div>
+  <div class="rm-wrap">
+    <img class="rm-end-icon" src="/assets/brand/reelmake/icon.webp" alt="" width="256" height="256" loading="lazy">
+    <h2 id="rm-end-h">最初の1本は、<br>きょう撮った写真で。</h2>
+    {{store:detail-closing}}
+    <p>ダウンロードは無料です。</p>
+    <p class="rm-small">バージョン {{version}}・{{updated}} 更新・App Store（日本）</p>
+    <a class="rm-more" href="/apps.html">すべてのアプリを見る</a>
+  </div>
+</section>
+
+<div class="rm-dock" data-dock hidden>
+  <output aria-hidden="true" data-code>00:00</output>
+  <nav aria-label="ページの目次" data-segs></nav>
+  <button type="button" data-motion><i aria-hidden="true"></i><span>動きを止める</span></button>
+  <a class="rm-dock-get" href="https://apps.apple.com/jp/app/id6779420680" data-store="apple" data-app="reelmake" data-placement="detail-dock">App Store</a>
+</div>
+</main>
