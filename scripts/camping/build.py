@@ -36,6 +36,9 @@ OWN = {'why', 'base-car', 'foundation', 'interior', 'galley', 'costs'}  # old li
 def pic(name, alt, w, h, lazy=True, extra=''): return f'<img src="{A}{name}.webp" alt="{e(alt)}" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}{extra}>'.replace('loading=lazy', 'loading="lazy"')
 
 
+phrases = lambda t: "".join(f"<span>{e(x)}</span>" for x in re.findall(r"[^、]+、?", t))  # lines break after a comma, never inside a word
+
+
 def plan():
     (x0, y0), _, (x1, y1), _ = SPOTS['plan']; x0, x1, y0, y1 = x0 * 1200, x1 * 1200, y0 * 900, y1 * 900
     dim = lambda x, y, x2, y2, t, tx, ty: f'<path class="d" pathLength="1" d="M{x} {y}L{x2} {y2}"/><text x="{tx}" y="{ty}">{t}</text>'
@@ -51,7 +54,7 @@ def ticks():
 
 
 part = {
-    'steps': ''.join(f'<li data-n="{s["id"]}"><b>{s["id"]:02}</b><h3>{e(s["headline"])}</h3><p><strong>{e(s["title"])}</strong>{e(s["description"])}</p></li>' for s in STEPS[:]) + '<li data-n="23"><b>完成</b><h3>屋根をかぶせて、出発。</h3><p>空っぽだった荷室が、眠れて、働けて、料理もできる一台になりました。</p></li>',
+    'steps': ''.join(f'<li data-n="{s["id"]}"><b>{s["id"]:02}</b><h3>{phrases(s["headline"])}</h3><p><strong>{e(s["title"])}</strong>{e(s["description"])}</p></li>' for s in STEPS[:]) + '<li data-n="23"><b>完成</b><h3><span>屋根をかぶせて、</span><span>出発。</span></h3><p>空っぽだった荷室が、眠れて、働けて、料理もできる一台になりました。</p></li>',
     'prints': ''.join(f'<figure data-a="{a}" data-b="{b}" style="--r:{(-1) ** i * (2 + i % 3)}deg">{pic("photo-" + k, t, w, h)}<figcaption>{t}</figcaption></figure>' for i, (a, b, k, t, w, h) in enumerate(PRINTS)),
     'ticks': ticks(), 'plan': plan(),
     'breakers': ''.join(f'<button type="button" aria-pressed="false" data-load="{round(w * h)}"><i aria-hidden="true"></i><b>{n}</b><small>{w}W × {str(h).rstrip("0").rstrip(".") if isinstance(h, float) else h}時間</small></button>' for n, w, h in LOADS),
@@ -71,6 +74,7 @@ story, after = fill('story.tmpl'), fill('after.tmpl').replace('<li id="galley">'
 
 # ---- head
 mine = ('<!-- camping-motion:head --><script>(function(d){try{var s=localStorage.getItem("tf-motion");if(s?s==="on":!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("mo")}catch(e){d.classList.add("mo")}})(document.documentElement)</script>'
+        '<link rel="preload" as="image" media="(min-width:768px)" href="/assets/media/ffba92eed86e975c78-1400.webp">'
         '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;text=0123456789&amp;display=swap" rel="stylesheet">'
         f'<link rel="stylesheet" href="/assets/css/camping-motion.css?v={V}"><script defer src="/assets/js/camping-motion.js?v={V}"></script><!-- /camping-motion:head -->')
 page = re.sub(r'<!-- camping-motion:head -->.*?<!-- /camping-motion:head -->', '', page, flags=re.S).replace('</head>', mine + '</head>', 1)

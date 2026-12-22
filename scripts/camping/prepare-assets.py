@@ -13,12 +13,14 @@ ROOT = Path(__file__).resolve().parents[2]; SRC = Path(sys.argv[1]); TO = ROOT /
 CURVE = [min(255, round(255 * (v / 255) ** 1.32)) for v in range(256)]  # the studio's light is bright; settle it for a coloured page
 
 
-def load(path, shadow=True, room=0):
+def load(path, shadow=True, room=0, fit=1.0):
     im = Image.open(path).convert('RGBA'); tall = im.height
     if room: wide = Image.new('RGBA', (im.width, tall + room)); wide.paste(im); im = wide
     r, g, b, a = im.split()
     im = Image.merge('RGBA', (r.point(CURVE), g.point(CURVE), b.point([min(255, round(v * .985)) for v in CURVE]), a))
     corners = [[x, y * tall / (tall + room)] for x, y in json.loads(path.with_suffix('.json').read_text())]
+    if fit < 1:  # leave room below for the shadow
+        w, h = im.size; dx, dy = round(w * (1 - fit) / 2), 4; page = Image.new('RGBA', (w, h)); page.paste(im.resize((round(w * fit), round(h * fit)), Image.LANCZOS), (dx, dy)); im = page; corners = [[x * fit + dx / w, y * fit + dy / h] for x, y in corners]
     if shadow:
         base = Image.new('L', im.size, 0); pts = [(x * im.width, y * im.height) for x, y in corners[:4]]
         cx, cy = (sum(p[k] for p in pts) / 4 for k in (0, 1)); ImageDraw.Draw(base).polygon([(cx + (x - cx) * 1.07, cy + (y - cy) * 1.07 + im.height * .008) for x, y in pts], fill=62); base = base.filter(ImageFilter.GaussianBlur(2))
@@ -45,7 +47,7 @@ def photo(src, name, width, q=80, box=None):
 
 spots = {}
 if (SRC / 'build').exists():
-    xs = json.loads((SRC / 'build/index.json').read_text()); frames = [load(SRC / f'build/{i:03}.png')[0] for i in range(len(xs))]
+    xs = json.loads((SRC / 'build/index.json').read_text()); frames = [load(SRC / f'build/{i:03}.png', fit=.93)[0] for i in range(len(xs))]
     whole = [i for i, x in enumerate(xs) if x == int(x)]
     film('build', frames, xs, whole, (1200, 800), 62)
     keep = [i for i, x in enumerate(xs) if x > 22 or round(x * 6) % 2 == 0]; less = [frames[i] for i in keep]; lx = [xs[i] for i in keep]
