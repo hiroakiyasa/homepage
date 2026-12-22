@@ -1,0 +1,109 @@
+<div class="ca" data-ca>
+
+<section class="ca-build" data-build aria-labelledby="ca-h1">
+  <div class="ca-pin">
+    <i class="ca-steel" aria-hidden="true"></i><i class="ca-room" aria-hidden="true"></i>
+    <div class="ca-van" aria-hidden="true">
+      <img class="ca-empty" src="/assets/camping-motion/van-empty.webp" alt="" width="1200" height="800" fetchpriority="high">
+      <img class="ca-done" src="/assets/camping-motion/van-done.webp" alt="" width="1200" height="800" loading="lazy">
+      <canvas data-film="build" width="1200" height="800"></canvas>
+    </div>
+    <div class="ca-lead" data-lead>
+      <h1 id="ca-h1">空っぽの荷室が、<br><em>わが家</em>になる。</h1>
+      <p>ハイエースを、床から自分で仕上げる23の工程。巻き尺を引くと、ひとつずつ組み上がります。</p>
+      <div class="ca-go"><a class="ca-btn" href="#hiace-atelier" data-enter>3Dスタジオに乗り込む</a><a class="ca-link" href="/camping-guide.html">制作ガイドを読む</a></div>
+    </div>
+    <h2 class="ca-sr">23の工程</h2>
+    <ol class="ca-steps">{{steps}}</ol>
+    <div class="ca-prints">{{prints}}</div>
+    <div class="ca-tape" data-tape>
+      <div class="ca-case" aria-hidden="true"><small>工程</small><b data-now>00</b></div>
+      <div class="ca-slot"><div class="ca-blade" aria-hidden="true">{{ticks}}<i class="ca-hook"></i></div>
+        <input type="range" min="0" max="22" step="1" value="0" aria-label="工程を選ぶ" data-pull></div>
+      <p class="ca-pull" aria-hidden="true">巻き尺を引く</p>
+    </div>
+  </div>
+</section>
+
+<section class="ca-dive" data-dive aria-labelledby="ca-dive-h">
+  <div class="ca-pin">
+    <div class="ca-sheet" aria-hidden="true">
+      <svg class="ca-plan" viewBox="0 0 1200 900" role="img" aria-label="オーナーの間取り図">{{plan}}</svg>
+    </div>
+    <canvas data-film="dive" width="1200" height="900" aria-hidden="true"></canvas>
+    <img class="ca-real" src="/assets/camping-motion/real-room.webp" alt="オーナーの実車。木張りの天井と壁、右にカウンター、左にスライドベッドの骨組み" width="1400" height="1050" loading="lazy">
+    <div class="ca-dive-text">
+      <h2 id="ca-dive-h">紙に描いた部屋へ、<br>降りていく。</h2>
+      <ol>
+        <li><b>図面</b><span>荷室は、長さ3540mm、幅1730mm。家具の置き場所を、紙の上で決めました。</span></li>
+        <li><b>3D</b><span>線が立ち上がって、カウンターとベッドになります。</span></li>
+        <li><b>車内</b><span>そのまま、部屋の中へ。</span></li>
+        <li><b>実車</b><span>そして、本物。天井も壁も、木を1枚ずつ張りました。</span></li>
+      </ol>
+    </div>
+    <p class="ca-dive-note">図面は、オーナーの原資料を描き直したものです。3Dは後の仕様に合わせているため、寸法や部材が異なる箇所があります。</p>
+  </div>
+</section>
+
+<section class="ca-behind" aria-labelledby="ca-behind-h">
+  <div class="ca-wrap">
+    <header class="ca-head" data-rise><h2 id="ca-behind-h">木の裏側で、<br>はたらくもの。</h2><p>電気、暖房、冷房。仕上がると見えなくなる場所ほど、先に決めておくことがたくさんあります。</p></header>
+
+    <article class="ca-power" id="electrical" data-power>
+      <div class="ca-power-text" data-rise><h3>電気は、使うものから決める。</h3><p>スイッチを入れてみてください。消費電力と使う時間を足していくと、積むバッテリーの大きさが見えてきます。</p></div>
+      <div class="ca-board" data-live><div class="ca-breakers" role="group" aria-label="1日に使う電気">{{breakers}}</div>
+        <div class="ca-battery"><div class="ca-cell" aria-hidden="true"><i data-fill></i>{{cells}}</div>
+          <dl><div><dt>1日に使う電気</dt><dd><output data-wh>0</output><small>Wh</small></dd></div><div><dt>必要な容量の目安</dt><dd><output data-ah>0</output><small>Ah</small></dd></div></dl>
+          <p data-say aria-live="polite">スイッチは、まだ全部切れています。</p></div>
+        <ul class="ca-inlets" aria-label="3つの充電"><li><b>走る</b>走行充電</li><li><b>浴びる</b>175Wソーラー</li><li><b>つなぐ</b>外部100V</li></ul>
+      </div>
+      <p class="ca-care">サイト用の計算例です。消費電力と時間は制作ガイドの例、容量は「Wh ÷ 12.8V ÷ 0.8 ÷ 0.9」で計算しています。バッテリーの絵は、オーナー仕様の12V系・200Ahを満タンとしたもの。線の太さ、ヒューズ、BMSの電流は、実際に使う機器の資料で確認してください。</p>
+      <div class="ca-more"><button type="button" class="ca-btn" data-step="14">電気の工程を3Dで見る</button><a class="ca-link" href="/camping-guide.html#electrical">サブバッテリーの作り方を読む</a></div>
+    </article>
+
+    <article class="ca-climate" data-climate data-season="winter">
+      <span id="ff-heater"></span><span id="roof-ac"></span>
+      <div class="ca-climate-view" data-live><img class="w" src="/assets/camping-motion/heater.webp" alt="3Dで見たFFヒーター。スライドドアのステップ後端にある" width="1000" height="700" loading="lazy"><img class="s" src="/assets/camping-motion/roof.webp" alt="3Dで見た屋根。エアコンとソーラーパネルが並ぶ" width="1000" height="700" loading="lazy">
+        <canvas data-air width="1000" height="700" aria-hidden="true"></canvas></div>
+      <div class="ca-climate-text"><h3>冬は床から。夏は屋根から。</h3>
+        <div class="ca-switch" role="group" aria-label="季節"><button type="button" aria-pressed="true" data-to="winter">冬</button><button type="button" aria-pressed="false" data-to="summer">夏</button></div>
+        <div class="w"><h4>FFヒーター</h4><p>暖まる空気と、燃やすための空気は別の通り道。暖かい風は室内へ、排気は車の外へ出します。</p><p class="ca-care">排気が車内に漏れると、一酸化炭素中毒の危険があります。機種ごとの取付要領に従い、警報器を備え、専門の施工を優先してください。</p><button type="button" class="ca-play" data-video="pVcjlClDY8I" data-title="FFヒーター取り付けの実録"><i aria-hidden="true"></i>取り付けの実録を見る</button> <a class="ca-link" href="/camping-guide.html#ff-heater">くわしく読む</a></div>
+        <div class="s"><h4>ルーフエアコン</h4><p>屋根には、補強と指定の防水。電気は、動き出すときと動いている間の両方を先に調べます。</p><p class="ca-care">バッテリーの容量だけで、一晩の運転は保証できません。屋根の加工、防水、AC電装は採用する機種の資料と専門の確認が必要です。</p><button type="button" class="ca-play" data-video="jzHFa5_7_Zo" data-title="ルーフエアコン取り付けの実録"><i aria-hidden="true"></i>取り付けの実録を見る</button> <a class="ca-link" href="/camping-guide.html#roof-ac">くわしく読む</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="ca-eight" id="registration" aria-labelledby="ca-eight-h" data-eight>
+  <div class="ca-wrap">
+    <div class="ca-eight-top" data-rise><h2 id="ca-eight-h">8ナンバーは、<br>つくる前の相談から。</h2><p>キャンピングカーとして登録するには、寝る、料理する、水を使う、しまう、の設備をそろえて、図面と実車を合わせます。4つの設備を、車の中で探してみてください。</p></div>
+    <div class="ca-check">
+      <div class="ca-cut"><img src="/assets/camping-motion/cutaway.webp" alt="屋根を外して見た完成車の3D" width="1500" height="1110" loading="lazy">{{pins}}</div>
+      <div class="ca-form"><p class="ca-form-t">設備の確認メモ <small>サイト用の体験</small></p><ul>{{checks}}</ul><p class="ca-form-d" data-found aria-live="polite">車の中の＋を押すと、メモに印がつきます。</p></div>
+    </div>
+    <ol class="ca-road">{{road}}</ol>
+    <p class="ca-care">申請の準備の要点です。必要な設備の基準、書類、審査の進め方は、最新の審査事務規程と管轄の窓口で確認してください。乗車定員と就寝人数は別に考えます。費用や税額が必ず安くなるとは限りません。</p>
+    <div class="ca-more"><button type="button" class="ca-play" data-video="VNHVDvVtOW0" data-title="8ナンバー構造変更の記録"><i aria-hidden="true"></i>検査に通した日の記録を見る</button><a class="ca-link" href="/camping-guide.html#registration">書類と当日の流れを読む</a></div>
+  </div>
+</section>
+
+<section class="ca-life" aria-labelledby="ca-life-h">
+  <div class="ca-wrap"><div class="ca-life-top" data-rise><h2 id="ca-life-h">できた部屋で、過ごす。</h2><p>朝の空、走り出した週末、日が落ちてからの車内。この車で撮った、短い動画です。窓の絵は、関連する実車の写真。</p></div>
+  <div class="ca-windows" data-live>{{windows}}</div></div>
+  <div class="ca-strip" data-strip>{{strip}}</div>
+</section>
+
+<section class="ca-plans" id="layouts" aria-labelledby="ca-plans-h" data-plans>
+  <div class="ca-wrap">
+    <div class="ca-plans-top" data-rise><h2 id="ca-plans-h">あなたなら、<br>どんな部屋にする？</h2><p>同じ荷室でも、だれと何をするかで間取りは変わります。7つの部屋を、昼と夜で見くらべてください。</p></div>
+    <div class="ca-pick" role="group" aria-label="間取りを選ぶ">{{chips}}</div>
+    <div class="ca-room-view">
+      <div class="ca-top" data-top>{{tops}}<button type="button" class="ca-day" data-night aria-pressed="false"><i aria-hidden="true"></i><span>夜にする</span></button></div>
+      <div class="ca-room-text" aria-live="polite">{{rooms}}</div>
+    </div>
+    <p class="ca-care">間取りは3Dによる概念図です。乗車定員、固定、荷重の確認は、実車で別に必要です。</p>
+  </div>
+</section>
+
+<div class="ca-door" data-door><div class="ca-wrap"><h2>扉は、開いています。</h2><p>ここから先は、動く3D。回して、家具を引き出して、車内を歩いてみてください。</p></div></div>
+</div>
