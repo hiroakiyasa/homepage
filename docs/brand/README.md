@@ -93,3 +93,20 @@ python3 scripts/brand/validate.py     # Chrome/WebKit・320/390/768/1440px・操
 ## 動くトップページ（2026-12-20）
 
 日本語のトップ、`/quest/highschool/`、単元ギャラリーの作り方は [home-motion.md](home-motion.md)。ほかの生成スクリプトを流したあとは、最後に `unit_gallery.py` と `scripts/home/build.py` を実行する。
+
+## 動くページ（2026-12-22〜23 刷新）の作り直し
+
+`scripts/brand/build.py` を流すと、下のページは昔の雛形に戻る。流したあとは必ず最後に、それぞれの生成を実行する。
+
+| ページ | 生成 | 説明 |
+|---|---|---|
+| `/car-concierge.html` | `python3 scripts/car/build.py` | `car-motion.md` |
+| `/reelmake.html` | `python3 scripts/reelmake/build.py` | `reelmake-motion.md` |
+| `/voicelink.html` | `python3 scripts/voicelink/build.py` | `voicelink-motion.md` |
+| `/buddytalk.html` | `python3 scripts/buddytalk/build.py` | `buddytalk-motion.md` |
+| `/word-blaster.html` | `python3 scripts/word-blaster/build.py` | `word-blaster-motion.md` |
+| `/about/` | `python3 scripts/about/build-story.py` | `about-motion.md` |
+| `/camping.html` | `python3 scripts/camping/build.py` | `camping-motion.md` |
+| `/maintenance.html` | `node scripts/maintenance/build.mjs` | `maintenance-motion.md` |
+
+配信が「artifact が見つからない／複数ある」で失敗したら、失敗分の再実行はせず、1〜2分おいて `gh workflow run deploy.yml --ref master` で新しく流す。
