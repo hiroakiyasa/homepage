@@ -4,13 +4,13 @@ This directory contains the public-facing source copy and a deterministic render
 
 ## Updating the editorial copy
 
-1. Edit `story-data.json` (12 numbered episodes and four chapters).
+1. Edit `story-data.json` (12 numbered episodes and four chapters). Sections after the story are in `main.tmpl`.
 2. Run `python3 scripts/about/build-story.py` from the site repository root.
-3. Run `node --test tests/about-story.test.mjs tests/visitor-counter.test.mjs`.
+3. Run `node --test tests/about-story.test.mjs tests/visitor-counter.test.mjs` and `python3.13 scripts/about/validate.py`.
 4. Preview `/about/` at desktop and mobile viewports; check all 12 images and anchor links.
-5. Commit the generated `about/index.html`, `sitemap.xml`, and any changed image or CSS assets together.
+5. Commit the generated `about/index.html`, `sitemap.xml`, and any changed image, CSS or JS assets together.
 
-The renderer only edits the About page and the About sitemap date. It intentionally preserves all existing founder, camping, travel, partnership and legal sections.
+The script writes `<main>`, its own `<head>` metadata and the About sitemap date, and keeps the shared header, footer and business details. Design notes: `docs/brand/about-motion.md`.
 
 ## Images and content boundaries
 
