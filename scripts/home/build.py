@@ -127,13 +127,13 @@ def s_mochi():
 
 def s_real():
     facts = [('手のひらサイズ', '高さは約9 cm。白くて丸い体に、小さな耳と、ちょこんとした足。'), ('画面が、顔になる', 'アプリと同じ19種類の表情。まばたきも、視線も、口も動く設計です。'),
-             ('体で、気持ちを伝える', '体を左右に回し、両腕を別々に動かす。手をふる、ばんざいも。'), ('こちらを、向いてくれる', '足のあいだのカメラは使うときだけ顔を出し、顔のある方を見つけます。')]
+             ('体で、気持ちを伝える', '体を左右に回し、両腕を別々に動かす設計です。'), ('こちらを、向いてくれる', '足のあいだのカメラは使うときだけ顔を出し、顔のある方を向く設計です。')]
     li = ''.join(f'<li data-rise style="--i:{i}"><b>{h}</b><span>{t}</span></li>' for i, (h, t) in enumerate(facts))
     body = f'''<div class="copy"><p class="soon" data-rise>開発中・2027年 発売予定</p><h2 id="h-real" data-rise><span class="app">リアルもち</span>画面のなかの「もち」が、<br>机の上へ。</h2>
-<p class="who" data-rise>「もちのへや」のもちが、体を持ちます。話しかけると、表情としぐさで応える、手のひらサイズの相棒です。</p></div>'''
-    show = f'''<div class="show"><i class="lamp" aria-hidden="true"></i><img class="robot" src="/assets/real-mochi/hero.webp" alt="リアルもちのイメージ画像。白くて丸い体の、画面の顔が笑っている" width="1200" height="1200" loading="lazy" decoding="async"></div>
+<p class="who" data-rise>「もちのへや」のもちに、体をつくっています。話しかけると、表情としぐさで応える、手のひらサイズの相棒を目指しています。</p></div>'''
+    show = f'''<div class="show"><i class="lamp" aria-hidden="true"></i><picture><source media="(max-width:860px)" srcset="/assets/real-mochi/hero-m.webp"><img class="robot" src="/assets/real-mochi/hero.webp" alt="リアルもちのイメージ画像。白くて丸い体の、画面の顔が笑っている" width="1200" height="1200" loading="lazy" decoding="async"></picture><p class="made">画像は設計データから作ったイメージ</p></div>
 <ul class="facts">{li}</ul><div class="next"><p><b>めざしているのは、アプリと人のあいだの相棒。</b>合格！クエストの問題をもちが声で出し、答えるといっしょに喜ぶ。そんな連携も構想しています（開発予定）。</p>
-<a class="more" href="/real-mochi/">リアルもちを見る・先行予約 <i aria-hidden="true">→</i></a></div>
+<div class="pair"><a class="more" href="/real-mochi/">リアルもちをくわしく見る <i aria-hidden="true">→</i></a><a class="plain" href="/real-mochi/#reserve">先行予約の案内へ</a></div></div>
 <p class="os">開発中の製品です。画像は設計データから作ったイメージで、名称・外観・仕様・機能・発売時期は変わることがあります。</p>'''
     return scene('real', '', show, body)
 
