@@ -1,0 +1,142 @@
+<main id="main" class="vl">
+<section class="vl-hero" data-hero aria-labelledby="vl-title">
+  <canvas class="vl-voice" data-voice aria-hidden="true"></canvas>
+  <div class="vl-hero-grid">
+    <div class="vl-in">
+      <div class="vl-id"><img src="/assets/voicelink-motion/icon.webp" alt="" width="256" height="256"><div><h1 id="vl-title">VoiceLink AI通訳</h1><p><span aria-hidden="true">★</span> {{rating}}<small>App Store 日本・{{count}}件の評価</small></p></div></div>
+      <p class="vl-catch say">{{say}}</p>
+      <p class="vl-tip" data-tip hidden>線をなぞると、声が大きくなります。</p>
+    </div>
+    <div class="vl-hero-phone" data-hero-phone>{{live}}</div>
+    <div class="vl-out">
+      <p class="vl-catch">外に出ない。</p>
+      <p class="vl-lead">聞き取りも、翻訳も、要約も、iPhone・iPadの中だけで動く通訳アプリ。話した内容をサーバーに送りません。</p>
+      {{store:detail-hero}}
+      <p class="vl-small">マイクでの通訳は無料。アカウント登録も広告もありません。</p>
+    </div>
+  </div>
+  <p class="vl-flat" aria-hidden="true"><span>端末の外</span></p>
+</section>
+
+<section class="vl-dials" data-dials aria-labelledby="vl-dials-h">
+  <div class="vl-wrap vl-head"><h2 id="vl-dials-h" data-rise>20の言語を、<br>ダイヤルで合わせる。</h2><p class="vl-lead" data-rise>左が話す人、右が読む人。どの組み合わせでも、原文と訳文が並びます。日本語・英語・中国語・韓国語は、話せば自動で見分けます。</p></div>
+  <div class="vl-console">
+    <div class="vl-dial from" data-dial="from" role="slider" tabindex="0" aria-label="話す言語" aria-valuemin="1" aria-valuemax="20" aria-valuenow="2" aria-valuetext="英語"><div class="ring">{{ring_from}}</div><i class="needle"></i></div>
+    <div class="vl-read">
+      <div class="vl-line a"><small><b data-name="from">英語</b><span data-auto>自動で判別</span></small><p data-text="from" dir="auto" lang="en">Where is the station?</p></div>
+      <canvas data-pulse aria-hidden="true"></canvas>
+      <div class="vl-line b"><small><b data-name="to">日本語</b></small><p data-text="to" dir="auto" lang="ja">駅はどこですか。</p></div>
+    </div>
+    <div class="vl-dial to" data-dial="to" role="slider" tabindex="0" aria-label="訳す言語" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" aria-valuetext="日本語"><div class="ring">{{ring_to}}</div><i class="needle"></i></div>
+    <div class="vl-knobs">
+      <span class="vl-step"><button type="button" data-turn="from,-1" aria-label="話す言語を前へ">{{up}}</button><button type="button" data-turn="from,1" aria-label="話す言語を次へ">{{down}}</button></span>
+      <button type="button" class="vl-swap" data-swap-lang><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg>入れ替える</button>
+      <span class="vl-step"><button type="button" data-turn="to,-1" aria-label="訳す言語を前へ">{{up}}</button><button type="button" data-turn="to,1" aria-label="訳す言語を次へ">{{down}}</button></span>
+    </div>
+  </div>
+  <fieldset class="vl-phrases"><legend>流す文</legend>{{phrases}}</fieldset>
+  <p class="vl-small center">サイト用の体験です。例文と訳はこのページで用意したもので、アプリの翻訳結果ではありません。</p>
+</section>
+
+<section class="vl-air" data-pin="air" aria-labelledby="vl-air-h">
+  <div class="vl-pin">
+    <canvas data-radio aria-hidden="true"></canvas>
+    <div class="vl-night" aria-hidden="true"><img src="/assets/voicelink-motion/clouds.webp" alt="" width="1600" height="900" loading="lazy"></div>
+    <div class="vl-wrap vl-air-grid">
+      <div class="vl-air-copy">
+        <div class="vl-two-copies"><p class="day" data-day>空気の中は、<br>通信でいっぱい。</p><h2 id="vl-air-h" class="night">ぜんぶ切っても、<br>通訳は続く。</h2></div>
+        <button type="button" class="vl-switch" role="switch" aria-checked="false" data-plane><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-7.6-4.7V3.6a1.4 1.4 0 0 0-2.8 0v5.2L3 13.5v2l7.6-2.3v4.9l-2.1 1.5v1.6l3.5-1 3.5 1v-1.6l-2.1-1.5v-4.9z"/></svg><span>機内モード<small data-plane-say>オフ</small></span><i></i></button>
+        <p class="vl-lead night">使う言語のデータを先にダウンロードしておけば、機内でも、電波の届かない旅先でも使えます。</p>
+      </div>
+      <div class="vl-air-phone">{{air}}<p class="vl-small">実際の画面から、時刻と電波の表示を除いています。スイッチはサイト用の体験です。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="vl-face" data-face aria-labelledby="vl-face-h">
+  <div class="vl-wrap vl-face-grid">
+    <div class="vl-face-copy">
+      <div class="vl-seats"><h2 id="vl-face-h" class="mine">真ん中に置いて、<br>向かい合って話す。</h2><p class="theirs" lang="en" aria-hidden="true">Put it between you.<br>Just talk.</p></div>
+      <p class="vl-lead" data-rise>対面モードでは、画面が上下に分かれます。相手側の文字は、相手から読める向きに。話すときは、自分の側のボタンを押すだけです。</p>
+      <button type="button" class="vl-btn" data-seat aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg><span>向かいの席にすわる</span></button>
+    </div>
+    <div class="vl-table" data-table><div class="turn"><img class="wood" src="/assets/voicelink-motion/table.webp" alt="" width="1100" height="1100" loading="lazy"><div class="vl-phone"><div class="vl-screen"><img src="/assets/voicelink-motion/s-face.webp" alt="対面モードの画面。上半分は英語が逆さ向き、下半分は日本語で、それぞれに「タップして話す」ボタンがある" width="600" height="1304" loading="lazy"></div></div></div></div>
+  </div>
+</section>
+
+<section class="vl-subs" data-subs aria-labelledby="vl-subs-h">
+  <div class="vl-wrap vl-head"><h2 id="vl-subs-h" data-rise>動画の上に、<br>訳の小窓を浮かべる。</h2><p class="vl-lead" data-rise><b class="vl-pro">Pro</b>ほかのアプリで再生中の音を聞き取って、訳文だけを小窓に出します。小窓はドラッグで動かせて、形も4つから選べます。</p></div>
+  <div class="vl-stage" data-stage>
+    <img src="/assets/voicelink-motion/harbor.webp" alt="朝日に照らされた港町の朝市の絵" width="1400" height="788" loading="lazy">
+    <p class="vl-heard" lang="en"><i aria-hidden="true"></i><span data-heard>Every morning, the boats come back before sunrise.</span></p>
+    <div class="vl-pip" data-pip tabindex="0" role="group" aria-label="訳の小窓。ドラッグか矢印キーで四隅へ動かせます"><p data-pip-text>毎朝、船は日の出の前に戻ってきます。</p></div>
+  </div>
+  <fieldset class="vl-shapes" data-shapes><legend>小窓の形</legend><label><input type="radio" name="vl-shape" value="1.778"><span>横長 16:9</span></label><label><input type="radio" name="vl-shape" value="1.333" checked><span>標準 4:3</span></label><label><input type="radio" name="vl-shape" value="1"><span>正方形 1:1</span></label><label><input type="radio" name="vl-shape" value=".75"><span>縦長 3:4</span></label></fieldset>
+  <p class="vl-small center">サイト用の体験です。映像と文は例です。iOS 27以降が必要で、アプリや通話によっては音声を取り込めない場合があります。</p>
+</section>
+
+<section class="vl-memo" data-pin="memo" aria-labelledby="vl-memo-h">
+  <div class="vl-pin">
+    <canvas data-tape aria-hidden="true"></canvas>
+    <div class="vl-wrap vl-memo-in">
+      <div class="vl-memo-top"><h2 id="vl-memo-h">2時間の会議が、<br>3つのメモになる。</h2><p class="vl-clock" aria-hidden="true"><b data-clock>2:00:00</b><span data-clock-say>会議が終わりました</span></p></div>
+      <div class="vl-cards">
+        <article><h3>要点</h3><p>何十ものスケッチから始めて、そのすべてを実際のユーザーと一緒に試しました。</p><p>いちばん大切だったのは、初めて使う人でもすぐに分かる画面でした。</p></article>
+        <article><h3>決定事項</h3><p>そこで、画面に置く理由のないボタンはすべて取り除きました。</p></article>
+        <article><h3>ToDo</h3><p>来週、テストの結果を皆さんと共有します。</p></article>
+      </div>
+      <p class="vl-small">文はアプリの見本画面の要約です。要約はProの機能で、Apple Intelligence対応機種が必要。文字起こしは無料です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="vl-keep" aria-labelledby="vl-keep-h">
+  <div class="vl-wrap vl-keep-grid">
+    <div class="vl-keep-copy"><h2 id="vl-keep-h" data-rise>あとから探せる。<br>すぐに渡せる。</h2>
+      <dl data-rise><div><dt>訳つきで残る</dt><dd>記録は原文と訳文のまま保存。言葉で検索できます。</dd></div><div><dt>ほかのアプリへ</dt><dd>コピー、Markdownの書き出し、ToDoはリマインダーへ。</dd></div><div><dt>画面を消しても続く</dt><dd>1〜2時間の記録も、ロック画面とDynamic Islandで様子がわかります。</dd></div><div><dt>音声は残さない</dt><dd>最初の設定では、保存するのは文字だけです。</dd></div></dl></div>
+    <div class="vl-pair"><div class="vl-phone" data-rise><div class="vl-screen"><img src="/assets/voicelink-motion/s-memo.webp" alt="メモの画面。要点・決定事項・ToDoの要約と、時刻つきの文字起こしが並ぶ" width="600" height="1304" loading="lazy"></div></div><div class="vl-phone" data-rise><div class="vl-screen"><img src="/assets/voicelink-motion/s-settings.webp" alt="設定の画面。「音声も保存する」はオフになっている" width="600" height="1305" loading="lazy"></div></div></div>
+  </div>
+</section>
+
+<section class="vl-hand" aria-labelledby="vl-hand-h">
+  <div class="vl-wrap vl-hand-grid">
+    <div class="vl-watch" data-rise><i class="band" aria-hidden="true"></i><div class="case"><img src="/assets/voicelink-motion/s-watch.webp" alt="Apple Watchの画面。訳文が流れ、ハイライトと停止のボタンが並ぶ" width="360" height="438" loading="lazy"></div></div>
+    <div><h2 id="vl-hand-h" data-rise>「VoiceLinkで通訳」と、<br>声をかけるだけ。</h2><p class="vl-lead" data-rise>Siriのほか、いつもの場所から始められます。Apple Watchなら、手首で訳を読みながらハイライトも停止も。</p>
+      <ul class="vl-ways" data-rise>{{ways}}</ul></div>
+  </div>
+</section>
+
+<section class="vl-plan" aria-labelledby="vl-plan-h">
+  <div class="vl-wrap">
+    <h2 id="vl-plan-h" data-rise>会話の通訳は無料。<br>Proは、買い切り。</h2>
+    <div class="vl-plan-grid">
+      <article class="vl-free" data-rise><h3>無料</h3><ul><li>マイクでのリアルタイム通訳</li><li>20言語、原文と訳文の並び表示</li><li>向かい合って話す対面モード</li><li>長い会議の文字起こしと検索</li><li>広告なし、アカウント登録なし</li></ul></article>
+      <article class="vl-propanel" data-rise><header><h3>VoiceLink Pro</h3><p>一度の購入でずっと使えます。サブスクではありません。ファミリー共有に対応。</p></header><ul>{{pro}}</ul><p class="vl-small">価格はアプリの購入画面でご確認ください。</p></article>
+      <div class="vl-phone" data-rise><div class="vl-screen"><img src="/assets/voicelink-motion/s-pro.webp" alt="VoiceLink Proの購入画面。一度の購入で、ずっと使えますと書かれている" width="600" height="1294" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="vl-ready" aria-labelledby="vl-ready-h">
+  <div class="vl-wrap vl-ready-grid">
+    <div><h2 id="vl-ready-h" data-rise>電波のあるうちに、<br>3つだけ。</h2><p class="vl-lead" data-rise>最初の1回だけ、通信が必要です。済んだものから押してください。</p>
+      <div class="vl-check" data-check><i class="track" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15.5v-2l-7.6-4.7V3.6a1.4 1.4 0 0 0-2.8 0v5.2L3 13.5v2l7.6-2.3v4.9l-2.1 1.5v1.6l3.5-1 3.5 1v-1.6l-2.1-1.5v-4.9z"/></svg></i>
+        <label><input type="checkbox"><span><b>翻訳データを受け取る</b>設定の「言語データ」で、使う言語をダウンロードします。</span></label>
+        <label><input type="checkbox"><span><b>一度、記録を始める</b>マイクを許可すると、音声認識のモデルが自動でダウンロードされます。</span></label>
+        <label><input type="checkbox"><span><b>機内モードで試す</b>短い一文を話して、訳が出ることを確かめます。</span></label>
+        <p aria-live="polite" data-check-say>あと3つ</p></div></div>
+    <div class="vl-notes" data-rise><h3>先に知っておいてほしいこと</h3><ul><li>iOS 26以降のiPhone・iPadが必要です。</li><li>動作はiPhone 18 Pro Maxで確認しています。それより前の機種では、表示が遅れたり、長時間の使用で本体が熱くなったりして、期待どおりの性能が出ない場合があります。</li><li>ほかのアプリの音声の通訳は、iOS 27以降とProが必要です。音の出し方や音質がアプリごとに違うため、精度や速さが期待どおりにならない場合や、音声を取り込めない場合があります。</li><li>要約には、Apple Intelligence対応機種とProが必要です。</li></ul></div>
+  </div>
+  <div class="vl-wrap vl-faq"><h2>よくある質問</h2><div>{{faq}}</div></div>
+  <p class="vl-links"><a href="/voicelink-support.html">サポート</a><a href="/voicelink-privacy.html">プライバシーポリシー</a><a href="/support/">お問い合わせ</a><a href="/apps.html">ほかのアプリ</a></p>
+</section>
+
+<section class="vl-end" data-end aria-labelledby="vl-end-h">
+  <canvas data-meet aria-hidden="true"></canvas>
+  <div class="vl-end-in"><img src="/assets/voicelink-motion/icon.webp" alt="" width="256" height="256" loading="lazy" data-meet-at><h2 id="vl-end-h">次の会話で、<br>ひとこと試してみる。</h2>
+    <div class="vl-get">{{store:detail-closing}}<figure><img src="/assets/voicelink-motion/qr.svg" alt="App StoreのVoiceLink AI通訳を開くQRコード" width="108" height="108" loading="lazy"><figcaption>iPhoneのカメラで</figcaption></figure></div>
+    <p class="vl-small">ダウンロード無料・バージョン {{version}}・{{updated}} 更新・App Store（日本）</p></div>
+</section>
+<div class="vl-bar" data-get hidden><img src="/assets/voicelink-motion/icon.webp" alt="" width="256" height="256" loading="lazy"><b>VoiceLink AI通訳<small>マイクの通訳は無料</small></b><a href="https://apps.apple.com/jp/app/id6746684736" data-store="apple" data-app="voicelink" data-placement="detail-sticky">入手</a></div>
+<button type="button" class="vl-motion" data-motion hidden><span aria-hidden="true"></span><b>動きを止める</b></button>
+</main>
