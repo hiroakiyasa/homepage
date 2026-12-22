@@ -8,7 +8,9 @@
 // Usage:
 //   1. node scripts/parking-areas/compute-fees.mjs --workdir <dir linked to the Supabase project>
 //   2. SUPABASE_URL=... SUPABASE_ANON_KEY=... node scripts/parking-areas/export-stats.mjs
-//   3. node scripts/parking-areas/build-pages.mjs
+//   3. node scripts/parking-areas/build-landmarks.mjs --date YYYY-MM-DD
+//   4. node scripts/parking-areas/build-pages.mjs
+// To refresh only the fees: replace step 2 with export-stats.mjs --fees-only YYYY-MM-DD.
 // The Supabase variables are only needed while the raw-row caches are missing.
 //
 // Fees come from .cache/parking-areas/spot-fees.json, computed by compute-fees.mjs with the same
@@ -27,7 +29,9 @@ const MUNICIPALITY_URL =
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 
-const MAX_PLAUSIBLE_FEE = 50000;
+// A lot is dropped only when its one-hour fee is impossible. Do not cap the 24-hour fee: without a
+// daily maximum 2,200 yen an hour really is 52,800 yen, and a cap lowers the median downtown.
+const MAX_PLAUSIBLE_HOUR = 5000;
 const MIN_COIN_PARKING = 80;
 const MIN_PRICED = 60;
 
@@ -177,7 +181,7 @@ const round10 = (v) => (v == null ? null : Math.round(v / 10) * 10);
 const pct = (n, d) => (d ? Math.round((n / d) * 1000) / 10 : null);
 
 function feeStats(values) {
-  const sorted = values.filter((v) => Number.isFinite(v) && v > 0 && v <= MAX_PLAUSIBLE_FEE).sort((a, b) => a - b);
+  const sorted = values.filter((v) => Number.isFinite(v) && v > 0).sort((a, b) => a - b);
   return {
     n: sorted.length,
     median: round10(quantile(sorted, 0.5)),
@@ -193,19 +197,28 @@ const HOUR_BUCKETS = [200, 300, 400, 600];
 function hourHistogram(values) {
   const counts = new Array(HOUR_BUCKETS.length + 1).fill(0);
   for (const v of values) {
-    if (!(v > 0 && v <= MAX_PLAUSIBLE_FEE)) continue;
+    if (!(v > 0)) continue;
     const i = HOUR_BUCKETS.findIndex((b) => v <= b);
     counts[i === -1 ? HOUR_BUCKETS.length : i]++;
   }
   return counts;
 }
 
+function feeSummary(ids, fees) {
+  const rows = ids.map((id) => fees[id]).filter((f) => f && !(f[FEE_INDEX.hour] > MAX_PLAUSIBLE_HOUR));
+  const values = (k) => rows.map((f) => f[FEE_INDEX[k]]).filter((v) => v != null);
+  return {
+    hour: feeStats(values('hour')),
+    hourHistogram: hourHistogram(values('hour')),
+    day: feeStats(values('day')),
+    night: feeStats(values('night')),
+  };
+}
+
 function summarize(spots, fees, extras) {
   const coin = spots.filter((s) => s.type === 'コインパーキング');
   const priced = coin.filter((s) => Array.isArray(s.rates) && s.rates.length);
   const feats = priced.map((s) => rateFeatures(s.rates));
-  const values = (k) => priced.map((s) => fees[s.id]?.[FEE_INDEX[k]]).filter((v) => v != null);
-  const hour = values('hour');
   const typeCount = (t) => spots.filter((s) => s.type === t).length;
   return {
     coinParking: coin.length,
@@ -223,17 +236,45 @@ function summarize(spots, fees, extras) {
       camp: typeCount('キャンプ場'),
       saPa: typeCount('SA/PA'),
     },
-    hour: feeStats(hour),
-    hourHistogram: hourHistogram(hour),
-    day: feeStats(values('day')),
-    night: feeStats(values('night')),
+    ...feeSummary(priced.map((s) => s.id), fees),
     ...extras,
   };
+}
+
+// ---- Fees only --------------------------------------------------------------------------------
+
+// `--fees-only YYYY-MM-DD` recomputes the fee figures of the existing areas.json from the two files
+// compute-fees.mjs writes, leaving facility counts as they are. The date is the day of that run.
+function refreshFees(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) throw new Error('--fees-only needs YYYY-MM-DD');
+  const { locate } = buildLocator(readJson(join(CACHE_DIR, 'municipalities.json')).features);
+  const fees = readJson(join(CACHE_DIR, 'spot-fees.json'));
+  const byCode = new Map();
+  for (const [id, point] of Object.entries(readJson(join(CACHE_DIR, 'spot-points.json')))) {
+    if (id.startsWith('range:')) continue;
+    const code = locate(point[1], point[0])?.code;
+    if (!code) continue;
+    if (!byCode.has(code)) byCode.set(code, []);
+    byCode.get(code).push(id);
+  }
+  const out = readJson(OUT_FILE);
+  const apply = (target, ids, name) => {
+    if (target.priced != null && target.priced !== ids.length) throw new Error(`${name}: ${ids.length} lots, areas.json has ${target.priced}; run the full export`);
+    Object.assign(target, feeSummary(ids, fees));
+  };
+  for (const a of out.areas) apply(a.stats, byCode.get(a.code) ?? [], a.name);
+  for (const p of out.prefectures) apply(p.stats, [...byCode].filter(([c]) => c.startsWith(p.prefCode)).flatMap(([, ids]) => ids), p.name);
+  const { hour, day, night } = feeSummary([...byCode.values()].flat(), fees);
+  Object.assign(out.national, { hour, day, night });
+  writeJson(OUT_FILE, { ...out, generatedAt: date, countsAt: out.countsAt ?? out.generatedAt });
+  console.log(`refreshed fees of ${out.areas.length} areas`);
 }
 
 // ---- Main -------------------------------------------------------------------------------------
 
 async function main() {
+  const feesOnly = process.argv.indexOf('--fees-only');
+  if (feesOnly > -1) return refreshFees(process.argv[feesOnly + 1]);
   mkdirSync(CACHE_DIR, { recursive: true });
   const municipalities = await cached('municipalities.json', async () => {
     const res = await fetch(MUNICIPALITY_URL);

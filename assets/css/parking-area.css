@@ -41,7 +41,37 @@
 .pa-app li b{color:var(--tf-ink)}
 .pa-source{font-size:12px;line-height:1.9;color:var(--tf-muted);max-width:880px}
 .pa-source p+p{margin-top:8px}
+.pa-h1-sub{display:block;font-size:.68em;line-height:1.4;margin-top:.2em}
+.pa-h1-sub>span{display:inline-block}
+.pa-stats{margin-bottom:48px}
+.tf-page .pa-tips{padding:0}
+.tf-page .pa-dates{margin-top:16px;font-size:13px;color:var(--tf-muted)}
+.pa-dates span{margin:0 .5em}
+.tf-page .pa-intro{margin-bottom:22px;font-size:16px;line-height:1.95;max-width:880px}
+.pa-lead-answer{margin-bottom:22px}
+.pa-two.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pa-two h3{font-size:18px;margin-bottom:10px}
+.pa-more{margin-top:14px}
+.pa-more summary{cursor:pointer;padding:14px 18px;border:1px solid var(--tf-line);border-radius:12px;font-weight:700;color:var(--tf-blue);background:#fff}
+.pa-more[open] summary{margin-bottom:12px}
+.pa-sub{display:block;font-size:12px;font-weight:500;color:var(--tf-muted)}
+.pa-rank{display:inline-block;min-width:1.9em;color:var(--tf-muted);font-variant-numeric:tabular-nums}
+.pa-directory{display:grid;gap:22px}
+.pa-directory>div{border-top:1px solid var(--tf-line);padding-top:16px}
+.pa-directory h3{font-size:16px;margin-bottom:6px}
+.pa-directory p{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px}
+.pa-directory p a{padding:6px 0;color:var(--tf-blue)}
+.pa-source h2{font-size:16px;color:var(--tf-ink);margin-bottom:8px}
+.pa-source a{text-decoration:underline}
 @media(max-width:760px){
+  .pa-two.even{grid-template-columns:1fr}
+  .pa-stats .pa-stat:last-child{grid-column:1/-1}
+  .tf-page .pa-places{min-width:0;width:100%;font-size:13px}
+  .tf-page .pa-places th,.tf-page .pa-places td{padding:11px 6px}
+  .tf-page .pa-places thead th{white-space:normal;font-size:12px;line-height:1.5}
+  .tf-page .pa-prefs th,.tf-page .pa-prefs td{padding:11px 4px;font-size:12px}
+  .tf-page .pa-prefs tbody th{white-space:nowrap}
+  .pa-places .pa-up,.pa-places .pa-down{display:block;font-size:11px}
   .pa-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pa-stat{padding:17px 16px}
   .pa-stat.lead{grid-column:1/-1;padding:22px}
