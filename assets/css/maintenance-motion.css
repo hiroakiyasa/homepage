@@ -242,3 +242,4 @@ html:not(.mt-js) .mt-hero-copy, .mt-no3d .mt-hero-copy { position: static; heigh
 @keyframes mt-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html:not(.mo) .mt * { transition-duration: .01ms !important; } }
 @media print { .mt-stage, .mt-act, .parts-sidebar, .mt-vehicle, #record-form, .mt button, .detail-actions { display: none !important; } .mt-paper { width: 100% !important; } .journal-layout { display: block; } .record-history { max-height: none; } }
+@media (max-width: 480px) { .mt .mt-note h2 { font-size: min(27px, 6.7vw); } .mt .mt-paper h2, .mt .mt-journal h2, .mt .mt-sources h2 { font-size: min(22px, 5.6vw); } .mt .mt-structure h2 { font-size: min(22px, 5.5vw); } }
