@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://trailfusionai.com"
-SECTIONS = [ORIGIN + path for path in ("/car-concierge/parking/", "/quest/", "/study/")]
+SECTIONS = [ORIGIN + path for path in ("/car-concierge/parking/", "/quest/")]
 
 
 class Metadata(HTMLParser):
