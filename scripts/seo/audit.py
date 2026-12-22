@@ -13,11 +13,12 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 import json
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://trailfusionai.com"
+SECTIONS = [ORIGIN + path for path in ("/car-concierge/parking/", "/quest/", "/study/")]
 
 
 class Metadata(HTMLParser):
@@ -30,11 +31,14 @@ class Metadata(HTMLParser):
         self.robots: list[str] = []
         self.ld: list[str] = []
         self.h1 = 0
+        self.links: list[str] = []
         self._title: list[str] | None = None
         self._ld: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs) -> None:
         a = dict(attrs)
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
         if tag == "h1":
             self.h1 += 1
         elif tag == "title":
@@ -149,6 +153,22 @@ def audit(root: Path) -> dict:
             if not any(back == url and (lang != "x-default" or selector_self)
                        for lang, back in target.alternates):
                 add("error", "hreflang_missing_return", url, {"language": code, "target": alternate})
+
+    # A page no other page links to is rarely crawled. In December 2026 about 200
+    # parking pages were "discovered - not indexed" because the section was an island,
+    # so links from inside the same section do not count for section landing pages.
+    inbound: dict[str, set[str]] = defaultdict(set)
+    for url, doc in documents.items():
+        for href in doc.links:
+            target = urljoin(url, href).split("#", 1)[0].split("?", 1)[0]
+            if target != url:
+                inbound[target].add(url)
+    for url in documents:
+        if url != ORIGIN + "/" and not inbound[url]:
+            add("warning", "orphan_page", url, "No other sitemap page links here")
+    for section in SECTIONS:
+        if section in documents and not any(not source.startswith(section) for source in inbound[section]):
+            add("error", "island_section", section, "No page outside this section links to it")
 
     titles: dict[str, list[str]] = defaultdict(list)
     for url, doc in documents.items():

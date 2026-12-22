@@ -48,5 +48,13 @@ User-agent: CCBot
 Allow: /
 User-agent: meta-externalagent
 Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: MistralAI-User
+Allow: /
+User-agent: DuckAssistBot
+Allow: /
 
 Sitemap: https://trailfusionai.com/sitemap.xml
