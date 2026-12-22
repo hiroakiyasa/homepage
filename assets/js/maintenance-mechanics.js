@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 export function addMechanics({root,components,wheels,chassis,box,cyl,tube,torus}) {
- const g=id=>components.get(id),spin=[],pistons=[],rods=[],valves=[];
+ const g=id=>components.get(id),spin=[],pistons=[],rods=[],valves=[],burns=[];
  // Separate the inherited merged wheel triangles into four local-axis pivots.
  const wheelPivots=[];
  for(const x of[-.819,.819])for(const z of[-1.41,1.70]){const p=new THREE.Group();p.position.set(x,.337,z);root.add(p);wheelPivots.push(p);}
@@ -17,11 +17,12 @@ export function addMechanics({root,components,wheels,chassis,box,cyl,tube,torus}
  const block=box(g('block'),[.55,.36,.68],[0,-.025,0]);
  box(g('head'),[.55,.12,.69],[0,0,0]);box(g('gasket'),[.56,.009,.70],[0,0,0],'orange');
  const crank=pivot(g('crank'),[0,-.18,0],'z',-1);cyl(crank,.026,.76,[0,0,0],'silver','z');
- for(let i=0;i<4;i++){const z=-.255+i*.17,phase=(i===0||i===3)?0:Math.PI;
+ for(let i=0;i<4;i++){const z=-.255+i*.17,phase=(i===0||i===3)?0:Math.PI,cycle=-Math.PI*[0,3,1,2][i];
   cyl(g('block'),.073,.29,[0,.03,z],0x839ea1);const p=new THREE.Group();p.position.z=z;g('crank').add(p);cyl(p,.063,.075,[0,0,0],'silver');for(const y of[-.015,.009,.024])torus(p,.064,.003,[0,y,z*0],'dark','y');pistons.push({p,phase});
-  const rod=cyl(g('crank'),.013,.21,[0,-.04,z],'orange');rods.push({rod,phase,z});
+  const glow=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.07,20),new THREE.MeshBasicMaterial({color:0xff5a10,transparent:true,opacity:0,depthTest:false}));glow.position.set(0,.15,z);glow.renderOrder=6;g('crank').add(glow);burns.push({glow,cycle});
+  const rod=cyl(g('crank'),.013,.21,[0,-.04,z],'orange');rod.userData.keep=true;rods.push({rod,phase,z});
   const cx=Math.sin(phase)*.063,cy=Math.cos(phase)*.063;cyl(crank,.022,.07,[cx,cy,z],'orange','z');for(const dz of[-.045,.045])box(crank,[.10,.07,.02],[0,cy*.5,z+dz],'dark');
-  for(const x of[-.105,.105])for(const dz of[-.034,.034]){const valve=new THREE.Group();valve.position.set(x,0,z+dz);g('cam').add(valve);cyl(valve,.008,.12,[0,-.055,0]);cyl(valve,.025,.008,[0,-.12,0],'orange');for(let y=-.06;y<0;y+=.013)torus(valve,.014,.003,[0,y,0],'silver','y');valves.push({p:valve,phase:phase+(i>1?Math.PI*2:0)+(x<0?0:Math.PI)});}
+  for(const x of[-.105,.105])for(const dz of[-.034,.034]){const valve=new THREE.Group();valve.position.set(x,0,z+dz);g('cam').add(valve);cyl(valve,.008,.12,[0,-.055,0]);cyl(valve,.025,.008,[0,-.12,0],'orange');for(let y=-.06;y<0;y+=.013)torus(valve,.014,.003,[0,y,0],'silver','y');valves.push({p:valve,phase:cycle/2+(x<0?-Math.PI/4:Math.PI/4)});}
  }
  for(const x of[-.105,.105]){const cam=pivot(g('cam'),[x,.035,0],'z',.5);cyl(cam,.015,.76,[0,0,0],'silver','z');for(let i=0;i<4;i++)for(const dz of[-.034,.034])cyl(cam,.028,.022,[.014,0,-.255+i*.17+dz],'orange','z');}
  box(g('timing'),[.40,.39,.027],[0,0,0],'dark');for(const [x,y,r]of[[0,-.22,.055],[-.105,.22,.045],[.105,.22,.045]])torus(g('timing'),r,.012,[x,y,.023],'orange');tube(g('timing'),[[0,-.28,.03],[-.16,.22,.03],[.16,.22,.03],[0,-.28,.03]],.009,'dark');
@@ -56,16 +57,19 @@ export function addMechanics({root,components,wheels,chassis,box,cyl,tube,torus}
  g('exhaust').clear();cyl(g('exhaust'),.13,.57,[0,0,.52],'silver','z');tube(g('exhaust'),[[0,0,.80],[0,.03,1.10],[.03,.04,1.44]],.04);tube(g('exhaust'),[[0,0,.24],[0,.01,-.12],[-.22,.02,-.65]],.039);tube(g('dpr'),[[0,0,-.30],[.03,-.02,-.40],[.03,-.02,-.46]],.04);
  const scrCatalyst=cyl(g('scr'),.12,.27,[-1.02,-.08,1.24],'silver','z');scrCatalyst.name='SCR catalyst (schematic separate from urea tank)';tube(g('scr'),[[0,0,0],[-.18,.04,.65],[-1.02,.04,1.24]],.007,'blue');
  tube(g('battery'),[[.07,.17,-.08],[.19,.08,-.16],[.23,-.18,-.18]],.012,'black');tube(g('battery'),[[-.07,.17,.08],[-.20,-.18,.08],[-.55,-.22,.12]],.012,'red');
- const flow=new THREE.Group();root.add(flow);const tracks=[];
- for(const endZ of[1.70,-1.41])for(const x of[-.74,.74]){const points=endZ>0?[[0,.84,1.43],[0,.48,.40],[-.22,.43,.03],[-.22,.37,1.7],[x,.37,1.7]]:[[0,.84,1.43],[0,.48,.40],[0,.39,-1.41],[x,.39,-1.41]];const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));tube(flow,points,.009,endZ>0?'blue':'orange');const dots=[];for(let i=0;i<5;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.026,10,8),new THREE.MeshBasicMaterial({color:endZ>0?0x1f8db2:0xf6a22b}));flow.add(d);dots.push(d);}tracks.push({curve,dots,front:endZ>0});}flow.visible=false;
- let internal=false,phase=0,engineType='1gd';
- function cutaway(on){internal=on;wheelPivots.forEach(p=>p.visible=!on);for(const id of['engine','block','head','timing'])g(id).traverse(o=>{if(!o.isMesh)return;o.material.wireframe=on;o.material.transparent=on;o.material.opacity=on?.13:1;o.material.depthWrite=!on;o.castShadow=!on;});for(const id of['crank','cam','gasket'])g(id).visible=on;}
+ // Brake heat: four discs that only light up while the example pedal is pressed.
+ const heats=wheelPivots.map(w=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.05,32),new THREE.MeshBasicMaterial({color:0xff4a22,transparent:true,opacity:0,depthTest:false,blending:THREE.AdditiveBlending}));m.rotation.z=Math.PI/2;m.position.copy(w.position).setX(w.position.x*.93);m.renderOrder=6;root.add(m);return m;});
+ wheelPivots.forEach(p=>p.rotation.order='YXZ');
+ let internal=false,phase=0,wheel=0,drive=0,heat=0,steer=0,engineType='1gd';
+ function cutaway(on){internal=on;wheelPivots.forEach(p=>p.userData.off=on);for(const id of['engine','block','head','timing'])g(id).traverse(o=>{if(!o.isMesh)return;o.material.wireframe=on;o.material.transparent=true;o.material.opacity=on?.13:1;o.material.depthWrite=!on;o.castShadow=!on;});for(const id of['crank','cam','gasket'])g(id).visible=on;}
  cutaway(false);
- return {cutaway,configure(type){engineType=type;g('vacuum-pump').visible=type!=='gas';cutaway(internal);},update(dt,running,speed,power,is4wd){if(running)phase+=dt*speed*2.4;
-  spin.forEach(({p,axis,ratio})=>p.rotation[axis]=phase*ratio);wheelPivots.forEach(p=>p.rotation.x=phase*.125);g('shaft').rotation.z=phase*.5;
+ return {cutaway,configure(type){engineType=type;g('vacuum-pump').visible=type!=='gas';cutaway(internal);},set(value){phase=value;wheel=value*.125;},update(dt,running,speed,{brake=false,steer:turn=0,burn=0,snap=false}={}){
+  const goal=running?speed*(brake?0:1):0;drive=snap?goal:drive+(goal-drive)*(1-Math.exp(-dt*(brake?2.2:3)));if(running||drive>.002)phase+=dt*drive*2.4;wheel=phase*.125;
+  heat+=((brake?Math.min(1,.35+drive):0)-heat)*(1-Math.exp(-dt*(brake?3:.9)));heats.forEach(m=>{m.material.opacity=heat*.85;m.visible=heat>.01;});steer+=(turn-steer)*(1-Math.exp(-dt*9));
+  burns.forEach(({glow,cycle})=>{const a=(((phase+cycle)%(4*Math.PI))+4*Math.PI)%(4*Math.PI)-2*Math.PI,f=a>=-.1&&a<Math.PI?Math.exp(-Math.max(0,a)*1.1):0;glow.material.opacity=f*burn;glow.visible=f*burn>.01;const top=.185,low=-.18+.063*Math.cos(a)+Math.sqrt(.21**2-(.063*Math.sin(a))**2)+.04;glow.scale.y=Math.max(.2,(top-low)/.07);glow.position.y=(top+low)/2;});
+  spin.forEach(({p,axis,ratio})=>p.rotation[axis]=phase*ratio);wheelPivots.forEach((p,i)=>{p.rotation.x=wheel;p.rotation.y=i%2?steer:0;});g('shaft').rotation.z=phase*.5;
   pistons.forEach(({p,phase:offset})=>{const a=phase+offset;p.position.y=-.18+.063*Math.cos(a)+Math.sqrt(.21**2-(.063*Math.sin(a))**2);});
   rods.forEach(({rod,phase:offset,z})=>{const a=phase+offset,x=.063*Math.sin(a),bottom=-.18+.063*Math.cos(a),top=bottom+Math.sqrt(.21**2-x*x);rod.position.set(x/2,(bottom+top)/2,z);rod.rotation.z=Math.asin(x/.21);});
   valves.forEach(({p,phase:offset})=>p.position.y=-.025*Math.max(0,Math.cos(phase*.5+offset)-.5)*2);
-  flow.visible=power;tracks.forEach(({curve,dots,front})=>dots.forEach((d,i)=>{d.visible=!front||is4wd;d.position.copy(curve.getPointAt((phase*.035+i/5)%1));}));
- },state:()=>({phase,internal,engineType,wheelAngles:wheelPivots.map(p=>p.rotation.x),camAngle:phase*.5,shaftAngle:phase*.5})};
+ },wheelPivots,state:()=>({phase,drive,heat,steer,internal,engineType,wheelAngles:wheelPivots.map(p=>p.rotation.x),camAngle:phase*.5,shaftAngle:phase*.5})};
 }
