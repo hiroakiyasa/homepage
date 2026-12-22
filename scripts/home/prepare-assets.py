@@ -119,6 +119,7 @@ if args.rika:
     facts.update({k: v for k, v in json.loads(FACTS.read_text()).items() if not k.startswith('rika/')})
     jobs = [(sprite, list(SPRITES.items()))]
 else:
+    facts.update({k: v for k, v in json.loads(FACTS.read_text()).items() if k.startswith('cast/')})  # prepare-cast.py
     jobs = [(logo, list(LOGOS.items())), (sprite, list(SPRITES.items())), (building, KINGDOM),
             (question, [(s, k) for s, ks in QUESTIONS.items() for k in ks])]
     coin()
