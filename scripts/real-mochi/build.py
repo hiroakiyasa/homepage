@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
 from faces import DEFS, FACES, svg  # noqa: E402
 
-ROOT = HERE.parents[1]; OUT = ROOT / 'real-mochi'; A = '/assets/real-mochi/'; V = '20261223-2'; URL = 'https://trailfusionai.com/real-mochi/'
+ROOT = HERE.parents[1]; OUT = ROOT / 'real-mochi'; A = '/assets/real-mochi/'; V = '20261223-3'; URL = 'https://trailfusionai.com/real-mochi/'
 API = 'https://reserve.trailfusionai.com/v1/'
 NOTE = '開発中の製品です。画像は設計データから作ったイメージで、名称・外観・仕様・機能・発売時期は変わることがあります。'
 TITLE = 'リアルもち｜話して動く手のひらサイズの相棒ロボット｜2027年発売予定'

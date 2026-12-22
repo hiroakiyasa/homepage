@@ -98,7 +98,7 @@ with sync_playwright() as pw:
         ok(len(sent) == n + 1, name + ' not sent once'); ok(p.input_value('#r-email') == 'hanako@example.com' and p.is_checked('[name=adult]'), name + ' lost input')
         ok(p.locator('#r-email-e').is_visible() if word is None else word in p.inner_text('[data-err]'), name + ' message')
         if word is None: p.fill('#r-email', 'hanako@example.com')
-    token = 'tok_abcdEFGH-1234.5678'; reply.clear(); reply.update(status=200, body={'ok': True, 'code': 'RM-7K2M9QXA', 'cancelToken': token, 'updated': False}); n = len(sent)
+    token = 'tok_abcdEFGH-1234.5678'; reply.clear(); reply.update(status=200, body={'ok': True, 'code': 'RM-7K2M9QXA', 'cancelToken': token}); n = len(sent)
     p.evaluate('()=>{const f=document.querySelector("#reserve-form");f.requestSubmit();f.requestSubmit();f.querySelector("[type=submit]").click()}'); p.wait_for_selector('[data-done]:not([hidden])')
     ok(len(sent) == n + 1, 'double submit'); body = sent[-1][1]
     ok(set(body) == {'email', 'quantity', 'uses', 'note', 'adult', 'consent', 'consentVersion', 'website', 'elapsedMs'} and body['quantity'] == 2 and body['uses'] == ['study', 'talk'] and body['website'] == '' and body['consentVersion'] == '2026-12-23' and body['elapsedMs'] > 0, f'payload {body}')
@@ -106,17 +106,17 @@ with sync_playwright() as pw:
     leak = p.evaluate('JSON.stringify([location.href,{...localStorage},{...sessionStorage},(window.dataLayer||[]).map(a=>[...a])])'); ok('hanako' not in leak and token not in leak and 'RM-7K' not in leak, 'personal data leaked: ' + leak); ok('real_mochi_reserve_complete' in leak, 'no completion event')
     if SHOTS: p.locator('.rl-res-grid').screenshot(path=str(SHOTS / 'done.png'))
     # cancelling
-    q = c.new_page(); watch(q, 'cancel'); n = len(sent); q.goto(f'{BASE}/real-mochi/cancel.html#t={token}'); q.wait_for_timeout(300); ok(len(sent) == n, 'cancel page sends by itself')
+    q = c.new_page(); watch(q, 'cancel'); n = len(sent); q.goto(f'{BASE}/real-mochi/cancel.html#t={token}'); q.wait_for_timeout(300); ok(len(sent) == n, 'cancel page sends by itself'); ok('#' not in q.url and q.evaluate('location.hash') == '', 'token stays in the address')
     reply.clear(); reply.update(drop=1); q.click('[data-cancel-go]'); q.wait_for_function('document.querySelector("[data-cancel-say]").textContent.includes("通信できません")')
     reply.clear(); reply.update(status=200, body={'ok': True}); q.click('[data-cancel-go]'); q.wait_for_function('document.querySelector("[data-cancel-say]").textContent.includes("取り消しました")'); ok(sent[-1] == ('cancel', {'token': token}), 'cancel payload')
-    q.goto('about:blank'); q.goto(f'{BASE}/real-mochi/cancel.html'); ok(q.locator('[data-cancel-none]').is_visible() and not q.locator('[data-cancel-go]').is_visible(), 'cancel without token'); c.close()
+    q.reload(); ok(q.locator('[data-cancel-none]').is_visible() and not q.locator('[data-cancel-go]').is_visible(), 'cancel without token'); c.close()
     # keyboard only, from the address to the button
     c, p = new(b, 1280, 900); p.goto(BASE + '/real-mochi/'); p.focus('#r-email'); p.keyboard.type('taro@example.com'); order = []
     for _ in range(14):
         p.keyboard.press('Tab'); e = p.evaluate('()=>{const a=document.activeElement;return a.name||a.type||a.tagName}'); order.append(e)
         if e in ('adult', 'consent'): p.keyboard.press('Space')
         if e == 'submit': break
-    ok('website' not in order and order[-1] == 'submit', f'tab order {order}'); reply.clear(); reply.update(status=200, body={'ok': True, 'code': 'RM-AAAAAAAA', 'cancelToken': token, 'updated': True}); p.keyboard.press('Enter'); p.wait_for_selector('[data-done]:not([hidden])'); ok('更新' in p.inner_text('[data-done-t]') and sent[-1][1]['quantity'] == 1, 'keyboard submit'); c.close()
+    ok('website' not in order and order[-1] == 'submit', f'tab order {order}'); reply.clear(); reply.update(status=200, body={'ok': True, 'code': 'RM-AAAAAAAA', 'cancelToken': token}); p.keyboard.press('Enter'); p.wait_for_selector('[data-done]:not([hidden])'); ok('受け付けました' in p.inner_text('[data-done-t]') and sent[-1][1]['quantity'] == 1, 'keyboard submit'); c.close()
     # reduced motion and no JavaScript
     c, p = new(b, 390, 844, reduced_motion='reduce'); p.goto(BASE + '/real-mochi/'); scroll(p); ok(p.evaluate('document.getAnimations().filter(a=>a.effect.target&&a.effect.target.closest(".rl")).length') == 0, 'reduced motion still animates'); c.close()
     c, p = new(b, 390, 844, java_script_enabled=False); p.goto(BASE + '/real-mochi/'); t = p.inner_text('main')

@@ -18,13 +18,14 @@
   const cancel = $('[data-cancel-page]');
   if (cancel) {
     const token = new URLSearchParams(location.hash.slice(1)).get('t') || '', go = $('[data-cancel-go]'), say = $('[data-cancel-say]');
+    if (location.hash) history.replaceState(null, '', location.pathname); // keep the token out of the address bar, history and counters
     if (!/^[\w.~-]{8,512}$/.test(token)) { cancel.hidden = true; $('[data-cancel-none]').hidden = false; return; }
     go.disabled = false;
     go.addEventListener('click', async () => {
       if (go.disabled) return;
       go.disabled = true; say.textContent = '取り消しています…';
       const r = await post('cancel', { token });
-      if (r.ok) { go.hidden = true; say.textContent = '予約を取り消しました。リアルもちに興味を持ってくださり、ありがとうございました。'; history.replaceState(null, '', location.pathname); return; }
+      if (r.ok) { go.hidden = true; say.textContent = '予約を取り消しました。リアルもちに興味を持ってくださり、ありがとうございました。'; return; }
       go.disabled = false;
       say.textContent = { network: '通信できませんでした。電波を確かめて、もう一度押してください。', rate_limited: '続けて送信されたため、少し時間をおいてから押してください。', invalid: 'この予約は見つかりませんでした。すでに取り消されているか、リンクが途中で切れています。' }[r.error] || 'いま取り消しができません。時間をおいて、もう一度押してください。';
     });
@@ -189,7 +190,7 @@
       if (r.error === 'invalid_email') { bad(F.email, 'このメールアドレスは受け付けられませんでした。もう一度確かめてください。').focus(); return; }
       fail({ network: '通信できませんでした。入力はそのまま残っています。電波を確かめて、もう一度送ってください。', rate_limited: '申し込みの回数が上限に達したため、いまは受け付けられません。時間をおいて、もう一度送ってください。', invalid: '受け付けられない内容がありました。入力を確かめて、もう一度送ってください。', closed: 'いまは受付を止めています。' }[r.error] || 'いま受け付けができません。入力はそのまま残っています。時間をおいて、もう一度送ってください。'); err.focus(); return;
     }
-    const done = $('[data-done]'), link = $('[data-cancel]'); $('[data-code]').textContent = r.code; $('[data-done-t]').textContent = r.updated ? '予約の内容を更新しました。' : '予約を受け付けました。';
+    const done = $('[data-done]'), link = $('[data-cancel]'); $('[data-code]').textContent = r.code;
     if (r.cancelToken) { link.href = `/real-mochi/cancel.html#t=${encodeURIComponent(r.cancelToken)}`; link.textContent = link.href; } else link.closest('p').hidden = true;
     form.reset(); form.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' }); count('real_mochi_reserve_complete');
   });
