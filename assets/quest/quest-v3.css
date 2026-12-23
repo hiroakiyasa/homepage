@@ -40,6 +40,36 @@ h1 { font-weight: 900; }
 .mobile-menu summary { white-space: nowrap; font-family: var(--round); }
 .mobile-menu nav { top: 75px; background: #fff; }
 
+/* back to the TrailFusion home page (added to every Quest header by scripts/seo/sitewide.py) */
+.tf-top {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: none; min-width: 44px; min-height: 44px; padding: 0 13px;
+  border-radius: 999px; background: #e8f3ff; color: var(--sky-deep); font-family: var(--round); font-size: 13px; text-decoration: none; white-space: nowrap;
+}
+.tf-top b { font-weight: 800; }
+.tf-top:hover { background: #d5e9ff; }
+.header-inner:has(.tf-top) { gap: 16px; }
+.header-inner:has(.tf-top) > * { flex-shrink: 0; }
+@media (max-width: 1050px) {
+  .header .header-inner > .nav { display: none; }
+  .header .mobile-menu { display: block; }
+  .header .header-inner > .button { margin-left: auto; }
+  .header .header-inner > .button + .mobile-menu { margin-left: 0; }
+}
+@media (max-width: 800px) {
+  .header-inner:has(.tf-top) { gap: 9px; }
+  .tf-top { padding: 0 10px; font-size: 12px; }
+  .header .header-inner > .button + .mobile-menu { margin-left: auto; }
+}
+@media (max-width: 440px) {
+  .header .header-inner { gap: 8px; }
+  .header .brand { gap: 7px; }
+  .header .brand img { width: 36px; height: 36px; }
+  .header .brand strong { font-size: 17px; }
+  .header .brand small { font-size: 9px; letter-spacing: 0; }
+  .header .mobile-menu summary { padding: 10px 0; font-size: 13px; }
+}
+@media (max-width: 374px) { .tf-top b { display: none; } }
+
 /* ---------- buttons ---------- */
 .button, .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;

@@ -21,6 +21,10 @@ ORIGIN = 'https://trailfusionai.com'
 ROADS = '<li><a href="/drive-routes/">絶景ロード図鑑</a></li>'
 MOCHI = '<li><a href="/mochi.html">もちのへや</a></li>'
 REAL_MOCHI = '<li><a href="/real-mochi/">リアルもち（開発中）</a></li>'
+QUEST_HEAD = '<div class="wrap header-inner">'
+QUEST_TOP = '<a class="tf-top" href="/" aria-label="TrailFusion AI のトップページへ戻る"><span aria-hidden="true">←</span><b>トップ</b></a>'
+QUEST_MENU = '<nav aria-label="モバイルメニュー">'
+QUEST_MENU_TOP = '<a href="/">← TrailFusion AI のトップへ</a>'
 PARKING = '<li><a href="/car-concierge/parking/">全国の駐車場 料金相場</a></li>'
 NOINDEX = {'archive/apps-pre-restructure.html', 'demo-tiktok-integration.html',
            'document/index.html', 'document/viewer.html'}
@@ -35,6 +39,9 @@ def fix(rel: str, text: str) -> str:
         text = text.replace(ROADS, ROADS + PARKING, 1)
     if REAL_MOCHI not in text:
         text = text.replace(MOCHI, MOCHI + REAL_MOCHI, 1)
+    if QUEST_HEAD in text and QUEST_TOP not in text:
+        text = text.replace(QUEST_HEAD, QUEST_HEAD + QUEST_TOP, 1).replace(QUEST_MENU, QUEST_MENU + QUEST_MENU_TOP, 1)
+    text = text.replace('/assets/quest/quest-v3.css?v=5"', '/assets/quest/quest-v3.css?v=6"')
     if rel in NOINDEX:
         text = re.sub(r'\s*<meta name="robots"[^>]*>', '', text)
         return text.replace('</title>', '</title>\n<meta name="robots" content="noindex,follow">', 1)
