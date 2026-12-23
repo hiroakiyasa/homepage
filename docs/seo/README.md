@@ -65,6 +65,19 @@ HTML検査の合格はGoogleのインデックス登録・選択canonical・表�
 既存の各生成段階を飛ばした全面再生成は避ける。最新の18教材・海外言語版・ギャラリーを古いテンプレートで上書きしない。
 ブラウザ表示を変える修正では、既存の `scripts/brand/validate.py` / `validate-global.py` と対象ページの確認も行う。
 
+## サイト全体の仕上げ（2026-12-23追加）
+
+どの生成を流したあとも、最後に次の順で実行する。何度流しても結果は同じ。
+
+```sh
+python3 scripts/seo/sitewide.py   # 共通フッターの駐車場リンク、公開不要ページの noindex、OGの補完
+python3 scripts/seo/llms.py       # 公開ページの title/description と教材数の正本から llms.txt / llms-full.txt を作る
+```
+
+`llms.txt` と `llms-full.txt` は手で直さない（直すのはページ側か `llms.py`）。
+`audit.py` は、ほかの区画から1本もリンクされていない区画（`island_section`）をエラー、どこからもリンクされないページ（`orphan_page`）を警告にする。
+2026年12月、駐車場の料金相場ページは区画の外からのリンクが無く、大半がGoogleに読まれないままだった。新しい区画を作ったら `SECTIONS` に足す。
+
 ## Googleの実データを読み取る
 
 `scripts/seo/collect_google.py` は既存のGoogle認証を使った読み取り専用の集計プログラム。

@@ -28,7 +28,9 @@ SINGLE = {'quest/juken/science': 'j-science', 'quest/juken/social': 'j-social', 
           'quest/courses/takken': 'takken', 'quest/courses/fp': 'fp', 'quest/courses/bookkeeping': 'boki', 'quest/courses/it-passport': 'itpass', 'quest/courses/spi3': 'spi3',
           'quest/courses/driver-license': 'driver', 'quest/courses/english': 'english', 'quest/courses/japanese': 'japanese',
           'quest/university/information': 'u-info', 'quest/university/math-ia': 'u-math', 'quest/university/geography': 'u-geo', 'quest/university/japanese-history': 'u-jhist',
-          'quest/university/chemistry': 'u-chem', 'quest/university/physics': 'u-phys'}
+          'quest/university/chemistry': 'u-chem', 'quest/university/physics': 'u-phys', 'quest/university/english': 'u-eng', 'quest/university/biology': 'u-bio',
+          'quest/university/world-history': 'u-whist', 'quest/university/civics': 'u-civics',
+          'quest/highschool/math': 'h-math', 'quest/highschool/english': 'h-english', 'quest/highschool/kokugo': 'h-kokugo', 'quest/highschool/science': 'h-science', 'quest/highschool/social': 'h-social'}
 PAGE = {}
 for _path, _key in SINGLE.items():
     PAGE.setdefault(_key, f'/{_path}/')  # the course's own page, when it has one
@@ -119,7 +121,7 @@ def hub(group):
         c = COURSES[k]
         tests = f'＋試験別テスト{c["tests"]:,}' if c['tests'] else ''
         panels += (f'<section class="qg-course" id="units-{k}" data-qg-course="{k}"><header><img src="/assets/home/logo/{k}.webp" alt="" width="224" height="224" loading="lazy" decoding="async"><div><h3>{name} {NAMES[k]}</h3>'
-                   f'<p><b>{c["units"]}</b>単元{tests}<b>{c["questions"]:,}</b>問</p></div></header><h4 class="qg-sub">こんな問題で学びます</h4><div class="qg-cards">{"".join(card(g, k) for g in samples(k))}</div>'
+                   f'<p><b>{c["units"]}</b>単元{tests}<b>{c["questions"]:,}</b>問</p><p><a href="{PAGE[k]}">{NAMES[k]}の学び方と教材の内容を見る</a></p></div></header><h4 class="qg-sub">こんな問題で学びます</h4><div class="qg-cards">{"".join(card(g, k) for g in samples(k))}</div>'
                    f'<h4 class="qg-sub">{NAMES[k]}の単元、ぜんぶ。</h4>{unit_lists(k)}</section>')
     return f'''<section class="qg" id="gallery" data-qg style="--g:{color}">{river(keys)}<div class="qg-wrap"><div class="qg-head"><h2>{name}の{u}単元を、<br>ぜんぶ<mark>絵</mark>で。</h2><p>考えるための絵と、答えがわかる絵。教科を選ぶと、実際の問題と、すべての単元が見られます。</p>{numbers(keys)}</div>
 <div class="qg-tools"><div class="qg-tabs" role="group" aria-label="教科・教材を選ぶ">{tabs}</div><label class="qg-search" hidden><span>単元をさがす</span><input type="search" placeholder="単元名を入力" autocomplete="off"><output aria-live="polite"></output></label></div>
@@ -127,8 +129,9 @@ def hub(group):
 
 
 def single(key):
-    c = COURSES[key]
-    return f'''<section class="qg" id="gallery" data-qg style="--g:{COLORS[0]}">{river([key], 1)}<div class="qg-wrap"><div class="qg-head"><h2>{NAMES[key]}の問題を、<mark>絵</mark>で。</h2><p>考えるための絵と、答えがわかる絵。実際の教材の問題です。</p>{numbers([key])}</div><div class="qg-cards">{"".join(card(g, key) for g in samples(key))}</div></div></section>'''
+    # Courses whose samples have no answer picture (listening scenes) have nothing for the drifting row.
+    drift = river([key], 1) if any(not g.get('single') for g in samples(key)) else ''
+    return f'''<section class="qg" id="gallery" data-qg style="--g:{COLORS[0]}">{drift}<div class="qg-wrap"><div class="qg-head"><h2>{NAMES[key]}の問題を、<mark>絵</mark>で。</h2><p>考えるための絵と、答えがわかる絵。実際の教材の問題です。</p>{numbers([key])}</div><div class="qg-cards">{"".join(card(g, key) for g in samples(key))}</div></div></section>'''
 
 
 def overview():
@@ -181,7 +184,7 @@ def overview_section():
 
 def main():
     stale = []
-    for rel in [*HUBS, *SINGLE, 'quest']:
+    for rel in [*HUBS, *SINGLE]:  # /quest/ itself is composed by scripts/home/quest_page.py
         p = ROOT / rel / 'index.html'; old = p.read_text(); new = transform(rel, old)
         if new != old:
             stale.append(rel)

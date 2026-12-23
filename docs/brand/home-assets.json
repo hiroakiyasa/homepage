@@ -1,4 +1,102 @@
 {
+ "cast/boss": {
+  "source": "assets/word-blaster-motion/boss.webp",
+  "sha256": "5a3a5e907e044e05cced85d68cb5c4c462e2cd466ab5fceddf324dc054eb1402",
+  "w": 640,
+  "h": 358,
+  "bytes": 52188
+ },
+ "cast/emily": {
+  "source": "assets/buddytalk-motion/f-portrait.webp",
+  "sha256": "ef006e10f06b4d36c16b75a383d95aeae06b932e4708780669f306ccd7fa417f",
+  "w": 495,
+  "h": 560,
+  "bytes": 31186
+ },
+ "cast/enemy": {
+  "source": "assets/word-blaster-motion/enemy-2.webp",
+  "sha256": "98839cbd8294c56f34a617349d0b08ad50df821b093a0021f9ae11db30fba604",
+  "w": 420,
+  "h": 331,
+  "bytes": 23162
+ },
+ "cast/mochi": {
+  "source": "MochiPet/ArtSource/mochi-idle.png",
+  "sha256": "fd3d6e265b8a64058b326d7704225c829f3fe231c460f1292e863e324b3e695f",
+  "w": 557,
+  "h": 640,
+  "bytes": 35798
+ },
+ "cast/mochi-happy": {
+  "source": "MochiPet/ArtSource/mochi-happy.png",
+  "sha256": "8d892806999cebd9d88dc1f4b0cf35ff7e1c2f3f5e6bb192459a37d85c31234d",
+  "w": 562,
+  "h": 640,
+  "bytes": 30870
+ },
+ "cast/mochi-sleepy": {
+  "source": "MochiPet/ArtSource/mochi-sleepy.png",
+  "sha256": "f2b83fb1d57bd0c184103049e2a2ea50480f2c63d87338da9b556021020fdf8a",
+  "w": 314,
+  "h": 360,
+  "bytes": 13842
+ },
+ "cast/photo-dough": {
+  "source": "assets/reelmake-motion/dough.webp",
+  "sha256": "0e79108e7b9baa1b406c791ba09f6e52f8321d91a9dc2bfe05ca09e55a2303cb",
+  "w": 315,
+  "h": 560,
+  "bytes": 23492
+ },
+ "cast/photo-oven": {
+  "source": "assets/reelmake-motion/oven.webp",
+  "sha256": "1583e681fb3d6e267c0d7a5a4819e3e2a5ab1bb20b191d0280d44c0153551bfc",
+  "w": 315,
+  "h": 560,
+  "bytes": 21742
+ },
+ "cast/photo-shelf": {
+  "source": "assets/reelmake-motion/shelf.webp",
+  "sha256": "cb118af8e40d0d3fdfda6042f0468316bf6b5be837727f4af39d47bf5d82143b",
+  "w": 315,
+  "h": 560,
+  "bytes": 26750
+ },
+ "cast/photo-shop": {
+  "source": "assets/reelmake-motion/shop.webp",
+  "sha256": "ceef6f0cf23a6835711dac37cd5950fecab255e00d32e47746121ba6cac07f35",
+  "w": 315,
+  "h": 560,
+  "bytes": 23454
+ },
+ "cast/photo-toast": {
+  "source": "assets/reelmake-motion/toast.webp",
+  "sha256": "de927a6f37aec47148863d2cb2efc520bc7c7a3fd9b40884ae16c2a5152b98f0",
+  "w": 315,
+  "h": 560,
+  "bytes": 22066
+ },
+ "cast/ship": {
+  "source": "assets/word-blaster-motion/ship.webp",
+  "sha256": "a543dd83a28556f628cae2d496e2aee616dd550bd89dbe8932eed622b0158b2a",
+  "w": 300,
+  "h": 216,
+  "bytes": 15100
+ },
+ "cast/van": {
+  "source": "assets/car/van.webp",
+  "sha256": "b0dff94671caa21cbb7aecfaaf55eed4f9b94e43966daf415d823a4597646298",
+  "w": 520,
+  "h": 356,
+  "bytes": 27022
+ },
+ "cast/voicelink": {
+  "source": "assets/voicelink-motion/icon.webp",
+  "sha256": "8eb3ba4df8c88b3827485d7f22d17d371d9902128431bfa34dbf08c952f3caca",
+  "w": 256,
+  "h": 256,
+  "bytes": 11954
+ },
  "city/c_bakery": {
   "source": "quest_platform_noswipe_20261212/apps/mobile/assets/city/kit/c_bakery.webp",
   "sha256": "ac90cc10ae86b64ad6335bf91b190f4a636107d9344b62f16112413750e6db99",

@@ -42,5 +42,17 @@
   "/quest/materials/",
   "/quest/study/science-observation/",
   "/quest/study/information-binary/",
-  "/quest/study/bookkeeping-journal/"
+  "/quest/study/bookkeeping-journal/",
+  "/quest/highschool/math/",
+  "/quest/highschool/english/",
+  "/quest/highschool/kokugo/",
+  "/quest/highschool/science/",
+  "/quest/highschool/social/",
+  "/quest/university/english/",
+  "/quest/university/biology/",
+  "/quest/university/world-history/",
+  "/quest/university/civics/",
+  "/quest/juken/science-astronomy/",
+  "/quest/juken/science-solutions/",
+  "/quest/juken/social-history/"
 ]

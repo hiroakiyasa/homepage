@@ -126,7 +126,8 @@ PAGES = {
             ('無料で遊べますか。', 'ダウンロードは無料です。アプリ内の購入で、広告を取り除けます。')])])]),
     'apps.html': dict(
         title='アプリ一覧｜学習・車旅・動画作成・通訳・AI英会話のiPhoneアプリ' + B,
-        desc='受験と資格の学習、車旅の場所探し、ナレーション付き動画の作成、オフライン通訳、AI英会話など、TrailFusion AIが開発したアプリの一覧です。どれも無料でダウンロードできます。'),
+        desc='受験と資格の学習、車旅の場所探し、ナレーション付き動画の作成、オフライン通訳、AI英会話など、TrailFusion AIが開発したアプリの一覧です。どれも無料でダウンロードできます。',
+        raw=[('<div class="legacy">', '<p class="center" style="margin:36px 0 48px"><a class="btn btn-sub" href="/real-mochi/">体を持つ「リアルもち」を見る（開発中・2027年発売予定）</a></p>')]),
     'en/reelmake.html': dict(
         title='Reel Make | AI Photo to Video Maker with Narration and Captions' + C,
         desc='Reel Make turns photos and short clips into a vertical video with an AI script, narration, captions and music. Free exports run up to 30 seconds, on iPhone and iPad.',
@@ -187,6 +188,9 @@ PAGES = {
             ('How is the electrical system set up?', 'The owner’s van uses a 12 V 200 Ah battery charged by a 175 W solar panel, the alternator and shore power.'),
             ('Are the rules the same outside Japan?', 'No. The registration chapter covers Japanese rules only. Check the rules where the van is registered.')])])]),
 }
+
+# Pages whose "other apps" cards show the same App Store ratings as the home page (scripts/home/data.py).
+HOME_RATINGS = ['fp-quest.html', 'wood-golem.html', 'hacking-timer.html']
 
 # Pages whose first screen waited for the font list (about 200 KB). The text shows in the system font first, as display=swap already allowed.
 LATE_FONTS = ['camping.html', 'camping-guide.html', 'travel/index.html', 'car-concierge.html', 'reelmake.html']

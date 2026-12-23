@@ -2,6 +2,23 @@
 
 2026-10-25。既存の `/quest/` はアプリ一覧への転送のみだったため、統合版の専用サイトに置き換えた。対象はホームページであり、アプリ本体・課金商品・ストア本文は変更しない。
 
+## 検索向けページの作り方（2026-12-23）
+
+教科別ページ（`/quest/highschool/<教科>/`、`/quest/university/{english,biology,world-history,civics}/`）、入試直前のまとめ、既存ページの title・説明・FAQ・関連リンクは `scripts/quest/seo_pages.py` が作る。文面は `seo_subjects.py`（教科別9ページ）、`seo_exam.py`（直前まとめ）、`seo_content.py`（既存ページ）。印 `<!-- quest-seo:... -->` の中を直接直さない。
+
+生成は次の順で、`seo_pages.py` を最後に流す。`scripts/brand/build.py` と `scripts/quest/build.py` の全体再生成は、新しい内容を古く戻すので流さない。
+
+```
+python3 scripts/quest/courses27.py
+python3 scripts/quest/content_consistency.py --write
+python3 scripts/quest/unit_gallery.py
+python3 scripts/home/build.py
+python3 scripts/quest/seo_pages.py
+python3 scripts/quest/seo_pages.py --selftest   # まとめページの計算と年表の検算
+```
+
+`/quest/` は `scripts/home/build.py`（中身は `scripts/home/quest_page.py`）が組み立てる。直し方は [home-motion.md](../brand/home-motion.md)。`unit_gallery.py` と `seo_pages.py` は `/quest/` を書かない。
+
 ## 構成と意図
 
 - `/quest/`：図鑑と王国を同時に見せるトップ。学び方、12教材、王国、体験問題、家庭での使い方、FAQ、ダウンロード。

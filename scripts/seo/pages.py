@@ -17,7 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
 from parking_links import anchors
-from pages_content import PAGES, IDS_ONLY, LATE_FONTS
+from pages_content import PAGES, IDS_ONLY, LATE_FONTS, HOME_RATINGS
+sys.path.insert(0, str(ROOT / 'scripts/home'))
+from data import STORE as HOME_STORE
 
 SITE = 'https://trailfusionai.com'
 e = html.escape
@@ -126,6 +128,16 @@ def apply(name, spec):
     path.write_text(page, encoding='utf-8')
 
 
+def home_ratings(name):
+    path = ROOT / name; page = path.read_text(encoding='utf-8')
+    for slug, href in (('quest', '/quest/'), ('car-concierge', '/car-concierge.html')):
+        score, count, _ = HOME_STORE[slug]
+        page, n = re.subn(rf'(<a class="mini" href="{re.escape(href)}"(?:(?!</a>).)*?★</b>)[\d.]+<small>\d+件', lambda m: f'{m[1]}{score}<small>{count}件', page, flags=re.S)
+        assert n == 1, (name, slug, n)
+    path.write_text(page, encoding='utf-8')
+
+
 for name, spec in PAGES.items(): apply(name, spec)
 for name in IDS_ONLY: apply(name, {})
+for name in HOME_RATINGS: home_ratings(name)
 print('seo pages:', len(PAGES), '+', len(IDS_ONLY))

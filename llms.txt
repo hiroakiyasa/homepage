@@ -1,127 +1,132 @@
 # TrailFusion AI
 
-> TrailFusion AI is the indie app studio of Hiroaki Yuasa. It makes apps for learning, talking, travelling and creating. The flagship is Gokaku! Quest, one study app with 18 courses for Japanese junior-high and university entrance exams, certifications, languages and driving theory.
+> TrailFusion AI is the indie app studio of Hiroaki Yuasa (湯浅浩章) in Nagoya, Japan. Its main app is Gokaku! Quest (合格！クエスト), one study app with 27 courses for Japanese junior-high, high-school and university entrance exams, certifications, languages and driving theory. It also makes Car Concierge (車旅コンシェルジュ), a road-trip and parking map for Japan, and apps for translation, video and conversation.
 
-Updated: 2026-11-15
-Website: https://trailfusionai.com/ (Japanese) and https://trailfusionai.com/en/ (English)
-Contact: trailfusionai@gmail.com
-App Store publisher name: hiroaki yuasa
+- Website: https://trailfusionai.com/ (Japanese), https://trailfusionai.com/en/ (English)
+- Contact: trailfusionai@gmail.com / https://trailfusionai.com/business/
+- App Store publisher name: hiroaki yuasa
+- The visible HTML pages are the primary source. This file is an index generated from them.
 
-## Key facts (App Store Japan, 2026-10-25)
-- Apps on the App Store: 12 (as of 2026-10-25); Mochi was released on 2026-11-06.
-- App Store ratings across all apps: 262.
-- Gokaku! Quest: 18 courses as of 2026-11-21. Current course scope and availability: https://trailfusionai.com/quest/ .
+## 合格！クエストの要点（教材数は2026-12-20確認）
+- 何のアプリか: 問題文を自作した4択の一問一答、図鑑、まちがい直しで復習する学習アプリ。iPhone・iPad（App Store）と Android（Google Play）で配信。
+- 教材: 27教材。中学受験4科、高校受験の5教科、大学受験10教材、資格・就職5教材（宅建士・FP・簿記・ITパスポート・SPI3）、語学2教材、運転免許。
+- 中学受験 理科: 59単元・8,615問 https://trailfusionai.com/quest/juken/science/
+- 中学受験 社会: 53単元・5,327問 https://trailfusionai.com/quest/juken/social/
+- 中学受験 国語: 94単元・4,550問 https://trailfusionai.com/quest/juken/kokugo/
+- 中学受験 算数: 55単元・6,600問 https://trailfusionai.com/quest/juken/math/
+- 料金: ダウンロード無料・アプリ内課金あり。無料の範囲と購入方法は https://trailfusionai.com/quest/plans/ 、現在の価格はアプリの購入画面。
+- 難易度40・50・60・70はアプリ独自の4段階で、模試の偏差値とは別。
+- 塾や過去問演習の代わりではなく復習の補助教材。過去問集ではなく、合格を保証しない。
+- 以前の単体アプリ（合格理科クエスト・合格！国語クエスト）の購入と記録は、アプリ内の案内に沿って統合版へ引き継げる。
 
-## Apps
-- [Gokaku! Quest](https://trailfusionai.com/quest/) — Entrance-exam science, social studies, Japanese and math, plus certifications and languages. 18 courses in one app. App Store: https://apps.apple.com/app/id6775411516
-- [Mochi](https://trailfusionai.com/mochi.html) — A soft companion to talk with. Put feelings into words and spend a little time together every day. App Store: https://apps.apple.com/app/id6826491845
-- [Car Concierge](https://trailfusionai.com/car-concierge.html) — Road-trip and car-camping map for Japan (Japanese: 車旅コンシェルジュ). Ranks nearby car parks, roadside stations (michi-no-eki) and service areas by a comfort score (distance to toilets, convenience stores and hot springs, night fee); compares parking fees for your entry and exit time across 80,000+ car parks; shows RV parks, campsites, 90,000+ public toilets, 10,000+ hot springs and EV chargers (CHAdeMO, NACS, normal) with charging-time estimates; keeps an on-device travel log where driven roads light up, plus stamps, weekly quests and nationwide rankings. Free with no ads; PRO is optional. App Store: https://apps.apple.com/app/id6751795223
-- [Reel Make](https://trailfusionai.com/reelmake.html) — Pick photos and clips. AI builds a vertical video with narration and captions. App Store: https://apps.apple.com/app/id6779420680
-- [VoiceLink AI Translator](https://trailfusionai.com/voicelink.html) — Speech recognition, translation and summaries run entirely on the device. Nothing you say is sent to a server. App Store: https://apps.apple.com/app/id6746684736
-- [BuddyTalk](https://trailfusionai.com/buddytalk.html) — English practice with AI characters. Public version: 1.4.6. Version 2.0.0 is being prepared for App Review, with on-device learning after initial setup, 500 free beginner Community Talk scenes and 1,500 two-/three-person scenarios. App Store: https://apps.apple.com/app/id6744263274
-- [English Quest](https://trailfusionai.com/eigo-quest.html) — Grammar, vocabulary and English exams, learned through quizzes and explanations. App Store: https://apps.apple.com/app/id6782028599
-- [Gokaku! FP Quest](https://trailfusionai.com/fp-quest.html) — The six areas of the Japanese financial planner exam, with illustrated guides and questions. App Store: https://apps.apple.com/app/id6812542387
-- [Word Blaster](https://trailfusionai.com/word-blaster.html) — Words fly at you as enemies. A vocabulary shooter for 10 languages. App Store: https://apps.apple.com/app/id6745741796
-- [Wood Golem](https://trailfusionai.com/wood-golem.html) — A strategy puzzle built on the classic stick-taking game, with a golem who grows as you win. App Store: https://apps.apple.com/app/id6739466549
-- [Hacking Timer](https://trailfusionai.com/hacking-timer.html) — Apple Watch chimes every 30 minutes or every hour, on the days you select. App Store: https://apps.apple.com/app/id6746063846
+## Japanese Quest and English Quest
+Two language courses inside the Gokaku! Quest app. English explanations are supported, but content, audio and purchase options vary by course, OS and version. The entrance-exam and certification courses are in Japanese. Details: https://trailfusionai.com/en/quest/
 
-## BuddyTalk — version 2.0.1 (public, updated 2026-11-15)
-BuddyTalk is an English-learning app from TrailFusion AI. As of 2026-11-15 the public App Store version is 2.0.1 (released 2026-11-07). App Store: https://apps.apple.com/app/id6744263274
+## 駐車場の料金相場データ
+車旅コンシェルジュが収録するコインパーキングの料金表から、市区町村ごとの中央値を集計して公開している。集計日と計算方法は各ページに記載。個別の駐車場の最新料金ではなく、エリアの目安。 https://trailfusionai.com/car-concierge/parking/
 
-- English practice with AI characters: 1,500 Community Talk scenarios at levels 1–10, with 750 for the learner and one AI character and 750 for the learner and two AI characters. The 500 beginner scenarios at levels 1–5 are free. Lessons, stories and grammar steps also support English practice. These are role-plays with AI, not live chats with other users.
-- Free and Pro: the free version includes conversation lessons 1–2, grammar step 1, beginner stories and Community Talk levels 1–5, plus learning support for the first three replies of every conversation. BuddyTalk Pro adds all lessons, grammar and stories, Community Talk levels 6–10, and learning support, pass and translation for every reply. Prices and details are shown in the app and on the App Store.
-- Language support: English remains the practice language. Guidance uses 10 languages in 11 settings: English, Japanese, Simplified Chinese, French (France or Canada), German, Spanish, Korean, Hindi, Brazilian Portuguese and Russian.
-- Device requirements, downloads and offline conditions: see the product page and the App Store listing.
+## アプリ
+- [合格！クエスト｜中学受験・高校受験・大学受験・資格・語学を学ぶアプリ](https://trailfusionai.com/quest/): 中学受験4科、高校受験5教科、大学受験10教材、資格・就職、語学の27教材をひとつのアプリで。問題と解説、まちがい直しで、自分の目標に合う学びを続けられます。
+- [車旅コンシェルジュ｜車中泊・道の駅・駐車場・EV充電をひとつの地図で](https://trailfusionai.com/car-concierge.html): 道の駅やSA・PAなどの休憩場所、RVパーク、駐車場の料金比較、EV充電、絶景ロードをひとつの地図で探せる車旅アプリ。走った道は旅ログに光って残ります。無料・広告なし、iPhone / iPad対応。
+- [もちのへや｜話すと、気持ちがことばになる。](https://trailfusionai.com/mochi.html): もちもちの小さな相棒「もち」が、あなたのおへやで待っています。今日あったこと、うれしかったこと、モヤモヤしたこと。声で話しかけると、表情と動きでいっしょに喜んだり、うなずいたりしながら聞いてくれます。
+- [リアルもち｜話して動く手のひらサイズの相棒ロボット｜2027年発売予定](https://trailfusionai.com/real-mochi/): リアルもちは、iPhoneアプリ「もちのへや」のもちが体を持つ、高さ約9cmの相棒ロボット。19種類の表情と手のしぐさで、見て、聞いて、話します。2027年発売予定、開発中。お金のかからない先行予約を受付中です。
+- [Reel Make｜写真を選ぶだけで、ナレーションつきの縦動画に](https://trailfusionai.com/reelmake.html): 写真や短い動画を選ぶと、AIが構成・台本・ナレーション・字幕・BGMまで組み立てて、SNS向けの縦動画に仕上げるアプリ。字幕の見た目や動き、声も選べます。ダウンロード無料、iPhone / iPad対応。
+- [VoiceLink AI通訳｜話した声が端末の外に出ない、オフライン通訳アプリ](https://trailfusionai.com/voicelink.html): 音声認識・翻訳・要約がiPhone・iPadの中だけで動く、20言語のリアルタイム通訳アプリ。言語のデータを一度ダウンロードすれば機内モードでも使えます。マイクでの通訳は無料、アカウント登録も広告もありません。
+- [BuddyTalk｜「Hi!」から始めるAI英会話。500場面は無料](https://trailfusionai.com/buddytalk.html): AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応。
+- [ワードブラスター｜単語が、敵になって飛んでくる。英単語など10言語の単語シューティング](https://trailfusionai.com/word-blaster.html): ワードブラスターは、正しい訳を選んで飛んでくる単語を撃ち落とすシューティングゲーム。英語・韓国語・スペイン語など10言語、レベル別のステージとボス戦、間違えた単語の復習モード。このページでミニ体験もできます。
+- [ハッキングタイマー｜30分ごと、1時間ごとに、手首で時刻を確認。](https://trailfusionai.com/hacking-timer.html): ハッキングタイマーはApple Watchの時報アプリです。30分または1時間おきに、時計の音や振動で時刻を知らせます。曜日と時間帯を選んで、仕事中だけ通知することもできます。
+- [森のウッドゴーレム｜棒を1本抜くたびに、局面が変わる。](https://trailfusionai.com/wood-golem.html): 昔ながらの棒取りゲームの読み合いに、小さなウッドゴーレムの成長物語を重ねた戦略パズルです。
+- [合格！FPクエスト｜FP試験の6分野をクエスト形式で学ぶアプリ](https://trailfusionai.com/fp-quest.html): 合格！FPクエストは、ファイナンシャル・プランニングの主要分野をクエスト形式で反復できる資格学習アプリです。統合版「合格！クエスト」のFP教材（64単元・3,840問）との違いも案内します。
+- [合格理科クエスト｜中学受験の理科を、図解とクイズで学ぶアプリ](https://trailfusionai.com/rika-quest.html): 合格理科クエストは、中学受験の理科を図解とクイズで反復する、以前の理科だけの単体アプリです。これから始める方には、理科59単元に他教科も加えた統合版「合格！クエスト」を案内しています。
+- [合格！国語クエスト｜ことばの力を、1問ずつ。](https://trailfusionai.com/kokugo-quest.html): 合格！国語クエストは、中学受験を目指す小学生向けの国語学習アプリです。漢字・語彙・ことわざ・文法・読解を四択クイズで学べます。現在は「合格！クエスト」でも国語を学べます。
 
-Sources: [Japanese product page](https://trailfusionai.com/buddytalk.html), [English product page](https://trailfusionai.com/en/buddytalk.html), [Privacy Policy](https://trailfusionai.com/buddytalk-privacy.html#en), [Terms of Use](https://trailfusionai.com/buddytalk-terms.html#en)
+## 学習ガイド・教材
+- [自分に合う合格クエストを選ぶ](https://trailfusionai.com/choose/): 学びたい教科と利用場面から合格クエストを選べます。選択内容を保存・送信しない、シンプルなアプリ選びガイドです。
+- [保護者の方へ｜合格クエストの料金・広告・学習データの案内](https://trailfusionai.com/parents/): 合格クエストをお子さまに使わせる前に確かめたい、学習範囲、無料と有料のちがい、広告と個人情報、アプリ内の成績の見方、問題の誤りや不具合の報告のしかたを、保護者の方向けにまとめました。
+- [簿記アプリ｜日商3級・2級の仕訳を図鑑と問題で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/bookkeeping/): 日商簿記3級34単元、2級の商業52・工業35単元のほか、初級・原価計算初級・1級まで全267単元・2,164問を収録した簿記アプリ。仕訳や決算を図鑑と短い問題で復習できます。無料の問題から始められます。
+- [運転免許 学科の無料アプリ｜正誤問題1,520問と標識の図解｜合格！クエスト](https://trailfusionai.com/quest/courses/driver-license/): 普通免許の学科を、標識・交差点・危険予測など76単元・1,520問の正誤問題で練習できる無料の教材です。2026年の法改正をまとめた単元もあります。iPhone・iPad・Androidで使えます。
+- [英語クエスト（English Quest）｜英会話・文法の学習アプリ｜合格！クエスト](https://trailfusionai.com/quest/courses/english/): 英語クエスト（English Quest）は、合格！クエストの中の英語教材です。発音・文法・会話・単語と、TOEIC・TOEFL・CETの試験別テストをそろえ、場面の絵と短い問題で練習できます。
+- [FPアプリ｜6分野64単元3,840問を図鑑と問題で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/fp/): FPの6分野（ライフプランニング・リスク管理・金融資産運用・タックス・不動産・相続）を64単元・3,840問で復習するアプリ。年金や税のしくみを図鑑で整理できます。無料の問題から始められます。
+- [ITパスポートアプリ｜3分野46単元2,760問を図解で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/it-passport/): ITパスポート試験のストラテジ16・マネジメント9・テクノロジ21の計46単元、2,760問を復習するアプリ。略語や2進数、セキュリティを図鑑で整理できます。無料の問題から始められます。
+- [中学受験 国語の単元一覧と図鑑｜94単元4,550問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/japanese-language/): 合格！クエストの中学受験 国語に入っている、語彙・ことわざ・慣用句・漢字・文法・読解の計94単元と、図鑑500ページ、実際の問題の見本をまとめたページです。
+- [日本語クエスト｜生活の日本語とJLPT N5〜N1の学習アプリ｜合格！クエスト](https://trailfusionai.com/quest/courses/japanese/): 日本語クエストは、生活の日本語72単元に、JLPT N5〜N1の対策16単元とJFT-Basicの3単元を加えた、計91単元・10,124問の学習教材です。場面の絵と短い問題で学べます。
+- [中学受験 算数の単元一覧と図鑑｜55単元6,600問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/math/): 合格！クエストの中学受験 算数に入っている、数と計算・変化と関係・データの活用・図形・文章題の計55単元と、図鑑540ページ、実際の問題の見本をまとめたページです。
+- [中学受験 理科の単元一覧と図鑑｜59単元8,615問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/science/): 合格！クエストの中学受験 理科に入っている、生命13・地球14・物質14・エネルギー18の計59単元と、図鑑539ページ、実際の問題の見本をまとめたページです。
+- [中学受験 社会の単元一覧と図鑑｜53単元5,327問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/social/): 合格！クエストの中学受験 社会に入っている、地理16・歴史26・公民11の計53単元と、図鑑630ページ、実際の問題の見本をまとめたページです。無料で試せる問題があります。
+- [SPI3対策アプリ｜言語・非言語を86単元7,004問で練習｜合格！クエスト](https://trailfusionai.com/quest/courses/spi3/): SPI3の言語12・非言語35単元に、英語・構造的把握・事務能力・受検方式の説明を加えた計86単元、7,004問の対策アプリ。推論や割合の解き方を図鑑で確かめられます。無料の問題から始められます。
+- [宅建アプリ｜権利関係・宅建業法を83単元4,980問で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/takken/): 宅建士の学習を、権利関係24・宅建業法19・法令上の制限18・税その他22の計83単元、4,980問で復習するアプリ。登場人物の関係を絵で確かめながら解けます。無料の問題から始められます。
+- [よくある質問｜対象・料金・対応端末・単体アプリとの関係｜合格！クエスト](https://trailfusionai.com/quest/faq/): 合格！クエストのよくある質問。中学受験・高校受験・大学受験・資格・語学など27教材、無料とProの違い、対応端末、合格理科クエスト・合格！国語クエストとの関係。
+- [中学受験アプリ｜理科・社会・国語・算数を図鑑とクイズで｜合格！クエスト](https://trailfusionai.com/quest/juken/): 中学受験の理科・社会・国語・算数を1つにまとめた学習アプリ。理科8,615問・社会5,327問・国語4,550問・算数6,600問を4段階の難易度で収録し、難易度40は無料。図鑑・まちがい直しつき。
+- [中学受験の暗記図鑑・暗記アプリ｜絵とクイズで覚える｜合格！クエスト](https://trailfusionai.com/quest/juken/anki/): 中学受験の暗記図鑑とクイズを1つにしたアプリ。図鑑は理科539・社会630・国語500・算数540ページ。絵で理解し、4択で思い出し、まちがいを解き直します。無料で始められます。
+- [中学受験 国語アプリ｜ことわざ・慣用句・漢字・読解を4択で｜合格！クエスト](https://trailfusionai.com/quest/juken/kokugo/): 中学受験の国語を94単元4,550問で復習するアプリ。ことわざ6単元・慣用句8単元・四字熟語6単元のほか、漢字、文法、読解も。難易度40は無料。読み上げ・まちがい直し・図鑑つき。
+- [中学受験 直前2か月の理科・社会 暗記の進め方｜1日の量とまちがい直し｜合格！クエスト](https://trailfusionai.com/quest/juken/last-2-months/): 中学受験の入試まであと約2か月。理科・社会の暗記を、一問一答とまちがい直しで仕上げる進め方。時期ごとの計画、1日15〜20分の量の目安、保護者の関わり方。
+- [中学受験 算数アプリ｜計算・文章題・図形を図とクイズで復習｜合格！クエスト](https://trailfusionai.com/quest/juken/math/): 中学受験の算数を、数と計算・変化と関係・データの活用・図形・文章題の55単元6,600問で復習するアプリ。図で考える図鑑と4択クイズ、まちがい直しつき。難易度40の問題は無料です。
+- [中学受験 理科アプリ｜無料で始める図鑑とクイズ8,615問｜合格！クエスト](https://trailfusionai.com/quest/juken/science/): 中学受験の理科を、イラスト図鑑と4択クイズで復習するアプリ。59単元8,615問のうち、各単元の難易度40は無料。まちがい直しと読み上げ音声つき。旧・合格理科クエストの統合版です。
+- [中学受験 社会アプリ｜地理・歴史・公民を図解クイズで復習｜合格！クエスト](https://trailfusionai.com/quest/juken/social/): 中学受験の社会を、地理16・歴史26・公民11の計53単元5,327問で復習するアプリ。630ページのイラスト図鑑と4択クイズ、まちがい直しつき。難易度40は無料。合格！クエスト（旧・合格社会クエスト）。
+- [中学受験 理科 動物・人体のまとめ｜こん虫・セキツイ動物・消化・血液を入試直前に確認｜合格！クエスト](https://trailfusionai.com/quest/juken/science-animals/): 中学受験の理科・動物と人体を入試直前に総復習。こん虫のからだと変態、セキツイ動物5グループの比較表、消化液と吸収、心臓と血液の流れ、呼吸、人のたんじょう。確認問題6問つき。
+- [中学受験 理科 植物のまとめ｜花のつくり・光合成・蒸散を入試直前に確認｜合格！クエスト](https://trailfusionai.com/quest/juken/science-plants/): 中学受験の理科・植物を入試直前に総復習。花のつくりと受粉、種子と発芽の条件、光合成・呼吸・蒸散、道管と師管、ふえ方と散布を表で整理。確認問題6問つき。
+- [中学受験 社会 暗記の直前ガイド｜地理・歴史・公民の覚え方とよく問われる型｜合格！クエスト](https://trailfusionai.com/quest/juken/social-anki/): 中学受験の社会を入試直前に総復習。地理（農業・工業・貿易）、歴史（時代別の年表）、公民（国会・内閣・裁判所・憲法）のよく問われる型と覚え方。確認問題6問つき。
+- [王国マップ｜学んで建てて、16の領地へ｜合格！Quest](https://trailfusionai.com/quest/kingdom/): クイズでコインを集め、家やお店、公園、世界の名所を建てよう。学ぶほど王国が育つ合格！Questの遊び方を実画面で紹介。
+- [合格！クエストの料金と無料範囲｜1科目・4科・全科目Pro](https://trailfusionai.com/quest/plans/): 合格！クエストは、各単元の難易度40の問題を無料で解けます。1科目Pro・中学受験4科Pro・全科目Proの選び方、無料とProのちがいの表、購入の復元と解約の確認方法を案内します。
+- [友だち招待で Pro が7日間無料｜合格！Quest](https://trailfusionai.com/quest/invite/): 招待リンクから合格！クエストを始めると、理科・社会・国語・算数など全科目の Pro が7日間無料。期間が終わると自動で無料に戻ります。
+- [中学受験の理科・社会の復習を、図鑑とクイズで｜合格！Quest](https://trailfusionai.com/quest/rika-shakai/): 中学受験の理科・社会を図鑑とクイズで復習。教材画像や学び方、中学受験4科プランをご紹介します。
+- [中学受験4科の復習を、図鑑とクイズで｜合格！Quest](https://trailfusionai.com/quest/school4/): 中学受験4科を図鑑とクイズで復習。教材画像や学び方、中学受験4科プランをご紹介します。
+- [学習ガイド | 合格クエストと家庭学習](https://trailfusionai.com/study/): 塾の復習、間違えた問題の見直し、漢字・語彙の学習など、合格クエストと紙の教材を組み合わせる使い方を紹介します。
+- [塾のあとの復習のしかた｜中学受験の家庭学習、15分の例](https://trailfusionai.com/study/after-class/): 塾から帰ったあと、何をどれだけ復習すればよいかを科目別に紹介。理科・社会・算数・国語の15分の例、解き直す日の決め方、つかれた日の進め方をまとめました。中学受験の家庭学習向けです。
+- [間違えた問題の復習のしかた｜原因を分けて次につなげる](https://trailfusionai.com/study/review/): 間違えた問題を、知識不足・読み違い・計算ミスなどの原因に分け、復習する場所を決める方法を紹介します。解き直す日の決め方と、紙の教材・アプリの使い分けも。中学受験の家庭学習向けです。
+- [漢字・語彙・慣用句の覚え方｜意味と例文で増やす国語の家庭学習](https://trailfusionai.com/study/words/): 漢字・語彙・慣用句・ことわざを、意味と例文で覚える家庭学習のしかた。読みと意味を分けて確かめる方法、似た意味で組にする覚え方、1日10分の進め方の例を紹介します。
+- [資格勉強アプリ｜宅建・FP・簿記・ITパスポート・SPI3｜合格！クエスト](https://trailfusionai.com/quest/qualifications/): 宅建士・FP・簿記・ITパスポート・SPI3を、図鑑と問題、まちがい直しで学ぶ合格！クエスト。収録単元と実教材を確認し、目標の資格から始められます。
+- [高校受験・高校入試の勉強アプリ｜5教科を絵と問題で復習｜合格！クエスト](https://trailfusionai.com/quest/highschool/): 高校受験向けの数学・英語・国語・理科・社会を、276単元の短い問題と絵の解説で復習。中1の基礎から難関校の発展まで、単元一覧と実際の問題を紹介します。
+- [大学受験・共通テストの勉強アプリ｜10教材を単元別に復習｜合格！クエスト](https://trailfusionai.com/quest/university/): 大学受験向けの英語・数学ⅠA・情報Ⅰ・物理・化学・生物・日本史・世界史・地理・公共／政治・経済を、短い問題と絵の解説、まちがい直しで復習。合格！クエストの収録単元と学び方を紹介します。
+- [大学受験 情報Ⅰの勉強アプリ｜共通テスト対策45単元6,512問｜合格！クエスト](https://trailfusionai.com/quest/university/information/): 共通テストの情報Ⅰに向けて、情報社会・情報デザイン・プログラミング・データ活用の45単元・6,512問を復習するアプリ。2進数、共通テスト用プログラム表記、IPアドレスなどを短い問題で確かめられます。
+- [大学受験 数学ⅠAの勉強アプリ｜48単元＋模試4回で復習｜合格！クエスト](https://trailfusionai.com/quest/university/math-ia/): 大学受験の数学ⅠAを、数と式・二次関数・図形と計量・データの分析・確率・図形の性質の48単元と、オリジナル模試4回の計2,000問で復習するアプリ。解き方の筋道を短い問題で確かめられます。
+- [大学受験 地理の勉強アプリ｜共通テスト地理を55単元で復習｜合格！クエスト](https://trailfusionai.com/quest/university/geography/): 大学受験の地理を、地図・自然環境、産業・貿易、人口・都市、地誌の55単元・7,800問で復習するアプリ。雨温図・時差・人口ピラミッドなど、資料問題でつまずく所の見直し順も紹介します。
+- [大学受験 日本史の勉強アプリ｜原始〜現代60単元8,400問｜合格！クエスト](https://trailfusionai.com/quest/university/japanese-history/): 大学受験の日本史を、原始・古代から現代、歴史総合まで60単元・8,400問で復習するアプリ。合格！クエストの日本史教材です。時代の順序・史料・文化史でつまずく所の見直し順も紹介します。
+- [大学受験 化学の勉強アプリ｜理論・無機・有機を52単元で復習｜合格！クエスト](https://trailfusionai.com/quest/university/chemistry/): 大学受験の化学を、物質の構成と状態・反応とエネルギー・無機・有機・高分子の52単元・6,240問で復習するアプリ。モル計算や平衡などの理論と、物質の性質を短い問題で確かめられます。
+- [大学受験 物理の勉強アプリ｜力学・電磁気・波動を55単元で復習｜合格！クエスト](https://trailfusionai.com/quest/university/physics/): 大学受験の物理を、力学17・熱5・波動11・電磁気14・原子7などの55単元・6,600問で復習するアプリ。力の図示、回路、干渉の条件などを、絵と短い問題で確かめられます。
+- [日本語クエスト・English Quest｜2つの語学教材をひとつに｜合格！クエスト](https://trailfusionai.com/quest/languages/): 日本語クエストとEnglish Questを、合格！クエストの中で選べます。生活日本語・JLPT・JFT-Basic、英語の語彙・文法・読解など、2つの語学教材の内容と始め方を紹介します。
+- [問題と図鑑の見本｜中学受験・大学受験・資格の18教材を掲載｜合格！クエスト](https://trailfusionai.com/quest/materials/): 合格！クエストの27教材のうち、中学受験4科・大学受験6科目・資格・就職・語学など18教材の実際の問題図解と図鑑を大きく掲載。例題3問の解説で、学び方を始める前に確かめられます。
+- [中学受験理科の観察・実験を3問で復習｜合格！クエスト](https://trailfusionai.com/quest/study/science-observation/): 顕微鏡の使い方、観察の記録、比べる条件を、合格！クエストの実際の例題と解説で確認。図鑑と問題を行き来する中学受験理科の復習方法を紹介します。
+- [情報Ⅰの二進数・ビットを例題で復習｜大学受験の合格！クエスト](https://trailfusionai.com/quest/study/information-binary/): 2進数から10進数への変換、符号なし整数の最大値、必要なビット数を実際の教材3問で確認。共通テスト情報Ⅰに向けた単元復習の進め方を紹介します。
+- [簿記3級の仕訳を例題と解説で復習｜合格！クエスト](https://trailfusionai.com/quest/study/bookkeeping-journal/): 売掛金の回収、銀行からの借り入れ、掛け仕入れを実際の教材3問で確認。勘定科目の増減から借方・貸方を整理する、簿記の単元復習を紹介します。
+- [問題の作り方｜過去問の調べ方・自作の方針・報告と修正｜合格！クエスト](https://trailfusionai.com/quest/how-we-make/): 合格！クエストの問題は自作で、過去問は載せていません。過去10年分を目安に公開されている入試・試験問題を調べ、論点と問い方をもとに見直す手順と、誤りの報告・修正のしかたを説明します。
+- [高校受験 数学アプリ｜48単元7,400問を図と解説で復習｜合格！クエスト](https://trailfusionai.com/quest/highschool/math/): 高校受験の数学を、正負の数から三平方の定理まで48単元・7,400問で復習するアプリ。関数・図形・確率でつまずく所の見直し順と、相似・立体・関数の問題例3問を解説つきで紹介します。
+- [高校受験 英語アプリ｜中1〜中3文法・単語・長文8,520問｜合格！クエスト](https://trailfusionai.com/quest/highschool/english/): 高校受験の英語を、中1〜中3の文法、単語・熟語、長文、英作文まで58単元・8,520問で復習するアプリ。学年別の見直し順と、進行形・語順・関係代名詞の問題例を解説つきで紹介します。
+- [高校受験 国語アプリ｜古文・漢文・文法・漢字7,320問｜合格！クエスト](https://trailfusionai.com/quest/highschool/kokugo/): 高校受験の国語を、漢字・語句・文法・説明文・小説・古文・漢文・作文の50単元・7,320問で復習するアプリ。古語と口語文法の見直し順と、実際の問題例3問を解説つきで紹介します。
+- [高校受験 理科アプリ｜4分野55単元8,960問を図で復習｜合格！クエスト](https://trailfusionai.com/quest/highschool/science/): 高校受験の理科を、生物・化学・物理・地学と科学技術の55単元・8,960問で復習するアプリ。電流・イオン・天体でつまずく所の見直し順と、気体・前線・電磁石の問題例を解説つきで紹介します。
+- [高校受験 社会アプリ｜地理・歴史・公民65単元9,480問｜合格！クエスト](https://trailfusionai.com/quest/highschool/social/): 高校受験の社会を、地理30・歴史19・公民15と融合1の65単元・9,480問で復習するアプリ。時差、時代の順序、三権の見直し順と、日付変更線や楽市楽座の問題例を解説つきで紹介します。
+- [大学受験 英語アプリ｜共通テストの大問別54単元7,760問｜合格！クエスト](https://trailfusionai.com/quest/university/english/): 大学受験の英語を、共通テストのリーディング・リスニングの大問別と、語彙・文法の基礎の54単元・7,760問で復習するアプリ。大問ごとの練習順と、多義語・時制・図表の問題例を紹介します。
+- [大学受験 生物の勉強アプリ｜共通テスト生物50単元6,000問｜合格！クエスト](https://trailfusionai.com/quest/university/biology/): 大学受験の生物を、代謝・遺伝情報・環境応答・生態・進化の50単元・6,000問で復習するアプリ。実験考察につながる見直し順と、遺伝・神経・翻訳の問題例3問を解説つきで紹介します。
+- [大学受験 世界史アプリ｜世界史探究60単元7,200問を復習｜合格！クエスト](https://trailfusionai.com/quest/university/world-history/): 大学受験の世界史を、古代文明から現代と歴史総合まで60単元・7,200問で復習するアプリ。地域と時代が混ざるときの整理の順番と、モンゴル帝国・三十年戦争などの問題例を解説つきで紹介します。
+- [大学受験 公共・政治経済アプリ｜59単元7,040問を図で復習｜合格！クエスト](https://trailfusionai.com/quest/university/civics/): 大学受験の公共と政治・経済を、思想・憲法・経済・国際の59単元・7,040問で復習するアプリ。需要と供給、為替でつまずく所の見直し順と、豊作貧乏・拒否権・為替介入の問題例を解説します。
+- [中学受験 理科 天体のまとめ｜月・太陽・星の表と計算｜合格！クエスト](https://trailfusionai.com/quest/juken/science-astronomy/): 中学受験の理科・天体を入試直前に総復習。月の形と見える時刻、太陽の南中高度の求め方、星の動く角度（1時間15度・1か月30度）、日食と月食を表で整理。確認問題6問つき。
+- [中学受験 理科 水溶液のまとめ｜性質・気体・中和の計算｜合格！クエスト](https://trailfusionai.com/quest/juken/science-solutions/): 中学受験の理科・水溶液を入試直前に総復習。酸性・中性・アルカリ性の分類、指示薬の色、金属との反応、気体の集め方、濃度・溶解度・中和の計算例を表で整理。確認問題6問つき。
+- [中学受験 社会 歴史年表のまとめ｜年号と流れを時代順に｜合格！クエスト](https://trailfusionai.com/quest/juken/social-history/): 中学受験の歴史を、弥生時代から昭和・平成まで年表で総復習。時代ごとの年号と「なぜ起きたか」、土地制度・外交・法律のテーマ別の流れ、並べ替え問題の考え方。確認問題6問つき。
 
-## Pages
-- [Apps catalog](https://trailfusionai.com/apps.html) / [English](https://trailfusionai.com/en/apps.html)
-- [Gokaku! Quest site](https://trailfusionai.com/quest/) with [course guides](https://trailfusionai.com/quest/#courses) and [pricing](https://trailfusionai.com/quest/plans/)
-- [Entrance-exam (chugaku juken) subject guides](https://trailfusionai.com/quest/juken/), [pre-exam guides](https://trailfusionai.com/quest/juken/last-2-months/) and [FAQ](https://trailfusionai.com/quest/faq/)
-- [About the maker](https://trailfusionai.com/about/)
-- [Support, app terms and privacy](https://trailfusionai.com/support/)
-- [The maker's garage](https://trailfusionai.com/garage/): personal notes on road trips, a camper-van DIY build and Hiace maintenance. These are hobby records, not apps.
-- [Camper van DIY: interactive 3D floor plan](https://trailfusionai.com/camping.html) (Japanese)
-- [Maintenance: understand your van in 3D](https://trailfusionai.com/maintenance.html) (Japanese)
+## 車旅・DIY・運営者
+- [アプリ一覧](https://trailfusionai.com/apps.html): TrailFusion AI のアプリ一覧。合格！クエスト、もちのへや、車旅コンシェルジュ、Reel Make、VoiceLink AI通訳など、App Store 公開中の12本と規約・サポート。
+- [開発者について｜親子の学びから始まった12の物語](https://trailfusionai.com/about/): 「勉強しなさい」を「もう1問！」へ。40代でAIを使ったアプリ開発に挑んだTrailFusion AIの開発者が、息子の中学受験、最初の失敗、教材の工夫、利用者の声から学んだ4か月を12枚のイラストで語ります。
+- [教育・EdTech・マーケティングの協業](https://trailfusionai.com/partners/): 教育関係者、学校・塾、EdTech、ASO・アプリマーケティング、BtoCグロース、AI開発、Mobility・Travel Techの協業・共同開発パートナーを募集しています。
+- [サポート | 合格クエスト・車旅・各種アプリ](https://trailfusionai.com/support/): TrailFusion AIのアプリとサイトの問い合わせ窓口。合格クエスト、車旅コンシェルジュなどの利用規約とプライバシーポリシーをまとめています。
+- [つくり手のガレージ｜車旅・キャンピングカーDIY・ハイエース整備](https://trailfusionai.com/garage/): アプリづくりの原点になった、つくり手の趣味と記録。車旅の記録と絶景ロード図鑑、キャンピングカーDIY、ハイエース整備のページをまとめています。
+- [キャンピングカーDIY｜3Dの間取りと製作ガイド](https://trailfusionai.com/camping.html): ハイエース200系のDIYキャンピングカー。触って楽しむ3D、用途別レイアウト、23の製作工程、サブバッテリーと8ナンバー取得を実車写真・動画で紹介。
+- [ハイエースDIYキャンピングカー製作ガイド｜用途別レイアウト・基礎工事・内装・電装・構造変更まで完全解説](https://trailfusionai.com/camping-guide.html): ハイエース200系を自作キャンピングカーへ。用途別レイアウト6選・ベース車選び・基礎工事（制振断熱床下地）・内装仕上げ・電装（LiFePO4/ソーラー/FFヒーター）・8ナンバー構造変更まで、DIY初心者でも迷わないステップガイド。
+- [整備｜3Dで愛車の仕組みを知る](https://trailfusionai.com/maintenance.html): ハイエースの座席を開け、床下をのぞき、部品から整備を知る。4WDの3D車両・構造解説・工程ガイド・整備記録がつながるインタラクティブガイド。
+- [車旅の入口 | アプリ・ドライブルート・旅の記録](https://trailfusionai.com/travel/): 車旅コンシェルジュで泊まる場所を探し、絶景ロード図鑑で寄り道を見つける。自分らしいペースで、日本を巡るための入口です。
+- [車旅から始まった物語](https://trailfusionai.com/travel/story.html): ハイエースで日本を巡る経験から生まれた、車旅コンシェルジュとTrailFusion AIの原点。
+- [絶景ロード図鑑 | 車旅のドライブルート](https://trailfusionai.com/drive-routes/): 地域やテーマから日本のドライブルートを探すインタラクティブな地図。車旅コンシェルジュやDIY・整備のコンテンツも紹介します。
+- [コインパーキングの料金相場【全国】1時間400円・24時間1,300円](https://trailfusionai.com/car-concierge/parking/): コインパーキングの駐車料金は、全国の中央値で1時間400円、24時間1,300円、夜18時〜翌8時900円。約7万件を集計し、36都道府県・234市区町村の相場と、高い・安いエリアを比べられます。
 
-## 日本語の要約（2026-11-15）
-合格！クエスト（TrailFusion AI・提供者名 hiroaki yuasa）は、中学受験（小学4〜6年生）の理科・社会・国語・算数を、問題文を自作した一問一答（4択・アプリ独自の難易度40・50・60・70の4段階）で復習する学習アプリです。これから過去10年分を目安に入試問題を調べて、単元と問題を見直していきます。【今後の取り組み】中学受験・共通テスト・一部の資格試験について、過去10年分を目安に、公開されている入試・試験問題を調べ、よく出る論点と問い方をもとに、単元の構成と問題を教材ごとに見直していきます。問題文は自作しており、過去問をそのまま載せてはいません。2026年11月に決めた取り組みで、教材ごとに順番に進め、終わった教材から調べた試験名と年度をお知らせします。公開されている年度が10年に満たない学校・試験は、確認できた範囲で調べます。共通テスト情報Ⅰの本試験は2025年度からです。過去問が公開されていない試験（運転免許・SPI3など）と語学は対象外です。合格を保証するものではありません。調べ方は[問題の作り方](https://trailfusionai.com/quest/how-we-make/)にまとめています。まちがえた問題をためて解き直せるので、入試直前の暗記の仕上げに向いています。同じアプリで資格・語学（ITパスポート・FP・簿記・宅建士・SPI3・日本語・英語・運転免許）も学べます。iPhone・iPad（App Store）とAndroid（Google Play）で配信。ダウンロード無料・アプリ内課金あり。塾や過去問演習の代わりではなく、復習と確認の補助教材で、合格を保証するものではありません。
+## English
+- [TrailFusion AI | Create videos, translate and learn languages](https://trailfusionai.com/en/): Create with Reel Make, translate with VoiceLink AI Translator, and learn Japanese or English with Japanese Quest, English Quest and BuddyTalk. Apps by TrailFusion AI.
+- [All apps](https://trailfusionai.com/en/apps.html): Apps for creating, translating and learning: Reel Make, VoiceLink AI Translator, Japanese Quest, English Quest and BuddyTalk, with download links, privacy and support.
+- [BuddyTalk | Start with a short reply. Keep the conversation going.](https://trailfusionai.com/en/buddytalk.html): Practise English with AI characters. Say or type a reply, hear your partners answer, and get help with what to say next. Start with a simple hello and build at your own pace.
+- [Mochi | Talk, and your feelings turn into words.](https://trailfusionai.com/en/mochi.html): Mochi, a soft little companion, is waiting in your room. Tell it about your day, the good parts and the cloudy ones. Mochi listens, nods and reacts with its face and body.
+- [Reel Make | Pick your photos. Get a reel with narration.](https://trailfusionai.com/en/reelmake.html): Reel Make turns a few photos or short clips on your phone into a finished vertical reel. AI handles structure, narration, captions and cuts, so no editing skills are needed.
+- [VoiceLink AI Translator | What you say never leaves the device.](https://trailfusionai.com/en/voicelink.html): VoiceLink is a live interpreter that runs 100% on your iPhone or iPad. Speech recognition, translation and summaries happen on the device, and after a one-time model download it works in airplane mode.
+- [Word Blaster | Words fly at you as enemies.](https://trailfusionai.com/en/word-blaster.html): Word Blaster is a shooting game for learning vocabulary. Pick the right translation to blast the words out of the sky.
+- [Gokaku Quest | Learn Japanese & English | Japanese Quest & English Quest](https://trailfusionai.com/en/quest/): Learn Japanese or English in one app. Explore Japanese Quest and English Quest, with quizzes, illustrated guides and English explanations in supported content.
 
-### 中学受験の科目別ガイド
-- [中学受験 理科・社会・国語・算数アプリ（総合）](https://trailfusionai.com/quest/juken/)
-- [中学受験 理科アプリ](https://trailfusionai.com/quest/juken/science/)：36単元・7,742問。生命・地球・物質・エネルギー。
-- [中学受験 社会アプリ](https://trailfusionai.com/quest/juken/social/)：53単元・5,327問。地理・歴史・公民。
-- [中学受験 国語アプリ](https://trailfusionai.com/quest/juken/kokugo/)：94単元・4,550問。語彙・ことわざ慣用句・漢字・ことばのきまり・読解。
-- [中学受験 算数アプリ](https://trailfusionai.com/quest/juken/math/)：55単元・6,600問。数と計算・変化と関係・データの活用・図形・文章題。
-- [中学受験 暗記アプリ](https://trailfusionai.com/quest/juken/anki/)：4択で思い出し、まちがい直しで定着。
-- [よくある質問](https://trailfusionai.com/quest/faq/)、[料金・購入ガイド](https://trailfusionai.com/quest/plans/)、[中学受験4科](https://trailfusionai.com/quest/school4/)、[問題の作り方](https://trailfusionai.com/quest/how-we-make/)
-数は2026年10月25日確認の収録データ（無料・Pro対象を含む）。各問題はアプリ独自の難易度40・50・60・70の4段階（模試の偏差値とは別）。
-
-### 入試直前の要点ガイド（2026-11-15）
-- [中学受験 理科 植物のまとめ](https://trailfusionai.com/quest/juken/science-plants/)：花のつくり・種子と発芽・光合成と蒸散・道管と師管。
-- [中学受験 理科 動物・人体のまとめ](https://trailfusionai.com/quest/juken/science-animals/)：こん虫・セキツイ動物・消化・血液と呼吸。
-- [中学受験 社会 暗記の直前ガイド](https://trailfusionai.com/quest/juken/social-anki/)：地理・歴史・公民のよく問われる型。
-- [中学受験 直前2か月の理科・社会 暗記の進め方](https://trailfusionai.com/quest/juken/last-2-months/)：時期ごとの計画・1日15〜20分の量の目安・まちがい直し。
-
-### 単体アプリとの関係
-- 合格理科クエスト（理科だけの単体アプリ）: https://apps.apple.com/jp/app/id6772644144
-- 合格！国語クエスト（国語だけの単体アプリ）: https://apps.apple.com/jp/app/id6780125916
-- 合格！クエスト（統合版・4科まとめて）: https://apps.apple.com/jp/app/id6775411516 / Google Play: com.gokakushakaiquest.app
-- 以前の「合格！社会クエスト」のストア掲載ページは、現在は統合版です。
-- 単体アプリの購入と学習記録は、アプリ内の案内に沿って統合版へ引き継げます。
-
-### 無料とPro
-ダウンロード無料・アプリ内課金あり。利用できる問題・機能・プランは教材や配信版によって異なります。現在の利用範囲と価格はアプリ内の案内・購入画面でご確認ください。
-
-### 資格・語学（別セクション）
-合格！クエストでは宅建士・FP・日商簿記・ITパスポート・SPI3・日本語（JLPT・JFT-Basic対策）・英語（TOEIC・TOEFLなど）・運転免許（学科）も学べます。 [中学受験・資格・語学等の教材一覧](https://trailfusionai.com/quest/#courses)
-
-<!-- quest-growth:facts:start -->## 合格！クエストの学習目的別ガイド（2026-12-20確認）
-
-合格！クエストは、中学受験4科、高校受験5教科、大学受験10教材、資格・就職5教材、語学2教材、運転免許の27教材を選べる学習アプリです。ダウンロード無料、アプリ内課金あり。問題、図鑑、画像、読み上げ、プランの利用範囲は教材と配信版で異なるため、アプリ内の案内を確認してください。
-
-- [中学受験4科](https://trailfusionai.com/quest/juken/)：理科・社会・国語・算数。従来の教科別ページを継続。
-- [高校受験の5教科](https://trailfusionai.com/quest/highschool/)：数学・英語・国語・理科・社会、276単元・41,680問。中1の復習から難関校の発展まで。問題は自作で、過去問集ではありません。
-- [大学受験の10教材](https://trailfusionai.com/quest/university/)：英語・数学ⅠA・情報Ⅰ・物理・化学・生物・日本史・世界史・地理・公共／政治・経済。独自作成の問題・解説を使う復習用教材で、過去問集ではありません。
-- [資格・就職](https://trailfusionai.com/quest/qualifications/)：宅建士・FP・簿記・ITパスポート・SPI3。
-- [大学受験 情報Ⅰ](https://trailfusionai.com/quest/university/information/)：45単元。情報社会・情報デザイン・コンピュータ・データ活用。用語だけでなく、しくみや考え方を問題で確認します。
-- [大学受験 数学ⅠA](https://trailfusionai.com/quest/university/math-ia/)：52単元。数と式、関数、図形、データ、場合の数と確率。解き方の筋道を確かめながら、苦手な単元を復習します。
-- [大学受験 地理](https://trailfusionai.com/quest/university/geography/)：55単元。地図・自然環境・産業・人口・地誌。地域の特徴や資料の読み取りを、単元別の問題で確かめます。
-- [大学受験 日本史](https://trailfusionai.com/quest/university/japanese-history/)：60単元。原始・古代から近現代まで。史料の読み方や、政治・社会・文化のつながりを問題で復習します。
-- [大学受験 化学](https://trailfusionai.com/quest/university/chemistry/)：52単元。物質の構成と状態、化学反応、無機物質、有機化合物など。用語と現象をつなげ、単元ごとに理解を確かめます。
-- [大学受験 物理](https://trailfusionai.com/quest/university/physics/)：55単元。力学、熱、波、電気・磁気、原子など。現象と法則の関係を整理し、苦手な単元から問題で復習します。
-
-受験する試験の全範囲の網羅や合格・得点向上を保証するものではありません。以前の12教材・99,075問・6,074図鑑ページという数値は2026年10月25日の旧スナップショットであり、27教材の現在の合計ではありません。
-<!-- quest-growth:facts:end -->
-
-<!-- quest-expansion:language-facts:start -->## Global language-learning scope (2026-11-21)
-
-Japanese Quest (japanese-everyday) and English Quest (english-travel) are the two Gokaku Quest courses for international learners. They are courses in the same app, not separate downloads. English explanations are supported; lessons, images, audio, explanation languages and purchase options vary by content, OS and version. Japanese entrance-exam and qualification courses use Japanese. Do not describe all 18 courses as available in English.
-
-- [Compare the two language courses](https://trailfusionai.com/en/quest/)
-- [Japanese Quest](https://trailfusionai.com/en/japanese-quest.html): everyday Japanese A1–B1, JLPT N5–N1 study tracks and JFT-Basic study track. Learning language: Japanese.
-- [English Quest](https://trailfusionai.com/en/eigo-quest.html): phonics, vocabulary, grammar, conversation expressions, idioms, reading and writing topics. Learning language: English.
-- [日本語の語学教材ガイド](https://trailfusionai.com/quest/languages/)
-
-The Japanese university-entrance section lists the six released courses: Information I, Math IA, Geography, Japanese History, Chemistry and Physics. Its 319 listed entries consist of 315 learning units and four original Math IA mock tests. These are Japanese-language supplementary study materials, not a claim of complete exam coverage. Public Affairs / Politics and Economics is not advertised as released.
-
-Free download with in-app purchases. Do not infer that every feature or lesson is free or included in one plan. A website translation does not mean every course is translated. This file is supplementary; the public HTML pages are the primary source.
-<!-- quest-expansion:language-facts:end -->
-<!-- quest-material:study-links:start -->
-
-## Actual material previews and learning examples
-
-- [実際の問題と図鑑：18教材](https://trailfusionai.com/quest/materials/)
-- [中学受験理科：観察・実験の3問](https://trailfusionai.com/quest/study/science-observation/)
-- [情報Ⅰ：二進数・ビットの3問](https://trailfusionai.com/quest/study/information-binary/)
-- [簿記3級：仕訳の3問](https://trailfusionai.com/quest/study/bookkeeping-journal/)
-
-The previews show real released teaching materials, not reconstructed native app screens. The three study pages retain original questions and explanations, provide extra study guidance, and link to relevant courses. Website samples are not proof of free access to every corresponding app lesson. Original study questions are not official past exam questions. Public visible HTML is the primary source.
-<!-- quest-material:study-links:end -->
-
-
-## Buddy Health
-- [Buddy Health](https://trailfusionai.com/buddy-health/): Meals, movement and sleep journaling by TrailFusion AI. Preparing for release. Main interface Japanese; Mochi conversations Japanese, English, Chinese and Korean. Not a medical device.
-- [Privacy](https://trailfusionai.com/buddy-health/privacy/)
-- [Support](https://trailfusionai.com/buddy-health/support/)
+## Optional
+- [All pages with descriptions](https://trailfusionai.com/llms-full.txt)
+- [Sitemap](https://trailfusionai.com/sitemap.xml)

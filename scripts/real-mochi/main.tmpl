@@ -1,0 +1,97 @@
+<main id="main" class="rl">
+<section class="rl-hero" aria-labelledby="rl-title">
+  <div class="rl-wrap rl-hero-grid">
+    <div class="rl-hero-copy">
+      <nav class="rl-crumbs" aria-label="パンくず"><a href="/">ホーム</a> / <a href="/mochi.html">もちのへや</a> / <span>リアルもち</span></nav>
+      <h1 id="rl-title"><span class="rl-name">リアルもち</span>もちが、<br>あなたの机に。</h1>
+      <p class="rl-lead">iPhoneアプリ「もちのへや」の「もち」が、手のひらサイズの体を持ちます。見て、聞いて、話して、動く。いつでもそばにいる、小さな相棒ロボットです。</p>
+      <p class="rl-when"><b>2027年 発売予定</b><span>開発中</span></p>
+      <div class="rl-actions"><a class="rl-btn" href="#reserve">先行予約する</a><a class="rl-link" href="#play">先に、もちとあそぶ</a></div>
+      <p class="rl-fine">先行予約に、お金はかかりません。</p>
+    </div>
+    <div class="rl-hero-pic" data-live="hero" data-face="idle"><picture><source media="(max-width:720px)" srcset="{{A}}hero-m.webp"><img src="{{A}}hero.webp" alt="リアルもちの完成イメージ。白くて丸い体に小さな耳と手足があり、顔の画面でほほえんでいる" width="1200" height="1200" fetchpriority="high"></picture>
+      <p class="rl-say" data-hero-say aria-hidden="true">こんにちは、もちだよ。</p></div>
+  </div>
+  <p class="rl-wrap rl-note">{{note}}</p>
+</section>
+
+<section class="rl-out" aria-labelledby="rl-out-t">
+  <div class="rl-wrap rl-out-grid">
+    <div class="rl-out-stage" data-out><img class="rl-phone" src="{{A}}app.webp" alt="もちのへやの画面。おへやで、もちが待っている" width="440" height="928" loading="lazy"><img class="rl-ghost" src="{{A}}app-mochi.webp" alt="" width="420" height="403" loading="lazy"><img class="rl-body" src="{{A}}hero-m.webp" alt="画面から出てきたリアルもち（イメージ）" width="640" height="640" loading="lazy"></div>
+    <div><h2 id="rl-out-t">画面の中の相棒が、<br>外へ出てきます。</h2><p>いつもの会話も、19種類の表情も、「もちのへや」のもちのまま。iPhoneとWi-Fiでつながって話し、会話の気持ちに合う表情としぐさを、アプリが選んで届けます。</p><p>iPhoneがそばにないときも、まばたきや、なでたときの反応、あいさつなどの簡単な反応はする設計です。</p></div>
+  </div>
+</section>
+
+<section class="rl-play" id="play" aria-labelledby="rl-play-t">
+  <div class="rl-wrap">
+    <div class="rl-head"><h2 id="rl-play-t">もちと、あそんでみる。</h2><p>ボタンを押すと、表情としぐさが変わります。頭をなでても、よろこびます。</p></div>
+    <div class="rl-play-grid">
+      <div class="rl-stage" data-stage><img src="{{A}}idle.webp" alt="こちらを見ているリアルもち（イメージ）" width="720" height="660" loading="lazy"><canvas width="720" height="660" hidden aria-hidden="true"></canvas><div class="rl-fx" aria-hidden="true"></div><p class="rl-say" data-say role="status">なでてみて。</p></div>
+      <div class="rl-panel">
+        <h3>しぐさ</h3><div class="rl-moves">{{moves}}</div>
+        <h3>19の表情</h3><div class="rl-faces">{{faces}}</div>
+        <p class="rl-js">表情としぐさの切り替えには、JavaScriptが必要です。</p>
+      </div>
+    </div>
+    <p class="rl-small">体を左右へ約30度ずつ回し、右手と左手を体の前で別々に上げ下げする設計です。画面の動きは、設計上の動く範囲で作ったイメージです。</p>
+  </div>
+</section>
+
+<section class="rl-sense" aria-labelledby="rl-sense-t">
+  <div class="rl-wrap"><div class="rl-head"><h2 id="rl-sense-t">見て、聞いて、話す。</h2><p>もちの目・耳・声は、こんなふうに設計しています。</p></div>
+    <div class="rl-eye"><div class="rl-eye-pic" data-eye><img src="{{A}}f95.webp" alt="足のあいだのカメラが隠れているところ" width="720" height="540" loading="lazy" data-eye-shut><img src="{{A}}f0.webp" alt="足のあいだからカメラが顔を出したところ" width="720" height="540" loading="lazy" data-eye-open></div>
+      <div><h3>目は、足のあいだに。</h3><p>カメラはふだん隠れていて、使うときだけ、くるっと顔を出します。人の顔がある方を見つけて、そちらを向きます。「これ見て」と見せた物も見ます。</p><p>だれの顔かを見分けること（顔認証）はしません。</p><button type="button" class="rl-btn sub" data-eye-btn aria-pressed="false" hidden>カメラを出す</button></div></div>
+    <ul class="rl-pair"><li><h3>聞く</h3><p>マイクで、あなたの声を聞きます。消音は画面とタッチで。消音のあいだは、画面に「消音中」と出し続けます。</p></li><li><h3>話す</h3><p>スピーカーから、もちの声で答えます。話すときは口が動き、うれしい話には、うれしい顔をします。</p></li></ul>
+  </div>
+</section>
+
+<section class="rl-touch" aria-labelledby="rl-touch-t"><div class="rl-wrap rl-touch-grid">
+  <div class="rl-lift" data-lift data-face="surprised"><img src="{{A}}lift.webp" alt="持ち上げられて、おどろいた顔のリアルもち（イメージ）" width="760" height="760" loading="lazy"></div>
+  <div><h2 id="rl-touch-t">なでると、目を細める。<br>持ち上げると、びっくり。</h2><p>頭のタッチと、持ち上げやゆれを感じるセンサーで、さわったことに気づきます。</p><p>電池を内蔵し、机からリビングへ連れていけます。戻ったら、市販のQi2充電パッドに置いて充電する設計です。</p></div></div></section>
+
+<section class="rl-quiz" aria-labelledby="rl-quiz-t"><div class="rl-wrap">
+  <div class="rl-head"><p class="rl-plan">構想・開発予定</p><h2 id="rl-quiz-t">もちが、問題を出してくれる。</h2><p>学習アプリ「合格！クエスト」とつながる計画です。もちが声で問題を出し、お子さんが答えると、表情と動きでいっしょによろこびます。</p></div>
+  <div class="rl-quiz-card"><div class="rl-quiz-pic" data-live="room-study" data-face="excited">{{room:study|勉強机のノートのそばにいるリアルもち（イメージ）}}</div>
+    <div class="rl-quiz-q"><p class="rl-q">「もんだい。こん虫のあしは、ぜんぶで何本？」</p><div class="rl-ans" data-quiz>{{answers}}</div><p class="rl-re" data-quiz-re role="status">答えは6本。こん虫のあしは、胸から3対（6本）出ています。</p></div></div>
+  <p class="rl-small">連携の内容・時期は決まっていません。上は、場面を伝えるための見本です。</p>
+</div></section>
+
+<section class="rl-day" aria-labelledby="rl-day-t"><div class="rl-wrap"><div class="rl-head"><h2 id="rl-day-t">朝から夜まで、となりに。</h2><p>こんな毎日をめざして、設計しています。</p></div></div>
+  <ol class="rl-day-list">{{day}}</ol>
+</section>
+
+<section class="rl-safe" aria-labelledby="rl-safe-t"><div class="rl-wrap"><div class="rl-head"><h2 id="rl-safe-t">いっしょに暮らすから、<br>先に決めたこと。</h2></div>
+  <dl class="rl-safe-list">{{safe}}</dl></div></section>
+
+<section class="rl-spec" aria-labelledby="rl-spec-t"><div class="rl-wrap"><div class="rl-head"><h2 id="rl-spec-t">ハードとソフト</h2><p>すべて設計上の予定です（2026年12月23日時点）。</p></div>
+  <div class="rl-tables">{{specs}}</div><p class="rl-note">{{note}}</p></div></section>
+
+<section class="rl-now" aria-labelledby="rl-now-t"><div class="rl-wrap"><div class="rl-head"><h2 id="rl-now-t">開発の、いま。</h2><p>完成した実機は、まだありません。設計と、試作の準備を進めているところです。だから、このページの画像はすべてイメージです。</p></div>
+  <ol class="rl-steps"><li class="on"><b>設計と試作の準備</b><span>いま、ここ</span></li><li><b>試作</b><span>形・動き・音を実物で確かめる</span></li><li><b>安全と使い心地の確認</b><span>直しながら仕上げる</span></li><li><b>発売</b><span>2027年予定</span></li></ol></div></section>
+
+<section class="rl-reserve" id="reserve" aria-labelledby="rl-res-t"><div class="rl-wrap rl-res-grid">
+  <div><h2 id="rl-res-t">先行予約</h2><p>発売が決まったら、いちばん先にお知らせします。価格を見てから、買うかどうかを決めてください。</p>
+    <ul class="rl-ticks"><li>いま、お金はいただきません</li><li>購入の契約ではありません</li><li>いつでも取り消せます</li></ul><p class="rl-note">{{note}} 価格・発売日・販売する地域は、まだ決まっていません。</p></div>
+  <div class="rl-form-box">
+    <noscript><p class="rl-nojs">予約フォームにはJavaScriptが必要です。使えないときは、<a href="/support/">お問い合わせ・サポートのページ</a>からご連絡ください。</p></noscript>
+    <form class="rl-form" id="reserve-form" novalidate>
+      <p class="rl-err-sum" data-err role="alert" tabindex="-1" hidden></p>
+      <div class="rl-f"><label for="r-email">メールアドレス <i>必須</i></label><input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="r-email-e"><p class="rl-e" id="r-email-e"></p></div>
+      <div class="rl-f"><label for="r-qty">希望する台数 <i>必須</i></label><select id="r-qty" name="quantity" required><option value="1" selected>1台</option><option value="2">2台</option><option value="3">3台</option><option value="4">4台</option><option value="5">5台</option></select></div>
+      <fieldset class="rl-f"><legend>使いたい場面 <small>任意・いくつでも</small></legend><div class="rl-uses">{{uses}}</div></fieldset>
+      <div class="rl-f"><label for="r-note">ひとこと <small>任意・200字まで</small></label><textarea id="r-note" name="note" rows="3" maxlength="200" aria-describedby="r-note-h"></textarea><p class="rl-h" id="r-note-h">お名前・住所・お子さんのことなど、個人が分かる内容は書かないでください。</p></div>
+      <div class="rl-trap" aria-hidden="true"><label>ウェブサイト<input name="website" type="text" autocomplete="off" tabindex="-1"></label></div>
+      <div class="rl-f"><label class="rl-check"><input type="checkbox" name="adult" required aria-describedby="r-adult-e"><span>18歳以上、または保護者として申し込みます <i>必須</i></span></label><p class="rl-e" id="r-adult-e"></p></div>
+      <div class="rl-f"><label class="rl-check"><input type="checkbox" name="consent" required aria-describedby="r-consent-e"><span><a href="/real-mochi/privacy.html" target="_blank" rel="noopener">個人情報の扱い</a>に同意します <i>必須</i></span></label><p class="rl-e" id="r-consent-e"></p></div>
+      <p class="rl-terms"><b>お金はいただきません。購入の契約でもありません。</b>発売のときに先にご案内し、価格を見てから、買うかどうかを決められます。</p>
+      <button type="submit" class="rl-btn wide" disabled>先行予約する</button>
+      <p class="rl-wait" data-wait role="status"></p>
+    </form>
+    <div class="rl-done" data-done tabindex="-1" hidden><h3 data-done-t>予約を受け付けました。</h3><p>受付番号</p><p class="rl-code" data-code></p><p><b>確認メールは送りません。</b>受付番号と、下の取り消し用リンクを控えてください。この画面を閉じると、もう表示できません。</p><p class="rl-cancel"><a data-cancel href="/real-mochi/cancel.html">予約の取り消し用リンク</a></p><div class="rl-actions"><button type="button" class="rl-btn sub" data-copy>番号とリンクをコピー</button></div><p class="rl-wait" data-copied role="status"></p></div>
+  </div></div></section>
+
+<section class="rl-faq" aria-labelledby="rl-faq-t"><div class="rl-wrap narrow"><div class="rl-head"><h2 id="rl-faq-t">よくある質問</h2></div>{{faq}}<p class="rl-small">最終更新：<time datetime="2026-12-23">2026年12月23日</time></p></div></section>
+
+<section class="rl-app" aria-labelledby="rl-app-t"><div class="rl-wrap rl-app-in"><img src="{{A}}app-mochi.webp" alt="もちのへやの、もち" width="420" height="403" loading="lazy"><div><h2 id="rl-app-t">もちには、<br>今日から会えます。</h2><p>アプリ「もちのへや」は公開中です。ダウンロードは無料。体ができるまで、おへやで仲よくなっていてください。</p><div class="rl-actions"><a class="rl-btn" href="https://apps.apple.com/jp/app/id6826491845" data-store="apple" data-app="mochi" data-placement="real-mochi">App Storeで見る</a><a class="rl-link" href="/mochi.html">もちのへやの紹介ページ</a></div></div></div></section>
+<button type="button" class="rl-motion" data-motion hidden>動きを止める</button>
+</main>

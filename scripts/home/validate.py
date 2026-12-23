@@ -1,4 +1,4 @@
-"""Browser checks for the animated home and the illustrated Quest pages (about one minute, local only).
+"""Browser checks for the home page, /quest/ and the illustrated Quest pages (about one minute, local only).
 
   python3.13 scripts/home/validate.py      needs playwright and Chrome; outside traffic is blocked
 Each screen size and the click-through run in their own process, side by side.
@@ -76,7 +76,36 @@ def actions(_):
         browser = pw.chromium.launch(channel='chrome', args=ARGS)
         ctx = context(browser, viewport={'width': 1280, 'height': 800}, service_workers='block')
         page = ctx.new_page()
+        # the home page: every app has a scene, a list row and a working detail link
         page.goto(ORIGIN + '/', wait_until='load')
+        ids = page.locator('.scene').evaluate_all('a=>a.map(e=>e.dataset.scene)')
+        check(ids == ['quest', 'car', 'reel', 'voice', 'mochi', 'real', 'buddy', 'word'], f'eight scenes in order {ids}')
+        rows = page.locator('.idx-list a').evaluate_all("a=>a.map(e=>e.getAttribute('href'))")
+        check(len(rows) == 11 and all(page.locator(r).count() == 1 for r in rows), 'every app in the list leads to its own part of the page')
+        share = page.evaluate("document.querySelector('.s-quest').offsetHeight/document.documentElement.scrollHeight")
+        check(share <= .25, f'the Quest scene takes {share:.0%} of the page')
+        missing = [h for h in page.locator('main a[href^="/"]').evaluate_all("a=>[...new Set(a.map(e=>e.getAttribute('href').split(/[?#]/)[0]))]") if h != '/real-mochi/' and not (ROOT / (h.strip('/') + ('/index.html' if h.endswith('/') else ''))).is_file()]
+        check(not missing, f'internal links exist {missing}')
+        check((ROOT / 'real-mochi/index.html').is_file() and (ROOT / 'assets/real-mochi/hero.webp').is_file(), 'the /real-mochi/ page and its picture exist')
+        check('開発中の製品です。画像は設計データから作ったイメージ' in page.locator('.s-real').inner_text(), 'the real mochi scene says it is still in development')
+        page.locator('.want button', has_text='旅する').click()
+        check(page.locator('.idx-list li:not(.off)').count() == 2, 'choosing a purpose picks out matching apps')
+        for i in range(2):  # stacked scenes: each jump lands with that scene on top
+            page.locator('.idx-list a').nth(6 - i * 5).evaluate('e=>e.click()')
+            page.wait_for_timeout(1500)
+            want = ['buddy', 'car'][i]
+            check(page.evaluate("w=>document.elementFromPoint(innerWidth/3,innerHeight/2).closest('.scene')?.dataset.scene===w", want), f'a list link lands on the {want} scene')
+        page.locator('.game').scroll_into_view_if_needed()
+        page.locator('.opts button', has_text='星').click()
+        page.wait_for_function("document.querySelector('[data-word]').textContent==='planet'", timeout=4000)
+        check(True, 'a right answer brings the next word')
+        page.locator('.motion-toggle').click()
+        page.reload(wait_until='load')
+        page.wait_for_timeout(900)
+        check(page.evaluate("!document.documentElement.classList.contains('mo')&&document.getAnimations().filter(a=>a.playState==='running').length===0"), 'home: stopped motion is remembered and nothing moves')
+        page.locator('.motion-toggle').click()
+        check(page.evaluate("document.documentElement.classList.contains('mo')"), 'home: motion can be restarted')
+        page.goto(ORIGIN + '/quest/', wait_until='load')
         page.locator('.film.playing').wait_for(timeout=15000)
         first = page.locator('[data-lv]').inner_text()
         page.wait_for_function("v=>document.querySelector('[data-lv]').textContent!==v", arg=first, timeout=8000)
@@ -130,7 +159,7 @@ def actions(_):
         for name, kw in (('reduced motion', {'reduced_motion': 'reduce'}), ('no JavaScript', {'java_script_enabled': False})):
             ctx = context(browser, viewport={'width': 390, 'height': 844}, **kw)
             page = ctx.new_page()
-            for route in ('/', '/quest/highschool/'):
+            for route in ('/', '/quest/', '/quest/highschool/'):
                 page.goto(ORIGIN + route, wait_until='load')
                 hidden = [t for t in page.locator('main h2').all() if not t.is_visible()] if name == 'no JavaScript' else []
                 check(page.locator('h1').is_visible() and not hidden, f'{name}: {route} headings visible')

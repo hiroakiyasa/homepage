@@ -1,122 +1,422 @@
 # TrailFusion AI
 
-> TrailFusion AI is the indie app studio of Hiroaki Yuasa. It makes apps for learning, talking, travelling and creating. The flagship is Gokaku! Quest, one study app with 18 courses for Japanese junior-high and university entrance exams, certifications, languages and driving theory.
+> TrailFusion AI is the indie app studio of Hiroaki Yuasa (湯浅浩章) in Nagoya, Japan. Its main app is Gokaku! Quest (合格！クエスト), one study app with 27 courses for Japanese junior-high, high-school and university entrance exams, certifications, languages and driving theory. It also makes Car Concierge (車旅コンシェルジュ), a road-trip and parking map for Japan, and apps for translation, video and conversation.
 
-Updated: 2026-11-15
-Website: https://trailfusionai.com/ (Japanese) and https://trailfusionai.com/en/ (English)
-Contact: trailfusionai@gmail.com
-App Store publisher name: hiroaki yuasa
+- Website: https://trailfusionai.com/ (Japanese), https://trailfusionai.com/en/ (English)
+- Contact: trailfusionai@gmail.com / https://trailfusionai.com/business/
+- App Store publisher name: hiroaki yuasa
+- The visible HTML pages are the primary source. This file is an index generated from them.
 
-## Key facts (App Store Japan, 2026-10-25)
-- Apps on the App Store: 12 (as of 2026-10-25); Mochi was released on 2026-11-06.
-- App Store ratings across all apps: 262.
-- Gokaku! Quest: 18 courses as of 2026-11-21. Current course scope and availability: https://trailfusionai.com/quest/ .
+## 合格！クエストの要点（教材数は2026-12-20確認）
+- 何のアプリか: 問題文を自作した4択の一問一答、図鑑、まちがい直しで復習する学習アプリ。iPhone・iPad（App Store）と Android（Google Play）で配信。
+- 教材: 27教材。中学受験4科、高校受験の5教科、大学受験10教材、資格・就職5教材（宅建士・FP・簿記・ITパスポート・SPI3）、語学2教材、運転免許。
+- 中学受験 理科: 59単元・8,615問 https://trailfusionai.com/quest/juken/science/
+- 中学受験 社会: 53単元・5,327問 https://trailfusionai.com/quest/juken/social/
+- 中学受験 国語: 94単元・4,550問 https://trailfusionai.com/quest/juken/kokugo/
+- 中学受験 算数: 55単元・6,600問 https://trailfusionai.com/quest/juken/math/
+- 料金: ダウンロード無料・アプリ内課金あり。無料の範囲と購入方法は https://trailfusionai.com/quest/plans/ 、現在の価格はアプリの購入画面。
+- 難易度40・50・60・70はアプリ独自の4段階で、模試の偏差値とは別。
+- 塾や過去問演習の代わりではなく復習の補助教材。過去問集ではなく、合格を保証しない。
+- 以前の単体アプリ（合格理科クエスト・合格！国語クエスト）の購入と記録は、アプリ内の案内に沿って統合版へ引き継げる。
 
-## Apps
-- [Gokaku! Quest](https://trailfusionai.com/quest/) — Entrance-exam science, social studies, Japanese and math, plus certifications and languages. 18 courses in one app. App Store: https://apps.apple.com/app/id6775411516
-- [Mochi](https://trailfusionai.com/mochi.html) — A soft companion to talk with. Put feelings into words and spend a little time together every day. App Store: https://apps.apple.com/app/id6826491845
-- [Car Concierge](https://trailfusionai.com/car-concierge.html) — Where to rest tonight, parking fees, EV charging and the next destination, on a single map for road trips in Japan. App Store: https://apps.apple.com/app/id6751795223
-- [Reel Make](https://trailfusionai.com/reelmake.html) — Pick photos and clips. AI builds a vertical video with narration and captions. App Store: https://apps.apple.com/app/id6779420680
-- [VoiceLink AI Translator](https://trailfusionai.com/voicelink.html) — Speech recognition, translation and summaries run entirely on the device. Nothing you say is sent to a server. App Store: https://apps.apple.com/app/id6746684736
-- [BuddyTalk](https://trailfusionai.com/buddytalk.html) — English practice with AI characters. Public version: 1.4.6. Version 2.0.0 is being prepared for App Review, with on-device learning after initial setup, 500 free beginner Community Talk scenes and 1,500 two-/three-person scenarios. App Store: https://apps.apple.com/app/id6744263274
-- [English Quest](https://trailfusionai.com/eigo-quest.html) — Grammar, vocabulary and English exams, learned through quizzes and explanations. App Store: https://apps.apple.com/app/id6782028599
-- [Gokaku! FP Quest](https://trailfusionai.com/fp-quest.html) — The six areas of the Japanese financial planner exam, with illustrated guides and questions. App Store: https://apps.apple.com/app/id6812542387
-- [Word Blaster](https://trailfusionai.com/word-blaster.html) — Words fly at you as enemies. A vocabulary shooter for 10 languages. App Store: https://apps.apple.com/app/id6745741796
-- [Wood Golem](https://trailfusionai.com/wood-golem.html) — A strategy puzzle built on the classic stick-taking game, with a golem who grows as you win. App Store: https://apps.apple.com/app/id6739466549
-- [Hacking Timer](https://trailfusionai.com/hacking-timer.html) — An interval timer for Apple Watch that keeps a rhythm of focus and rest. App Store: https://apps.apple.com/app/id6746063846
+## Japanese Quest and English Quest
+Two language courses inside the Gokaku! Quest app. English explanations are supported, but content, audio and purchase options vary by course, OS and version. The entrance-exam and certification courses are in Japanese. Details: https://trailfusionai.com/en/quest/
 
-## BuddyTalk — version 2.0.1 (public, updated 2026-11-15)
-BuddyTalk is an English-learning app from TrailFusion AI. As of 2026-11-15 the public App Store version is 2.0.1 (released 2026-11-07). App Store: https://apps.apple.com/app/id6744263274
+## 駐車場の料金相場データ
+車旅コンシェルジュが収録するコインパーキングの料金表から、市区町村ごとの中央値を集計して公開している。集計日と計算方法は各ページに記載。個別の駐車場の最新料金ではなく、エリアの目安。 https://trailfusionai.com/car-concierge/parking/
 
-- English practice with AI characters: 1,500 Community Talk scenarios at levels 1–10, with 750 for the learner and one AI character and 750 for the learner and two AI characters. The 500 beginner scenarios at levels 1–5 are free. Lessons, stories and grammar steps also support English practice. These are role-plays with AI, not live chats with other users.
-- Free and Pro: the free version includes conversation lessons 1–2, grammar step 1, beginner stories and Community Talk levels 1–5, plus learning support for the first three replies of every conversation. BuddyTalk Pro adds all lessons, grammar and stories, Community Talk levels 6–10, and learning support, pass and translation for every reply. Prices and details are shown in the app and on the App Store.
-- Language support: English remains the practice language. Guidance uses 10 languages in 11 settings: English, Japanese, Simplified Chinese, French (France or Canada), German, Spanish, Korean, Hindi, Brazilian Portuguese and Russian.
-- Device requirements, downloads and offline conditions: see the product page and the App Store listing.
+## アプリ
+- [合格！クエスト｜中学受験・高校受験・大学受験・資格・語学を学ぶアプリ](https://trailfusionai.com/quest/): 中学受験4科、高校受験5教科、大学受験10教材、資格・就職、語学の27教材をひとつのアプリで。問題と解説、まちがい直しで、自分の目標に合う学びを続けられます。
+- [車旅コンシェルジュ｜車中泊・道の駅・駐車場・EV充電をひとつの地図で](https://trailfusionai.com/car-concierge.html): 道の駅やSA・PAなどの休憩場所、RVパーク、駐車場の料金比較、EV充電、絶景ロードをひとつの地図で探せる車旅アプリ。走った道は旅ログに光って残ります。無料・広告なし、iPhone / iPad対応。
+- [もちのへや｜話すと、気持ちがことばになる。](https://trailfusionai.com/mochi.html): もちもちの小さな相棒「もち」が、あなたのおへやで待っています。今日あったこと、うれしかったこと、モヤモヤしたこと。声で話しかけると、表情と動きでいっしょに喜んだり、うなずいたりしながら聞いてくれます。
+- [リアルもち｜話して動く手のひらサイズの相棒ロボット｜2027年発売予定](https://trailfusionai.com/real-mochi/): リアルもちは、iPhoneアプリ「もちのへや」のもちが体を持つ、高さ約9cmの相棒ロボット。19種類の表情と手のしぐさで、見て、聞いて、話します。2027年発売予定、開発中。お金のかからない先行予約を受付中です。
+- [Reel Make｜写真を選ぶだけで、ナレーションつきの縦動画に](https://trailfusionai.com/reelmake.html): 写真や短い動画を選ぶと、AIが構成・台本・ナレーション・字幕・BGMまで組み立てて、SNS向けの縦動画に仕上げるアプリ。字幕の見た目や動き、声も選べます。ダウンロード無料、iPhone / iPad対応。
+- [VoiceLink AI通訳｜話した声が端末の外に出ない、オフライン通訳アプリ](https://trailfusionai.com/voicelink.html): 音声認識・翻訳・要約がiPhone・iPadの中だけで動く、20言語のリアルタイム通訳アプリ。言語のデータを一度ダウンロードすれば機内モードでも使えます。マイクでの通訳は無料、アカウント登録も広告もありません。
+- [BuddyTalk｜「Hi!」から始めるAI英会話。500場面は無料](https://trailfusionai.com/buddytalk.html): AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応。
+- [ワードブラスター｜単語が、敵になって飛んでくる。英単語など10言語の単語シューティング](https://trailfusionai.com/word-blaster.html): ワードブラスターは、正しい訳を選んで飛んでくる単語を撃ち落とすシューティングゲーム。英語・韓国語・スペイン語など10言語、レベル別のステージとボス戦、間違えた単語の復習モード。このページでミニ体験もできます。
+- [ハッキングタイマー｜30分ごと、1時間ごとに、手首で時刻を確認。](https://trailfusionai.com/hacking-timer.html): ハッキングタイマーはApple Watchの時報アプリです。30分または1時間おきに、時計の音や振動で時刻を知らせます。曜日と時間帯を選んで、仕事中だけ通知することもできます。
+- [森のウッドゴーレム｜棒を1本抜くたびに、局面が変わる。](https://trailfusionai.com/wood-golem.html): 昔ながらの棒取りゲームの読み合いに、小さなウッドゴーレムの成長物語を重ねた戦略パズルです。
+- [合格！FPクエスト｜FP試験の6分野をクエスト形式で学ぶアプリ](https://trailfusionai.com/fp-quest.html): 合格！FPクエストは、ファイナンシャル・プランニングの主要分野をクエスト形式で反復できる資格学習アプリです。統合版「合格！クエスト」のFP教材（64単元・3,840問）との違いも案内します。
+- [合格理科クエスト｜中学受験の理科を、図解とクイズで学ぶアプリ](https://trailfusionai.com/rika-quest.html): 合格理科クエストは、中学受験の理科を図解とクイズで反復する、以前の理科だけの単体アプリです。これから始める方には、理科59単元に他教科も加えた統合版「合格！クエスト」を案内しています。
+- [合格！国語クエスト｜ことばの力を、1問ずつ。](https://trailfusionai.com/kokugo-quest.html): 合格！国語クエストは、中学受験を目指す小学生向けの国語学習アプリです。漢字・語彙・ことわざ・文法・読解を四択クイズで学べます。現在は「合格！クエスト」でも国語を学べます。
 
-Sources: [Japanese product page](https://trailfusionai.com/buddytalk.html), [English product page](https://trailfusionai.com/en/buddytalk.html), [Privacy Policy](https://trailfusionai.com/buddytalk-privacy.html#en), [Terms of Use](https://trailfusionai.com/buddytalk-terms.html#en)
+## 学習ガイド・教材
+- [自分に合う合格クエストを選ぶ](https://trailfusionai.com/choose/): 学びたい教科と利用場面から合格クエストを選べます。選択内容を保存・送信しない、シンプルなアプリ選びガイドです。
+- [保護者の方へ｜合格クエストの料金・広告・学習データの案内](https://trailfusionai.com/parents/): 合格クエストをお子さまに使わせる前に確かめたい、学習範囲、無料と有料のちがい、広告と個人情報、アプリ内の成績の見方、問題の誤りや不具合の報告のしかたを、保護者の方向けにまとめました。
+- [簿記アプリ｜日商3級・2級の仕訳を図鑑と問題で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/bookkeeping/): 日商簿記3級34単元、2級の商業52・工業35単元のほか、初級・原価計算初級・1級まで全267単元・2,164問を収録した簿記アプリ。仕訳や決算を図鑑と短い問題で復習できます。無料の問題から始められます。
+- [運転免許 学科の無料アプリ｜正誤問題1,520問と標識の図解｜合格！クエスト](https://trailfusionai.com/quest/courses/driver-license/): 普通免許の学科を、標識・交差点・危険予測など76単元・1,520問の正誤問題で練習できる無料の教材です。2026年の法改正をまとめた単元もあります。iPhone・iPad・Androidで使えます。
+- [英語クエスト（English Quest）｜英会話・文法の学習アプリ｜合格！クエスト](https://trailfusionai.com/quest/courses/english/): 英語クエスト（English Quest）は、合格！クエストの中の英語教材です。発音・文法・会話・単語と、TOEIC・TOEFL・CETの試験別テストをそろえ、場面の絵と短い問題で練習できます。
+- [FPアプリ｜6分野64単元3,840問を図鑑と問題で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/fp/): FPの6分野（ライフプランニング・リスク管理・金融資産運用・タックス・不動産・相続）を64単元・3,840問で復習するアプリ。年金や税のしくみを図鑑で整理できます。無料の問題から始められます。
+- [ITパスポートアプリ｜3分野46単元2,760問を図解で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/it-passport/): ITパスポート試験のストラテジ16・マネジメント9・テクノロジ21の計46単元、2,760問を復習するアプリ。略語や2進数、セキュリティを図鑑で整理できます。無料の問題から始められます。
+- [中学受験 国語の単元一覧と図鑑｜94単元4,550問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/japanese-language/): 合格！クエストの中学受験 国語に入っている、語彙・ことわざ・慣用句・漢字・文法・読解の計94単元と、図鑑500ページ、実際の問題の見本をまとめたページです。
+- [日本語クエスト｜生活の日本語とJLPT N5〜N1の学習アプリ｜合格！クエスト](https://trailfusionai.com/quest/courses/japanese/): 日本語クエストは、生活の日本語72単元に、JLPT N5〜N1の対策16単元とJFT-Basicの3単元を加えた、計91単元・10,124問の学習教材です。場面の絵と短い問題で学べます。
+- [中学受験 算数の単元一覧と図鑑｜55単元6,600問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/math/): 合格！クエストの中学受験 算数に入っている、数と計算・変化と関係・データの活用・図形・文章題の計55単元と、図鑑540ページ、実際の問題の見本をまとめたページです。
+- [中学受験 理科の単元一覧と図鑑｜59単元8,615問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/science/): 合格！クエストの中学受験 理科に入っている、生命13・地球14・物質14・エネルギー18の計59単元と、図鑑539ページ、実際の問題の見本をまとめたページです。
+- [中学受験 社会の単元一覧と図鑑｜53単元5,327問の中身｜合格！クエスト](https://trailfusionai.com/quest/courses/social/): 合格！クエストの中学受験 社会に入っている、地理16・歴史26・公民11の計53単元と、図鑑630ページ、実際の問題の見本をまとめたページです。無料で試せる問題があります。
+- [SPI3対策アプリ｜言語・非言語を86単元7,004問で練習｜合格！クエスト](https://trailfusionai.com/quest/courses/spi3/): SPI3の言語12・非言語35単元に、英語・構造的把握・事務能力・受検方式の説明を加えた計86単元、7,004問の対策アプリ。推論や割合の解き方を図鑑で確かめられます。無料の問題から始められます。
+- [宅建アプリ｜権利関係・宅建業法を83単元4,980問で復習｜合格！クエスト](https://trailfusionai.com/quest/courses/takken/): 宅建士の学習を、権利関係24・宅建業法19・法令上の制限18・税その他22の計83単元、4,980問で復習するアプリ。登場人物の関係を絵で確かめながら解けます。無料の問題から始められます。
+- [よくある質問｜対象・料金・対応端末・単体アプリとの関係｜合格！クエスト](https://trailfusionai.com/quest/faq/): 合格！クエストのよくある質問。中学受験・高校受験・大学受験・資格・語学など27教材、無料とProの違い、対応端末、合格理科クエスト・合格！国語クエストとの関係。
+- [中学受験アプリ｜理科・社会・国語・算数を図鑑とクイズで｜合格！クエスト](https://trailfusionai.com/quest/juken/): 中学受験の理科・社会・国語・算数を1つにまとめた学習アプリ。理科8,615問・社会5,327問・国語4,550問・算数6,600問を4段階の難易度で収録し、難易度40は無料。図鑑・まちがい直しつき。
+- [中学受験の暗記図鑑・暗記アプリ｜絵とクイズで覚える｜合格！クエスト](https://trailfusionai.com/quest/juken/anki/): 中学受験の暗記図鑑とクイズを1つにしたアプリ。図鑑は理科539・社会630・国語500・算数540ページ。絵で理解し、4択で思い出し、まちがいを解き直します。無料で始められます。
+- [中学受験 国語アプリ｜ことわざ・慣用句・漢字・読解を4択で｜合格！クエスト](https://trailfusionai.com/quest/juken/kokugo/): 中学受験の国語を94単元4,550問で復習するアプリ。ことわざ6単元・慣用句8単元・四字熟語6単元のほか、漢字、文法、読解も。難易度40は無料。読み上げ・まちがい直し・図鑑つき。
+- [中学受験 直前2か月の理科・社会 暗記の進め方｜1日の量とまちがい直し｜合格！クエスト](https://trailfusionai.com/quest/juken/last-2-months/): 中学受験の入試まであと約2か月。理科・社会の暗記を、一問一答とまちがい直しで仕上げる進め方。時期ごとの計画、1日15〜20分の量の目安、保護者の関わり方。
+- [中学受験 算数アプリ｜計算・文章題・図形を図とクイズで復習｜合格！クエスト](https://trailfusionai.com/quest/juken/math/): 中学受験の算数を、数と計算・変化と関係・データの活用・図形・文章題の55単元6,600問で復習するアプリ。図で考える図鑑と4択クイズ、まちがい直しつき。難易度40の問題は無料です。
+- [中学受験 理科アプリ｜無料で始める図鑑とクイズ8,615問｜合格！クエスト](https://trailfusionai.com/quest/juken/science/): 中学受験の理科を、イラスト図鑑と4択クイズで復習するアプリ。59単元8,615問のうち、各単元の難易度40は無料。まちがい直しと読み上げ音声つき。旧・合格理科クエストの統合版です。
+- [中学受験 社会アプリ｜地理・歴史・公民を図解クイズで復習｜合格！クエスト](https://trailfusionai.com/quest/juken/social/): 中学受験の社会を、地理16・歴史26・公民11の計53単元5,327問で復習するアプリ。630ページのイラスト図鑑と4択クイズ、まちがい直しつき。難易度40は無料。合格！クエスト（旧・合格社会クエスト）。
+- [中学受験 理科 動物・人体のまとめ｜こん虫・セキツイ動物・消化・血液を入試直前に確認｜合格！クエスト](https://trailfusionai.com/quest/juken/science-animals/): 中学受験の理科・動物と人体を入試直前に総復習。こん虫のからだと変態、セキツイ動物5グループの比較表、消化液と吸収、心臓と血液の流れ、呼吸、人のたんじょう。確認問題6問つき。
+- [中学受験 理科 植物のまとめ｜花のつくり・光合成・蒸散を入試直前に確認｜合格！クエスト](https://trailfusionai.com/quest/juken/science-plants/): 中学受験の理科・植物を入試直前に総復習。花のつくりと受粉、種子と発芽の条件、光合成・呼吸・蒸散、道管と師管、ふえ方と散布を表で整理。確認問題6問つき。
+- [中学受験 社会 暗記の直前ガイド｜地理・歴史・公民の覚え方とよく問われる型｜合格！クエスト](https://trailfusionai.com/quest/juken/social-anki/): 中学受験の社会を入試直前に総復習。地理（農業・工業・貿易）、歴史（時代別の年表）、公民（国会・内閣・裁判所・憲法）のよく問われる型と覚え方。確認問題6問つき。
+- [王国マップ｜学んで建てて、16の領地へ｜合格！Quest](https://trailfusionai.com/quest/kingdom/): クイズでコインを集め、家やお店、公園、世界の名所を建てよう。学ぶほど王国が育つ合格！Questの遊び方を実画面で紹介。
+- [合格！クエストの料金と無料範囲｜1科目・4科・全科目Pro](https://trailfusionai.com/quest/plans/): 合格！クエストは、各単元の難易度40の問題を無料で解けます。1科目Pro・中学受験4科Pro・全科目Proの選び方、無料とProのちがいの表、購入の復元と解約の確認方法を案内します。
+- [友だち招待で Pro が7日間無料｜合格！Quest](https://trailfusionai.com/quest/invite/): 招待リンクから合格！クエストを始めると、理科・社会・国語・算数など全科目の Pro が7日間無料。期間が終わると自動で無料に戻ります。
+- [中学受験の理科・社会の復習を、図鑑とクイズで｜合格！Quest](https://trailfusionai.com/quest/rika-shakai/): 中学受験の理科・社会を図鑑とクイズで復習。教材画像や学び方、中学受験4科プランをご紹介します。
+- [中学受験4科の復習を、図鑑とクイズで｜合格！Quest](https://trailfusionai.com/quest/school4/): 中学受験4科を図鑑とクイズで復習。教材画像や学び方、中学受験4科プランをご紹介します。
+- [学習ガイド | 合格クエストと家庭学習](https://trailfusionai.com/study/): 塾の復習、間違えた問題の見直し、漢字・語彙の学習など、合格クエストと紙の教材を組み合わせる使い方を紹介します。
+- [塾のあとの復習のしかた｜中学受験の家庭学習、15分の例](https://trailfusionai.com/study/after-class/): 塾から帰ったあと、何をどれだけ復習すればよいかを科目別に紹介。理科・社会・算数・国語の15分の例、解き直す日の決め方、つかれた日の進め方をまとめました。中学受験の家庭学習向けです。
+- [間違えた問題の復習のしかた｜原因を分けて次につなげる](https://trailfusionai.com/study/review/): 間違えた問題を、知識不足・読み違い・計算ミスなどの原因に分け、復習する場所を決める方法を紹介します。解き直す日の決め方と、紙の教材・アプリの使い分けも。中学受験の家庭学習向けです。
+- [漢字・語彙・慣用句の覚え方｜意味と例文で増やす国語の家庭学習](https://trailfusionai.com/study/words/): 漢字・語彙・慣用句・ことわざを、意味と例文で覚える家庭学習のしかた。読みと意味を分けて確かめる方法、似た意味で組にする覚え方、1日10分の進め方の例を紹介します。
+- [資格勉強アプリ｜宅建・FP・簿記・ITパスポート・SPI3｜合格！クエスト](https://trailfusionai.com/quest/qualifications/): 宅建士・FP・簿記・ITパスポート・SPI3を、図鑑と問題、まちがい直しで学ぶ合格！クエスト。収録単元と実教材を確認し、目標の資格から始められます。
+- [高校受験・高校入試の勉強アプリ｜5教科を絵と問題で復習｜合格！クエスト](https://trailfusionai.com/quest/highschool/): 高校受験向けの数学・英語・国語・理科・社会を、276単元の短い問題と絵の解説で復習。中1の基礎から難関校の発展まで、単元一覧と実際の問題を紹介します。
+- [大学受験・共通テストの勉強アプリ｜10教材を単元別に復習｜合格！クエスト](https://trailfusionai.com/quest/university/): 大学受験向けの英語・数学ⅠA・情報Ⅰ・物理・化学・生物・日本史・世界史・地理・公共／政治・経済を、短い問題と絵の解説、まちがい直しで復習。合格！クエストの収録単元と学び方を紹介します。
+- [大学受験 情報Ⅰの勉強アプリ｜共通テスト対策45単元6,512問｜合格！クエスト](https://trailfusionai.com/quest/university/information/): 共通テストの情報Ⅰに向けて、情報社会・情報デザイン・プログラミング・データ活用の45単元・6,512問を復習するアプリ。2進数、共通テスト用プログラム表記、IPアドレスなどを短い問題で確かめられます。
+- [大学受験 数学ⅠAの勉強アプリ｜48単元＋模試4回で復習｜合格！クエスト](https://trailfusionai.com/quest/university/math-ia/): 大学受験の数学ⅠAを、数と式・二次関数・図形と計量・データの分析・確率・図形の性質の48単元と、オリジナル模試4回の計2,000問で復習するアプリ。解き方の筋道を短い問題で確かめられます。
+- [大学受験 地理の勉強アプリ｜共通テスト地理を55単元で復習｜合格！クエスト](https://trailfusionai.com/quest/university/geography/): 大学受験の地理を、地図・自然環境、産業・貿易、人口・都市、地誌の55単元・7,800問で復習するアプリ。雨温図・時差・人口ピラミッドなど、資料問題でつまずく所の見直し順も紹介します。
+- [大学受験 日本史の勉強アプリ｜原始〜現代60単元8,400問｜合格！クエスト](https://trailfusionai.com/quest/university/japanese-history/): 大学受験の日本史を、原始・古代から現代、歴史総合まで60単元・8,400問で復習するアプリ。合格！クエストの日本史教材です。時代の順序・史料・文化史でつまずく所の見直し順も紹介します。
+- [大学受験 化学の勉強アプリ｜理論・無機・有機を52単元で復習｜合格！クエスト](https://trailfusionai.com/quest/university/chemistry/): 大学受験の化学を、物質の構成と状態・反応とエネルギー・無機・有機・高分子の52単元・6,240問で復習するアプリ。モル計算や平衡などの理論と、物質の性質を短い問題で確かめられます。
+- [大学受験 物理の勉強アプリ｜力学・電磁気・波動を55単元で復習｜合格！クエスト](https://trailfusionai.com/quest/university/physics/): 大学受験の物理を、力学17・熱5・波動11・電磁気14・原子7などの55単元・6,600問で復習するアプリ。力の図示、回路、干渉の条件などを、絵と短い問題で確かめられます。
+- [日本語クエスト・English Quest｜2つの語学教材をひとつに｜合格！クエスト](https://trailfusionai.com/quest/languages/): 日本語クエストとEnglish Questを、合格！クエストの中で選べます。生活日本語・JLPT・JFT-Basic、英語の語彙・文法・読解など、2つの語学教材の内容と始め方を紹介します。
+- [問題と図鑑の見本｜中学受験・大学受験・資格の18教材を掲載｜合格！クエスト](https://trailfusionai.com/quest/materials/): 合格！クエストの27教材のうち、中学受験4科・大学受験6科目・資格・就職・語学など18教材の実際の問題図解と図鑑を大きく掲載。例題3問の解説で、学び方を始める前に確かめられます。
+- [中学受験理科の観察・実験を3問で復習｜合格！クエスト](https://trailfusionai.com/quest/study/science-observation/): 顕微鏡の使い方、観察の記録、比べる条件を、合格！クエストの実際の例題と解説で確認。図鑑と問題を行き来する中学受験理科の復習方法を紹介します。
+- [情報Ⅰの二進数・ビットを例題で復習｜大学受験の合格！クエスト](https://trailfusionai.com/quest/study/information-binary/): 2進数から10進数への変換、符号なし整数の最大値、必要なビット数を実際の教材3問で確認。共通テスト情報Ⅰに向けた単元復習の進め方を紹介します。
+- [簿記3級の仕訳を例題と解説で復習｜合格！クエスト](https://trailfusionai.com/quest/study/bookkeeping-journal/): 売掛金の回収、銀行からの借り入れ、掛け仕入れを実際の教材3問で確認。勘定科目の増減から借方・貸方を整理する、簿記の単元復習を紹介します。
+- [問題の作り方｜過去問の調べ方・自作の方針・報告と修正｜合格！クエスト](https://trailfusionai.com/quest/how-we-make/): 合格！クエストの問題は自作で、過去問は載せていません。過去10年分を目安に公開されている入試・試験問題を調べ、論点と問い方をもとに見直す手順と、誤りの報告・修正のしかたを説明します。
+- [高校受験 数学アプリ｜48単元7,400問を図と解説で復習｜合格！クエスト](https://trailfusionai.com/quest/highschool/math/): 高校受験の数学を、正負の数から三平方の定理まで48単元・7,400問で復習するアプリ。関数・図形・確率でつまずく所の見直し順と、相似・立体・関数の問題例3問を解説つきで紹介します。
+- [高校受験 英語アプリ｜中1〜中3文法・単語・長文8,520問｜合格！クエスト](https://trailfusionai.com/quest/highschool/english/): 高校受験の英語を、中1〜中3の文法、単語・熟語、長文、英作文まで58単元・8,520問で復習するアプリ。学年別の見直し順と、進行形・語順・関係代名詞の問題例を解説つきで紹介します。
+- [高校受験 国語アプリ｜古文・漢文・文法・漢字7,320問｜合格！クエスト](https://trailfusionai.com/quest/highschool/kokugo/): 高校受験の国語を、漢字・語句・文法・説明文・小説・古文・漢文・作文の50単元・7,320問で復習するアプリ。古語と口語文法の見直し順と、実際の問題例3問を解説つきで紹介します。
+- [高校受験 理科アプリ｜4分野55単元8,960問を図で復習｜合格！クエスト](https://trailfusionai.com/quest/highschool/science/): 高校受験の理科を、生物・化学・物理・地学と科学技術の55単元・8,960問で復習するアプリ。電流・イオン・天体でつまずく所の見直し順と、気体・前線・電磁石の問題例を解説つきで紹介します。
+- [高校受験 社会アプリ｜地理・歴史・公民65単元9,480問｜合格！クエスト](https://trailfusionai.com/quest/highschool/social/): 高校受験の社会を、地理30・歴史19・公民15と融合1の65単元・9,480問で復習するアプリ。時差、時代の順序、三権の見直し順と、日付変更線や楽市楽座の問題例を解説つきで紹介します。
+- [大学受験 英語アプリ｜共通テストの大問別54単元7,760問｜合格！クエスト](https://trailfusionai.com/quest/university/english/): 大学受験の英語を、共通テストのリーディング・リスニングの大問別と、語彙・文法の基礎の54単元・7,760問で復習するアプリ。大問ごとの練習順と、多義語・時制・図表の問題例を紹介します。
+- [大学受験 生物の勉強アプリ｜共通テスト生物50単元6,000問｜合格！クエスト](https://trailfusionai.com/quest/university/biology/): 大学受験の生物を、代謝・遺伝情報・環境応答・生態・進化の50単元・6,000問で復習するアプリ。実験考察につながる見直し順と、遺伝・神経・翻訳の問題例3問を解説つきで紹介します。
+- [大学受験 世界史アプリ｜世界史探究60単元7,200問を復習｜合格！クエスト](https://trailfusionai.com/quest/university/world-history/): 大学受験の世界史を、古代文明から現代と歴史総合まで60単元・7,200問で復習するアプリ。地域と時代が混ざるときの整理の順番と、モンゴル帝国・三十年戦争などの問題例を解説つきで紹介します。
+- [大学受験 公共・政治経済アプリ｜59単元7,040問を図で復習｜合格！クエスト](https://trailfusionai.com/quest/university/civics/): 大学受験の公共と政治・経済を、思想・憲法・経済・国際の59単元・7,040問で復習するアプリ。需要と供給、為替でつまずく所の見直し順と、豊作貧乏・拒否権・為替介入の問題例を解説します。
+- [中学受験 理科 天体のまとめ｜月・太陽・星の表と計算｜合格！クエスト](https://trailfusionai.com/quest/juken/science-astronomy/): 中学受験の理科・天体を入試直前に総復習。月の形と見える時刻、太陽の南中高度の求め方、星の動く角度（1時間15度・1か月30度）、日食と月食を表で整理。確認問題6問つき。
+- [中学受験 理科 水溶液のまとめ｜性質・気体・中和の計算｜合格！クエスト](https://trailfusionai.com/quest/juken/science-solutions/): 中学受験の理科・水溶液を入試直前に総復習。酸性・中性・アルカリ性の分類、指示薬の色、金属との反応、気体の集め方、濃度・溶解度・中和の計算例を表で整理。確認問題6問つき。
+- [中学受験 社会 歴史年表のまとめ｜年号と流れを時代順に｜合格！クエスト](https://trailfusionai.com/quest/juken/social-history/): 中学受験の歴史を、弥生時代から昭和・平成まで年表で総復習。時代ごとの年号と「なぜ起きたか」、土地制度・外交・法律のテーマ別の流れ、並べ替え問題の考え方。確認問題6問つき。
 
-## Pages
-- [Apps catalog](https://trailfusionai.com/apps.html) / [English](https://trailfusionai.com/en/apps.html)
-- [Gokaku! Quest site](https://trailfusionai.com/quest/) with [course guides](https://trailfusionai.com/quest/#courses) and [pricing](https://trailfusionai.com/quest/plans/)
-- [Entrance-exam (chugaku juken) subject guides](https://trailfusionai.com/quest/juken/), [pre-exam guides](https://trailfusionai.com/quest/juken/last-2-months/) and [FAQ](https://trailfusionai.com/quest/faq/)
-- [About the maker](https://trailfusionai.com/about/)
-- [Support, app terms and privacy](https://trailfusionai.com/support/)
-- [The maker's garage](https://trailfusionai.com/garage/): personal notes on road trips, a camper-van DIY build and Hiace maintenance. These are hobby records, not apps.
-- [Camper van DIY: interactive 3D floor plan](https://trailfusionai.com/camping.html) (Japanese)
-- [Maintenance: understand your van in 3D](https://trailfusionai.com/maintenance.html) (Japanese)
+## 車旅・DIY・運営者
+- [アプリ一覧](https://trailfusionai.com/apps.html): TrailFusion AI のアプリ一覧。合格！クエスト、もちのへや、車旅コンシェルジュ、Reel Make、VoiceLink AI通訳など、App Store 公開中の12本と規約・サポート。
+- [開発者について｜親子の学びから始まった12の物語](https://trailfusionai.com/about/): 「勉強しなさい」を「もう1問！」へ。40代でAIを使ったアプリ開発に挑んだTrailFusion AIの開発者が、息子の中学受験、最初の失敗、教材の工夫、利用者の声から学んだ4か月を12枚のイラストで語ります。
+- [教育・EdTech・マーケティングの協業](https://trailfusionai.com/partners/): 教育関係者、学校・塾、EdTech、ASO・アプリマーケティング、BtoCグロース、AI開発、Mobility・Travel Techの協業・共同開発パートナーを募集しています。
+- [サポート | 合格クエスト・車旅・各種アプリ](https://trailfusionai.com/support/): TrailFusion AIのアプリとサイトの問い合わせ窓口。合格クエスト、車旅コンシェルジュなどの利用規約とプライバシーポリシーをまとめています。
+- [つくり手のガレージ｜車旅・キャンピングカーDIY・ハイエース整備](https://trailfusionai.com/garage/): アプリづくりの原点になった、つくり手の趣味と記録。車旅の記録と絶景ロード図鑑、キャンピングカーDIY、ハイエース整備のページをまとめています。
+- [キャンピングカーDIY｜3Dの間取りと製作ガイド](https://trailfusionai.com/camping.html): ハイエース200系のDIYキャンピングカー。触って楽しむ3D、用途別レイアウト、23の製作工程、サブバッテリーと8ナンバー取得を実車写真・動画で紹介。
+- [ハイエースDIYキャンピングカー製作ガイド｜用途別レイアウト・基礎工事・内装・電装・構造変更まで完全解説](https://trailfusionai.com/camping-guide.html): ハイエース200系を自作キャンピングカーへ。用途別レイアウト6選・ベース車選び・基礎工事（制振断熱床下地）・内装仕上げ・電装（LiFePO4/ソーラー/FFヒーター）・8ナンバー構造変更まで、DIY初心者でも迷わないステップガイド。
+- [整備｜3Dで愛車の仕組みを知る](https://trailfusionai.com/maintenance.html): ハイエースの座席を開け、床下をのぞき、部品から整備を知る。4WDの3D車両・構造解説・工程ガイド・整備記録がつながるインタラクティブガイド。
+- [車旅の入口 | アプリ・ドライブルート・旅の記録](https://trailfusionai.com/travel/): 車旅コンシェルジュで泊まる場所を探し、絶景ロード図鑑で寄り道を見つける。自分らしいペースで、日本を巡るための入口です。
+- [車旅から始まった物語](https://trailfusionai.com/travel/story.html): ハイエースで日本を巡る経験から生まれた、車旅コンシェルジュとTrailFusion AIの原点。
+- [絶景ロード図鑑 | 車旅のドライブルート](https://trailfusionai.com/drive-routes/): 地域やテーマから日本のドライブルートを探すインタラクティブな地図。車旅コンシェルジュやDIY・整備のコンテンツも紹介します。
+- [コインパーキングの料金相場【全国】1時間400円・24時間1,300円](https://trailfusionai.com/car-concierge/parking/): コインパーキングの駐車料金は、全国の中央値で1時間400円、24時間1,300円、夜18時〜翌8時900円。約7万件を集計し、36都道府県・234市区町村の相場と、高い・安いエリアを比べられます。
 
-## 日本語の要約（2026-11-15）
-合格！クエスト（TrailFusion AI・提供者名 hiroaki yuasa）は、中学受験（小学4〜6年生）の理科・社会・国語・算数を、問題文を自作した一問一答（4択・アプリ独自の難易度40・50・60・70の4段階）で復習する学習アプリです。これから過去10年分を目安に入試問題を調べて、単元と問題を見直していきます。【今後の取り組み】中学受験・共通テスト・一部の資格試験について、過去10年分を目安に、公開されている入試・試験問題を調べ、よく出る論点と問い方をもとに、単元の構成と問題を教材ごとに見直していきます。問題文は自作しており、過去問をそのまま載せてはいません。2026年11月に決めた取り組みで、教材ごとに順番に進め、終わった教材から調べた試験名と年度をお知らせします。公開されている年度が10年に満たない学校・試験は、確認できた範囲で調べます。共通テスト情報Ⅰの本試験は2025年度からです。過去問が公開されていない試験（運転免許・SPI3など）と語学は対象外です。合格を保証するものではありません。調べ方は[問題の作り方](https://trailfusionai.com/quest/how-we-make/)にまとめています。まちがえた問題をためて解き直せるので、入試直前の暗記の仕上げに向いています。同じアプリで資格・語学（ITパスポート・FP・簿記・宅建士・SPI3・日本語・英語・運転免許）も学べます。iPhone・iPad（App Store）とAndroid（Google Play）で配信。ダウンロード無料・アプリ内課金あり。塾や過去問演習の代わりではなく、復習と確認の補助教材で、合格を保証するものではありません。
+## そのほかの日本語ページ
+- [合格！国語クエスト サポート](https://trailfusionai.com/kokugo-quest-support.html): 合格！国語クエストのサポートページです。
+- [Nihongo Quest - Support](https://trailfusionai.com/nihongo-quest-support.html): Support and contact information for Nihongo Quest, a Japanese language learning app for adults living in Japan.
+- [にほんごクエスト（Nihongo Quest）- 日本で暮らす人のための、生活の日本語](https://trailfusionai.com/nihongo-quest.html): 日本で暮らす外国人のための日本語学習アプリ「にほんごクエスト（Nihongo Quest）」。ことば・もじ・ぶんぽう・かいわの4分野72単元・4,320問。全ての漢字にふりがな、ローマ字表示にも切替可能。表示言語は9言語、JLPT N5〜N3の目安に対応。
+- [Reel Make Support / サポート](https://trailfusionai.com/reelmake-support.html): Support page for Reel Make — AI Reel Maker, localized in 15 languages. Reel Make（AIリール動画生成）のサポートページ。
+- [合格 理科クエスト サポート](https://trailfusionai.com/rika-quest-support.html): 合格 理科クエストのサポートページです。お問い合わせ先、よくある質問、プライバシーポリシーへのリンクを掲載しています。
+- [合格！社会クエスト | 中学受験社会の学習アプリ](https://trailfusionai.com/social-quest.html): 地理・歴史・公民を、4択クイズとイラスト解説で学ぶ中学受験社会のアプリ。苦手なテーマを見つけて、日々の復習に。
+- [時空ジャパン サポート - TrailFusion AI](https://trailfusionai.com/jikuu-japan-support.html): 時空ジャパンの使い方、内容の間違いのご連絡、お問い合わせ。
+- [VoiceLink AI通訳 サポート / Support - TrailFusion AI](https://trailfusionai.com/voicelink-support.html): VoiceLink AI通訳のサポート。使い方の困りごと、購入の復元、お問い合わせ先。 Support for VoiceLink AI Translator.
+- [事業者情報・お問い合わせ](https://trailfusionai.com/business/): TrailFusion AIの事業者情報。代表者・湯浅浩章、事業用連絡先所在地、メールアドレス、電話番号とアプリの問い合わせ窓口をご案内します。
 
-### 中学受験の科目別ガイド
-- [中学受験 理科・社会・国語・算数アプリ（総合）](https://trailfusionai.com/quest/juken/)
-- [中学受験 理科アプリ](https://trailfusionai.com/quest/juken/science/)：36単元・7,742問。生命・地球・物質・エネルギー。
-- [中学受験 社会アプリ](https://trailfusionai.com/quest/juken/social/)：53単元・5,327問。地理・歴史・公民。
-- [中学受験 国語アプリ](https://trailfusionai.com/quest/juken/kokugo/)：94単元・4,550問。語彙・ことわざ慣用句・漢字・ことばのきまり・読解。
-- [中学受験 算数アプリ](https://trailfusionai.com/quest/juken/math/)：55単元・6,600問。数と計算・変化と関係・データの活用・図形・文章題。
-- [中学受験 暗記アプリ](https://trailfusionai.com/quest/juken/anki/)：4択で思い出し、まちがい直しで定着。
-- [よくある質問](https://trailfusionai.com/quest/faq/)、[料金・購入ガイド](https://trailfusionai.com/quest/plans/)、[中学受験4科](https://trailfusionai.com/quest/school4/)、[問題の作り方](https://trailfusionai.com/quest/how-we-make/)
-数は2026年10月25日確認の収録データ（無料・Pro対象を含む）。各問題はアプリ独自の難易度40・50・60・70の4段階（模試の偏差値とは別）。
+## 駐車場の料金相場（都道府県）
+- [愛知県の駐車場 料金相場｜1時間400円・24時間900円、18市区を比較](https://trailfusionai.com/car-concierge/parking/aichi/): 愛知県のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は700円が中央値（5,214件）。いちばん安いのは名古屋市中川区と春日井市の300円、高いのは名古屋市中区の600円。市区別・駅別に比べられます。
+- [千葉県の駐車場 料金相場｜1時間400円・24時間1,300円、12市区を比較](https://trailfusionai.com/car-concierge/parking/chiba/): 千葉県のコインパーキングは1時間400円、24時間1,300円、夜18時〜翌8時は900円が中央値（3,567件）。いちばん安いのは市原市の200円、高いのは千葉市稲毛区、千葉市中央区など11か所の400円。市区別・駅別に比べられます。
+- [愛媛県の駐車場 料金相場｜1時間200円・24時間1,650円が目安](https://trailfusionai.com/car-concierge/parking/ehime/): 愛媛県のコインパーキングは1時間200円、24時間1,650円、夜18時〜翌8時は730円が中央値（145件）。市区町村別では松山市（1時間200円）を掲載。駅の近くの相場もわかります。
+- [福岡県の駐車場 料金相場｜1時間200円・24時間1,140円、8市区を比較](https://trailfusionai.com/car-concierge/parking/fukuoka/): 福岡県のコインパーキングは1時間200円、24時間1,140円、夜18時〜翌8時は600円が中央値（2,544件）。いちばん安いのは久留米市、福岡市西区など7か所の200円、高いのは福岡市中央区の300円。市区別・駅別に比べられます。
+- [福島県の駐車場 料金相場｜1時間300円・24時間1,100円が目安](https://trailfusionai.com/car-concierge/parking/fukushima/): 福島県のコインパーキングは1時間300円、24時間1,100円、夜18時〜翌8時は800円が中央値（188件）。市区町村別では郡山市（1時間400円）を掲載。駅の近くの相場もわかります。
+- [岐阜県の駐車場 料金相場｜1時間220円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/gifu/): 岐阜県のコインパーキングは1時間220円、24時間900円、夜18時〜翌8時は700円が中央値（476件）。市区町村別では岐阜市（1時間220円）を掲載。駅の近くの相場もわかります。
+- [広島県の駐車場 料金相場｜1時間300円・24時間1,660円、4市区を比較](https://trailfusionai.com/car-concierge/parking/hiroshima/): 広島県のコインパーキングは1時間300円、24時間1,660円、夜18時〜翌8時は860円が中央値（1,098件）。いちばん安いのは福山市と広島市西区の200円、高いのは広島市中区の400円。市区別・駅別に比べられます。
+- [北海道の駐車場 料金相場｜1時間400円・24時間1,100円、6市区を比較](https://trailfusionai.com/car-concierge/parking/hokkaido/): 北海道のコインパーキングは1時間400円、24時間1,100円、夜18時〜翌8時は1,000円が中央値（1,198件）。いちばん安いのは旭川市の220円、高いのは札幌市中央区の500円。市区別・駅別に比べられます。
+- [兵庫県の駐車場 料金相場｜1時間400円・24時間880円、13市区を比較](https://trailfusionai.com/car-concierge/parking/hyogo/): 兵庫県のコインパーキングは1時間400円、24時間880円、夜18時〜翌8時は770円が中央値（3,234件）。いちばん安いのは神戸市長田区、姫路市など3か所の300円、高いのは神戸市中央区の600円。市区別・駅別に比べられます。
+- [茨城県の駐車場 料金相場｜1時間200円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/ibaraki/): 茨城県のコインパーキングは1時間200円、24時間600円、夜18時〜翌8時は600円が中央値（419件）。市区町村別では水戸市（1時間200円）を掲載。駅の近くの相場もわかります。
+- [石川県の駐車場 料金相場｜1時間220円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/ishikawa/): 石川県のコインパーキングは1時間220円、24時間900円、夜18時〜翌8時は700円が中央値（260件）。市区町村別では金沢市（1時間220円）を掲載。駅の近くの相場もわかります。
+- [岩手県の駐車場 料金相場｜1時間300円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/iwate/): 岩手県のコインパーキングは1時間300円、24時間880円、夜18時〜翌8時は700円が中央値（122件）。市区町村別では盛岡市（1時間400円）を掲載。駅の近くの相場もわかります。
+- [香川県の駐車場 料金相場｜1時間200円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/kagawa/): 香川県のコインパーキングは1時間200円、24時間1,400円、夜18時〜翌8時は700円が中央値（173件）。市区町村別では高松市（1時間200円）を掲載。駅の近くの相場もわかります。
+- [鹿児島県の駐車場 料金相場｜1時間200円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/kagoshima/): 鹿児島県のコインパーキングは1時間200円、24時間1,000円、夜18時〜翌8時は600円が中央値（268件）。市区町村別では鹿児島市（1時間200円）を掲載。駅の近くの相場もわかります。
+- [神奈川県の駐車場 料金相場｜1時間440円・24時間1,500円、34市区を比較](https://trailfusionai.com/car-concierge/parking/kanagawa/): 神奈川県のコインパーキングは1時間440円、24時間1,500円、夜18時〜翌8時は1,100円が中央値（7,850件）。いちばん安いのは海老名市、相模原市緑区など11か所の400円、高いのは横浜市中区の660円。市区別・駅別に比べられます。
+- [高知県の駐車場 料金相場｜1時間300円・24時間830円が目安](https://trailfusionai.com/car-concierge/parking/kochi/): 高知県のコインパーキングは1時間300円、24時間830円、夜18時〜翌8時は700円が中央値（164件）。市区町村別では高知市（1時間300円）を掲載。駅の近くの相場もわかります。
+- [熊本県の駐車場 料金相場｜1時間200円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/kumamoto/): 熊本県のコインパーキングは1時間200円、24時間800円、夜18時〜翌8時は600円が中央値（383件）。市区町村別では熊本市中央区（1時間200円）を掲載。駅の近くの相場もわかります。
+- [京都府の駐車場 料金相場｜1時間400円・24時間1,200円、12市区を比較](https://trailfusionai.com/car-concierge/parking/kyoto/): 京都府のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は800円が中央値（3,689件）。いちばん安いのは京都市山科区の220円、高いのは京都市東山区の600円。市区別・駅別に比べられます。
+- [三重県の駐車場 料金相場｜1時間320円・24時間700円、2市区を比較](https://trailfusionai.com/car-concierge/parking/mie/): 三重県のコインパーキングは1時間320円、24時間700円、夜18時〜翌8時は700円が中央値（310件）。いちばん安いのは津市の300円、高いのは四日市市の400円。市区別・駅別に比べられます。
+- [宮城県の駐車場 料金相場｜1時間400円・24時間1,200円、4市区を比較](https://trailfusionai.com/car-concierge/parking/miyagi/): 宮城県のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は700円が中央値（783件）。いちばん安いのは仙台市若林区の300円、高いのは仙台市太白区、仙台市宮城野区など3か所の400円。市区別・駅別に比べられます。
+- [宮崎県の駐車場 料金相場｜1時間200円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/miyazaki/): 宮崎県のコインパーキングは1時間200円、24時間1,200円、夜18時〜翌8時は700円が中央値（142件）。市区町村別では宮崎市（1時間200円）を掲載。駅の近くの相場もわかります。
+- [長野県の駐車場 料金相場｜1時間300円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/nagano/): 長野県のコインパーキングは1時間300円、24時間800円、夜18時〜翌8時は700円が中央値（190件）。市区町村別では長野市（1時間300円）を掲載。駅の近くの相場もわかります。
+- [長崎県の駐車場 料金相場｜1時間220円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/nagasaki/): 長崎県のコインパーキングは1時間220円、24時間1,400円、夜18時〜翌8時は700円が中央値（251件）。市区町村別では長崎市（1時間220円）を掲載。駅の近くの相場もわかります。
+- [奈良県の駐車場 料金相場｜1時間330円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/nara/): 奈良県のコインパーキングは1時間330円、24時間600円、夜18時〜翌8時は600円が中央値（412件）。市区町村別では奈良市（1時間330円）を掲載。駅の近くの相場もわかります。
+- [新潟県の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/niigata/): 新潟県のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は700円が中央値（278件）。市区町村別では新潟市中央区（1時間400円）を掲載。駅の近くの相場もわかります。
+- [大分県の駐車場 料金相場｜1時間200円・24時間1,050円が目安](https://trailfusionai.com/car-concierge/parking/oita/): 大分県のコインパーキングは1時間200円、24時間1,050円、夜18時〜翌8時は710円が中央値（264件）。市区町村別では大分市（1時間220円）を掲載。駅の近くの相場もわかります。
+- [岡山県の駐車場 料金相場｜1時間300円・24時間1,300円、2市区を比較](https://trailfusionai.com/car-concierge/parking/okayama/): 岡山県のコインパーキングは1時間300円、24時間1,300円、夜18時〜翌8時は800円が中央値（511件）。いちばん安いのは倉敷市の220円、高いのは岡山市北区の300円。市区別・駅別に比べられます。
+- [沖縄県の駐車場 料金相場｜1時間400円・24時間3,100円が目安](https://trailfusionai.com/car-concierge/parking/okinawa/): 沖縄県のコインパーキングは1時間400円、24時間3,100円、夜18時〜翌8時は1,300円が中央値（220件）。市区町村別では那覇市（1時間440円）を掲載。駅の近くの相場もわかります。
+- [大阪府の駐車場 料金相場｜1時間400円・24時間900円、40市区を比較](https://trailfusionai.com/car-concierge/parking/osaka/): 大阪府のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は770円が中央値（9,137件）。いちばん安いのは大阪市平野区、八尾市など4か所の220円、高いのは大阪市中央区の900円。市区別・駅別に比べられます。
+- [埼玉県の駐車場 料金相場｜1時間300円・24時間800円、16市区を比較](https://trailfusionai.com/car-concierge/parking/saitama/): 埼玉県のコインパーキングは1時間300円、24時間800円、夜18時〜翌8時は700円が中央値（3,791件）。いちばん安いのは春日部市の210円、高いのはさいたま市浦和区の440円。市区別・駅別に比べられます。
+- [滋賀県の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/shiga/): 滋賀県のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は700円が中央値（396件）。市区町村別では大津市（1時間400円）を掲載。駅の近くの相場もわかります。
+- [静岡県の駐車場 料金相場｜1時間400円・24時間900円、2市区を比較](https://trailfusionai.com/car-concierge/parking/shizuoka/): 静岡県のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は770円が中央値（741件）。掲載している2エリアは、どこも1時間400円です。市区別・駅別に比べられます。
+- [栃木県の駐車場 料金相場｜1時間220円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/tochigi/): 栃木県のコインパーキングは1時間220円、24時間900円、夜18時〜翌8時は700円が中央値（314件）。市区町村別では宇都宮市（1時間200円）を掲載。駅の近くの相場もわかります。
+- [東京都の駐車場 料金相場｜1時間600円・24時間2,200円、40市区を比較](https://trailfusionai.com/car-concierge/parking/tokyo/): 東京都のコインパーキングは1時間600円、24時間2,200円、夜18時〜翌8時は1,200円が中央値（20,465件）。いちばん安いのは東村山市と昭島市の300円、高いのは東京都港区の1,600円。市区別・駅別に比べられます。
+- [富山県の駐車場 料金相場｜1時間200円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/toyama/): 富山県のコインパーキングは1時間200円、24時間900円、夜18時〜翌8時は800円が中央値（144件）。市区町村別では富山市（1時間200円）を掲載。駅の近くの相場もわかります。
+- [和歌山県の駐車場 料金相場｜1時間200円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/wakayama/): 和歌山県のコインパーキングは1時間200円、24時間880円、夜18時〜翌8時は700円が中央値（146件）。市区町村別では和歌山市（1時間200円）を掲載。駅の近くの相場もわかります。
 
-### 入試直前の要点ガイド（2026-11-15）
-- [中学受験 理科 植物のまとめ](https://trailfusionai.com/quest/juken/science-plants/)：花のつくり・種子と発芽・光合成と蒸散・道管と師管。
-- [中学受験 理科 動物・人体のまとめ](https://trailfusionai.com/quest/juken/science-animals/)：こん虫・セキツイ動物・消化・血液と呼吸。
-- [中学受験 社会 暗記の直前ガイド](https://trailfusionai.com/quest/juken/social-anki/)：地理・歴史・公民のよく問われる型。
-- [中学受験 直前2か月の理科・社会 暗記の進め方](https://trailfusionai.com/quest/juken/last-2-months/)：時期ごとの計画・1日15〜20分の量の目安・まちがい直し。
+## 駐車場の料金相場（市区町村）
+- [名古屋市千種区の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23101/): 名古屋市千種区のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は800円が中央値（436件）。今池駅の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市東区の駐車場 料金相場｜1時間400円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23102/): 名古屋市東区のコインパーキングは1時間400円、24時間1,400円、夜18時〜翌8時は950円が中央値（292件）。大曽根駅の近くは1時間400円、東区役所の近くは1時間350円。安く停める選び方も紹介。
+- [名古屋市北区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23103/): 名古屋市北区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は600円が中央値（244件）。大曽根駅の近くは1時間400円、北区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市西区の駐車場 料金相場｜1時間400円・24時間850円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23104/): 名古屋市西区のコインパーキングは1時間400円、24時間850円、夜18時〜翌8時は600円が中央値（311件）。上小田井駅の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市中村区の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23105/): 名古屋市中村区のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は730円が中央値（578件）。名古屋駅の近くは1時間730円。安く停める選び方も紹介。
+- [名古屋市中区の駐車場 料金相場｜1時間600円・24時間2,700円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23106/): 名古屋市中区のコインパーキングは1時間600円、24時間2,700円、夜18時〜翌8時は1,300円が中央値（742件）。金山駅の近くは1時間400円、中区役所の近くは1時間600円。安く停める選び方も紹介。
+- [名古屋市昭和区の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23107/): 名古屋市昭和区のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は600円が中央値（259件）。鶴舞駅の近くは1時間400円、昭和区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市瑞穂区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23108/): 名古屋市瑞穂区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は600円が中央値（197件）。新瑞橋駅の近くは1時間400円、瑞穂区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市熱田区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23109/): 名古屋市熱田区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は600円が中央値（189件）。金山駅の近くは1時間400円、熱田区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市中川区の駐車場 料金相場｜1時間300円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23110/): 名古屋市中川区のコインパーキングは1時間300円、24時間600円、夜18時〜翌8時は600円が中央値（215件）。八田駅の近くは1時間220円、中川区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市港区の駐車場 料金相場｜1時間400円・24時間650円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23111/): 名古屋市港区のコインパーキングは1時間400円、24時間650円、夜18時〜翌8時は600円が中央値（99件）。築地口駅の近くは1時間400円、港区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市南区の駐車場 料金相場｜1時間400円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23112/): 名古屋市南区のコインパーキングは1時間400円、24時間600円、夜18時〜翌8時は600円が中央値（187件）。新瑞橋駅の近くは1時間400円、南区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市名東区の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23115/): 名古屋市名東区のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は700円が中央値（174件）。藤が丘駅の近くは1時間400円、名東区役所の近くは1時間400円。安く停める選び方も紹介。
+- [名古屋市天白区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23116/): 名古屋市天白区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は700円が中央値（130件）。平針駅の近くは1時間400円。安く停める選び方も紹介。
+- [岡崎市の駐車場 料金相場｜1時間400円・24時間1,500円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23202/): 岡崎市のコインパーキングは1時間400円、24時間1,500円、夜18時〜翌8時は1,000円が中央値（81件）。岡崎駅の近くは1時間400円。安く停める選び方も紹介。
+- [一宮市の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23203/): 一宮市のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は750円が中央値（108件）。名鉄一宮駅の近くは1時間400円、一宮市役所の近くは1時間400円。安く停める選び方も紹介。
+- [春日井市の駐車場 料金相場｜1時間300円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23206/): 春日井市のコインパーキングは1時間300円、24時間600円、夜18時〜翌8時は600円が中央値（97件）。高蔵寺駅の近くは1時間400円。安く停める選び方も紹介。
+- [豊田市の駐車場 料金相場｜1時間320円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/aichi/23211/): 豊田市のコインパーキングは1時間320円、24時間800円、夜18時〜翌8時は800円が中央値（86件）。豊田市駅の近くは1時間370円、豊田市役所の近くは1時間400円。安く停める選び方も紹介。
+- [千葉市中央区の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12101/): 千葉市中央区のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は900円が中央値（401件）。千葉駅の近くは1時間600円、千葉市役所の近くは1時間400円。安く停める選び方も紹介。
+- [千葉市花見川区の駐車場 料金相場｜1時間400円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12102/): 千葉市花見川区のコインパーキングは1時間400円、24時間1,600円、夜18時〜翌8時は900円が中央値（125件）。幕張本郷駅の近くは1時間400円。安く停める選び方も紹介。
+- [千葉市稲毛区の駐車場 料金相場｜1時間400円・24時間1,100円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12103/): 千葉市稲毛区のコインパーキングは1時間400円、24時間1,100円、夜18時〜翌8時は800円が中央値（118件）。稲毛駅の近くは1時間440円。安く停める選び方も紹介。
+- [市川市の駐車場 料金相場｜1時間400円・24時間1,780円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12203/): 市川市のコインパーキングは1時間400円、24時間1,780円、夜18時〜翌8時は1,100円が中央値（509件）。本八幡駅の近くは1時間600円、市川市役所の近くは1時間440円。安く停める選び方も紹介。
+- [船橋市の駐車場 料金相場｜1時間400円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12204/): 船橋市のコインパーキングは1時間400円、24時間1,600円、夜18時〜翌8時は1,000円が中央値（481件）。西船橋駅の近くは1時間400円、船橋市役所の近くは1時間600円。安く停める選び方も紹介。
+- [松戸市の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12207/): 松戸市のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は800円が中央値（378件）。松戸駅の近くは1時間600円、松戸市役所の近くは1時間600円。安く停める選び方も紹介。
+- [習志野市の駐車場 料金相場｜1時間400円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12216/): 習志野市のコインパーキングは1時間400円、24時間1,300円、夜18時〜翌8時は1,000円が中央値（115件）。京成津田沼駅の近くは1時間400円、習志野市役所の近くは1時間400円。安く停める選び方も紹介。
+- [柏市の駐車場 料金相場｜1時間400円・24時間1,250円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12217/): 柏市のコインパーキングは1時間400円、24時間1,250円、夜18時〜翌8時は900円が中央値（273件）。柏駅の近くは1時間600円、柏市役所の近くは1時間400円。安く停める選び方も紹介。
+- [市原市の駐車場 料金相場｜1時間200円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12219/): 市原市のコインパーキングは1時間200円、24時間600円、夜18時〜翌8時は600円が中央値（95件）。五井駅の近くは1時間300円。安く停める選び方も紹介。
+- [流山市の駐車場 料金相場｜1時間400円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12220/): 流山市のコインパーキングは1時間400円、24時間1,400円、夜18時〜翌8時は900円が中央値（131件）。流山おおたかの森駅の近くは1時間400円。安く停める選び方も紹介。
+- [八千代市の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12221/): 八千代市のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は880円が中央値（111件）。勝田台駅の近くは1時間400円。安く停める選び方も紹介。
+- [浦安市の駐車場 料金相場｜1時間400円・24時間1,900円が目安](https://trailfusionai.com/car-concierge/parking/chiba/12227/): 浦安市のコインパーキングは1時間400円、24時間1,900円、夜18時〜翌8時は1,000円が中央値（184件）。浦安駅の近くは1時間440円、浦安市役所の近くは1時間400円。安く停める選び方も紹介。
+- [松山市の駐車場 料金相場｜1時間200円・24時間1,700円が目安](https://trailfusionai.com/car-concierge/parking/ehime/38201/): 松山市のコインパーキングは1時間200円、24時間1,700円、夜18時〜翌8時は750円が中央値（136件）。松山市駅の近くは1時間200円、松山市役所の近くは1時間300円。安く停める選び方も紹介。
+- [北九州市小倉北区の駐車場 料金相場｜1時間200円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40106/): 北九州市小倉北区のコインパーキングは1時間200円、24時間1,000円、夜18時〜翌8時は650円が中央値（195件）。小倉駅の近くは1時間260円、北九州市役所の近くは1時間400円。安く停める選び方も紹介。
+- [福岡市東区の駐車場 料金相場｜1時間200円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40131/): 福岡市東区のコインパーキングは1時間200円、24時間1,000円、夜18時〜翌8時は600円が中央値（183件）。吉塚駅の近くは1時間220円。安く停める選び方も紹介。
+- [福岡市博多区の駐車場 料金相場｜1時間200円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40132/): 福岡市博多区のコインパーキングは1時間200円、24時間1,400円、夜18時〜翌8時は700円が中央値（578件）。博多駅の近くは1時間600円、博多区役所の近くは1時間450円。安く停める選び方も紹介。
+- [福岡市中央区の駐車場 料金相場｜1時間300円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40133/): 福岡市中央区のコインパーキングは1時間300円、24時間1,600円、夜18時〜翌8時は900円が中央値（432件）。薬院駅の近くは1時間300円、福岡市役所の近くは1時間600円。安く停める選び方も紹介。
+- [福岡市南区の駐車場 料金相場｜1時間200円・24時間1,100円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40134/): 福岡市南区のコインパーキングは1時間200円、24時間1,100円、夜18時〜翌8時は600円が中央値（233件）。大橋駅の近くは1時間220円、南区役所の近くは1時間300円。安く停める選び方も紹介。
+- [福岡市西区の駐車場 料金相場｜1時間200円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40135/): 福岡市西区のコインパーキングは1時間200円、24時間800円、夜18時〜翌8時は600円が中央値（87件）。姪浜駅の近くは1時間370円、西区役所の近くは1時間400円。安く停める選び方も紹介。
+- [福岡市早良区の駐車場 料金相場｜1時間200円・24時間1,100円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40137/): 福岡市早良区のコインパーキングは1時間200円、24時間1,100円、夜18時〜翌8時は680円が中央値（137件）。西新駅の近くは1時間200円、早良区役所の近くは1時間200円。安く停める選び方も紹介。
+- [久留米市の駐車場 料金相場｜1時間200円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/fukuoka/40203/): 久留米市のコインパーキングは1時間200円、24時間600円、夜18時〜翌8時は600円が中央値（146件）。西鉄久留米駅の近くは1時間200円、久留米市役所の近くは1時間200円。安く停める選び方も紹介。
+- [郡山市の駐車場 料金相場｜1時間400円・24時間2,000円が目安](https://trailfusionai.com/car-concierge/parking/fukushima/07203/): 郡山市のコインパーキングは1時間400円、24時間2,000円、夜18時〜翌8時は900円が中央値（80件）。郡山駅の近くは1時間400円。安く停める選び方も紹介。
+- [岐阜市の駐車場 料金相場｜1時間220円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/gifu/21201/): 岐阜市のコインパーキングは1時間220円、24時間900円、夜18時〜翌8時は770円が中央値（309件）。岐阜駅の近くは1時間300円。安く停める選び方も紹介。
+- [広島市中区の駐車場 料金相場｜1時間400円・24時間2,450円が目安](https://trailfusionai.com/car-concierge/parking/hiroshima/34101/): 広島市中区のコインパーキングは1時間400円、24時間2,450円、夜18時〜翌8時は1,200円が中央値（389件）。八丁堀電停の近くは1時間440円、中区役所の近くは1時間400円。安く停める選び方も紹介。
+- [広島市南区の駐車場 料金相場｜1時間300円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/hiroshima/34103/): 広島市南区のコインパーキングは1時間300円、24時間1,600円、夜18時〜翌8時は800円が中央値（174件）。広島駅の近くは1時間440円。安く停める選び方も紹介。
+- [広島市西区の駐車場 料金相場｜1時間200円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/hiroshima/34104/): 広島市西区のコインパーキングは1時間200円、24時間1,300円、夜18時〜翌8時は700円が中央値（159件）。横川駅の近くは1時間400円、西区役所の近くは1時間200円。安く停める選び方も紹介。
+- [福山市の駐車場 料金相場｜1時間200円・24時間950円が目安](https://trailfusionai.com/car-concierge/parking/hiroshima/34207/): 福山市のコインパーキングは1時間200円、24時間950円、夜18時〜翌8時は680円が中央値（96件）。福山駅の近くは1時間200円、福山市役所の近くは1時間200円。安く停める選び方も紹介。
+- [札幌市中央区の駐車場 料金相場｜1時間500円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/hokkaido/01101/): 札幌市中央区のコインパーキングは1時間500円、24時間1,600円、夜18時〜翌8時は1,400円が中央値（372件）。すすきの駅の近くは1時間900円、中央区役所の近くは1時間660円。安く停める選び方も紹介。
+- [札幌市北区の駐車場 料金相場｜1時間330円・24時間1,250円が目安](https://trailfusionai.com/car-concierge/parking/hokkaido/01102/): 札幌市北区のコインパーキングは1時間330円、24時間1,250円、夜18時〜翌8時は1,100円が中央値（123件）。北18条駅の近くは1時間400円、北区役所の近くは1時間330円。安く停める選び方も紹介。
+- [札幌市東区の駐車場 料金相場｜1時間300円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/hokkaido/01103/): 札幌市東区のコインパーキングは1時間300円、24時間880円、夜18時〜翌8時は880円が中央値（84件）。北13条東駅の近くは1時間400円、東区役所の近くは1時間300円。安く停める選び方も紹介。
+- [札幌市白石区の駐車場 料金相場｜1時間330円・24時間950円が目安](https://trailfusionai.com/car-concierge/parking/hokkaido/01104/): 札幌市白石区のコインパーキングは1時間330円、24時間950円、夜18時〜翌8時は900円が中央値（95件）。菊水駅の近くは1時間260円。安く停める選び方も紹介。
+- [札幌市豊平区の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/hokkaido/01105/): 札幌市豊平区のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は1,100円が中央値（112件）。平岸駅の近くは1時間300円。安く停める選び方も紹介。
+- [旭川市の駐車場 料金相場｜1時間220円・24時間1,950円が目安](https://trailfusionai.com/car-concierge/parking/hokkaido/01204/): 旭川市のコインパーキングは1時間220円、24時間1,950円、夜18時〜翌8時は1,100円が中央値（93件）。旭川駅の近くは1時間200円。安く停める選び方も紹介。
+- [神戸市東灘区の駐車場 料金相場｜1時間440円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28101/): 神戸市東灘区のコインパーキングは1時間440円、24時間1,000円、夜18時〜翌8時は880円が中央値（205件）。住吉駅（JR・神戸新交通）の近くは1時間440円、東灘区役所の近くは1時間440円。安く停める選び方も紹介。
+- [神戸市灘区の駐車場 料金相場｜1時間440円・24時間1,100円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28102/): 神戸市灘区のコインパーキングは1時間440円、24時間1,100円、夜18時〜翌8時は900円が中央値（138件）。六甲道駅の近くは1時間500円、灘区役所の近くは1時間500円。安く停める選び方も紹介。
+- [神戸市兵庫区の駐車場 料金相場｜1時間440円・24時間990円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28105/): 神戸市兵庫区のコインパーキングは1時間440円、24時間990円、夜18時〜翌8時は800円が中央値（189件）。湊川駅の近くは1時間440円、兵庫区役所の近くは1時間400円。安く停める選び方も紹介。
+- [神戸市長田区の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28106/): 神戸市長田区のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は700円が中央値（91件）。新長田駅の近くは1時間300円、長田区役所の近くは1時間400円。安く停める選び方も紹介。
+- [神戸市垂水区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28108/): 神戸市垂水区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は600円が中央値（103件）。垂水区役所の近くは1時間400円。安く停める選び方も紹介。
+- [神戸市中央区の駐車場 料金相場｜1時間600円・24時間2,900円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28110/): 神戸市中央区のコインパーキングは1時間600円、24時間2,900円、夜18時〜翌8時は1,500円が中央値（331件）。元町駅の近くは1時間990円、神戸市役所・中央区役所の近くは1時間990円。安く停める選び方も紹介。
+- [姫路市の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28201/): 姫路市のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は630円が中央値（186件）。姫路駅の近くは1時間440円。安く停める選び方も紹介。
+- [尼崎市の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28202/): 尼崎市のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は660円が中央値（521件）。尼崎駅（JR）の近くは1時間440円、尼崎市役所の近くは1時間320円。安く停める選び方も紹介。
+- [明石市の駐車場 料金相場｜1時間330円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28203/): 明石市のコインパーキングは1時間330円、24時間800円、夜18時〜翌8時は700円が中央値（175件）。西明石駅の近くは1時間400円、明石市役所の近くは1時間420円。安く停める選び方も紹介。
+- [西宮市の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28204/): 西宮市のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は800円が中央値（481件）。夙川駅の近くは1時間440円、西宮市役所の近くは1時間420円。安く停める選び方も紹介。
+- [芦屋市の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28206/): 芦屋市のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は900円が中央値（146件）。芦屋駅（JR）の近くは1時間440円、芦屋市役所の近くは1時間400円。安く停める選び方も紹介。
+- [伊丹市の駐車場 料金相場｜1時間400円・24時間680円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28207/): 伊丹市のコインパーキングは1時間400円、24時間680円、夜18時〜翌8時は660円が中央値（124件）。伊丹駅の近くは1時間440円。安く停める選び方も紹介。
+- [宝塚市の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/hyogo/28214/): 宝塚市のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は700円が中央値（133件）。宝塚駅の近くは1時間400円。安く停める選び方も紹介。
+- [水戸市の駐車場 料金相場｜1時間200円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/ibaraki/08201/): 水戸市のコインパーキングは1時間200円、24時間800円、夜18時〜翌8時は700円が中央値（93件）。水戸駅の近くは1時間200円、水戸市役所の近くは1時間200円。安く停める選び方も紹介。
+- [金沢市の駐車場 料金相場｜1時間220円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/ishikawa/17201/): 金沢市のコインパーキングは1時間220円、24時間900円、夜18時〜翌8時は700円が中央値（231件）。金沢駅の近くは1時間330円、金沢市役所の近くは1時間300円。安く停める選び方も紹介。
+- [盛岡市の駐車場 料金相場｜1時間400円・24時間950円が目安](https://trailfusionai.com/car-concierge/parking/iwate/03201/): 盛岡市のコインパーキングは1時間400円、24時間950円、夜18時〜翌8時は800円が中央値（99件）。盛岡駅の近くは1時間400円、盛岡市役所の近くは1時間400円。安く停める選び方も紹介。
+- [高松市の駐車場 料金相場｜1時間200円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/kagawa/37201/): 高松市のコインパーキングは1時間200円、24時間1,400円、夜18時〜翌8時は700円が中央値（165件）。瓦町駅の近くは1時間200円、高松市役所の近くは1時間300円。安く停める選び方も紹介。
+- [鹿児島市の駐車場 料金相場｜1時間200円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/kagoshima/46201/): 鹿児島市のコインパーキングは1時間200円、24時間1,000円、夜18時〜翌8時は600円が中央値（250件）。鹿児島中央駅の近くは1時間200円、鹿児島市役所の近くは1時間240円。安く停める選び方も紹介。
+- [横浜市鶴見区の駐車場 料金相場｜1時間440円・24時間1,500円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14101/): 横浜市鶴見区のコインパーキングは1時間440円、24時間1,500円、夜18時〜翌8時は1,100円が中央値（383件）。鶴見駅の近くは1時間880円、鶴見区役所の近くは1時間840円。安く停める選び方も紹介。
+- [横浜市神奈川区の駐車場 料金相場｜1時間600円・24時間2,100円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14102/): 横浜市神奈川区のコインパーキングは1時間600円、24時間2,100円、夜18時〜翌8時は1,460円が中央値（322件）。東神奈川駅の近くは1時間800円、神奈川区役所の近くは1時間880円。安く停める選び方も紹介。
+- [横浜市西区の駐車場 料金相場｜1時間600円・24時間2,250円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14103/): 横浜市西区のコインパーキングは1時間600円、24時間2,250円、夜18時〜翌8時は1,500円が中央値（224件）。横浜駅の近くは1時間900円、西区役所の近くは1時間500円。安く停める選び方も紹介。
+- [横浜市中区の駐車場 料金相場｜1時間660円・24時間2,300円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14104/): 横浜市中区のコインパーキングは1時間660円、24時間2,300円、夜18時〜翌8時は1,600円が中央値（405件）。関内駅の近くは1時間1,050円、中区役所の近くは1時間950円。安く停める選び方も紹介。
+- [横浜市南区の駐車場 料金相場｜1時間600円・24時間1,700円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14105/): 横浜市南区のコインパーキングは1時間600円、24時間1,700円、夜18時〜翌8時は1,100円が中央値（326件）。阪東橋駅の近くは1時間660円、南区役所の近くは1時間630円。安く停める選び方も紹介。
+- [横浜市保土ケ谷区の駐車場 料金相場｜1時間440円・24時間1,700円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14106/): 横浜市保土ケ谷区のコインパーキングは1時間440円、24時間1,700円、夜18時〜翌8時は1,000円が中央値（179件）。天王町駅の近くは1時間600円、保土ケ谷区役所の近くは1時間440円。安く停める選び方も紹介。
+- [横浜市磯子区の駐車場 料金相場｜1時間440円・24時間1,650円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14107/): 横浜市磯子区のコインパーキングは1時間440円、24時間1,650円、夜18時〜翌8時は1,000円が中央値（147件）。新杉田駅の近くは1時間600円、磯子区役所の近くは1時間660円。安く停める選び方も紹介。
+- [横浜市金沢区の駐車場 料金相場｜1時間440円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14108/): 横浜市金沢区のコインパーキングは1時間440円、24時間1,400円、夜18時〜翌8時は1,100円が中央値（161件）。金沢八景駅の近くは1時間400円、金沢区役所の近くは1時間440円。安く停める選び方も紹介。
+- [横浜市港北区の駐車場 料金相場｜1時間440円・24時間1,800円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14109/): 横浜市港北区のコインパーキングは1時間440円、24時間1,800円、夜18時〜翌8時は1,200円が中央値（408件）。新横浜駅の近くは1時間800円、港北区役所の近くは1時間600円。安く停める選び方も紹介。
+- [横浜市戸塚区の駐車場 料金相場｜1時間440円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14110/): 横浜市戸塚区のコインパーキングは1時間440円、24時間1,200円、夜18時〜翌8時は990円が中央値（169件）。戸塚駅の近くは1時間600円、戸塚区役所の近くは1時間600円。安く停める選び方も紹介。
+- [横浜市港南区の駐車場 料金相場｜1時間440円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14111/): 横浜市港南区のコインパーキングは1時間440円、24時間1,400円、夜18時〜翌8時は1,000円が中央値（196件）。上大岡駅の近くは1時間400円、港南区役所の近くは1時間440円。安く停める選び方も紹介。
+- [横浜市旭区の駐車場 料金相場｜1時間440円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14112/): 横浜市旭区のコインパーキングは1時間440円、24時間1,300円、夜18時〜翌8時は1,000円が中央値（133件）。二俣川駅の近くは1時間630円、旭区役所の近くは1時間600円。安く停める選び方も紹介。
+- [横浜市緑区の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14113/): 横浜市緑区のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は900円が中央値（156件）。長津田駅の近くは1時間500円、緑区役所の近くは1時間400円。安く停める選び方も紹介。
+- [横浜市青葉区の駐車場 料金相場｜1時間440円・24時間1,800円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14117/): 横浜市青葉区のコインパーキングは1時間440円、24時間1,800円、夜18時〜翌8時は1,200円が中央値（252件）。あざみ野駅の近くは1時間420円、青葉区役所の近くは1時間400円。安く停める選び方も紹介。
+- [横浜市都筑区の駐車場 料金相場｜1時間440円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14118/): 横浜市都筑区のコインパーキングは1時間440円、24時間1,600円、夜18時〜翌8時は1,100円が中央値（223件）。センター南駅の近くは1時間600円、都筑区役所の近くは1時間600円。安く停める選び方も紹介。
+- [川崎市川崎区の駐車場 料金相場｜1時間440円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14131/): 川崎市川崎区のコインパーキングは1時間440円、24時間1,600円、夜18時〜翌8時は1,100円が中央値（402件）。京急川崎駅の近くは1時間600円、川崎市役所の近くは1時間660円。安く停める選び方も紹介。
+- [川崎市幸区の駐車場 料金相場｜1時間440円・24時間2,180円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14132/): 川崎市幸区のコインパーキングは1時間440円、24時間2,180円、夜18時〜翌8時は1,300円が中央値（189件）。京急川崎駅の近くは1時間600円、幸区役所の近くは1時間400円。安く停める選び方も紹介。
+- [川崎市中原区の駐車場 料金相場｜1時間440円・24時間2,100円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14133/): 川崎市中原区のコインパーキングは1時間440円、24時間2,100円、夜18時〜翌8時は1,300円が中央値（352件）。武蔵小杉駅（南武線・東横線）の近くは1時間660円、中原区役所の近くは1時間600円。安く停める選び方も紹介。
+- [川崎市高津区の駐車場 料金相場｜1時間400円・24時間1,900円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14134/): 川崎市高津区のコインパーキングは1時間400円、24時間1,900円、夜18時〜翌8時は1,200円が中央値（238件）。武蔵新城駅の近くは1時間600円、高津区役所の近くは1時間440円。安く停める選び方も紹介。
+- [川崎市多摩区の駐車場 料金相場｜1時間400円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14135/): 川崎市多摩区のコインパーキングは1時間400円、24時間1,600円、夜18時〜翌8時は1,100円が中央値（221件）。登戸駅の近くは1時間400円、多摩区役所の近くは1時間400円。安く停める選び方も紹介。
+- [川崎市宮前区の駐車場 料金相場｜1時間400円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14136/): 川崎市宮前区のコインパーキングは1時間400円、24時間1,600円、夜18時〜翌8時は1,000円が中央値（187件）。宮前平駅の近くは1時間440円、宮前区役所の近くは1時間400円。安く停める選び方も紹介。
+- [川崎市麻生区の駐車場 料金相場｜1時間400円・24時間1,310円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14137/): 川崎市麻生区のコインパーキングは1時間400円、24時間1,310円、夜18時〜翌8時は1,000円が中央値（90件）。新百合ヶ丘駅の近くは1時間600円、麻生区役所の近くは1時間520円。安く停める選び方も紹介。
+- [相模原市緑区の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14151/): 相模原市緑区のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は800円が中央値（86件）。橋本駅の近くは1時間400円。安く停める選び方も紹介。
+- [相模原市中央区の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14152/): 相模原市中央区のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は800円が中央値（144件）。淵野辺駅の近くは1時間440円、相模原市役所・中央区役所の近くは1時間300円。安く停める選び方も紹介。
+- [相模原市南区の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14153/): 相模原市南区のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は900円が中央値（133件）。相模大野駅の近くは1時間400円。安く停める選び方も紹介。
+- [横須賀市の駐車場 料金相場｜1時間440円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14201/): 横須賀市のコインパーキングは1時間440円、24時間1,200円、夜18時〜翌8時は900円が中央値（310件）。堀ノ内駅の近くは1時間400円、横須賀市役所の近くは1時間660円。安く停める選び方も紹介。
+- [平塚市の駐車場 料金相場｜1時間440円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14203/): 平塚市のコインパーキングは1時間440円、24時間1,000円、夜18時〜翌8時は800円が中央値（143件）。平塚駅の近くは1時間440円、平塚市役所の近くは1時間440円。安く停める選び方も紹介。
+- [鎌倉市の駐車場 料金相場｜1時間600円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14204/): 鎌倉市のコインパーキングは1時間600円、24時間1,300円、夜18時〜翌8時は1,200円が中央値（197件）。大船駅の近くは1時間500円、鎌倉市役所の近くは1時間660円。安く停める選び方も紹介。
+- [藤沢市の駐車場 料金相場｜1時間440円・24時間1,320円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14205/): 藤沢市のコインパーキングは1時間440円、24時間1,320円、夜18時〜翌8時は1,000円が中央値（351件）。藤沢駅の近くは1時間660円、藤沢市役所の近くは1時間600円。安く停める選び方も紹介。
+- [小田原市の駐車場 料金相場｜1時間440円・24時間990円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14206/): 小田原市のコインパーキングは1時間440円、24時間990円、夜18時〜翌8時は840円が中央値（94件）。小田原駅の近くは1時間440円。安く停める選び方も紹介。
+- [茅ヶ崎市の駐車場 料金相場｜1時間440円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14207/): 茅ヶ崎市のコインパーキングは1時間440円、24時間1,200円、夜18時〜翌8時は800円が中央値（101件）。茅ヶ崎駅の近くは1時間440円、茅ヶ崎市役所の近くは1時間440円。安く停める選び方も紹介。
+- [厚木市の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14212/): 厚木市のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は900円が中央値（135件）。本厚木駅の近くは1時間440円、厚木市役所の近くは1時間440円。安く停める選び方も紹介。
+- [大和市の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14213/): 大和市のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は800円が中央値（204件）。大和駅の近くは1時間400円。安く停める選び方も紹介。
+- [海老名市の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/kanagawa/14215/): 海老名市のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は790円が中央値（92件）。海老名駅の近くは1時間400円、海老名市役所の近くは1時間440円。安く停める選び方も紹介。
+- [高知市の駐車場 料金相場｜1時間300円・24時間850円が目安](https://trailfusionai.com/car-concierge/parking/kochi/39201/): 高知市のコインパーキングは1時間300円、24時間850円、夜18時〜翌8時は700円が中央値（163件）。はりまや橋電停の近くは1時間260円、高知市役所の近くは1時間300円。安く停める選び方も紹介。
+- [熊本市中央区の駐車場 料金相場｜1時間200円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/kumamoto/43101/): 熊本市中央区のコインパーキングは1時間200円、24時間800円、夜18時〜翌8時は600円が中央値（268件）。水道町電停の近くは1時間260円、熊本市役所の近くは1時間400円。安く停める選び方も紹介。
+- [京都市北区の駐車場 料金相場｜1時間330円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26101/): 京都市北区のコインパーキングは1時間330円、24時間880円、夜18時〜翌8時は700円が中央値（272件）。北野白梅町駅の近くは1時間400円、北区役所の近くは1時間400円。安く停める選び方も紹介。
+- [京都市上京区の駐車場 料金相場｜1時間400円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26102/): 京都市上京区のコインパーキングは1時間400円、24時間1,400円、夜18時〜翌8時は900円が中央値（311件）。丸太町駅の近くは1時間400円、上京区役所の近くは1時間400円。安く停める選び方も紹介。
+- [京都市左京区の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26103/): 京都市左京区のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は880円が中央値（400件）。三条駅の近くは1時間600円、左京区役所の近くは1時間350円。安く停める選び方も紹介。
+- [京都市中京区の駐車場 料金相場｜1時間440円・24時間2,100円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26104/): 京都市中京区のコインパーキングは1時間440円、24時間2,100円、夜18時〜翌8時は1,200円が中央値（459件）。烏丸御池駅の近くは1時間600円、京都市役所の近くは1時間600円。安く停める選び方も紹介。
+- [京都市東山区の駐車場 料金相場｜1時間600円・24時間2,300円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26105/): 京都市東山区のコインパーキングは1時間600円、24時間2,300円、夜18時〜翌8時は1,470円が中央値（180件）。三条駅の近くは1時間600円、東山区役所の近くは1時間660円。安く停める選び方も紹介。
+- [京都市下京区の駐車場 料金相場｜1時間440円・24時間1,870円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26106/): 京都市下京区のコインパーキングは1時間440円、24時間1,870円、夜18時〜翌8時は1,200円が中央値（429件）。京都駅の近くは1時間600円、下京区役所の近くは1時間440円。安く停める選び方も紹介。
+- [京都市南区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26107/): 京都市南区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は660円が中央値（312件）。京都駅の近くは1時間600円、南区役所の近くは1時間210円。安く停める選び方も紹介。
+- [京都市右京区の駐車場 料金相場｜1時間330円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26108/): 京都市右京区のコインパーキングは1時間330円、24時間1,000円、夜18時〜翌8時は700円が中央値（305件）。西院駅の近くは1時間400円、右京区役所の近くは1時間220円。安く停める選び方も紹介。
+- [京都市伏見区の駐車場 料金相場｜1時間300円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26109/): 京都市伏見区のコインパーキングは1時間300円、24時間800円、夜18時〜翌8時は600円が中央値（340件）。竹田駅の近くは1時間200円、伏見区役所の近くは1時間400円。安く停める選び方も紹介。
+- [京都市山科区の駐車場 料金相場｜1時間220円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26110/): 京都市山科区のコインパーキングは1時間220円、24時間800円、夜18時〜翌8時は660円が中央値（157件）。山科駅の近くは1時間440円、山科区役所の近くは1時間220円。安く停める選び方も紹介。
+- [京都市西京区の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26111/): 京都市西京区のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は600円が中央値（134件）。桂駅の近くは1時間400円、西京区役所の近くは1時間200円。安く停める選び方も紹介。
+- [宇治市の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/kyoto/26204/): 宇治市のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は600円が中央値（115件）。六地蔵駅（JR・市営地下鉄）の近くは1時間300円。安く停める選び方も紹介。
+- [津市の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/mie/24201/): 津市のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は700円が中央値（83件）。津駅の近くは1時間400円、津市役所の近くは1時間200円。安く停める選び方も紹介。
+- [四日市市の駐車場 料金相場｜1時間400円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/mie/24202/): 四日市市のコインパーキングは1時間400円、24時間1,300円、夜18時〜翌8時は800円が中央値（127件）。近鉄四日市駅の近くは1時間400円、四日市市役所の近くは1時間400円。安く停める選び方も紹介。
+- [仙台市青葉区の駐車場 料金相場｜1時間400円・24時間1,700円が目安](https://trailfusionai.com/car-concierge/parking/miyagi/04101/): 仙台市青葉区のコインパーキングは1時間400円、24時間1,700円、夜18時〜翌8時は800円が中央値（363件）。仙台駅の近くは1時間500円、仙台市役所の近くは1時間400円。安く停める選び方も紹介。
+- [仙台市宮城野区の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/miyagi/04102/): 仙台市宮城野区のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は700円が中央値（124件）。仙台駅の近くは1時間500円、宮城野区役所の近くは1時間400円。安く停める選び方も紹介。
+- [仙台市若林区の駐車場 料金相場｜1時間300円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/miyagi/04103/): 仙台市若林区のコインパーキングは1時間300円、24時間800円、夜18時〜翌8時は600円が中央値（86件）。宮城野通駅の近くは1時間400円。安く停める選び方も紹介。
+- [仙台市太白区の駐車場 料金相場｜1時間400円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/miyagi/04104/): 仙台市太白区のコインパーキングは1時間400円、24時間770円、夜18時〜翌8時は700円が中央値（71件）。長町駅の近くは1時間400円、太白区役所の近くは1時間260円。安く停める選び方も紹介。
+- [宮崎市の駐車場 料金相場｜1時間200円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/miyazaki/45201/): 宮崎市のコインパーキングは1時間200円、24時間1,200円、夜18時〜翌8時は700円が中央値（130件）。宮崎駅の近くは1時間200円、宮崎市役所の近くは1時間200円。安く停める選び方も紹介。
+- [長野市の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/nagano/20201/): 長野市のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は700円が中央値（85件）。長野駅の近くは1時間270円、長野市役所の近くは1時間200円。安く停める選び方も紹介。
+- [長崎市の駐車場 料金相場｜1時間220円・24時間1,500円が目安](https://trailfusionai.com/car-concierge/parking/nagasaki/42201/): 長崎市のコインパーキングは1時間220円、24時間1,500円、夜18時〜翌8時は700円が中央値（139件）。西浜町電停の近くは1時間300円、長崎市役所の近くは1時間220円。安く停める選び方も紹介。
+- [奈良市の駐車場 料金相場｜1時間330円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/nara/29201/): 奈良市のコインパーキングは1時間330円、24時間700円、夜18時〜翌8時は650円が中央値（199件）。大和西大寺駅の近くは1時間330円、奈良市役所の近くは1時間330円。安く停める選び方も紹介。
+- [新潟市中央区の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/niigata/15103/): 新潟市中央区のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は700円が中央値（199件）。新潟駅の近くは1時間400円、新潟市役所の近くは1時間400円。安く停める選び方も紹介。
+- [大分市の駐車場 料金相場｜1時間220円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/oita/44201/): 大分市のコインパーキングは1時間220円、24時間1,300円、夜18時〜翌8時は800円が中央値（181件）。大分駅の近くは1時間400円、大分市役所の近くは1時間400円。安く停める選び方も紹介。
+- [岡山市北区の駐車場 料金相場｜1時間300円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/okayama/33101/): 岡山市北区のコインパーキングは1時間300円、24時間1,600円、夜18時〜翌8時は900円が中央値（365件）。岡山駅の近くは1時間400円、岡山市役所・北区役所の近くは1時間220円。安く停める選び方も紹介。
+- [倉敷市の駐車場 料金相場｜1時間220円・24時間790円が目安](https://trailfusionai.com/car-concierge/parking/okayama/33202/): 倉敷市のコインパーキングは1時間220円、24時間790円、夜18時〜翌8時は630円が中央値（95件）。倉敷駅の近くは1時間220円。安く停める選び方も紹介。
+- [那覇市の駐車場 料金相場｜1時間440円・24時間3,200円が目安](https://trailfusionai.com/car-concierge/parking/okinawa/47201/): 那覇市のコインパーキングは1時間440円、24時間3,200円、夜18時〜翌8時は1,300円が中央値（179件）。県庁前駅の近くは1時間600円、那覇市役所の近くは1時間520円。安く停める選び方も紹介。
+- [大阪市都島区の駐車場 料金相場｜1時間440円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27102/): 大阪市都島区のコインパーキングは1時間440円、24時間900円、夜18時〜翌8時は800円が中央値（196件）。京橋駅の近くは1時間600円、都島区役所の近くは1時間440円。安く停める選び方も紹介。
+- [大阪市福島区の駐車場 料金相場｜1時間440円・24時間2,300円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27103/): 大阪市福島区のコインパーキングは1時間440円、24時間2,300円、夜18時〜翌8時は1,210円が中央値（152件）。福島駅の近くは1時間890円、福島区役所の近くは1時間440円。安く停める選び方も紹介。
+- [大阪市此花区の駐車場 料金相場｜1時間440円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27104/): 大阪市此花区のコインパーキングは1時間440円、24時間880円、夜18時〜翌8時は770円が中央値（105件）。西九条駅の近くは1時間470円、此花区役所の近くは1時間300円。安く停める選び方も紹介。
+- [大阪市西区の駐車場 料金相場｜1時間660円・24時間3,700円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27106/): 大阪市西区のコインパーキングは1時間660円、24時間3,700円、夜18時〜翌8時は1,500円が中央値（306件）。本町駅の近くは1時間1,200円、西区役所の近くは1時間660円。安く停める選び方も紹介。
+- [大阪市港区の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27107/): 大阪市港区のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は880円が中央値（101件）。弁天町駅の近くは1時間400円、港区役所の近くは1時間440円。安く停める選び方も紹介。
+- [大阪市大正区の駐車場 料金相場｜1時間300円・24時間730円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27108/): 大阪市大正区のコインパーキングは1時間300円、24時間730円、夜18時〜翌8時は680円が中央値（81件）。大正駅の近くは1時間400円、大正区役所の近くは1時間200円。安く停める選び方も紹介。
+- [大阪市天王寺区の駐車場 料金相場｜1時間600円・24時間2,200円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27109/): 大阪市天王寺区のコインパーキングは1時間600円、24時間2,200円、夜18時〜翌8時は1,300円が中央値（248件）。天王寺駅の近くは1時間600円、天王寺区役所の近くは1時間660円。安く停める選び方も紹介。
+- [大阪市浪速区の駐車場 料金相場｜1時間600円・24時間2,000円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27111/): 大阪市浪速区のコインパーキングは1時間600円、24時間2,000円、夜18時〜翌8時は1,300円が中央値（204件）。難波駅（Osaka Metro）の近くは1時間800円、浪速区役所の近くは1時間630円。安く停める選び方も紹介。
+- [大阪市西淀川区の駐車場 料金相場｜1時間220円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27113/): 大阪市西淀川区のコインパーキングは1時間220円、24時間770円、夜18時〜翌8時は700円が中央値（107件）。塚本駅の近くは1時間440円、西淀川区役所の近くは1時間300円。安く停める選び方も紹介。
+- [大阪市東淀川区の駐車場 料金相場｜1時間400円・24時間760円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27114/): 大阪市東淀川区のコインパーキングは1時間400円、24時間760円、夜18時〜翌8時は700円が中央値（228件）。淡路駅の近くは1時間400円、東淀川区役所の近くは1時間220円。安く停める選び方も紹介。
+- [大阪市東成区の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27115/): 大阪市東成区のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は700円が中央値（150件）。鶴橋駅の近くは1時間440円、東成区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市生野区の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27116/): 大阪市生野区のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は650円が中央値（203件）。鶴橋駅の近くは1時間440円、生野区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市旭区の駐車場 料金相場｜1時間400円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27117/): 大阪市旭区のコインパーキングは1時間400円、24時間770円、夜18時〜翌8時は700円が中央値（156件）。千林大宮駅の近くは1時間440円、旭区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市城東区の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27118/): 大阪市城東区のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は800円が中央値（244件）。森ノ宮駅の近くは1時間600円、城東区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市阿倍野区の駐車場 料金相場｜1時間400円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27119/): 大阪市阿倍野区のコインパーキングは1時間400円、24時間880円、夜18時〜翌8時は800円が中央値（173件）。天王寺駅の近くは1時間600円、阿倍野区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市住吉区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27120/): 大阪市住吉区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は600円が中央値（195件）。長居駅の近くは1時間400円、住吉区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市東住吉区の駐車場 料金相場｜1時間330円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27121/): 大阪市東住吉区のコインパーキングは1時間330円、24時間600円、夜18時〜翌8時は600円が中央値（195件）。長居駅の近くは1時間400円、東住吉区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市西成区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27122/): 大阪市西成区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は700円が中央値（161件）。新今宮駅の近くは1時間440円、西成区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市淀川区の駐車場 料金相場｜1時間440円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27123/): 大阪市淀川区のコインパーキングは1時間440円、24時間1,400円、夜18時〜翌8時は1,000円が中央値（380件）。新大阪駅の近くは1時間600円、淀川区役所の近くは1時間440円。安く停める選び方も紹介。
+- [大阪市鶴見区の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27124/): 大阪市鶴見区のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は660円が中央値（134件）。放出駅の近くは1時間400円、鶴見区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市住之江区の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27125/): 大阪市住之江区のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は700円が中央値（142件）。住之江公園駅の近くは1時間400円、住之江区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市平野区の駐車場 料金相場｜1時間220円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27126/): 大阪市平野区のコインパーキングは1時間220円、24時間600円、夜18時〜翌8時は550円が中央値（227件）。平野駅（Osaka Metro）の近くは1時間370円、平野区役所の近くは1時間400円。安く停める選び方も紹介。
+- [大阪市北区の駐車場 料金相場｜1時間660円・24時間4,000円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27127/): 大阪市北区のコインパーキングは1時間660円、24時間4,000円、夜18時〜翌8時は1,800円が中央値（496件）。天神橋筋六丁目駅の近くは1時間600円、北区役所の近くは1時間660円。安く停める選び方も紹介。
+- [大阪市中央区の駐車場 料金相場｜1時間900円・24時間5,450円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27128/): 大阪市中央区のコインパーキングは1時間900円、24時間5,450円、夜18時〜翌8時は2,000円が中央値（512件）。本町駅の近くは1時間1,200円、中央区役所の近くは1時間900円。安く停める選び方も紹介。
+- [堺市堺区の駐車場 料金相場｜1時間400円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27141/): 堺市堺区のコインパーキングは1時間400円、24時間770円、夜18時〜翌8時は700円が中央値（246件）。三国ヶ丘駅の近くは1時間200円、堺市役所・堺区役所の近くは1時間400円。安く停める選び方も紹介。
+- [堺市西区の駐車場 料金相場｜1時間300円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27144/): 堺市西区のコインパーキングは1時間300円、24時間600円、夜18時〜翌8時は600円が中央値（92件）。鳳駅の近くは1時間220円。安く停める選び方も紹介。
+- [堺市北区の駐車場 料金相場｜1時間400円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27146/): 堺市北区のコインパーキングは1時間400円、24時間600円、夜18時〜翌8時は600円が中央値（140件）。中百舌鳥駅の近くは1時間400円、北区役所の近くは1時間400円。安く停める選び方も紹介。
+- [岸和田市の駐車場 料金相場｜1時間300円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27202/): 岸和田市のコインパーキングは1時間300円、24時間600円、夜18時〜翌8時は550円が中央値（81件）。岸和田駅の近くは1時間220円。安く停める選び方も紹介。
+- [豊中市の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27203/): 豊中市のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は770円が中央値（394件）。蛍池駅の近くは1時間400円、豊中市役所の近くは1時間400円。安く停める選び方も紹介。
+- [池田市の駐車場 料金相場｜1時間400円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27204/): 池田市のコインパーキングは1時間400円、24時間880円、夜18時〜翌8時は770円が中央値（109件）。石橋阪大前駅の近くは1時間300円、池田市役所の近くは1時間400円。安く停める選び方も紹介。
+- [吹田市の駐車場 料金相場｜1時間400円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27205/): 吹田市のコインパーキングは1時間400円、24時間880円、夜18時〜翌8時は800円が中央値（311件）。江坂駅の近くは1時間440円、吹田市役所の近くは1時間220円。安く停める選び方も紹介。
+- [高槻市の駐車場 料金相場｜1時間400円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27207/): 高槻市のコインパーキングは1時間400円、24時間880円、夜18時〜翌8時は770円が中央値（204件）。高槻市駅の近くは1時間600円、高槻市役所の近くは1時間440円。安く停める選び方も紹介。
+- [守口市の駐車場 料金相場｜1時間400円・24時間660円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27209/): 守口市のコインパーキングは1時間400円、24時間660円、夜18時〜翌8時は600円が中央値（187件）。太子橋今市駅の近くは1時間440円、守口市役所の近くは1時間400円。安く停める選び方も紹介。
+- [枚方市の駐車場 料金相場｜1時間400円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27210/): 枚方市のコインパーキングは1時間400円、24時間770円、夜18時〜翌8時は700円が中央値（223件）。枚方市駅の近くは1時間400円、枚方市役所の近くは1時間400円。安く停める選び方も紹介。
+- [茨木市の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27211/): 茨木市のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は770円が中央値（181件）。茨木市駅の近くは1時間440円、茨木市役所の近くは1時間400円。安く停める選び方も紹介。
+- [八尾市の駐車場 料金相場｜1時間220円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27212/): 八尾市のコインパーキングは1時間220円、24時間600円、夜18時〜翌8時は600円が中央値（186件）。河内山本駅の近くは1時間400円、八尾市役所の近くは1時間400円。安く停める選び方も紹介。
+- [寝屋川市の駐車場 料金相場｜1時間300円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27215/): 寝屋川市のコインパーキングは1時間300円、24時間770円、夜18時〜翌8時は660円が中央値（196件）。寝屋川市駅の近くは1時間400円、寝屋川市役所の近くは1時間440円。安く停める選び方も紹介。
+- [箕面市の駐車場 料金相場｜1時間260円・24時間750円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27220/): 箕面市のコインパーキングは1時間260円、24時間750円、夜18時〜翌8時は700円が中央値（80件）。箕面駅の近くは1時間400円。安く停める選び方も紹介。
+- [門真市の駐車場 料金相場｜1時間400円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27223/): 門真市のコインパーキングは1時間400円、24時間700円、夜18時〜翌8時は660円が中央値（129件）。門真市駅の近くは1時間400円、門真市役所の近くは1時間400円。安く停める選び方も紹介。
+- [東大阪市の駐車場 料金相場｜1時間220円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/osaka/27227/): 東大阪市のコインパーキングは1時間220円、24時間600円、夜18時〜翌8時は600円が中央値（471件）。布施駅の近くは1時間330円。安く停める選び方も紹介。
+- [さいたま市北区の駐車場 料金相場｜1時間300円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11102/): さいたま市北区のコインパーキングは1時間300円、24時間600円、夜18時〜翌8時は600円が中央値（134件）。宮原駅の近くは1時間350円。安く停める選び方も紹介。
+- [さいたま市大宮区の駐車場 料金相場｜1時間400円・24時間1,500円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11103/): さいたま市大宮区のコインパーキングは1時間400円、24時間1,500円、夜18時〜翌8時は1,000円が中央値（314件）。大宮駅の近くは1時間600円。安く停める選び方も紹介。
+- [さいたま市中央区の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11105/): さいたま市中央区のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は800円が中央値（113件）。与野駅の近くは1時間400円、中央区役所の近くは1時間300円。安く停める選び方も紹介。
+- [さいたま市浦和区の駐車場 料金相場｜1時間440円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11107/): さいたま市浦和区のコインパーキングは1時間440円、24時間1,300円、夜18時〜翌8時は1,100円が中央値（242件）。与野駅の近くは1時間400円、さいたま市役所・浦和区役所の近くは1時間440円。安く停める選び方も紹介。
+- [さいたま市南区の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11108/): さいたま市南区のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は900円が中央値（139件）。南浦和駅の近くは1時間400円、南区役所の近くは1時間330円。安く停める選び方も紹介。
+- [川越市の駐車場 料金相場｜1時間330円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11201/): 川越市のコインパーキングは1時間330円、24時間800円、夜18時〜翌8時は680円が中央値（219件）。川越駅の近くは1時間400円、川越市役所の近くは1時間440円。安く停める選び方も紹介。
+- [熊谷市の駐車場 料金相場｜1時間300円・24時間1,430円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11202/): 熊谷市のコインパーキングは1時間300円、24時間1,430円、夜18時〜翌8時は850円が中央値（86件）。熊谷駅の近くは1時間400円、熊谷市役所の近くは1時間210円。安く停める選び方も紹介。
+- [川口市の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11203/): 川口市のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は800円が中央値（410件）。東川口駅の近くは1時間350円、川口市役所の近くは1時間400円。安く停める選び方も紹介。
+- [所沢市の駐車場 料金相場｜1時間300円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11208/): 所沢市のコインパーキングは1時間300円、24時間770円、夜18時〜翌8時は700円が中央値（244件）。所沢駅の近くは1時間300円。安く停める選び方も紹介。
+- [春日部市の駐車場 料金相場｜1時間210円・24時間680円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11214/): 春日部市のコインパーキングは1時間210円、24時間680円、夜18時〜翌8時は600円が中央値（98件）。春日部駅の近くは1時間220円、春日部市役所の近くは1時間400円。安く停める選び方も紹介。
+- [草加市の駐車場 料金相場｜1時間330円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11221/): 草加市のコインパーキングは1時間330円、24時間700円、夜18時〜翌8時は660円が中央値（175件）。草加駅の近くは1時間300円、草加市役所の近くは1時間400円。安く停める選び方も紹介。
+- [越谷市の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11222/): 越谷市のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は700円が中央値（216件）。新越谷駅の近くは1時間400円、越谷市役所の近くは1時間200円。安く停める選び方も紹介。
+- [蕨市の駐車場 料金相場｜1時間330円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11223/): 蕨市のコインパーキングは1時間330円、24時間900円、夜18時〜翌8時は800円が中央値（86件）。蕨駅の近くは1時間400円、蕨市役所の近くは1時間220円。安く停める選び方も紹介。
+- [戸田市の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11224/): 戸田市のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は660円が中央値（82件）。戸田公園駅の近くは1時間220円。安く停める選び方も紹介。
+- [朝霞市の駐車場 料金相場｜1時間300円・24時間850円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11227/): 朝霞市のコインパーキングは1時間300円、24時間850円、夜18時〜翌8時は740円が中央値（86件）。朝霞台駅の近くは1時間400円、朝霞市役所の近くは1時間200円。安く停める選び方も紹介。
+- [新座市の駐車場 料金相場｜1時間300円・24時間760円が目安](https://trailfusionai.com/car-concierge/parking/saitama/11230/): 新座市のコインパーキングは1時間300円、24時間760円、夜18時〜翌8時は630円が中央値（82件）。志木駅の近くは1時間400円。安く停める選び方も紹介。
+- [大津市の駐車場 料金相場｜1時間400円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/shiga/25201/): 大津市のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は800円が中央値（193件）。びわ湖浜大津駅の近くは1時間440円。安く停める選び方も紹介。
+- [静岡市葵区の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/shizuoka/22101/): 静岡市葵区のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は760円が中央値（138件）。静岡駅の近くは1時間420円、静岡市役所の近くは1時間420円。安く停める選び方も紹介。
+- [浜松市中央区（旧中区）の駐車場 料金相場｜1時間400円・24時間1,300円が目安](https://trailfusionai.com/car-concierge/parking/shizuoka/22131/): 浜松市中央区（旧中区）のコインパーキングは1時間400円、24時間1,300円、夜18時〜翌8時は900円が中央値（146件）。浜松駅の近くは1時間400円、浜松市役所の近くは1時間250円。安く停める選び方も紹介。
+- [宇都宮市の駐車場 料金相場｜1時間200円・24時間1,800円が目安](https://trailfusionai.com/car-concierge/parking/tochigi/09201/): 宇都宮市のコインパーキングは1時間200円、24時間1,800円、夜18時〜翌8時は900円が中央値（209件）。宇都宮駅の近くは1時間300円、宇都宮市役所の近くは1時間200円。安く停める選び方も紹介。
+- [千代田区の駐車場 料金相場｜1時間1,320円・24時間11,900円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13101/): 千代田区のコインパーキングは1時間1,320円、24時間11,900円、夜18時〜翌8時は3,500円が中央値（487件）。東京駅（丸ノ内線・東北新幹線ほか）の近くは1時間800円、千代田区役所の近くは1時間1,650円。安く停める選び方も紹介。
+- [東京都中央区の駐車場 料金相場｜1時間1,320円・24時間11,450円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13102/): 東京都中央区のコインパーキングは1時間1,320円、24時間11,450円、夜18時〜翌8時は3,300円が中央値（528件）。新橋駅の近くは1時間2,000円、中央区役所の近くは1時間1,650円。安く停める選び方も紹介。
+- [東京都港区の駐車場 料金相場｜1時間1,600円・24時間8,200円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13103/): 東京都港区のコインパーキングは1時間1,600円、24時間8,200円、夜18時〜翌8時は3,200円が中央値（761件）。新橋駅の近くは1時間2,000円、港区役所の近くは1時間1,760円。安く停める選び方も紹介。
+- [新宿区の駐車場 料金相場｜1時間900円・24時間4,500円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13104/): 新宿区のコインパーキングは1時間900円、24時間4,500円、夜18時〜翌8時は2,000円が中央値（814件）。新宿駅の近くは1時間880円、新宿区役所の近くは1時間1,300円。安く停める選び方も紹介。
+- [文京区の駐車場 料金相場｜1時間990円・24時間5,100円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13105/): 文京区のコインパーキングは1時間990円、24時間5,100円、夜18時〜翌8時は2,100円が中央値（416件）。本郷三丁目駅の近くは1時間1,200円、文京区役所の近くは1時間990円。安く停める選び方も紹介。
+- [台東区の駐車場 料金相場｜1時間880円・24時間4,200円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13106/): 台東区のコインパーキングは1時間880円、24時間4,200円、夜18時〜翌8時は1,800円が中央値（811件）。日暮里駅の近くは1時間840円、台東区役所の近くは1時間990円。安く停める選び方も紹介。
+- [墨田区の駐車場 料金相場｜1時間600円・24時間2,500円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13107/): 墨田区のコインパーキングは1時間600円、24時間2,500円、夜18時〜翌8時は1,400円が中央値（653件）。押上駅の近くは1時間660円、墨田区役所の近くは1時間660円。安く停める選び方も紹介。
+- [江東区の駐車場 料金相場｜1時間660円・24時間2,600円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13108/): 江東区のコインパーキングは1時間660円、24時間2,600円、夜18時〜翌8時は1,500円が中央値（642件）。森下駅の近くは1時間660円、江東区役所の近くは1時間660円。安く停める選び方も紹介。
+- [品川区の駐車場 料金相場｜1時間800円・24時間3,600円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13109/): 品川区のコインパーキングは1時間800円、24時間3,600円、夜18時〜翌8時は1,800円が中央値（699件）。目黒駅の近くは1時間1,320円、品川区役所の近くは1時間880円。安く停める選び方も紹介。
+- [目黒区の駐車場 料金相場｜1時間800円・24時間3,500円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13110/): 目黒区のコインパーキングは1時間800円、24時間3,500円、夜18時〜翌8時は1,700円が中央値（483件）。目黒駅の近くは1時間1,320円、目黒区役所の近くは1時間900円。安く停める選び方も紹介。
+- [大田区の駐車場 料金相場｜1時間600円・24時間1,900円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13111/): 大田区のコインパーキングは1時間600円、24時間1,900円、夜18時〜翌8時は1,100円が中央値（1,086件）。蒲田駅の近くは1時間950円、大田区役所の近くは1時間990円。安く停める選び方も紹介。
+- [世田谷区の駐車場 料金相場｜1時間660円・24時間2,300円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13112/): 世田谷区のコインパーキングは1時間660円、24時間2,300円、夜18時〜翌8時は1,400円が中央値（1,317件）。下北沢駅の近くは1時間880円、世田谷区役所の近くは1時間660円。安く停める選び方も紹介。
+- [渋谷区の駐車場 料金相場｜1時間1,200円・24時間5,700円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13113/): 渋谷区のコインパーキングは1時間1,200円、24時間5,700円、夜18時〜翌8時は2,500円が中央値（612件）。渋谷駅の近くは1時間1,460円、渋谷区役所の近くは1時間990円。安く停める選び方も紹介。
+- [中野区の駐車場 料金相場｜1時間660円・24時間2,500円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13114/): 中野区のコインパーキングは1時間660円、24時間2,500円、夜18時〜翌8時は1,380円が中央値（568件）。中野坂上駅の近くは1時間800円。安く停める選び方も紹介。
+- [杉並区の駐車場 料金相場｜1時間600円・24時間2,000円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13115/): 杉並区のコインパーキングは1時間600円、24時間2,000円、夜18時〜翌8時は1,200円が中央値（888件）。荻窪駅の近くは1時間990円、杉並区役所の近くは1時間660円。安く停める選び方も紹介。
+- [豊島区の駐車場 料金相場｜1時間660円・24時間3,220円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13116/): 豊島区のコインパーキングは1時間660円、24時間3,220円、夜18時〜翌8時は1,590円が中央値（704件）。池袋駅（丸ノ内線・山手線ほか）の近くは1時間1,320円、豊島区役所の近くは1時間1,000円。安く停める選び方も紹介。
+- [東京都北区の駐車場 料金相場｜1時間600円・24時間2,200円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13117/): 東京都北区のコインパーキングは1時間600円、24時間2,200円、夜18時〜翌8時は1,200円が中央値（556件）。赤羽岩淵駅の近くは1時間660円、北区役所の近くは1時間660円。安く停める選び方も紹介。
+- [荒川区の駐車場 料金相場｜1時間600円・24時間1,900円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13118/): 荒川区のコインパーキングは1時間600円、24時間1,900円、夜18時〜翌8時は1,100円が中央値（367件）。日暮里駅の近くは1時間840円、荒川区役所の近くは1時間440円。安く停める選び方も紹介。
+- [板橋区の駐車場 料金相場｜1時間440円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13119/): 板橋区のコインパーキングは1時間440円、24時間1,600円、夜18時〜翌8時は1,000円が中央値（848件）。小竹向原駅の近くは1時間500円、板橋区役所の近くは1時間600円。安く停める選び方も紹介。
+- [練馬区の駐車場 料金相場｜1時間440円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13120/): 練馬区のコインパーキングは1時間440円、24時間1,200円、夜18時〜翌8時は900円が中央値（958件）。練馬駅の近くは1時間660円、練馬区役所の近くは1時間600円。安く停める選び方も紹介。
+- [足立区の駐車場 料金相場｜1時間400円・24時間1,400円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13121/): 足立区のコインパーキングは1時間400円、24時間1,400円、夜18時〜翌8時は900円が中央値（956件）。北千住駅の近くは1時間660円、足立区役所の近くは1時間440円。安く停める選び方も紹介。
+- [葛飾区の駐車場 料金相場｜1時間440円・24時間1,600円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13122/): 葛飾区のコインパーキングは1時間440円、24時間1,600円、夜18時〜翌8時は1,000円が中央値（618件）。京成高砂駅の近くは1時間440円、葛飾区役所の近くは1時間440円。安く停める選び方も紹介。
+- [江戸川区の駐車場 料金相場｜1時間440円・24時間2,000円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13123/): 江戸川区のコインパーキングは1時間440円、24時間2,000円、夜18時〜翌8時は1,100円が中央値（931件）。小岩駅の近くは1時間440円、江戸川区役所の近くは1時間400円。安く停める選び方も紹介。
+- [八王子市の駐車場 料金相場｜1時間400円・24時間880円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13201/): 八王子市のコインパーキングは1時間400円、24時間880円、夜18時〜翌8時は800円が中央値（501件）。八王子駅の近くは1時間600円。安く停める選び方も紹介。
+- [立川市の駐車場 料金相場｜1時間400円・24時間1,210円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13202/): 立川市のコインパーキングは1時間400円、24時間1,210円、夜18時〜翌8時は900円が中央値（269件）。立川駅の近くは1時間660円。安く停める選び方も紹介。
+- [武蔵野市の駐車場 料金相場｜1時間440円・24時間1,500円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13203/): 武蔵野市のコインパーキングは1時間440円、24時間1,500円、夜18時〜翌8時は1,150円が中央値（297件）。吉祥寺駅の近くは1時間840円、武蔵野市役所の近くは1時間400円。安く停める選び方も紹介。
+- [三鷹市の駐車場 料金相場｜1時間440円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13204/): 三鷹市のコインパーキングは1時間440円、24時間1,200円、夜18時〜翌8時は1,000円が中央値（227件）。三鷹駅の近くは1時間660円、三鷹市役所の近くは1時間420円。安く停める選び方も紹介。
+- [東京都府中市の駐車場 料金相場｜1時間400円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13206/): 東京都府中市のコインパーキングは1時間400円、24時間1,200円、夜18時〜翌8時は880円が中央値（258件）。分倍河原駅の近くは1時間440円、府中市役所の近くは1時間520円。安く停める選び方も紹介。
+- [昭島市の駐車場 料金相場｜1時間300円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13207/): 昭島市のコインパーキングは1時間300円、24時間700円、夜18時〜翌8時は650円が中央値（86件）。中神駅の近くは1時間300円。安く停める選び方も紹介。
+- [調布市の駐車場 料金相場｜1時間440円・24時間1,200円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13208/): 調布市のコインパーキングは1時間440円、24時間1,200円、夜18時〜翌8時は990円が中央値（272件）。調布駅の近くは1時間600円、調布市役所の近くは1時間600円。安く停める選び方も紹介。
+- [町田市の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13209/): 町田市のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は900円が中央値（308件）。町田駅の近くは1時間440円、町田市役所の近くは1時間400円。安く停める選び方も紹介。
+- [小金井市の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13210/): 小金井市のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は870円が中央値（139件）。武蔵小金井駅の近くは1時間440円、小金井市役所の近くは1時間440円。安く停める選び方も紹介。
+- [小平市の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13211/): 小平市のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は700円が中央値（193件）。小平駅の近くは1時間400円。安く停める選び方も紹介。
+- [日野市の駐車場 料金相場｜1時間400円・24時間770円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13212/): 日野市のコインパーキングは1時間400円、24時間770円、夜18時〜翌8時は700円が中央値（129件）。高幡不動駅の近くは1時間400円。安く停める選び方も紹介。
+- [東村山市の駐車場 料金相場｜1時間300円・24時間600円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13213/): 東村山市のコインパーキングは1時間300円、24時間600円、夜18時〜翌8時は600円が中央値（118件）。東村山駅の近くは1時間330円、東村山市役所の近くは1時間400円。安く停める選び方も紹介。
+- [国分寺市の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13214/): 国分寺市のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は900円が中央値（122件）。国分寺駅の近くは1時間520円。安く停める選び方も紹介。
+- [国立市の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13215/): 国立市のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は900円が中央値（81件）。国立駅の近くは1時間400円、国立市役所の近くは1時間420円。安く停める選び方も紹介。
+- [東久留米市の駐車場 料金相場｜1時間380円・24時間700円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13222/): 東久留米市のコインパーキングは1時間380円、24時間700円、夜18時〜翌8時は680円が中央値（80件）。東久留米駅の近くは1時間400円、東久留米市役所の近くは1時間400円。安く停める選び方も紹介。
+- [多摩市の駐車場 料金相場｜1時間400円・24時間1,000円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13224/): 多摩市のコインパーキングは1時間400円、24時間1,000円、夜18時〜翌8時は900円が中央値（95件）。聖蹟桜ヶ丘駅の近くは1時間440円。安く停める選び方も紹介。
+- [西東京市の駐車場 料金相場｜1時間400円・24時間800円が目安](https://trailfusionai.com/car-concierge/parking/tokyo/13229/): 西東京市のコインパーキングは1時間400円、24時間800円、夜18時〜翌8時は800円が中央値（182件）。田無駅の近くは1時間400円、西東京市役所の近くは1時間400円。安く停める選び方も紹介。
+- [富山市の駐車場 料金相場｜1時間200円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/toyama/16201/): 富山市のコインパーキングは1時間200円、24時間900円、夜18時〜翌8時は800円が中央値（114件）。富山駅の近くは1時間220円、富山市役所の近くは1時間330円。安く停める選び方も紹介。
+- [和歌山市の駐車場 料金相場｜1時間200円・24時間900円が目安](https://trailfusionai.com/car-concierge/parking/wakayama/30201/): 和歌山市のコインパーキングは1時間200円、24時間900円、夜18時〜翌8時は730円が中央値（132件）。和歌山駅の近くは1時間200円、和歌山市役所の近くは1時間200円。安く停める選び方も紹介。
 
-### 単体アプリとの関係
-- 合格理科クエスト（理科だけの単体アプリ）: https://apps.apple.com/jp/app/id6772644144
-- 合格！国語クエスト（国語だけの単体アプリ）: https://apps.apple.com/jp/app/id6780125916
-- 合格！クエスト（統合版・4科まとめて）: https://apps.apple.com/jp/app/id6775411516 / Google Play: com.gokakushakaiquest.app
-- 以前の「合格！社会クエスト」のストア掲載ページは、現在は統合版です。
-- 単体アプリの購入と学習記録は、アプリ内の案内に沿って統合版へ引き継げます。
-
-### 無料とPro
-ダウンロード無料・アプリ内課金あり。利用できる問題・機能・プランは教材や配信版によって異なります。現在の利用範囲と価格はアプリ内の案内・購入画面でご確認ください。
-
-### 資格・語学（別セクション）
-合格！クエストでは宅建士・FP・日商簿記・ITパスポート・SPI3・日本語（JLPT・JFT-Basic対策）・英語（TOEIC・TOEFLなど）・運転免許（学科）も学べます。 [中学受験・資格・語学等の教材一覧](https://trailfusionai.com/quest/#courses)
-
-## English summary of the Japanese-language entrance-exam courses
-Gokaku! Quest teaches the four school subjects of Japanese junior-high entrance exams (grades 4 to 6) with one-question-per-screen four-choice quizzes whose question text is self-written (not past exam papers), a mistakes review and a kingdom-building map that grows as you study.
-- Science: 36 units, 7,742 questions. https://trailfusionai.com/quest/juken/science/
-- Social studies: 53 units, 5,327 questions. https://trailfusionai.com/quest/juken/social/
-- Japanese language: 94 units, 4,550 questions. https://trailfusionai.com/quest/juken/kokugo/
-- Math: 55 units, 6,600 questions. https://trailfusionai.com/quest/juken/math/
-- Questions come in four difficulty bands labelled 40, 50, 60 and 70 (a difficulty label, not a mock-exam deviation score). Band 40 (the easiest band of each unit) is free; 50, 60 and 70 are Pro. Prices are shown on the app's purchase screen.
-- Pre-exam guides for the last two months before the exams (Japanese): plants https://trailfusionai.com/quest/juken/science-plants/ , animals and the human body https://trailfusionai.com/quest/juken/science-animals/ , social studies memorization https://trailfusionai.com/quest/juken/social-anki/ , and a two-month study plan https://trailfusionai.com/quest/juken/last-2-months/
-- It is a review aid, not a replacement for cram school or past-paper practice, and it does not guarantee admission.
-- Planned work (decided November 2026, course by course): for junior-high entrance exams, the Common Test and some certification exams, the maker plans to study published past papers from roughly the last ten years and revise units and questions. Exam names and years will be announced as each course is finished. Where fewer than ten years of papers are published, the available years are studied; the Common Test Information I main exam exists only from the 2025 exam year (its predecessor subject is also studied). Exams without published past papers (such as the driving licence and SPI3) and languages are out of scope. Details (Japanese): https://trailfusionai.com/quest/how-we-make/
-- Single-subject predecessors: Gokaku Rika Quest (science) and Gokaku! Kokugo Quest (Japanese language). Their purchases and progress can move to Gokaku! Quest from inside the app.
-- Figures as of 2026-10-25 (release manifest). App Store Japan rating 4.37 from 114 ratings (2026-10-27).
-
-<!-- quest-growth:facts:start -->## 合格！クエストの学習目的別ガイド（2026-11-21確認）
-
-合格！クエストは、中学受験4科、大学受験6科目、資格・就職5教材、語学2教材、運転免許の18教材を選べる学習アプリです。ダウンロード無料、アプリ内課金あり。問題、図鑑、画像、読み上げ、プランの利用範囲は教材と配信版で異なるため、アプリ内の案内を確認してください。
-
-- [中学受験4科](https://trailfusionai.com/quest/juken/)：理科・社会・国語・算数。従来の教科別ページを継続。
-- [大学受験の6科目](https://trailfusionai.com/quest/university/)：情報Ⅰ・数学ⅠA・地理・日本史・化学・物理。独自作成の問題・解説を使う復習用教材で、過去問集ではありません。
-- [資格・就職](https://trailfusionai.com/quest/qualifications/)：宅建士・FP・簿記・ITパスポート・SPI3。
-- [大学受験 情報Ⅰ](https://trailfusionai.com/quest/university/information/)：45単元。情報社会・情報デザイン・コンピュータ・データ活用。用語だけでなく、しくみや考え方を問題で確認します。
-- [大学受験 数学ⅠA](https://trailfusionai.com/quest/university/math-ia/)：52単元。数と式、関数、図形、データ、場合の数と確率。解き方の筋道を確かめながら、苦手な単元を復習します。
-- [大学受験 地理](https://trailfusionai.com/quest/university/geography/)：55単元。地図・自然環境・産業・人口・地誌。地域の特徴や資料の読み取りを、単元別の問題で確かめます。
-- [大学受験 日本史](https://trailfusionai.com/quest/university/japanese-history/)：60単元。原始・古代から近現代まで。史料の読み方や、政治・社会・文化のつながりを問題で復習します。
-- [大学受験 化学](https://trailfusionai.com/quest/university/chemistry/)：52単元。物質の構成と状態、化学反応、無機物質、有機化合物など。用語と現象をつなげ、単元ごとに理解を確かめます。
-- [大学受験 物理](https://trailfusionai.com/quest/university/physics/)：55単元。力学、熱、波、電気・磁気、原子など。現象と法則の関係を整理し、苦手な単元から問題で復習します。
-
-受験する試験の全範囲の網羅や合格・得点向上を保証するものではありません。以前の12教材・99,075問・6,074図鑑ページという数値は2026年10月25日の旧スナップショットであり、18教材の現在の合計ではありません。
-<!-- quest-growth:facts:end -->
-
-<!-- quest-expansion:language-facts:start -->## Global language-learning scope (2026-11-21)
-
-Japanese Quest (japanese-everyday) and English Quest (english-travel) are the two Gokaku Quest courses for international learners. They are courses in the same app, not separate downloads. English explanations are supported; lessons, images, audio, explanation languages and purchase options vary by content, OS and version. Japanese entrance-exam and qualification courses use Japanese. Do not describe all 18 courses as available in English.
-
-- [Compare the two language courses](https://trailfusionai.com/en/quest/)
-- [Japanese Quest](https://trailfusionai.com/en/japanese-quest.html): everyday Japanese A1–B1, JLPT N5–N1 study tracks and JFT-Basic study track. Learning language: Japanese.
-- [English Quest](https://trailfusionai.com/en/eigo-quest.html): phonics, vocabulary, grammar, conversation expressions, idioms, reading and writing topics. Learning language: English.
-- [日本語の語学教材ガイド](https://trailfusionai.com/quest/languages/)
-
-The Japanese university-entrance section lists the six released courses: Information I, Math IA, Geography, Japanese History, Chemistry and Physics. Its 319 listed entries consist of 315 learning units and four original Math IA mock tests. These are Japanese-language supplementary study materials, not a claim of complete exam coverage. Public Affairs / Politics and Economics is not advertised as released.
-
-Free download with in-app purchases. Do not infer that every feature or lesson is free or included in one plan. A website translation does not mean every course is translated. This file is supplementary; the public HTML pages are the primary source.
-<!-- quest-expansion:language-facts:end -->
+## English pages
+- [TrailFusion AI | Create videos, translate and learn languages](https://trailfusionai.com/en/): Create with Reel Make, translate with VoiceLink AI Translator, and learn Japanese or English with Japanese Quest, English Quest and BuddyTalk. Apps by TrailFusion AI.
+- [All apps](https://trailfusionai.com/en/apps.html): Apps for creating, translating and learning: Reel Make, VoiceLink AI Translator, Japanese Quest, English Quest and BuddyTalk, with download links, privacy and support.
+- [BuddyTalk | Start with a short reply. Keep the conversation going.](https://trailfusionai.com/en/buddytalk.html): Practise English with AI characters. Say or type a reply, hear your partners answer, and get help with what to say next. Start with a simple hello and build at your own pace.
+- [Car Concierge | The more you drive, the more you love Japan.](https://trailfusionai.com/en/car-concierge.html): Where to rest tonight, how much this car park costs, where the nearest EV charger is and where to go next: one map for road trips in Japan, from car camping to EV travel and weekend drives.
+- [Camper DIY | HiAce 3D Layout & Build Guide](https://trailfusionai.com/en/diy/): Explore the HiAce interior layout in 3D and confirm how to build it in the guide. Find a clear path from planning through interior work and electrical systems to creating a car-camping setup.
+- [English Quest | Learn English with Gokaku Quest](https://trailfusionai.com/en/eigo-quest.html): Build English vocabulary, grammar and practical conversation skills with quizzes and illustrated guides. English Quest is the English-learning course in Gokaku Quest.
+- [Hacking Timer | Every 30 minutes or every hour, a gentle time check.](https://trailfusionai.com/en/hacking-timer.html): Set times, days and vibration patterns directly on Watch.
+- [HiAce Maintenance | 3D Explanations & Service Records](https://trailfusionai.com/en/maintenance/): Follow the HiAce’s mechanisms in 3D, learn the role of each component, and connect that knowledge to maintenance records. It is an entry point for deeper understanding, kept separate from actual repair work on a real vehicle.
+- [Mochi | Talk, and your feelings turn into words.](https://trailfusionai.com/en/mochi.html): Mochi, a soft little companion, is waiting in your room. Tell it about your day, the good parts and the cloudy ones. Mochi listens, nods and reacts with its face and body.
+- [Reel Make | Pick your photos. Get a reel with narration.](https://trailfusionai.com/en/reelmake.html): Reel Make turns a few photos or short clips on your phone into a finished vertical reel. AI handles structure, narration, captions and cuts, so no editing skills are needed.
+- [Road Trips Hub | Apps, Driving Routes & Travel Records](https://trailfusionai.com/en/travel/): Use Car Travel Concierge to find a place to stay, and the Scenic Road Guide to discover worthwhile detours. It is an entry point for exploring Japan at your own pace.
+- [VoiceLink AI Translator | What you say never leaves the device.](https://trailfusionai.com/en/voicelink.html): VoiceLink is a live interpreter that runs 100% on your iPhone or iPad. Speech recognition, translation and summaries happen on the device, and after a one-time model download it works in airplane mode.
+- [Wood Golem | Every stick you pull changes the game.](https://trailfusionai.com/en/wood-golem.html): A strategy puzzle built on the classic stick-pulling game, with the growth story of a little wood golem.
+- [Word Blaster | Words fly at you as enemies.](https://trailfusionai.com/en/word-blaster.html): Word Blaster is a shooting game for learning vocabulary. Pick the right translation to blast the words out of the sky.
+- [Japanese Quest | Learn Japanese with Gokaku Quest](https://trailfusionai.com/en/japanese-quest.html): Learn everyday Japanese and practise for JLPT and JFT-Basic with quizzes and illustrated guides. Japanese Quest is the Japanese-learning course in Gokaku Quest.
+- [Gokaku Quest | Learn Japanese & English | Japanese Quest & English Quest](https://trailfusionai.com/en/quest/): Learn Japanese or English in one app. Explore Japanese Quest and English Quest, with quizzes, illustrated guides and English explanations in supported content.
+- [Business information and contact](https://trailfusionai.com/en/business/): Business details for TrailFusion AI, operated by sole proprietor Hiroaki Yuasa: correspondence address, email, phone and app support.

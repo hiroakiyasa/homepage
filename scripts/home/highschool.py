@@ -24,7 +24,7 @@ def buttons(place):
 
 
 def body():
-    rows = ''.join(f'<tr><th scope="row"><a href="#units-h-{s["id"]}">{s["name"]}</a></th><td>{s["units"]}単元</td><td>{s["questions"]:,}問</td><td><span class="growth-mobile-label">主な内容</span>{s["blurb"]}</td></tr>' for s in HS)
+    rows = ''.join(f'<tr><th scope="row"><a href="/quest/highschool/{s["id"]}/">{s["name"]}</a></th><td>{s["units"]}単元</td><td>{s["questions"]:,}問</td><td><span class="growth-mobile-label">主な内容</span>{s["blurb"]}</td></tr>' for s in HS)
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
     return f'''<main id="main" class="growth-page"><nav class="growth-breadcrumb" aria-label="パンくず"><div class="growth-wrap"><a href="/quest/">合格！クエスト</a><span aria-hidden="true"> / </span><span>高校受験</span></div></nav>
 <section class="growth-hero hs-hero"><img class="hs-hero-art" src="/assets/home/scene-hs-1536.webp" srcset="/assets/home/scene-hs-768.webp 768w, /assets/home/scene-hs-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high"><div class="growth-wrap"><div class="hs-hero-card"><span class="growth-kicker">高校受験｜合格！クエスト</span><h1>高校受験の5教科、<br>絵を見て、わかる。</h1><p class="growth-lead">数学・英語・国語・理科・社会。中1の復習から難関校の発展まで、1問ずつ、絵と解説で。</p><div class="growth-actions"><a class="growth-button" href="#gallery" data-audience="highschool" data-placement="hero">問題と単元を見る</a><a class="growth-button secondary" href="#download" data-audience="highschool" data-placement="hero">アプリで始める</a></div></div></div></section>

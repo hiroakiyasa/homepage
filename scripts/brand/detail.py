@@ -59,7 +59,7 @@ def features(slug, lang, c):
     t = tx(lang)
     cards = ''.join(f'<article><span class="no">{i:02d}</span><h3>{h}</h3><p>{p}</p></article>' for i, (h, p) in enumerate(c[lang]['features'], 1))
     return f'''<section class="sec d-features">{bg("dawn")}<div class="br-wrap">{head(t("できること", "What it does"), t(f"{name(slug, lang)}で、<mark>できること</mark>。", f"What <mark>{name(slug, lang)}</mark> does."), "", True)}
-<div class="feat-grid">{cards}</div></div></section>'''
+<div class="feat-grid">{cards}</div>{c[lang].get("more", "")}</div></section>'''
 
 
 def gallery(slug, lang, c):
