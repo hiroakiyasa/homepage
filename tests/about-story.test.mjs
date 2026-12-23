@@ -67,6 +67,6 @@ test('stays on the existing brand website with correct SEO', () => {
 
 test('sitemap includes updated page date without removing other routes', () => {
   const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
-  assert.ok(xml.includes('<loc>https://trailfusionai.com/about/</loc><lastmod>2026-12-22</lastmod>'));
+  assert.ok(xml.includes('<loc>https://trailfusionai.com/about/</loc><lastmod>2026-12-23</lastmod>'));
   assert.ok(xml.includes('https://trailfusionai.com/quest/'));
 });

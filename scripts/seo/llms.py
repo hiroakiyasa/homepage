@@ -95,7 +95,7 @@ APPS = ['/quest/', '/car-concierge.html', '/mochi.html', '/real-mochi/', '/reelm
         '/word-blaster.html', '/hacking-timer.html', '/wood-golem.html', '/eigo-quest.html', '/fp-quest.html',
         '/rika-quest.html', '/kokugo-quest.html']
 OTHER = ['/apps.html', '/about/', '/partners/', '/support/', '/garage/', '/camping.html', '/camping-guide.html',
-         '/maintenance.html', '/travel/', '/travel/story.html', '/drive-routes/', '/car-concierge/parking/']
+         '/maintenance.html', '/travel/', '/travel/story.html', '/drive-routes/', '/drive-routes/list/', '/car-concierge/parking/']
 
 
 def build() -> dict[str, str]:
