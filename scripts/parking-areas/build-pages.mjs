@@ -455,6 +455,8 @@ function indexPage() {
     '@type': 'Dataset', '@id': `${DOMAIN}${path}#dataset`, name: '市区町村別コインパーキング料金相場',
     description: `全国のコインパーキング約${Math.floor(n.day.n / 10000)}万件の料金表から計算した、${prefectures.length}都道府県・${areas.length}市区町村の駐車料金の中央値。平日の1時間、24時間、夜18時〜翌8時の3つの条件を収録し、各エリアのページに表で掲載しています。`,
     url: `${DOMAIN}${path}`, inLanguage: 'ja', isAccessibleForFree: true, dateModified: PAGE_UPDATED,
+    // The app's terms, not an open licence: the fee data is partly third-party sourced.
+    license: `${DOMAIN}/car-concierge-terms.html`,
     creator: { '@id': `${DOMAIN}/#organization` }, spatialCoverage: { '@type': 'Place', name: '日本' },
     measurementTechnique: '収録した料金表をもとに、同じ入庫・出庫時刻の料金を計算し、エリアごとに中央値を算出',
     variableMeasured: ['1時間の駐車料金の中央値（円）', '24時間の駐車料金の中央値（円）', '夜18時〜翌8時の駐車料金の中央値（円）'],
