@@ -100,13 +100,14 @@ PAGES = {
         ('p', 'TrailFusion AIは、湯浅浩章（Hiro）が名古屋で開発している個人事業です。作っているものと、作るきっかけになった経験は、次のページで読めます。'),
         ('links', [('/about/', '開発者・湯浅浩章について'), ('/apps.html', '公開中のアプリ一覧'), ('/business/', '事業者情報'), ('/travel/story.html', '車旅から始まった物語')])])]),
     'hacking-timer.html': dict(
-        title='ハッキングタイマー｜30分・1時間ごとに知らせるApple Watchアプリ' + B,
-        desc='30分ごと、または1時間ごとに、Apple Watchの音や振動で時刻を知らせる時報アプリです。曜日と時間帯を選べるので、仕事や勉強の間だけ使えます。ダウンロード無料、アカウント登録は不要です。',
-        blocks=[(MORE, [('h2', '30分ごとの通知について、よくある質問'), ('faq', [
-            ('30分ごとに知らせてくれるアプリですか。', 'はい。Apple Watchで開始すると、30分おき、または1時間おきに、止めるまで毎日くり返します。'),
-            ('決まった曜日や時間だけ鳴らせますか。', '鳴らせます。平日の9時から18時まで、のように曜日と時間帯を選びます。'),
-            ('音を出さずに使えますか。', '腕の振動で気づけます。振動のパターンは、Apple Watchの画面で選べます。'),
-            ('iPhoneだけでも使えますか。', '時報が鳴るのはApple Watchです。watchOS 11.4以降のApple Watchが必要です。iPhoneアプリはiOS 17以降で動きます。'),
+        title='Apple Watchで30分ごと・1時間ごとに知らせる時報アプリ ハッキングタイマー' + B,
+        desc='Apple Watchに30分ごと、1時間ごとのお知らせ。平日だけ、朝から夜までなど曜日と時間帯を指定でき、ポモドーロのような区切りや休憩の合図にも使えます。ダウンロード無料、アカウント登録は不要です。',
+        blocks=[(MORE, [('h2', '30分ごとのアラームについて、よくある質問'), ('faq', [
+            ('Apple Watchで30分ごとにアラームを鳴らせますか。', '鳴らせます。Apple Watchでハッキングタイマーを開始すると、30分おき、または1時間おきに、止めるまで毎日くり返します。'),
+            ('平日の朝8時30分から夜9時まで、30分おきに鳴らせますか。', '設定できます。「曜日と時間帯を指定」で平日、開始8:30、終了21:00、間隔30分を選びます。予約の数が多い設定は、アプリが先の分を順に補充します。補充の時期はwatchOSが決めるため、ときどきアプリを開いてください。'),
+            ('iPhoneがなくても使えますか。', 'お知らせはApple Watchだけで行います。iPhoneにはアラームを登録しません。watchOS 11.4以降が必要です。'),
+            ('アプリを消したのに、iPhoneで毎日アラームが鳴ります。', '以前の版がiPhoneに登録したアラームが残っている可能性があります。ハッキングタイマーをもう一度入れて、iPhoneで一度開くと解除します。'),
+            ('音を出さずに使えますか。', '消音モードにすると、手首の振動だけで知らせます。集中モードの設定によっては、お知らせが届かないことがあります。'),
             ('料金はかかりますか。', 'ダウンロードは無料です。アカウント登録もサブスクリプションもいりません。')])])]),
     'mochi.html': dict(
         title='もちのへや｜声で話せるAIペットアプリ・会話は1日10回まで無料' + B,
@@ -161,12 +162,14 @@ PAGES = {
             ('Is it free?', 'Yes, with ads. A one-time purchase removes the ads.'),
             ('What happens to words I miss?', 'They are kept for review mode, so you can go over them again.')])])]),
     'en/hacking-timer.html': dict(
-        title='Hacking Timer | 30-Minute and Hourly Chime for Apple Watch' + C,
-        desc='Hacking Timer taps your wrist or plays a sound every 30 minutes or every hour on Apple Watch. Choose the days, hours and vibration pattern. Free to download, no account needed.',
-        blocks=[(MORE, [('h2', 'Questions about the hourly chime'), ('faq', [
+        title='Hacking Timer: Apple Watch Alerts Every 30 Minutes or Hourly' + C,
+        desc='Get a tap on your wrist every 30 minutes or every hour on Apple Watch. Choose weekdays and hours for study, work blocks and breaks. Free to download, no account needed.',
+        blocks=[(MORE, [('h2', 'Questions about repeating Apple Watch alarms'), ('faq', [
             ('Can my Apple Watch alert me every 30 minutes?', 'Yes. Start Hacking Timer on the watch and it repeats every 30 minutes, or every hour, until you stop it.'),
-            ('Can I limit it to working hours?', 'Yes. Choose the days and the time range, for example weekdays from 9:00 to 18:00.'),
-            ('Does it work on iPhone alone?', 'No. The alerts come from Apple Watch, which needs watchOS 11.4 or later. The iPhone app needs iOS 17 or later.'),
+            ('Can it run on weekdays from 8:30 to 21:00 every 30 minutes?', 'Yes. Choose days and hours, weekdays, start 8:30, end 21:00 and a 30-minute interval. Large schedules are refilled by the app over time; watchOS decides when, so open the app now and then.'),
+            ('Do I need my iPhone?', 'No. Alerts come from Apple Watch only, and the iPhone schedules nothing. watchOS 11.4 or later is required.'),
+            ('I deleted the app but my iPhone still rings every day.', 'An alarm registered by an earlier version may remain. Install Hacking Timer again and open it once on the iPhone to remove it.'),
+            ('Can I use it silently?', 'In Silent Mode you feel only the tap. A Focus may hold alerts back.'),
             ('Does it cost anything?', 'It is free to download, with no account and no subscription.')])])]),
     'en/mochi.html': dict(
         title='Mochi | An AI Pet You Can Talk To, with a Diary and Mood Calendar' + C,
