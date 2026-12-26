@@ -26,13 +26,18 @@ def alt(c):
 
 
 def article(d):
-    out, items = [], []
+    out, items, kind = [], [], ['ul']
+    rich = lambda t: re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', e(t))
     def flush():
-        if items: out.append('<ul>' + ''.join(f'<li>{e(i)}</li>' for i in items) + '</ul>'); items.clear()
+        if items: out.append(f'<{kind[0]}>' + ''.join(f'<li>{rich(i)}</li>' for i in items) + f'</{kind[0]}>'); items.clear()
     for b in re.split(r'\n\s*\n', d['note']):
-        for part in ([b] if not b.startswith('- ') else b.split('\n')):
-            m = re.fullmatch(r'\{\{IMAGE_(\d)\}\}', part.strip())
-            if part.startswith('- '): items.append(part[2:].strip()); continue
+        for part in (b.split('\n') if re.match(r'- |\d+\. ', b) else [b]):
+            m = re.fullmatch(r'\{\{IMAGE_(\d+)\}\}', part.strip())
+            li = re.match(r'(- |\d+\. )(.+)', part)
+            if li:
+                k = 'ul' if li[1] == '- ' else 'ol'
+                if k != kind[0]: flush(); kind[0] = k
+                items.append(li[2].strip()); continue
             flush()
             if m:
                 i = int(m[1])
@@ -41,7 +46,7 @@ def article(d):
                     out.append(f'<video class="md-video" src="{IMG}{d["slug"]}/clip.mp4" controls muted playsinline preload="none" poster="{IMG}{d["slug"]}/clip.jpg" aria-label="計算の中で歩く練習をするもち"></video>'); continue
                 out.append(f'<img class="md-card" src="{IMG}{d["slug"]}/{i}.jpg" alt="{e(alt(d["cards"][i - 1]))}" width="1080" height="1350" loading="lazy" decoding="async">')
             elif part.startswith('## '): out.append(f'<h2>{e(part[3:])}</h2>')
-            else: out.append('<p>' + e(part.strip()).replace('\n', '<br>') + '</p>')
+            else: out.append('<p>' + rich(part.strip()).replace('\n', '<br>') + '</p>')
     flush()
     return ''.join(out)
 
