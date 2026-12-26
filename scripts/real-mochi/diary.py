@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
 from build import ROOT, URL, crumbs, doc, shell, webpage  # noqa: E402
 
 OUT = ROOT / 'real-mochi/diary'; BASE = URL + 'diary/'; IMG = '/assets/real-mochi/diary/'
-CSS = '<link rel="stylesheet" href="/assets/css/mochi-diary.css?v=20261227">'
+CSS = '<link rel="stylesheet" href="/assets/css/mochi-diary.css?v=20261228">'
 e = html.escape
 jp = lambda d: '{}年{}月{}日'.format(*map(int, d.split('-')))
 STORE = {'mochi': [('もちのへや', 'iPhone。もちと話せるアプリ', '/assets/brand/mochi/icon.webp', '/mochi.html')],
@@ -65,10 +65,21 @@ def day(d, prev, nxt):
 <div class="md-body">{article(d)}</div>
 <p class="rl-small">{d["when"]}2026年12月27日時点の記録をもとに書いています。リアルもちは開発中で、画像は設計データから作ったイメージです。仕様や外観は変わることがあります。</p>
 <section class="md-next"><h2>いま使えるアプリ</h2>{apps(d["link"])}<div class="rl-actions"><a class="rl-btn" href="/real-mochi/#reserve">リアルもちを先行予約する</a></div><p class="rl-small">2027年発売予定。先行予約にお金はかかりません。</p></section>
+<section class="md-studio"><h2>TrailFusion AI について</h2><p>「毎日に、ちいさな冒険を。」合格！クエスト、車旅コンシェルジュ、もちのへやなどを作っている、個人のアプリスタジオです。</p><p><a href="/">ホームページを見る</a><a href="/apps.html">アプリの一覧</a><a href="/about/">つくり手の話</a></p></section>
 <nav class="md-nav" aria-label="前後の話">{nav}<a href="/real-mochi/diary/"><span>もくじ</span>製作日記をはじめから</a></nav>'''
     art = {'@type': 'BlogPosting', '@id': u + '#article', 'headline': d['title'], 'description': d['site_desc'], 'image': f'https://trailfusionai.com{IMG}{d["slug"]}/cover.jpg', 'datePublished': d['published'], 'dateModified': d['published'], 'inLanguage': 'ja', 'author': {'@id': 'https://trailfusionai.com/#org'}, 'publisher': {'@id': 'https://trailfusionai.com/#org'}, 'mainEntityOfPage': u}
     page = shell(title, d['site_desc'], u, doc(e(d['title']), body, f'製作日記 {d["day"]}日目'), extra=CSS, graph=[{**webpage(title, d['site_desc'], u), 'dateModified': d['published']}, art, crumbs(('製作日記', BASE), (d['title'], u))])
     return page.replace('<a href="/real-mochi/">リアルもち</a> / <span>', '<a href="/real-mochi/">リアルもち</a> / <a href="/real-mochi/diary/">製作日記</a> / <span>', 1).replace('/assets/real-mochi/og.jpg', f'{IMG}{d["slug"]}/cover.jpg').replace('og:image:width" content="1200"', 'og:image:width" content="1280"').replace('og:image:height" content="630"', 'og:image:height" content="670"')
+
+
+def home(days):
+    # トップページの「リアルもち」の欄に、新しい3話を出す。トップが作り直されても、次の公開で入る
+    p = ROOT / 'index.html'; s = re.sub(r'<!-- diary:start -->.*?<!-- diary:end -->', '', p.read_text(), flags=re.S)
+    a = '先行予約の案内へ</a></div></div>'
+    if s.count(a) != 1: raise SystemExit('index.html: リアルもちの欄が見つからない')
+    li = ''.join(f'<li><a href="/real-mochi/diary/{d["slug"]}/"><img src="{IMG}{d["slug"]}/cover.jpg" alt="" width="1280" height="670" loading="lazy" decoding="async"><span><small>{d["day"]}日目</small><b>{e(d["title"])}</b></span></a></li>' for d in days[:-4:-1])
+    b = f'<!-- diary:start -->{CSS}<div class="md-home"><h3>製作日記、毎日更新中</h3><p>AIと一緒にロボットを作る記録です。基板、熱、部品選び、費用まで、数字とグラフで書いています。</p><ul>{li}</ul><a class="more" href="/real-mochi/diary/">製作日記をぜんぶ見る <i aria-hidden="true">→</i></a></div><!-- diary:end -->'
+    p.write_text(s.replace(a, a + b))
 
 
 def main():
@@ -81,6 +92,7 @@ def main():
     items = ''.join(f'<li><a href="/real-mochi/diary/{d["slug"]}/"><img src="{IMG}{d["slug"]}/cover.jpg" alt="" width="1280" height="670" loading="lazy" decoding="async"><span><small>{d["day"]}日目・{jp(d["published"])}</small><b>{e(d["title"])}</b></span></a></li>' for d in reversed(days))
     body = f'<p class="rl-lead">{s}</p><ol class="md-list" reversed>{items}</ol><div class="rl-actions"><a class="rl-btn" href="/real-mochi/">リアルもちを見る</a></div>'
     (OUT / 'index.html').write_text(shell(t, s, BASE, doc('リアルもち<br>製作日記', body, '製作日記'), extra=CSS, graph=[{**webpage(t, s, BASE), 'dateModified': days[-1]['published']}, crumbs(('製作日記', BASE))]))
+    home(days)
     sm = ROOT / 'sitemap.xml'; x = re.sub(r'  <url><loc>[^<]*/real-mochi/diary/.*?</url>\n', '', sm.read_text())
     add = ''.join(f'  <url><loc>{u}</loc><lastmod>{m}</lastmod></url>\n' for u, m in [(BASE, days[-1]['published'])] + [(f'{BASE}{d["slug"]}/', d['published']) for d in days])
     sm.write_text(x.replace('</urlset>', add + '</urlset>')); print(len(days), 'days')
