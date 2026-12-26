@@ -46,6 +46,7 @@ def article(d):
                     out.append(f'<video class="md-video" src="{IMG}{d["slug"]}/clip.mp4" controls muted playsinline preload="none" poster="{IMG}{d["slug"]}/clip.jpg" aria-label="計算の中で歩く練習をするもち"></video>'); continue
                 out.append(f'<img class="md-card" src="{IMG}{d["slug"]}/{i}.jpg" alt="{e(alt(d["cards"][i - 1]))}" width="1080" height="1350" loading="lazy" decoding="async">')
             elif part.startswith('## '): out.append(f'<h2>{e(part[3:])}</h2>')
+            elif part.startswith('### '): out.append(f'<h3>{e(part[4:])}</h3>')
             else: out.append('<p>' + rich(part.strip()).replace('\n', '<br>') + '</p>')
     flush()
     return ''.join(out)
