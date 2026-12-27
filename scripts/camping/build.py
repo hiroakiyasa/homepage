@@ -9,7 +9,7 @@ import hashlib, html, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).parent; PAGE = ROOT / 'camping.html'
-V = '20261222-1'; A = '/assets/camping-motion/'
+V = '20261227-1'; A = '/assets/camping-motion/'
 STUDIO = {'hiace-launch': '', 'hiace-model': '', 'hiace-worker': '', 'hiace-app': ''}
 STUDIO.update(json.loads((HERE / 'studio.sha256.json').read_text()))
 page = PAGE.read_text(encoding='utf-8')
@@ -43,9 +43,9 @@ def plan():
     (x0, y0), _, (x1, y1), _ = SPOTS['plan']; x0, x1, y0, y1 = x0 * 1200, x1 * 1200, y0 * 900, y1 * 900
     dim = lambda x, y, x2, y2, t, tx, ty: f'<path class="d" pathLength="1" d="M{x} {y}L{x2} {y2}"/><text x="{tx}" y="{ty}">{t}</text>'
     rect = lambda c, x, y, w, h: f'<rect class="{c}" pathLength="1" x="{x}" y="{y}" width="{w}" height="{h}"/>'
-    return (f'<g transform="translate({x0:.1f} {y0:.1f}) scale({(x1 - x0) / 3540:.5f} {(y1 - y0) / 1730:.5f})">' + rect('f a', 100, 0, 2000, 500) + rect('f b', 100, 500, 1950, 270) + rect('f c', 100, 770, 1950, 960) + rect('f s', 2480, 150, 600, 1350) + rect('o', 0, 0, 3540, 1730)
+    return (f'<g transform="translate({x0:.1f} {y0:.1f}) scale({(x1 - x0) / 3540:.5f} {(y1 - y0) / 1730:.5f})">' + rect('f a', 100, 0, 2000, 500) + rect('f b', 50, 530, 1912, 524) + rect('f c', 50, 1054, 1912, 676) + rect('f s', 2480, 150, 600, 1350) + rect('o', 0, 0, 3540, 1730)
             + '<path class="d" pathLength="1" d="M180 90H640V410H180ZM760 120H1180V400H760Z"/>' + dim(0, -150, 3540, -150, '3540', 1770, -190) + dim(-150, 0, -150, 1730, '1730', -330, 890)
-            + ''.join(f'<text class="n{" m" if "×" in t or "270" in t else ""}" x="{x}" y="{y}">{t}</text>' for x, y, t in [(410, 285, 'シンク'), (970, 295, 'コンロ'), (1620, 215, '調理台'), (1620, 390, '2000 × 500'), (1075, 670, '就寝時に広げる 270'), (1075, 1220, 'ベッド'), (1075, 1400, '1950 × 960'), (2780, 790, '座席'), (2780, 960, '600 × 1350')]) + '</g>')
+            + ''.join(f'<text class="n{" m" if "×" in t or "524" in t else ""}" x="{x}" y="{y}">{t}</text>' for x, y, t in [(410, 285, 'シンク'), (970, 295, 'コンロ'), (1620, 215, '調理台'), (1620, 390, '2000 × 500'), (1006, 830, '就寝時に広げる 524'), (1006, 1370, 'ベッド'), (1006, 1550, '1912 × 676'), (2780, 790, '座席'), (2780, 960, '600 × 1350')]) + '</g>')
 
 
 def ticks():

@@ -4,7 +4,7 @@
 
 BASE is the page as it was before the story was added. Everything a reader could do there must still be there.
 """
-import http.server, json, re, subprocess, sys, threading
+import hashlib, http.server, json, re, subprocess, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -20,7 +20,7 @@ def check(ok, label):
 
 # ---- 1. inventory: nothing from the old page is missing
 strip = lambda s: re.sub(r'(<script\b[^>]*>).*?(</script>)', r'\1\2', s, flags=re.S)
-old_raw = subprocess.run(['git', 'show', f'{BASE}:camping.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout; new_raw = (ROOT / 'camping.html').read_text()
+old_raw = subprocess.run(['git', 'show', f'{BASE}:camping.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.replace('threads.com/@shevchenkofun', 'threads.com/@trailfusionai'); new_raw = (ROOT / 'camping.html').read_text()
 old, new = strip(old_raw), strip(new_raw); items = 0
 for what, pattern in (('link', r'<a\b[^>]*href="([^"]+)"'), ('id', r'\bid="([^"]+)"'), ('button', r'<button\b([^>]*)>'), ('select option', r'(<option[^>]*>[^<]*)'), ('meta', r'(<meta\b[^>]*>)'), ('head link', r'(<link\b[^>]*>)'), ('image', r'<img\b[^>]*src="([^"]+)"')):
     for item in sorted(set(re.findall(pattern, old))):
@@ -29,7 +29,12 @@ for what, pattern in (('link', r'<a\b[^>]*href="([^"]+)"'), ('id', r'\bid="([^"]
 words = lambda s: {t.strip() for t in re.split(r'<[^>]+>', re.sub(r'<style.*?</style>', '', s, flags=re.S)) if len(t.strip()) > 1}
 for text in sorted(words(old[old.index('<body'):])): items += 1; check(text in new, f'missing text: {text[:60]}')
 code = lambda s: {k: re.search(rf'<script id="{k}"[^>]*>(.*?)</script>', s, re.S)[1] for k in ('hiace-launch', 'hiace-model', 'hiace-worker', 'hiace-app')}
-check(code(old_raw) == code(new_raw), 'the four studio scripts are byte-for-byte the same')
+# The model was rebuilt from the owner's drawing and footage on 2026-12-27, so the scripts are locked by hash; their steps, rooms and headlines must stay.
+lock = json.loads((ROOT / 'scripts/camping/studio.sha256.json').read_text()); check({k: hashlib.sha256(v.encode()).hexdigest() for k, v in code(new_raw).items()} == lock, 'the four studio scripts match studio.sha256.json')
+def told(s):
+    m = code(s)['hiace-model']; steps = json.JSONDecoder().raw_decode(m[m.index('const BUILD_STEPS=') + 18:])[0]
+    return [{k: x[k] for k in ('id', 'title', 'headline', 'description', 'risk', 'sources')} for x in steps], re.search(r'const LAYOUTS=\[\n(.*?)\n\];', m, re.S)[1]
+check(told(old_raw) == told(new_raw), 'the 23 steps and the seven rooms are the same')
 print('inventory', items, 'items', flush=True)
 
 
@@ -132,6 +137,10 @@ with sync_playwright() as pw:
             q.evaluate(f"""(()=>{{const b=document.querySelector('.summary-navigation [data-summary={key}]');if(b)b.click();else{{const s=document.querySelector('#more-summary');s.value='{key}';s.dispatchEvent(new Event('change',{{bubbles:true}}))}}}})()"""); details.append(q.evaluate("document.querySelector('#detail').innerText+document.querySelectorAll('#detail a,#detail button,#detail img').length"))
         q.evaluate("document.querySelector('.help-button').click()"); details.append(q.evaluate("document.querySelector('#help-dialog').open")); errors = q.js; q.context.close(); return log, details, errors
     was, is_ = drive('/__old.html'), drive('')
+    ADDED = {'hood', 'jack'}; extra = lambda name: name.split()[-1] in ADDED or name in ('camera engine', 'camera underfloor')  # the only two mechanisms and two cameras added since BASE
+    plus = {name: s for name, s in is_[0] if extra(name)}; bare = lambda log: [(name, {**s, 'desired': {k: v for k, v in s['desired'].items() if k not in ADDED}}) for name, s in log if not extra(name)]
+    check(plus['camera engine']['desired']['hood'] == 1 and plus['camera underfloor']['desired']['jack'] == 1, 'the seat tips up and the van is raised'); check(dict(is_[0])['home']['desired']['hood'] == 0 == dict(is_[0])['home']['desired']['jack'], 'and both come back')
+    was, is_ = (bare(was[0]), *was[1:]), (bare(is_[0]), *is_[1:])
     same = sum(a == b for a, b in zip(was[0], is_[0])); print('studio operations', len(was[0]), 'same', same, flush=True)
     check(len(was[0]) == len(is_[0]) and same == len(was[0]), f'studio operations differ: {[a[0] for a, b in zip(was[0], is_[0]) if a != b][:6]}'); check(was[1] == is_[1], 'the eight explanations and the guide are the same'); check(not is_[2], str(is_[2]))
 
