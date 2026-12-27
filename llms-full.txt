@@ -125,7 +125,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 - [Reel Make Support / サポート](https://trailfusionai.com/reelmake-support.html): Support page for Reel Make — AI Reel Maker, localized in 15 languages. Reel Make（AIリール動画生成）のサポートページ。
 - [合格 理科クエスト サポート](https://trailfusionai.com/rika-quest-support.html): 合格 理科クエストのサポートページです。お問い合わせ先、よくある質問、プライバシーポリシーへのリンクを掲載しています。
 - [合格！社会クエスト | 中学受験社会の学習アプリ](https://trailfusionai.com/social-quest.html): 地理・歴史・公民を、4択クイズとイラスト解説で学ぶ中学受験社会のアプリ。苦手なテーマを見つけて、日々の復習に。
-- [時空ジャパン サポート - TrailFusion AI](https://trailfusionai.com/jikuu-japan-support.html): 時空ジャパンの使い方、内容の間違いのご連絡、お問い合わせ。
+- [全日本絵巻 サポート - TrailFusion AI](https://trailfusionai.com/jikuu-japan-support.html): 全日本絵巻の使い方、内容の間違いのご連絡、お問い合わせ。
 - [VoiceLink AI通訳 サポート / Support - TrailFusion AI](https://trailfusionai.com/voicelink-support.html): VoiceLink AI通訳のサポート。使い方の困りごと、購入の復元、お問い合わせ先。 Support for VoiceLink AI Translator.
 - [事業者情報・お問い合わせ](https://trailfusionai.com/business/): TrailFusion AIの事業者情報。代表者・湯浅浩章、事業用連絡先所在地、メールアドレス、電話番号とアプリの問い合わせ窓口をご案内します。
 - [リアルもち 製作日記｜AIと作る手のひらロボットの記録](https://trailfusionai.com/real-mochi/diary/): アプリの中のもちに、手のひらサイズの体を作る記録です。設計、回路、基板、部品選びをAIに任せながら、うまくいかなかったことも、そのまま毎日書いています。
