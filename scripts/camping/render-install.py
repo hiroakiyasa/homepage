@@ -22,7 +22,7 @@ KIT = r"""window.fit=(q)=>{const N=hiaceAtelier.model,on=new Set(q.on||[]),hot=n
  for(const g of window.tinted||[])g.mat=g.mat0;window.tinted=[];const walk=(n,part)=>{if(!part||n.name.includes(part))for(const g of n.gpu||[]){if(g.mat.emit&&n.name.indexOf('light')<0)continue;g.mat0||=g.mat;g.mat={...g.mat0,color:hex('ff6a00'),texMix:0};tinted.push(g);}for(const c of n.children)walk(c,part);};
  for(const k of q.tint||[]){const[a,b]=k.split(':');if(N[a])walk(N[a],b);}
  window.gone=(q.hide||[]).filter(k=>N[k]&&N[k].visible);for(const k of window.gone)N[k].visible=false;};0"""
-E_ = ['battery', 'fuse', 'cutoff', 'box', 'cable', 'dcdc', 'inverter', 'charger', 'relay']; H = ['hole', 'heater', 'fuel', 'pump', 'intake', 'exhaust', 'warm', 'panel']
+E_ = ['battery', 'fuse', 'cutoff', 'box', 'cable', 'dcdc', 'inverter', 'charger', 'relay', 'acrelay']; H = ['hole', 'heater', 'fuel', 'pump', 'intake', 'exhaust', 'warm', 'panel']
 COUNTER = ['woodwork', 'water', 'stove', 'laptop', 'sinkLid', 'heaterKit']
 DECK = ['bedLift', 'bedTop', 'deck', 'workSlide', 'bedSlide', 'workCushion', 'backCushion', 'nightMattress']
 BED = dict(step=15, p=[.62, 1.95, -.50], t=[-.50, .76, -.90], fov=30, left=0, kit=0, hide=DECK + ['bedFixed', 'middleDrawer'])
@@ -32,7 +32,7 @@ CARGO = dict(p=[3.1, 4.4, -5.4], t=[0, .95, -.75], fov=30, walls=0)
 BEDCAM = dict(p=[1.9, 2.55, -.05], t=[-.35, .92, -1.42], fov=36, left=0, kit=0, hide=COUNTER)
 SHOTS = {
     # overviews: w, h, and the points that get a label
-    'electrical': dict(BED, w=1500, h=940, p=[.66, 1.98, -.62], t=[-.50, .74, -.90], fov=30, points=dict(battery=[-.52, .88, -1.17], fuse=[-.735, .92, -1.065], cutoff=[-.59, .83, -.96], box=[-.27, .72, -.955], dcdc=[-.765, .82, -.85], inverter=[-.38, .742, -.80], charger=[-.60, .715, -.665], relay=[-.33, .72, -.655])),
+    'electrical': dict(BED, w=1500, h=940, p=[.66, 1.98, -.62], t=[-.50, .74, -.90], fov=30, points=dict(battery=[-.52, .88, -1.17], fuse=[-.735, .92, -1.065], cutoff=[-.59, .83, -.96], box=[-.27, .72, -.955], dcdc=[-.765, .82, -.85], inverter=[-.38, .742, -.80], charger=[-.60, .715, -.665], relay=[-.33, .72, -.655], acrelay=[-.18, .73, -.735])),
     'heater': dict(STEPCAM, w=1500, h=940, p=[2.45, .50, 1.05], t=[.70, .72, -.13], fov=38, paint=dict(warm='ff7a2b', exhaust='6b5f57', intake='2f7fd6', fuel='e0a800', pump='e0a800'), walls=0, points=dict(heater=[.80, .56, -.05], warm=[.60, .74, -.38], exhaust=[.79, .31, .33], intake=[.70, .345, -.42], pump=[.585, .42, -.243], panel=[.69, 1.25, -.44])),
     'aircon': dict(ROOF, w=1500, h=940, p=[2.4, 3.55, 2.5], t=[0, 2.0, -.35], fov=34, points=dict(acbody=[0, 2.43, .25], acseal=[.41, 2.29, .3], acwire=[.33, 2.31, -.47], solar=[0, 2.36, -1.3])),
     # heater
@@ -42,7 +42,7 @@ SHOTS = {
     # electrical
     'electrical-1': dict(BED, tint=['bedFixed'], step=14, p=[.95, 2.35, -.35], fov=32, on=[], hide=DECK + ['middleDrawer'] + COUNTER), 'electrical-2': dict(BED, on=[], hot=['battery', 'fuse']), 'electrical-3': dict(BED, on=['battery', 'fuse', 'cable'], hot=['cutoff', 'box']),
     'electrical-4': dict(BED, on=['battery', 'fuse', 'cable', 'cutoff', 'box'], hot=['dcdc']), 'electrical-5': dict(ROOF, tint=['solarKit'], step=18, p=[2.3, 4.2, 1.1], t=[0, 2.2, -.95], fov=30, kit=1), 'electrical-6': dict(BED, on=E_[:6], hot=['inverter']),
-    'electrical-7': dict(BED, on=E_[:7], hot=['charger', 'relay']), 'electrical-8': dict(tint=['switchPanel'], step=15, p=[.55, 1.62, .95], t=[-.62, 1.80, .10], fov=34, kit=0, ceil=0, left=0),
+    'electrical-7': dict(BED, on=E_[:7], hot=['charger', 'relay']), 'electrical-8': dict(BED, on=E_[:9], hot=['acrelay']), 'electrical-9': dict(tint=['switchPanel'], step=15, p=[.55, 1.62, .95], t=[-.62, 1.80, .10], fov=34, kit=0, ceil=0, left=0),
     # roof air conditioner
     'aircon-1': dict(ROOF, on=[], hot=['acbody']), 'aircon-2': dict(INSIDE, on=[], hot=['acinner'], fov=36), 'aircon-3': dict(INSIDE, step=18, ceil=0, on=[], hot=[], ribs=1),
     'aircon-4': dict(ROOF, p=[1.2, 3.75, 1.3], t=[0, 2.28, .12], on=[], hot=['achole']), 'aircon-5': dict(ROOF, p=[1.2, 3.75, 1.3], t=[0, 2.28, .12], hot=['achole'], on=[]), 'aircon-6': dict(ROOF, on=['achole'], hot=['acbody']),

@@ -103,9 +103,11 @@ with sync_playwright() as pw:
     p.evaluate(AT, ['.ca-power', 0]); p.wait_for_timeout(500)
     for b in p.locator('[data-load]').all(): b.click()
     p.wait_for_timeout(700); check(p.locator('[data-wh]').inner_text() == '2,054' and p.locator('[data-ah]').inner_text() == '223', 'six loads = 2,054Wh / 223Ah'); p.locator('[data-load]').nth(2).click(); p.wait_for_timeout(700); check(p.locator('[data-wh]').inner_text() == '1,334', 'without the fridge = 1,334Wh')
-    for way, dim in (('out', '.inv'), ('batt', '.chg'), ('both', None)):
-        p.locator(f'[data-way={way}]').click(); p.wait_for_timeout(200); check(p.locator('[data-flow]').get_attribute('data-flow') == way and p.locator(f'[data-say-mode={way}]').is_visible() and p.locator('[data-say-mode]:visible').count() == 1 and p.locator('.ca-modes [aria-pressed=true]').count() == 1, f'electricity {way}')
+    for way, dim in (('out', None), ('batt', '.chg'), ('both', None)):
+        p.locator(f'[data-way={way}]').click(); p.wait_for_timeout(200); check(p.locator('[data-flow]').get_attribute('data-flow') == way and p.locator(f'[data-say-way={way}]').is_visible() and p.locator('[data-say-way]:visible').count() == 1 and p.locator('[data-way][aria-pressed=true]').count() == 1, f'electricity {way}')
         if dim: check(p.evaluate("s=>getComputedStyle(document.querySelector('.ca-flow-map '+s)).opacity", dim) == '0.35', f'{way} dims {dim}')
+    for plug in ('inv', 'grid'):
+        p.locator(f'[data-plug={plug}]').click(); p.wait_for_timeout(200); check(p.locator('[data-flow]').get_attribute('data-socket') == plug and p.locator('[data-flow]').get_attribute('data-flow') == 'both' and p.locator('[data-say-plug]:visible').count() == 1 and p.evaluate("()=>['inv','grid'].map(k=>getComputedStyle(document.querySelector('.ca-flow-map .f.'+k)).opacity).join()") == ('1,0' if plug == 'inv' else '0,1'), f'outlets from {plug}')
     for b in p.locator('[data-gear]').all(): b.click()
     check(p.locator('.ca-form li.on').count() == 4 and '4つ' in p.locator('[data-found]').inner_text(), 'four pieces of equipment'); p.locator('[data-gear]').first.click(); check(p.locator('.ca-form li.on').count() == 3, 'and undo')
     for room in ('solo', 'nomad', 'couple', 'family', 'group', 'sports', 'owner'):

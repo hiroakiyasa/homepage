@@ -148,7 +148,7 @@
 
   /* ---------- three ways to use the electricity ---------- */
   const flow = $('[data-flow]');
-  $$('[data-way]', flow).forEach(b => b.addEventListener('click', () => { flow.dataset.flow = b.dataset.way; $$('[data-way]', flow).forEach(x => x.setAttribute('aria-pressed', String(x === b))); tried('flow'); }));
+  for (const [key, to] of [['way', 'flow'], ['plug', 'socket']]) $$(`[data-${key}]`, flow).forEach(b => b.addEventListener('click', () => { flow.dataset[to] = b.dataset[key]; $$(`[data-${key}]`, flow).forEach(x => x.setAttribute('aria-pressed', String(x === b))); tried('flow'); }));
   const jump = $$('.ca-jump a'), near = new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) return; jump.forEach(x => { const on = x.hash === '#' + e.target.id; x.classList.toggle('on', on); if (on) x.closest('ul').scrollTo({ left: x.offsetLeft - 60, behavior: moving() ? 'smooth' : 'auto' }); }); }), { rootMargin: '-30% 0px -65%' });
   $$('.ca-guide').forEach(g => near.observe(g));
 

@@ -10,7 +10,7 @@ from pathlib import Path
 import install
 
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).parent; PAGE = ROOT / 'camping.html'
-V = '20261227-3'; A = '/assets/camping-motion/'
+V = '20261228-1'; A = '/assets/camping-motion/'
 STUDIO = {'hiace-launch': '', 'hiace-model': '', 'hiace-worker': '', 'hiace-app': ''}
 STUDIO.update(json.loads((HERE / 'studio.sha256.json').read_text()))
 page = PAGE.read_text(encoding='utf-8')
