@@ -94,7 +94,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 APPS = ['/quest/', '/car-concierge.html', '/mochi.html', '/real-mochi/', '/reelmake.html', '/voicelink.html', '/buddytalk.html',
         '/word-blaster.html', '/hacking-timer.html', '/wood-golem.html', '/eigo-quest.html', '/fp-quest.html',
         '/rika-quest.html', '/kokugo-quest.html']
-OTHER = ['/apps.html', '/about/', '/partners/', '/support/', '/garage/', '/camping.html', '/camping-guide.html',
+OTHER = ['/apps.html', '/about/', '/partners/', '/support/', '/garage/', '/camping.html',
          '/maintenance.html', '/travel/', '/travel/story.html', '/drive-routes/', '/drive-routes/list/', '/car-concierge/parking/']
 
 

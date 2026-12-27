@@ -86,6 +86,14 @@ def scene(k, world, show, body=None):
     return f'<span class="at" id="{k}"></span><section class="scene s-{k}" data-scene="{k}" aria-labelledby="h-{k}"><div class="world" aria-hidden="true">{world}</div><div class="br-wrap stage">{body or copy(k)}{show}</div></section>'
 
 
+def van():
+    """The owner's camper van, right under the list of apps."""
+    links = ''.join(f'<a href="/camping.html#{k}">{t}</a>' for k, t in (('electrical', 'サブバッテリー'), ('ff-heater', 'FFヒーター'), ('roof-ac', 'エアコン'), ('bed', 'ベッド')))
+    return f'''<section class="vanband" aria-labelledby="h-van"><div class="br-wrap"><div class="vb-copy"><h2 id="h-van">ハイエースを、<br>自分でキャンピングカーに。</h2><p>動く3Dと作業中の写真で、取り付け方を1手順ずつ。</p>
+<a class="more" href="/camping.html">キャンピングカーを見る <i aria-hidden="true">→</i></a><nav class="vb-links" aria-label="取り付け方">{links}</nav></div>
+<a class="vb-pic" href="/camping.html" tabindex="-1" aria-hidden="true">{img("/assets/camping-motion/cutaway.webp", "", 1500, 1110)}</a></div></section>'''
+
+
 def s_quest():
     town = ''.join(f'<span class="bld" style="--k:{n};{quest.place(s, i, j, size)}">{pic("city/" + s)}</span>' for n, (s, i, j, size) in enumerate(quest.CITY))
     town += ''.join(f'<span class="bld" style="--k:{n + 3};{quest.place(s, i, j, 1)}">{pic("city/" + s)}</span>' for n, (s, i, j) in enumerate(quest.CITY_SMALL))
@@ -225,7 +233,7 @@ def structured(text):
 
 
 def home(text):
-    body = (opening() + index() + '<div class="scenes">' + s_quest() + s_car() + s_reel() + s_voice() + s_mochi() + s_real() + s_buddy() + s_word() + '</div>'
+    body = (opening() + index() + van() + '<div class="scenes">' + s_quest() + s_car() + s_reel() + s_voice() + s_mochi() + s_real() + s_buddy() + s_word() + '</div>'
             + small() + maker() + answers() + ending() + rail())
     start, end = text.index('<main id="main">') + len('<main id="main">'), text.index('<!-- tf-business-main:start -->')
     text = text[:start] + body + text[end:]

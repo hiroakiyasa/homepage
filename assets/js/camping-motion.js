@@ -146,19 +146,11 @@
   };
   breakers.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); sum(); tried('breakers'); }));
 
-  /* ---------- winter and summer: the path of the air ---------- */
-  const climate = $('[data-climate]'), air = $('[data-air]'), ac = air.getContext('2d'); let airOn = false, airRaf = 0;
-  const FLOW = { winter: [{ c: '#ff7a2b', w: 7, n: 13, p: [[.615, .705], [.55, .66], [.49, .56], [.42, .50], [.36, .42]] }, { c: '#ff9b3d', w: 6, n: 10, p: [[.615, .70], [.58, .60], [.56, .47], [.50, .36]] }, { c: '#5d6a71', w: 6, n: 11, p: [[.645, .80], [.70, .845], [.77, .87], [.87, .885]] }],
-    summer: [{ c: '#ff8a00', w: 6, n: 11, p: [[.86, .0], [.74, .15], [.62, .31]] }, { c: '#ff8a00', w: 6, n: 11, p: [[.78, .0], [.67, .14], [.56, .30]] }, { c: '#1f86d8', w: 7, n: 12, p: [[.42, .43], [.43, .52], [.50, .60], [.60, .62]] }, { c: '#1f86d8', w: 6, n: 10, p: [[.41, .43], [.38, .55], [.33, .66]] }] };
-  const along = (pts, u) => { const n = pts.length - 1, i = Math.min(n - 1, Math.floor(u * n)), f = u * n - i, a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(n, i + 2)]; return [0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3)); };
-  const drawAir = t => {
-    airRaf = 0; const W = air.width, H = air.height; ac.clearRect(0, 0, W, H); ac.lineCap = 'round';
-    for (const f of FLOW[climate.dataset.season]) for (let i = 0; i < f.n; i++) { const u = (i / f.n + (moving() ? t / 3400 : 0)) % 1, a = along(f.p, u), b = along(f.p, Math.min(1, u + .055)); ac.globalAlpha = Math.sin(u * Math.PI) * .95; ac.strokeStyle = f.c; ac.lineWidth = f.w; ac.beginPath(); ac.moveTo(a[0] * W, a[1] * H); ac.lineTo(b[0] * W, b[1] * H); ac.stroke(); }
-    if (airOn && moving()) airRaf = requestAnimationFrame(drawAir);
-  };
-  const airWake = () => { if (!airRaf) airRaf = requestAnimationFrame(drawAir); };
-  $$('[data-to]', climate).forEach(b => b.addEventListener('click', () => { climate.dataset.season = b.dataset.to; $$('[data-to]', climate).forEach(x => x.setAttribute('aria-pressed', String(x === b))); airWake(); tried('season'); }));
-  new IntersectionObserver(l => { airOn = l[0].isIntersecting; if (airOn) airWake(); }).observe(climate);
+  /* ---------- three ways to use the electricity ---------- */
+  const flow = $('[data-flow]');
+  for (const [key, to] of [['way', 'flow'], ['plug', 'socket']]) $$(`[data-${key}]`, flow).forEach(b => b.addEventListener('click', () => { flow.dataset[to] = b.dataset[key]; $$(`[data-${key}]`, flow).forEach(x => x.setAttribute('aria-pressed', String(x === b))); tried('flow'); }));
+  const jump = $$('.ca-jump a'), near = new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) return; jump.forEach(x => { const on = x.hash === '#' + e.target.id; x.classList.toggle('on', on); if (on) x.closest('ul').scrollTo({ left: x.offsetLeft - 60, behavior: moving() ? 'smooth' : 'auto' }); }); }), { rootMargin: '-30% 0px -65%' });
+  $$('.ca-guide').forEach(g => near.observe(g));
 
   /* ---------- four things the inspector looks for ---------- */
   const eight = $('[data-eight]'), found = new Set();
@@ -190,7 +182,7 @@
   button.addEventListener('click', () => {
     const at = [...document.querySelectorAll('[data-ca] > *, #hiace-atelier, #detail, [data-ca-after] > *')].find(e => e.getBoundingClientRect().bottom > innerHeight * .4), on = !moving(); // keep the reader in the same section
     root.classList.toggle('mo', on); root.classList.toggle('ca-on', on); try { localStorage.setItem('tf-motion', on ? 'on' : 'off'); } catch {} label(); intro = 0; active = beat = -2; strip.style.transform = '';
-    if (on) { films.build.load(1); wake(); airWake(); } lead.inert = false; float.hidden = true; if (at) scrollTo({ top: scrollY + at.getBoundingClientRect().top - header(), behavior: 'instant' });
+    if (on) { films.build.load(1); wake(); } lead.inert = false; float.hidden = true; if (at) scrollTo({ top: scrollY + at.getBoundingClientRect().top - header(), behavior: 'instant' });
   });
   if (location.hash && location.hash !== '#hiace-atelier') intro = 0;
   if (location.hash.length > 1) requestAnimationFrame(() => { try { $(decodeURIComponent(location.hash))?.scrollIntoView({ behavior: 'instant' }); } catch {} });
