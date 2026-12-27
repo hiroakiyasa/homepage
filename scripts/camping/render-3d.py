@@ -88,7 +88,7 @@ with sync_playwright() as pw:
         for i in range(COUNT):
             x = i / (COUNT - 1); px, py, pz, head, pitch, fov = mix(PATH, x); h, e = math.radians(head), math.radians(max(pitch, -89.9))
             aim = [px + math.cos(e) * math.sin(h), py + math.sin(e), pz + math.cos(e) * math.cos(h)]; inside = py < 2.15; wall = min(1, max(0, (x - .22) / .2))
-            save('dive', f'{i:03}', dict(step=22, w=1200, h=900, p=[px, py, pz], t=aim, fov=fov, shell=1, walls=wall, hatch=1 if inside else 0, slide=wall, wood=inside, roof=0, ribs=0, ceil=1 if inside else 0, left=1 if x > .4 else 0, kit=0),
+            save('dive', f'{i:03}', dict(step=22, w=1200, h=900, p=[px, py, pz], t=aim, fov=fov, shell=1, walls=wall, hatch=1 if inside else 0, slide=wall, wood=wall > 0, roof=0, ribs=0, ceil=1 if inside else 0, left=1 if x > .4 else 0, kit=0),
                  [[.865, .66, -2.45], [.865, .66, 1.09], [-.865, .66, 1.09], [-.865, .66, -2.45]])
         print('dive', COUNT)
 
