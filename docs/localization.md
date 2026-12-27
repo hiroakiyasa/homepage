@@ -10,7 +10,7 @@ Supported locales: ja, en, zh-Hans, ko, es, pt-BR, fr, de, it, ru, tr, vi, th, h
 
 Examples: `/en/apps.html`, `/ar/apps.html`, `/fr/diy/`, `/ko/maintenance/`, `/de/travel/`.
 
-These are overview pages. The full build guide (`camping-guide.html`), interactive 3D pages (`camping.html`, `maintenance.html`), individual app-detail and policy pages, and parking pages are not all localized. They are not declared complete by this release. Work-in-progress translation injections elsewhere are deliberately not included.
+These are overview pages. The interactive 3D pages (`camping.html`, `maintenance.html`), individual app-detail and policy pages, and parking pages are not all localized. They are not declared complete by this release. Work-in-progress translation injections elsewhere are deliberately not included.
 
 Original product screenshots and logos remain unchanged. Their visible Japanese labels document the actual app interfaces. Surrounding website text, captions, accessible labels and image alternative descriptions are translated.
 

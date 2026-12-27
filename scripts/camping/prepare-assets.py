@@ -60,7 +60,7 @@ if (SRC / 'dive').exists():
     spots['plan'] = load(files[0], False)[1][4:]
 for f in sorted((SRC / 'plans').glob('*.png')):
     im = load(f, shadow=False)[0]; (TO / f'plan-{f.stem}.webp').write_bytes(webp(im, 80))
-for name, keep in (('cutaway', True), ('heater', False), ('roof', True)):
+for name, keep in (('cutaway', True),):
     if (SRC / f'stills/{name}.png').exists():
         im, at = load(SRC / f'stills/{name}.png', shadow=keep, room=110 if name == 'cutaway' else 0); (TO / f'{name}.webp').write_bytes(webp(im, 82)); spots[name] = at[4:]
 if spots:

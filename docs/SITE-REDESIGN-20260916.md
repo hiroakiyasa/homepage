@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 学ぶ | `/quest/` | 理科・社会・国語の各LP、英語・資格学習の案内、`/parents/`、`/choose/`、`/study/` |
 | 旅する | `/travel/` | `/car-concierge.html`、`/drive-routes/`、`/travel/story.html` |
-| つくる | `/diy/` | `/camping.html` の3D間取り、`/camping-guide.html` の制作ガイド |
+| つくる | `/diy/` | `/camping.html` の3D間取りと取り付け方 |
 | 整える | `/maintenance/` | `/maintenance.html` の3D解説とローカル整備記録 |
 
 `/apps.html` は11アプリの分類付きカタログです。配信が確認できないアプリも、案内ページとして掲載しています。カタログの掲載数と現在ダウンロード可能なアプリ数は同じではありません。

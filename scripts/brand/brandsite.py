@@ -155,6 +155,7 @@ def nav(lang):
     p = '' if lang == 'ja' else '/en'
     items = [(f'{p}/apps.html', t('アプリ', 'Apps')), ('/quest/', t('合格！クエスト', 'Gokaku! Quest')),
              (f'{p}/about/' if lang == 'ja' else '/en/#maker', t('つくり手', 'About')), ('/support/', t('サポート', 'Support'))]
+    if lang == 'ja': items.insert(2, ('/camping.html', 'キャンピングカー'))
     return ''.join(f'<a href="{h}">{label}</a>' for h, label in items)
 
 

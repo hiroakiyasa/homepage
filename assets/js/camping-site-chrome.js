@@ -122,13 +122,11 @@
   function navigate(hash) {
     const id=hash.replace(/^#/,'');setMenu(false);
     const api=window.hiaceAtelier;
+    if(document.getElementById(id)?.closest('.ca'))return false; // the page has its own chapter for it
     if(id==='roadmap'&&api?.snapshot().ready){api.setStep(0);scrollToElement(document.getElementById('hiace-atelier'));return true;}
     if(id==='layouts'&&api?.snapshot().ready){api.setMode('explore');scrollToElement(document.getElementById('layout-picker'));return true;}
     if(summary[id]&&selectSummary(summary[id])){scrollToElement(document.getElementById('detail'));return true;}
     if(id==='real-life'&&selectSummary('media')){scrollToElement(document.getElementById('detail'));return true;}
-    // These original chapters were not retained as long sections in the compact studio.
-    // The original guide is preserved byte-for-byte alongside the studio before publishing it.
-    if(['why','base-car'].includes(id)){location.href=url('camping-guide.html'+hash);return true;}
     if(id==='roadmap'){scrollToElement(document.getElementById('hiace-atelier'));return true;}
     return false;
   }

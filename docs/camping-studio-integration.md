@@ -4,7 +4,7 @@
 
 - `assets/js/camping-site-chrome.js`: the complete header and footer from the original camping page, including desktop navigation, the mobile menu, all 11 chapter links, other-page links, copyright year and scroll-to-top button.
 - `scripts/integrate-camping-studio.py`: a standard-library-only generator which adds that chrome to the exported V15 studio. All original `hiace-*` script hashes are verified unchanged.
-- `camping-guide.html`: a byte-for-byte archive of the original `camping.html` (Git blob `91a09582c6ebc1450cdfc2addac9361dbd258bd7`). Long original chapters remain accessible here.
+- `camping-guide.html`: a redirect. Its chapters were rewritten on 2026-12-27 as the installation part of `camping.html` (texts in `scripts/camping/install.py`, 3D pictures from `scripts/camping/render-install.py`).
 
 **This commit does not replace `camping.html` with the new studio. The self-contained studio export is a separate input and is not included in this commit.** The integrated `camping.html` is provided as a conversation artifact. Publishing that HTML is a separate remaining step.
 
