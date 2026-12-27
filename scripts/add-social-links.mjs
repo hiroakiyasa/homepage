@@ -18,7 +18,7 @@ export const SOCIALS = Object.freeze([
   ['Instagram', 'instagram', 'https://www.instagram.com/trailfusionai/'],
   ['TikTok', 'tiktok', 'https://www.tiktok.com/@trailfusionai'],
   ['X', 'x', 'https://x.com/trailfusionai'],
-  ['Threads', 'threads', 'https://www.threads.com/@shevchenkofun'],
+  ['Threads', 'threads', 'https://www.threads.com/@trailfusionai'],
   ['YouTube', 'youtube', 'https://www.youtube.com/@VAN_OASIS'],
 ]);
 const CSS = '<link rel="stylesheet" href="/assets/css/social-nav.css?v=20261220" data-tf-social-styles>';

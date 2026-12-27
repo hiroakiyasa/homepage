@@ -24,7 +24,7 @@ from data import STORE as HOME_STORE
 SITE = 'https://trailfusionai.com'
 e = html.escape
 UPDATED = '2026-12-23'
-SAME_AS = ['https://www.instagram.com/trailfusionai/', 'https://www.tiktok.com/@trailfusionai', 'https://x.com/trailfusionai', 'https://www.threads.com/@shevchenkofun',
+SAME_AS = ['https://www.instagram.com/trailfusionai/', 'https://www.tiktok.com/@trailfusionai', 'https://x.com/trailfusionai', 'https://www.threads.com/@trailfusionai',
            'https://www.youtube.com/@VAN_OASIS', 'https://apps.apple.com/jp/developer/hiroaki-yuasa/id1785484491']
 PERSON_SAME_AS = ['https://github.com/hiroakiyasa', 'https://apps.apple.com/jp/developer/hiroaki-yuasa/id1785484491']
 RENAME = {f'{SITE}/#organization': f'{SITE}/#org', f'{SITE}/#website': f'{SITE}/#site', f'{SITE}/partners/#hiroaki-yuasa': f'{SITE}/about/#hiro'}

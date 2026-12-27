@@ -191,7 +191,7 @@ def answers():
 
 # What each account is for; addresses come from scripts/add-social-links.mjs.
 FOLLOW = [('instagram', 'Instagram', 'https://www.instagram.com/trailfusionai/', '受験の一問一答を動画で'), ('tiktok', 'TikTok', 'https://www.tiktok.com/@trailfusionai', 'すきま時間のクイズ'),
-          ('x', 'X（Twitter）', 'https://x.com/trailfusionai', 'アプリの最新情報'), ('threads', 'Threads', 'https://www.threads.com/@shevchenkofun', 'つくり手のひとこと'),
+          ('x', 'X（Twitter）', 'https://x.com/trailfusionai', 'アプリの最新情報'), ('threads', 'Threads', 'https://www.threads.com/@trailfusionai', 'つくり手のひとこと'),
           ('youtube', 'YouTube', 'https://www.youtube.com/@VAN_OASIS', '車旅とものづくり')]
 
 
