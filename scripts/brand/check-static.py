@@ -99,6 +99,21 @@ for rel, dest in {'diy/index.html': '/camping.html', 'maintenance/index.html': '
     if f'http-equiv="refresh" content="0; url={dest}"' not in text or not target(dest).is_file():
         problems.append(f'{rel}: direct 3D redirect target is missing or invalid')
 
+
+# The old camping build guide was permanently consolidated into camping.html.
+# Preserve its search signals and existing reader anchors, not a temporary redirect.
+guide = (ROOT / 'camping-guide.html').read_text(encoding='utf-8')
+guide_parser = Links()
+guide_parser.feed(guide)
+guide_dest = '/camping.html'
+if (guide_parser.canonicals != [BASE + guide_dest]
+        or 'noindex' in guide_parser.metas.get('robots', '').lower()
+        or 'http-equiv="refresh" content="0; url=/camping.html#install"' not in guide
+        or not target(guide_dest).is_file()):
+    problems.append('camping-guide.html: permanent redirect and destination canonical required')
+if (BASE + '/camping-guide.html') in (ROOT / 'sitemap.xml').read_text(encoding='utf-8'):
+    problems.append('camping-guide.html: redirect must not be in the sitemap')
+
 for d in RETIRED:
     for f in (ROOT / d).rglob('*.html'):
         if ('/' + f.relative_to(ROOT).as_posix().removesuffix('index.html')) not in ACTIVE and 'http-equiv="refresh"' not in f.read_text():
