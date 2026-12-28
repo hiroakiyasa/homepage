@@ -86,12 +86,19 @@ def facts() -> str:
 ## Japanese Quest and English Quest
 Two language courses inside the Gokaku! Quest app. English explanations are supported, but content, audio and purchase options vary by course, OS and version. The entrance-exam and certification courses are in Japanese. Details: {ORIGIN}/en/quest/
 
+## 全日本絵巻の要点（公開準備中・2026-12-29確認）
+- 何のアプリか: 縄文から現代までの日本史を、歴史地図と年表でたどる iPhone・iPad 向けアプリ（Zen Nihon Emaki, a history map and timeline of Japan）。
+- できること: 年を動かすと勢力図が変わる（225の年）、213の合戦を3Dで再現、人物・系図・文化財、近くの史跡、受験508項目の復習。
+- 料金: アプリ内課金あり。地図・全項目・3Dの合戦・語り・クイズは課金なしで使える。課金で増えるのは、端末に保存できる旅の地図のコース数。
+- 根拠: 自治体や博物館などの公開資料。伝承・推定・異説は事実と分けて表示する。
+- 詳細: {ORIGIN}/zennihon-emaki.html
+
 ## 駐車場の料金相場データ
 車旅コンシェルジュが収録するコインパーキングの料金表から、市区町村ごとの中央値を集計して公開している。集計日と計算方法は各ページに記載。個別の駐車場の最新料金ではなく、エリアの目安。 {ORIGIN}/car-concierge/parking/
 '''
 
 
-APPS = ['/quest/', '/car-concierge.html', '/mochi.html', '/real-mochi/', '/reelmake.html', '/voicelink.html', '/buddytalk.html',
+APPS = ['/quest/', '/car-concierge.html', '/zennihon-emaki.html', '/mochi.html', '/real-mochi/', '/reelmake.html', '/voicelink.html', '/buddytalk.html',
         '/word-blaster.html', '/hacking-timer.html', '/wood-golem.html', '/eigo-quest.html', '/fp-quest.html',
         '/rika-quest.html', '/kokugo-quest.html']
 OTHER = ['/apps.html', '/about/', '/partners/', '/support/', '/garage/', '/camping.html',
