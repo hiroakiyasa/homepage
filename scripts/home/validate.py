@@ -79,9 +79,9 @@ def actions(_):
         # the home page: every app has a scene, a list row and a working detail link
         page.goto(ORIGIN + '/', wait_until='load')
         ids = page.locator('.scene').evaluate_all('a=>a.map(e=>e.dataset.scene)')
-        check(ids == ['quest', 'car', 'reel', 'voice', 'mochi', 'real', 'buddy', 'word'], f'eight scenes in order {ids}')
+        check(ids == ['quest', 'emaki', 'car', 'reel', 'voice', 'mochi', 'real', 'buddy', 'word'], f'nine scenes in order {ids}')
         rows = page.locator('.idx-list a').evaluate_all("a=>a.map(e=>e.getAttribute('href'))")
-        check(len(rows) == 11 and all(page.locator(r).count() == 1 for r in rows), 'every app in the list leads to its own part of the page')
+        check(len(rows) == 12 and all(page.locator(r).count() == 1 for r in rows), 'every app in the list leads to its own part of the page')
         share = page.evaluate("document.querySelector('.s-quest').offsetHeight/document.documentElement.scrollHeight")
         check(share <= .25, f'the Quest scene takes {share:.0%} of the page')
         missing = [h for h in page.locator('main a[href^="/"]').evaluate_all("a=>[...new Set(a.map(e=>e.getAttribute('href').split(/[?#]/)[0]))]") if h != '/real-mochi/' and not (ROOT / (h.strip('/') + ('/index.html' if h.endswith('/') else ''))).is_file()]
@@ -89,9 +89,9 @@ def actions(_):
         check((ROOT / 'real-mochi/index.html').is_file() and (ROOT / 'assets/real-mochi/hero.webp').is_file(), 'the /real-mochi/ page and its picture exist')
         check('開発中の製品です。画像は設計データから作ったイメージ' in page.locator('.s-real').inner_text(), 'the real mochi scene says it is still in development')
         page.locator('.want button', has_text='旅する').click()
-        check(page.locator('.idx-list li:not(.off)').count() == 2, 'choosing a purpose picks out matching apps')
+        check(page.locator('.idx-list li:not(.off)').count() == 3, 'choosing a purpose picks out matching apps')
         for i in range(2):  # stacked scenes: each jump lands with that scene on top
-            page.locator('.idx-list a').nth(6 - i * 5).evaluate('e=>e.click()')
+            page.locator('.idx-list a').nth(7 - i * 5).evaluate('e=>e.click()')
             page.wait_for_timeout(1500)
             want = ['buddy', 'car'][i]
             check(page.evaluate("w=>document.elementFromPoint(innerWidth/3,innerHeight/2).closest('.scene')?.dataset.scene===w", want), f'a list link lands on the {want} scene')

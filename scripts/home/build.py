@@ -10,14 +10,15 @@ wrote them. /quest/ is composed in quest_page.py. Run after the other generators
 import json, re, sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parents[1] / 'emaki')]
+import eras
 import quest_page as quest
 from data import APP_COUNT, APPS, DATE, DATE_JA, FAQ, PURPOSES, SMALL, STORE
 from kit import APPLE, GOOGLE, MOTION_FIRST, ROOT, bg, esc, pic, rating, rika, version
 
 BASE = 'https://trailfusionai.com'
 TITLE = 'TrailFusion AI｜学ぶ・話す・旅する・つくるアプリの個人スタジオ'
-DESC = (f'合格！クエスト、車旅コンシェルジュ、Reel Make、VoiceLink、もちのへや、BuddyTalkなど、ひとりでつくるアプリの一覧と紹介。'
+DESC = (f'合格！クエスト、全日本絵巻、車旅コンシェルジュ、Reel Make、VoiceLink、もちのへや、BuddyTalkなど、ひとりでつくるアプリの一覧と紹介。'
         f'App Storeで{APP_COUNT}本を公開中。すべて無料でダウンロードできます。')
 BY = {a['id']: a for a in APPS}
 
@@ -42,7 +43,7 @@ def wave(n, cls=''):
 # ---------------------------------------------------------------- opening: the cast of every app
 def opening():
     photos = ''.join(pic(f'cast/photo-{n}', eager=True, cls=f'ph{i}') for i, n in enumerate(('dough', 'shelf', 'toast')))
-    parts = {'quest': rika('t03_cheer'), 'car': pic('cast/van', eager=True), 'reel': f'<span class="fan">{photos}<b></b></span>', 'voice': pic('cast/voicelink', eager=True),
+    parts = {'quest': rika('t03_cheer'), 'emaki': img(eras.M + 'cast.webp', '', 520, 520, eager=True), 'car': pic('cast/van', eager=True), 'reel': f'<span class="fan">{photos}<b></b></span>', 'voice': pic('cast/voicelink', eager=True),
              'mochi': pic('cast/mochi', eager=True), 'buddy': pic('cast/emily', eager=True), 'word': pic('cast/ship', eager=True)}
     cast = ''.join(f'<a class="cast c-{k}" href="#{k}" style="--i:{i};--c:{BY[k]["color"]}"><span class="body">{v}</span><span class="name"><small>{BY[k]["does"]}</small>{BY[k]["short"]}</span></a>'
                    for i, (k, v) in enumerate(parts.items()))
@@ -61,7 +62,7 @@ def index():
         rows += (f'<li data-for="{" ".join(a["for"])}" style="--c:{a["color"]}"><a href="#{a["id"]}">{icon(a)}<span class="i-name"><strong>{a["name"]}</strong><small>{a["os"]}</small></span>'
                  f'<span class="i-line">{a["line"]}</span><b class="i-does">{a["does"]}</b></a></li>')
     return f'''<section class="idx" id="apps"><div class="br-wrap"><div class="idx-head"><h2>いま、なにをしたい？</h2><div class="want" role="group" aria-label="目的でしぼる" hidden>{chips}</div></div>
-<ol class="idx-list">{rows}</ol><p class="idx-note"><span data-want-out role="status"></span>公開数と評価は{DATE_JA}時点の App Store（日本）。<a href="/apps.html">以前の単科アプリもふくむ一覧・規約・サポート</a>・ページ更新 <time datetime="2026-12-23">2026年12月23日</time></p></div></section>'''
+<ol class="idx-list">{rows}</ol><p class="idx-note"><span data-want-out role="status"></span>公開数と評価は{DATE_JA}時点の App Store（日本）。<a href="/apps.html">以前の単科アプリもふくむ一覧・規約・サポート</a>・ページ更新 <time datetime="2026-12-29">2026年12月29日</time></p></div></section>'''
 
 
 # ---------------------------------------------------------------- one scene per app
@@ -101,6 +102,15 @@ def s_quest():
     show = f'''<div class="show"><div class="isle" aria-hidden="true">{quest.land()}{town}</div>{phone("/assets/quest/junior-science-quiz.webp", "合格！クエストの問題画面。絵を見て答え、すぐに解説が出る", 390, 844, "ph-quest")}
 <span class="buddy" aria-hidden="true">{rika("t05_cheer", lazy=True)}</span></div>'''
     return scene('quest', bg('v3-sky2', 'quest'), show)
+
+
+def s_emaki():
+    a = BY['emaki']
+    points = ''.join(f'<li data-rise style="--i:{i}"><b>{h}</b>{t}</li>' for i, (h, t) in enumerate(a['points']))
+    body = f'''<div class="copy"><h2 id="h-emaki" data-rise><span class="app">{icon(a)}<span>{a["name"]}<small class="soon-tag">まもなく公開</small></span></span>{a["title"]}</h2><p class="who" data-rise>{a["who"]}</p>
+<ul class="points">{points}</ul><div class="go"><a class="more" href="{a["href"]}">全日本絵巻の世界を見る <i aria-hidden="true">→</i></a></div><p class="os">{a["note"]}</p></div>'''
+    show = f'''<div class="show">{eras.maps("ph-emaki")}<figure class="war-card">{eras.battle()}<figcaption>川中島の戦い（1561年）</figcaption></figure>{eras.tabs()}{eras.years()}</div>'''
+    return scene('emaki', eras.worlds(), show, body).replace('data-scene="emaki"', 'data-scene="emaki" data-eras')
 
 
 def s_car():
@@ -226,16 +236,21 @@ def structured(text):
              'downloadUrl': [f'https://apps.apple.com/jp/app/id{a["apple"]}'] + ([f'https://play.google.com/store/apps/details?id={a["google"]}'] if a.get('google') else [])}}
             for i, a in enumerate(x for x in APPS + SMALL if x.get('apple'))]
     graph = [org, {'@type': 'WebSite', '@id': BASE + '/#site', 'name': 'TrailFusion AI', 'url': BASE + '/', 'inLanguage': 'ja', 'publisher': {'@id': BASE + '/#org'}},
-             {'@type': 'WebPage', '@id': BASE + '/#webpage', 'url': BASE + '/', 'name': TITLE, 'description': DESC, 'inLanguage': 'ja', 'dateModified': '2026-12-23', 'isPartOf': {'@id': BASE + '/#site'}, 'about': {'@id': BASE + '/#org'}, 'mainEntity': {'@id': BASE + '/#apps'}},
+             {'@type': 'WebPage', '@id': BASE + '/#webpage', 'url': BASE + '/', 'name': TITLE, 'description': DESC, 'inLanguage': 'ja', 'dateModified': '2026-12-29', 'isPartOf': {'@id': BASE + '/#site'}, 'about': {'@id': BASE + '/#org'}, 'mainEntity': {'@id': BASE + '/#apps'}},
              {'@type': 'ItemList', '@id': BASE + '/#apps', 'name': 'TrailFusion AI のアプリ', 'numberOfItems': len(apps), 'itemListElement': apps},
              {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'<[^>]+>', '', a)}} for q, a in FAQ]}]
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>'
 
 
 def home(text):
-    body = (opening() + index() + van() + '<div class="scenes">' + s_quest() + s_car() + s_reel() + s_voice() + s_mochi() + s_real() + s_buddy() + s_word() + '</div>'
+    body = (opening() + index() + van() + '<div class="scenes">' + s_quest() + s_emaki() + s_car() + s_reel() + s_voice() + s_mochi() + s_real() + s_buddy() + s_word() + '</div>'
             + small() + maker() + answers() + ending() + rail())
     start, end = text.index('<main id="main">') + len('<main id="main">'), text.index('<!-- tf-business-main:start -->')
+    diary = re.search(r'<!-- diary:start -->.*?<!-- diary:end -->', text, re.S)      # 製作日記の囲みは scripts/real-mochi/diary.py が書く。消さずに戻す
+    if diary:
+        mark = '先行予約の案内へ</a></div></div>'
+        assert body.count(mark) == 1
+        body = body.replace(mark, mark + diary[0])
     text = text[:start] + body + text[end:]
     ld = structured(text)
     text = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: ld, text, count=1, flags=re.S)
@@ -245,7 +260,7 @@ def home(text):
     for name in ('quest-gallery:assets', 'quest-material:assets', 'home-motion'):
         text = re.sub(rf'<!-- {name}:start -->.*?<!-- {name}:end -->', '', text, flags=re.S)
     block = (f'<!-- home-motion:start -->{MOTION_FIRST}<link rel="stylesheet" href="/assets/css/home-motion.css?v={version("assets/css/home-motion.css")}">'
-             f'<script defer src="/assets/js/home-motion.js?v={version("assets/js/home-motion.js")}"></script><!-- home-motion:end -->')
+             f'<script defer src="/assets/js/home-motion.js?v={version("assets/js/home-motion.js")}"></script><script defer src="/assets/js/emaki-eras.js?v={version("assets/js/emaki-eras.js")}"></script><!-- home-motion:end -->')
     return text.replace('</head>', block + '</head>', 1)
 
 

@@ -31,7 +31,7 @@
 .mo .ch { animation: ch .8s var(--pop) both; animation-delay: calc(.05s + var(--i) * 45ms); }
 @keyframes ch { from { opacity: 0; transform: translateY(.7em) rotate(8deg) scale(.7); } }
 .br .intro { color: #24405f; font-weight: 500; font-size: 17px; line-height: 1.9; margin-top: 12px; }
-.lineup { flex: 1; display: grid; grid-template-columns: 1fr 1.35fr 1fr .8fr 1.1fr 1.1fr 1fr; align-items: end; gap: clamp(6px, 1.2vw, 20px); width: min(1320px, calc(100% - 40px)); margin: 18px auto 0; padding-bottom: 26px; }
+.lineup { flex: 1; display: grid; grid-template-columns: 1fr 1.1fr 1.3fr 1fr .8fr 1fr 1fr .95fr; align-items: end; gap: clamp(6px, 1.2vw, 20px); width: min(1320px, calc(100% - 40px)); margin: 18px auto 0; padding-bottom: 26px; }
 .cast { display: grid; justify-items: center; align-content: end; gap: 10px; text-decoration: none; --rh: 210px; min-width: 0; }
 .cast .body { display: flex; align-items: flex-end; justify-content: center; height: 220px; width: 100%; filter: drop-shadow(0 12px 10px #1d315033); transition: transform .35s var(--pop); }
 .cast .body > img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
@@ -110,6 +110,25 @@
 @keyframes drop { 0% { transform: translateY(-200px); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 50% { transform: none; opacity: 1; } 62% { transform: scale(1.12, .84); } 80% { transform: scale(.96, 1.06); } 100% { transform: none; } }
 .ph-quest { position: absolute; right: 0; top: 0; width: 208px; z-index: 2; }
 .s-quest .buddy { position: absolute; right: 178px; bottom: 6px; z-index: 3; } .s-quest .buddy .rk { --rh: 190px; }
+
+/* emaki: the era you choose fills the whole scene (shared parts: scripts/emaki/eras.py) */
+.era-art{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}.era-art.now{opacity:1}.era-art img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+.mo .era-art.now img{animation:era-drift 9s ease-out both}@keyframes era-drift{from{transform:scale(1.06)}to{transform:none}}
+.era-phone{position:relative;margin:0;aspect-ratio:640/1391;padding:0;border-radius:13%/6%;background:#120d10;border:7px solid #120d10;overflow:hidden;box-shadow:0 30px 60px #0009}
+.era-phone img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}.era-phone img.now{opacity:1}
+.era-tabs{display:flex;gap:6px;background:#160d12b8;border:1px solid #e7c36a66;border-radius:20px;padding:6px}
+.era-tabs button{flex:1 1 0;min-width:0;min-height:54px;border:0;border-radius:15px;background:none;color:#f8eed6;font:800 17px/1.2 var(--mincho);cursor:pointer;padding:6px 4px;transition:background .25s,color .25s}
+.era-tabs button small{display:block;font-size:12px;font-weight:600;opacity:.82;margin-top:3px}.era-tabs button:hover{background:#ffffff1f}.era-tabs button[aria-pressed=true]{background:#e7c36a;color:#241a14}
+.era-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.era-says{display:grid}.era-says p{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s}.era-says p.now{opacity:1;visibility:visible}.era-says b{color:#f0cf7c;margin-right:.7em;font-family:var(--mincho);font-size:1.25em}
+.s-emaki { --c: #b3201c; --fg: #fff; --sub: #f3e9d5; --mincho: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; background: #1a1016; }
+.s-emaki .world::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #160c12eb 0, #160c12c9 36%, #160c1240 64%, #160c1200 82%), linear-gradient(#160c1200 60%, #160c12b3); }
+.br main .s-emaki h2 { font-family: var(--mincho); font-weight: 700; font-size: clamp(34px, 4.1vw, 60px); letter-spacing: .02em; text-shadow: 0 2px 18px #0009; } .s-emaki .app { font-family: var(--round); font-weight: 900; }
+.soon-tag { display: block; width: max-content; margin-top: 4px; font: 800 13px/1 var(--round); color: #241a14; background: #e7c36a; border-radius: 99px; padding: 6px 12px; text-shadow: none; } .br .s-emaki .more { background: #e7c36a; color: #241a14; }
+.s-emaki .show { height: min(680px, calc(100svh - 150px)); min-height: 560px; } .ph-emaki { position: absolute !important; right: 0; top: 0; height: calc(100% - 92px); }
+.war-card { position: absolute; left: 0; top: 27%; width: 54%; margin: 0; border-radius: 18px; overflow: hidden; border: 2px solid #e7c36a; box-shadow: 0 24px 50px #000a; z-index: 2; } .war-card video { display: block; width: 100%; height: auto; } .war-card figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 9px; font: 800 14px/1.4 var(--round); color: #fff; background: linear-gradient(#0000, #000b); }
+.s-emaki .era-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; } .s-emaki .era-says { position: absolute; left: 0; width: 46%; top: 0; background: #160c12a8; border-radius: 16px; padding: 12px 16px; } .s-emaki .era-says b { display: block; } .br .s-emaki .era-says p { color: #fff; font-size: 15px; line-height: 1.75; text-shadow: 0 1px 10px #000, 0 0 3px #000; }
+.c-emaki .body > img { height: 190px; }
 
 /* car: the van crosses the scene as you scroll */
 .s-car { --c: #0b7a64; background: linear-gradient(#bfe5f4, #fdf1d6 62%, #f8dfae); padding-bottom: 150px; }
@@ -289,6 +308,13 @@ html:not(.ready) .opts button { pointer-events: none; }
   .ending { padding: 72px 0 70px; } .dock { gap: 18px 4px; } .dock a { width: 31%; font-size: 12px; } .dock img { width: 62px; height: 62px; border-radius: 16px; } .follow { margin-top: 52px; } .follow ul { display: grid; gap: 12px; max-width: 300px; margin-inline: auto; }
   .motion-toggle b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .motion-toggle { padding: 0; width: 44px; justify-content: center; }
 }
+@media (max-width: 860px) {
+  .s-emaki .world::after { background: linear-gradient(#160c12b8 0, #160c1252 24%, #160c1200 44%, #160c12 72%); } .s-emaki .era-art { bottom: auto; height: min(900px, 74%); } .s-emaki .era-art img { object-position: 50% 50%; }
+  .s-emaki .show { height: auto; min-height: 0; display: grid; grid-template-columns: 1fr 172px; gap: 12px 12px; align-items: end; } .ph-emaki { position: relative !important; height: auto; width: 172px; grid-column: 2; grid-row: 1 / 3; border-width: 5px; }
+  .war-card { position: relative; top: auto; width: 128%; grid-column: 1; grid-row: 2; margin-bottom: 26px; } .s-emaki .era-says { position: relative; top: auto; width: auto; background: none; padding: 0; grid-column: 1; grid-row: 1; align-self: center; } .br .s-emaki .era-says p { font-size: 14px; } .s-emaki .era-says b { display: block; font-size: 1.7em; }
+  .s-emaki .era-tabs { position: relative; grid-column: 1 / -1; } .s-emaki .era-tabs button { font-size: 15px; } .lineup { grid-template-columns: repeat(24, 1fr); gap: 12px 3px; } .cast, .cast:nth-child(n+5) { grid-column: span 6; } .cast.c-emaki, .cast.c-voice { grid-column: span 5; } .cast.c-car, .cast.c-word { grid-column: span 7; } .c-emaki .body > img { height: 108px; }
+}
+@media (min-width: 600px) and (max-width: 860px) { .s-emaki .show { grid-template-columns: 1fr 270px; } .ph-emaki { width: 270px; } .war-card { width: 112%; } .c-emaki .body > img { height: 160px; } }
 @media (min-width: 600px) and (max-width: 860px) { .cast .body { height: 170px; } .cast .rk { --rh: 165px; } .cast .name { font-size: 14px; padding: 7px 12px; } .s-quest .show { height: 520px; } .s-quest .isle { left: -6%; width: 96%; } .ph-quest { width: 200px; } .s-real .show { width: 380px; } .s-reel .show { width: 440px; margin: auto; } .s-mochi .show, .s-buddy .show { width: 480px; margin: auto; } }
 @media (max-width: 350px) { .cast .name { font-size: 10px; padding: 5px 4px; } .tale figure, .t-golem figure { width: 84px; } .spread span:nth-child(even) { left: 40px; } .reel, .cutbar { width: 180px; } }
 @media print { .rail, .motion-toggle { display: none !important; } }
