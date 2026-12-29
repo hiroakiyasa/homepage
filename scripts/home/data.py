@@ -87,7 +87,7 @@ APPS = [
          apple=6779420680, os='iPhone・iPad', system='iOS', category='UtilitiesApplication',
          line='写真と動画を選ぶと、AIが台本・字幕・ナレーションつきの縦動画に。',
          title='写真を選ぶ。<br>あとは、動画になる。', who='お店や作品を伝えたいのに、編集の時間がない人へ。撮りためた写真が、声と字幕のついた縦動画に仕上がります。',
-         points=[('構成から、おまかせ', '台本・字幕・ナレーション・BGMをAIがまとめます。'), ('声は最大60種類', '15言語のナレーションから選べます。'), ('10の目的から', 'お店の紹介も、旅の思い出も。')],
+         points=[('構成から、おまかせ', '台本・字幕・ナレーション・BGMをAIがまとめます。'), ('声も話し方も選べる', '15言語のナレーションに対応。'), ('10の目的から', 'お店の紹介も、旅の思い出も。')],
          note='iPhone・iPad／ダウンロード無料。無料は15秒まで、Proは45秒、MAXは90秒まで'),
     dict(id='voice', slug='voicelink', name='VoiceLink', short='VoiceLink', href='/voicelink.html', icon=_B + 'voicelink/icon.webp', color='#3b6ff0', does='話す', **{'for': ['talk', 'travel']},
          apple=6746684736, os='iPhone・iPad（iOS 26以降）', system='iOS', category='UtilitiesApplication',
