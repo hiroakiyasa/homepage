@@ -8,13 +8,21 @@
 
 ## 変えてはいけない物
 
-- 製品名・固有名詞: VoiceLink、VoiceLink AI Translator（`hero.title` は訳す言語の自然な言い方でよいが VoiceLink は残す）、App Store、iPhone、iPad、iOS、Apple Watch、Apple Intelligence、Siri、Pro、Dynamic Island、Markdown、Word、PDF、Zoom、YouTube、2.1.0
+- 製品名・固有名詞: VoiceLink、VoiceLink AI Translator（`hero.title` は訳す言語の自然な言い方でよいが VoiceLink は残す）、App Store、iPhone、iPad、iOS、Apple Watch、Apple Intelligence、Siri、Pro、Dynamic Island、Markdown、Word、PDF、Zoom、YouTube
 - 変数は `{ }` の中身ごとそのまま: `{languages}`（20言語の名前の一覧が入る）、`{n}`（残りの数）、`{version}`
 - タグや `&amp;` などは書かない。素の文章だけ
 - `\n` は見出しの改行。位置は自然な所へ動かしてよい。増やすのは1つまで
 - 価格の金額、「世界一」「100%」のような表現は足さない
 - 事実を足したり弱めたりしない。特に「最初のダウンロードには通信が必要」「iPhone 18 Pro Max で確認」「取り込めない音がある」「利用回数は『協力する』を選んだ場合だけ」
 - 「何も送らない」「データ収集なし」と訳さない
+
+## 次の版（2.1.0）だけの文
+
+次のキーは 2.1.0 が公開されるまでページに出ない（`build.py` の `RELEASED_210`）。全部訳す。どれも前の文が無くても、付いても自然に読める独立した文にする。
+
+`subs.trial`・`memo.trial`・`plan.trial`・`notes.speechTold`・`faq.device.told`・`faq.trial.q`・`faq.trial.a`・`faq.data.q`・`faq.data.a`
+
+`subs.trial` は `subs.lead` の後ろ、`memo.trial` は `memo.note` の後ろ、`notes.speechTold` は `notes.speech` の後ろ、`faq.device.told` は `faq.device.a` の後ろに続けて表示される（日本語・中国語は詰めて、ほかは半角の空白を挟む）。版の番号は訳文に書かない。
 
 ## アプリの画面の言葉に合わせる物
 
@@ -57,7 +65,7 @@
 | `air.*` | 機内モードの場面。`day` は昼、`heading` は夜の大見出し。`switch` はスイッチの名前、`off` `on` はその状態 | `switch` `off` `on` は短く |
 | `live.alt` | 実画面の説明（画像の代わりの文） | |
 | `face.*` | 向かい合って話す場面。`seat` `back` は切り替えボタン | ボタンは短く |
-| `subs.*` | 字幕の小窓。`line1`〜`line4` は小窓に出る訳文（聞こえる側は別の言語で固定）。`shape*` は小窓の形のボタン | `line*` は1文を短く、`shape*` は短く |
+| `subs.*` | 字幕の小窓。`line1`〜`line4` は小窓に出る訳文（聞こえる側は別の言語で固定）。`shape*` は小窓の形のボタン | `line*` は1文を短く、`shape*` は短く（`trial` は上の節） |
 | `memo.*` | 会議の要約の場面。`clock*` は時計の横の文、`points` `decisions` `todo` はアプリの要約の見出し | 短く |
 | `keep.*` | 記録の扱い4項目（`title` と `text`）と画像の説明 | `title` は短く |
 | `hand.*` `ways.*` | Apple Watch と Siri の場面 | `ways.*` は短く |
