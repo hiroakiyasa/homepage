@@ -30,8 +30,13 @@ for code in LOCALES:
     d = json.loads(file.read_text())
     want = set(ref) if code in APP_LANGS else set(ref) - {'clips', 'samples', 'lineShort', 'lineMore'} | {'langNote'}
     check(all('*' not in line or line.count('*') == 2 for line in d['catch'].split('\n')), f'{code}: the marked words must sit on one line')
+    words = json.dumps(d, ensure_ascii=False)
+    check(not re.search(r'(?<![\d,.])60(?![\d,.])', words), f'{code}: a number of voices is stated')  # it differs by language
+    check(not re.search(r'ビート|拍に|[Bb]eat\b|al ritmo|no ritmo|en rythme|im Takt|a ritmo|в ритм|по ритм|비트|节拍|節拍|على الإيقاع', words), f'{code}: says something moves on the beat')
+    og = 'og.jpg' if code == 'ja' else 'og-en.jpg'
+    check(f'/assets/reelmake-motion/{og}?v=' in (ROOT / page_path(code).lstrip('/')).read_text() and (ROOT / 'assets/reelmake-motion' / og).is_file(), f'{code}: sharing picture {og}')
     check(want <= set(d) <= want | {'storeNote'}, f'{code}: keys missing {want - set(d)} extra {set(d) - want}')
-    short = [k for k, v in ref.items() if isinstance(v, list) and k in d and len(d[k]) != (7 if (code, k) == ('ja', 'screens') else len(v))]
+    short = [k for k, v in ref.items() if isinstance(v, list) and k in d and len(d[k]) != len(v)]
     check(not short, f'{code}: list lengths {short}')
     page = (ROOT / page_path(code).lstrip('/')).read_text()
     url = ORIGIN + page_path(code)
@@ -48,7 +53,10 @@ for code in LOCALES:
     kinds = {g['@type']: g for g in graph}
     check({'MobileApplication', 'FAQPage', 'WebPage', 'BreadcrumbList'} <= set(kinds), f'{code}: structured data {set(kinds)}')
     shown = [(html.unescape(q), html.unescape(a)) for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p>(?:<p><a [^>]*>[^<]*</a></p>)?</details>', page, re.S)]
-    check(page.count('<p><a href="/reelmake-terms.html">') == 1, f'{code}: the business-use answer links to the terms')
+    lang = {'pt': 'pt-BR', 'zh-Hant': 'zh-Hans'}.get(code, code) if code in APP_LANGS else 'en'
+    check(page.count(f'<p><a href="/reelmake-terms.html?lang={lang}">') == 1, f'{code}: the business-use answer links to the terms')
+    check(all(f'href="/reelmake-{k}.html?lang={lang}"' in page for k in ('support', 'privacy', 'terms')), f'{code}: help, privacy and terms open in {lang}')
+    check(('apps.apple.com/jp/developer' in page) == (code == 'ja'), f'{code}: developer page country')
     stated = [(q['name'], q['acceptedAnswer']['text']) for q in kinds.get('FAQPage', {}).get('mainEntity', [])]
     check(shown == stated and 8 <= len(shown) <= 11, f'{code}: questions on the page {len(shown)} and in structured data {len(stated)} differ')
     check(kinds.get('MobileApplication', {}).get('downloadUrl') == store_url(code), f'{code}: store link in structured data')
@@ -152,7 +160,8 @@ with sync_playwright() as pw:
         b.click(); p.wait_for_timeout(380); n = p.locator('[data-reel=bench] .rm-f.on').count(); check(n == (1 if b.get_attribute('data-v') == 'none' else 2), f"transition {b.get_attribute('data-v')} shows {n} photos")
     p.locator('[data-speed="2"]').scroll_into_view_if_needed(); p.locator('[data-speed="2"]').click(); long = len(p.locator('[data-line]').inner_text()); p.locator('[data-speed="0"]').click(); check(len(p.locator('[data-line]').inner_text()) < long, 'a slower voice gives a shorter script')
     p.locator('[data-ratio=h]').scroll_into_view_if_needed(); p.locator('[data-ratio=h]').click(); check(p.locator('[data-frame]').get_attribute('data-r') == 'h', 'ratio')
-    p.locator('[data-go="1"]').scroll_into_view_if_needed(); p.locator('[data-go="1"]').click(); p.wait_for_timeout(900); check(p.evaluate("document.querySelector('[data-film]').scrollLeft") > 100, 'next screens')
+    p.locator('[data-film]').scroll_into_view_if_needed(); over = p.evaluate("(f=>f.scrollWidth>f.clientWidth+1)(document.querySelector('[data-film]'))")
+    check(p.locator('[data-go="1"]').is_visible() == over and p.locator('[data-film] figure').count() == 3, 'three screens, arrows only when they do not fit')
     p.locator('.rm-faq summary').first.click(); check(p.locator('.rm-faq details[open]').count() == 1, 'a question opens')
     p.locator('.rm-dock nav a').nth(9).click(); p.wait_for_timeout(1800); check(p.locator('.rm-dock nav a.now').inner_text() == '料金', 'the dock jumps to a section: ' + p.locator('.rm-dock nav a.now').inner_text())
     p.locator('[data-motion]').click(); p.wait_for_timeout(1200); check(p.evaluate(RUNNING) == 0, 'the switch stops everything')
@@ -185,9 +194,16 @@ with sync_playwright() as pw:
                 m, q = statistics.median(t), sorted(t)[int(len(t) * .95)]; print(' ', sel, f'median {m:.1f}ms  p95 {q:.1f}ms'); check(m < 18.5, f'{w} {sel} {m}')
             c = p.evaluate('cls'); print('  CLS', round(c, 4)); check(c < .05, f'{w} CLS {c}'); p.context.close()
 
-    if '--og' in sys.argv:
-        p = opened(1200, 706); p.add_style_tag(content='.br-header{visibility:hidden}.rm-dock{display:none!important}.rm-hero{padding:34px 0 60px!important}.rm-hero-stage{min-height:560px!important}.rm-wrap{width:calc(100% - 140px)!important}'); p.wait_for_timeout(2600)
-        p.screenshot(path=str(ROOT / 'assets/reelmake-motion/og.jpg'), type='jpeg', quality=86, clip={'x': 0, 'y': 76, 'width': 1200, 'height': 630})
+    for lang in ('ja', 'en', 'zh-Hans', 'ko', 'es', 'pt-BR', 'fr', 'de', 'it', 'ru', 'tr', 'vi', 'th', 'hi', 'ar'):
+        for k in ('support', 'privacy', 'terms'):
+            p = opened(375, 700, url=f'{BASE}/reelmake-{k}.html?lang={lang}')
+            check(p.evaluate('document.documentElement.lang') == lang and not p.js, f'{k} opens in {lang}: {p.js}'); p.context.close()
+
+    if '--og' in sys.argv:  # the sharing picture carries words: one in Japanese, one in English for everyone else
+        for path, name in (('/reelmake.html', 'og.jpg'), ('/en/reelmake.html', 'og-en.jpg')):
+            p = opened(1200, 706, url=BASE + path, reduced_motion='reduce')
+            p.add_style_tag(content='.br-header{visibility:hidden}.rm-dock{display:none!important}.rm-hero{padding:34px 0 60px!important}.rm-hero-stage{min-height:560px!important}.rm-wrap{width:calc(100% - 140px)!important}'); p.wait_for_timeout(2600)
+            p.screenshot(path=str(ROOT / 'assets/reelmake-motion' / name), type='jpeg', quality=86, clip={'x': 0, 'y': 76, 'width': 1200, 'height': 630}); p.context.close()
     browser.close()
 print(passed, 'passed', failed)
 sys.exit(bool(failed))

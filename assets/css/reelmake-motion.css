@@ -1,14 +1,6 @@
 /* Reel Make page: the page is an edit timeline and the scroll position is its playhead. Layered over brand.css.
    html.mo = motion allowed; html.ready = reelmake-motion.js is running. Without them everything is visible and still. */
 @font-face { font-family: 'rm-dela'; src: url(/assets/reelmake-motion/dela.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-shippori'; src: url(/assets/reelmake-motion/shippori.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-potta'; src: url(/assets/reelmake-motion/potta.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-hachi'; src: url(/assets/reelmake-motion/hachi.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-rampart'; src: url(/assets/reelmake-motion/rampart.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-oldmincho'; src: url(/assets/reelmake-motion/oldmincho.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-mplus'; src: url(/assets/reelmake-motion/mplus.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-klee'; src: url(/assets/reelmake-motion/klee.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-maru'; src: url(/assets/reelmake-motion/maru.woff) format('woff'); font-display: swap; }
 :root {
   --rm-ink: #07091a; --rm-panel: #121736; --rm-line: #2a3470; --rm-dim: #aab3da; --rm-white: #f5f7ff;
   --rm-pink: #ff2d68; --rm-yellow: #ffe14d; --rm-mint: #3ce0a0; --rm-violet: #b98cff; --rm-desk: #e9e6df;
@@ -378,3 +370,5 @@ html:lang(th) .br .rm :is(h2, .rm-catch), html:lang(hi) .br .rm :is(h2, .rm-catc
 /* other languages can wrap inside the marked line: keep it one box so the reveal shows all of it */
 html:not(:lang(ja)) .br .rm .rm-catch mark { display: inline-block; }
 .br .rm .rm-faq p a { display: inline-block; min-height: 44px; line-height: 44px; color: inherit; text-decoration: underline; }
+.rm-film { justify-content: safe center; }
+.rm-nav[hidden] { display: none; }

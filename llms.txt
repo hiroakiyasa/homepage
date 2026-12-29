@@ -173,7 +173,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 
 ## Reel Make in other languages
 
-- [Reel Make: فيديو ترويجي من صورك بالذكاء الاصطناعي](https://trailfusionai.com/ar/reelmake.html): اختر صورك لتحصل على فيديو عمودي بنص وتعليق صوتي وترجمة. للمتاجر الصغيرة وذكريات السفر. المجاني: فيديوان شهريًا، 15 ثانية، بعلامة مائية.
+- [Reel Make: فيديو ترويجي من صورك بالذكاء الاصطناعي](https://trailfusionai.com/ar/reelmake.html): اختر صورك لتحصل على فيديو عمودي بنص وتعليق صوتي وترجمة نصية. للمتاجر الصغيرة وذكريات السفر. المجاني: فيديوان شهريًا، 15 ثانية، بعلامة مائية.
 - [Reel Make: vídeos promocionals amb IA des de les teves fotos](https://trailfusionai.com/ca/reelmake.html): Tria fotos i obtén un vídeo vertical amb guió, veu i subtítols. Per a petits negocis i records de viatge. Gratis: 2 al mes, 15 s, amb marca d’aigua.
 - [Reel Make: promo videi iz vaših fotografija uz AI](https://trailfusionai.com/hr/reelmake.html): Odaberite fotografije i dobijte okomiti video sa scenarijem, naracijom i titlovima. Za male obrte i uspomene s putovanja. Besplatno: 2 mjesečno, 15 s, žig.
 - [Reel Make: propagační videa z vašich fotek pomocí AI](https://trailfusionai.com/cs/reelmake.html): Vyberte fotky a získejte video na výšku se scénářem, hlasem a titulky. Pro malé obchody a vzpomínky z cest. Zdarma: 2 měsíčně, 15 s, s vodoznakem.
@@ -186,7 +186,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 - [Reel Make: סרטוני פרסום עם AI מהתמונות שלכם](https://trailfusionai.com/he/reelmake.html): בוחרים תמונות ומקבלים סרטון לאורך עם תסריט, קריינות וכתוביות. לעסקים קטנים ולזיכרונות מטיולים. בחינם: 2 בחודש, 15 שניות, עם סימן מים.
 - [Reel Make: अपनी फ़ोटो से AI प्रचार वीडियो](https://trailfusionai.com/hi/reelmake.html): फ़ोटो चुनें और स्क्रिप्ट, आवाज़ व कैप्शन वाला खड़ा वीडियो पाएँ। छोटी दुकानों और यात्रा यादों के लिए। मुफ़्त: महीने में 2 वीडियो, 15 सेकंड, वॉटरमार्क।
 - [Reel Make: MI-reklámvideók a saját fotóidból](https://trailfusionai.com/hu/reelmake.html): Válassz fotókat, és kapj álló videót forgatókönyvvel, narrációval és felirattal. Kisboltoknak és úti emlékekhez. Ingyen: havi 2, 15 mp, vízjellel.
-- [Reel Make: video promosi AI dari foto Anda](https://trailfusionai.com/id/reelmake.html): Pilih foto, dapatkan video vertikal dengan naskah, narasi, dan teks. Untuk toko kecil dan kenangan perjalanan. Gratis: 2 per bulan, 15 detik, ada watermark.
+- [Reel Make: video promosi AI dari foto Anda](https://trailfusionai.com/id/reelmake.html): Pilih foto, dapatkan video vertikal dengan naskah, narasi, dan subtitle. Untuk toko kecil dan kenangan perjalanan. Gratis: 2 per bulan, 15 detik, ada watermark.
 - [Reel Make: video promozionali IA dalle tue foto](https://trailfusionai.com/it/reelmake.html): Scegli le foto e ottieni un video verticale con testo, voce e sottotitoli. Per piccole attività e viaggi. Gratis: 2 video al mese, 15 s, con filigrana.
 - [Reel Make: 사진으로 만드는 AI 홍보 영상](https://trailfusionai.com/ko/reelmake.html): 사진을 고르면 AI가 대본, 내레이션, 자막을 붙여 세로 영상을 만듭니다. 작은 가게 홍보와 여행 기록에. 무료는 월 2편, 15초, 워터마크 포함.
 - [Reel Make: video promosi AI daripada foto anda](https://trailfusionai.com/ms/reelmake.html): Pilih foto, dapatkan video menegak dengan skrip, suara latar dan sari kata. Untuk kedai kecil dan kenangan percutian. Percuma: 2 sebulan, 15 saat, tera air.

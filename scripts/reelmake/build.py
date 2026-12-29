@@ -13,7 +13,7 @@ from locales import LOCALES, APP_LANGS, RTL, page_path, store_url
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'scripts/reelmake'
 ORIGIN = 'https://trailfusionai.com'
-V = '20261229-2'
+V = '20261229-4'
 UPDATED = '2026-12-29'
 A = '/assets/reelmake-motion/'
 # App Store (Japan), read on 2026-12-29: average 4.625 from 8 ratings. Shown on the Japanese page only.
@@ -27,14 +27,17 @@ STYLES = ('hormozi', 'framed', 'pill', 'neon', 'pop', 'shadow', 'solid3d', 'grad
 COLORS = ('#ffffff', '#0a0e22', '#ff2d68', '#0a72f5', '#3ce0a0', '#ff7a00', '#b537f2', '#ffd000')
 MOTIONS = ('kenburns', 'zoomIn', 'zoomOut', 'panL', 'panR', 'panU', 'panD', 'none')
 TRANS = ('slide', 'fade', 'wipe', 'zoom', 'spin', 'flash', 'mask', 'none')
-# The ten purposes with the font, caption style and colour the app gives them (creative.ts). The words are samples.
-PURPOSES = (('shippori', 'shadow', '#d9a85c', 'shop'), ('potta', 'pop', '#ff7a00', 'toast'), ('hachi', 'pill', '#ff8fb3', 'shelf'), ('rampart', 'neon', '#3ad1ff', 'oven'),
-            ('dela', 'hormozi', '#ffd000', 'dough'), ('oldmincho', 'gradient', '#b537f2', 'toast'), ('mplus', 'hormozi', '#ffd000', 'dough'), ('klee', 'shadow', '#7fd4c1', 'shop'),
-            ('dela', 'pop', '#ff2d55', 'bag'), ('maru', 'pill', '#3ce0a0', 'shelf'))
+# The ten purposes as the app renders them (showLook.ts, the look behind each theme): caption dress,
+# accent colour, ink on the accent, photo. The words are samples; their typefaces are in cards.json.
+PURPOSES = (('shadow', '#ffc9b0', '#fff', 'shop'), ('pill', '#ffc53d', '#5a2411', 'toast'), ('pill', '#ffe45c', '#d6477f', 'shelf'),
+            ('neon', '#3df0ff', '#fff', 'oven'), ('hormozi', '#ffe600', '#0b0b0f', 'dough'), ('gradient', '#e8c06a', '#fff', 'toast'),
+            ('pill', '#ff5a4f', '#fff', 'dough'), ('shadow', '#c4f5d2', '#fff', 'shop'), ('pill', '#ffe600', '#0b0b0f', 'bag'), ('pill', '#ffd98a', '#3b3355', 'shelf'))
+CARD_FACES = json.loads((HERE / 'cards.json').read_text())
 LANG_NAMES = ['日本語', 'English', 'Português', '中文', '한국어', 'Deutsch', 'Español', 'Français', 'हिन्दी', 'العربية', 'Русский', 'Türkçe', 'Tiếng Việt', 'ไทย', 'Italiano']
-# The Japanese page keeps its own captures (capture-screens.py); the others use the app guide's captures in their language.
-JA_SCREENS = ('source', 'story', 'look', 'voice', 'progress', 'result', 'post')
-GUIDE_SCREENS = ('step1', 'step2', 'step3', 'step4-look', 'step4-voice', 'progress')
+# The three screens shown, in order: add the material, fix the script, finish. New captures go in
+# assets/reelmake-motion/screens/<app language>/1.webp 2.webp 3.webp; until then the older captures stand in.
+JA_SCREENS = ('source', 'story', 'look')
+GUIDE_SCREENS = ('step1', 'step3', 'step4-look')
 GUIDE_LANG = {'pt': 'pt-BR', 'zh-Hans': 'zh', 'zh-Hant': 'zh'}
 CJK = ('ja', 'zh-Hans', 'zh-Hant')
 esc = html.escape
@@ -47,6 +50,14 @@ def load(code):
 def split(text, code):
     """Pieces that are typed one by one: letters for Chinese and Japanese, whole words elsewhere so joined scripts stay joined."""
     return list(text) if code in CJK else re.findall(r'\s*\S+\s*', text)
+
+
+# Help, privacy and terms are one page each for all languages (assets/reelmake/i18n.js); ?lang= picks it.
+LEGAL_LANG = {'pt': 'pt-BR', 'zh-Hant': 'zh-Hans'}
+
+
+def legal(page, code):
+    return f'/reelmake-{page}.html?lang=' + (LEGAL_LANG.get(code, code) if code in APP_LANGS else 'en')
 
 
 COMMERCIAL = 4  # the question about business use: its answer carries a link to the terms
@@ -107,10 +118,13 @@ class Page:
         return f'<svg viewBox="0 0 {n * 10} 100" preserveAspectRatio="none" aria-hidden="true"><path d="{"".join(out)}" fill="none" stroke="currentColor" stroke-width="5"/></svg>'
 
     def screens(self):
-        if self.code == 'ja':
+        lang = GUIDE_LANG.get(self.code, self.lang)
+        fresh = [f'{A}screens/{lang}/{i}.webp' for i in (1, 2, 3)]
+        if all((ROOT / f.lstrip('/')).is_file() for f in fresh):
+            files = [(f, 640, 1391) for f in fresh]
+        elif self.code == 'ja':
             files = [(f'{A}s-{k}.webp', 640, 1391) for k in JA_SCREENS]
         else:
-            lang = GUIDE_LANG.get(self.code, self.lang)
             files = [(f'/assets/reelmake/guide/{lang}-{k}.jpg', 552, 1200) for k in GUIDE_SCREENS]
         assert len(files) == len(self.t['screens']), f'{self.code}: screens'
         out = []
@@ -139,7 +153,7 @@ class Page:
         clips, alts = self.sample['clips'], self.t['alts']
         samples = self.sample['samples']
         folder = LOCALES[code][0]
-        links = [(t('support'), '/reelmake-support.html'), (t('privacy'), '/reelmake-privacy.html'), (t('terms'), '/reelmake-terms.html')]
+        links = [(t(k), legal(k, code)) for k in ('support', 'privacy', 'terms')]
         if code != 'ja':
             links.append(('VoiceLink', f'/{folder}/voicelink.html'))
         parts = {
@@ -163,7 +177,7 @@ class Page:
             'langs': ''.join(f'<li dir="auto">{x}</li>' for x in LANG_NAMES),
             'screens': self.screens(), 'plans': self.plans(),
             'faq': ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p>'
-                           + (f'<p><a href="/reelmake-terms.html">{t("terms")}</a></p>' if i == COMMERCIAL else '')
+                           + (f'<p><a href="{legal("terms", code)}">{t("terms")}</a></p>' if i == COMMERCIAL else '')
                            + '</details>' for i, (q, a) in enumerate(self.faq())),
             'links': ''.join(f'<a href="{u}">{label}</a>' for label, u in links),
             'sample.lang': self.lang,
@@ -172,9 +186,9 @@ class Page:
             'version': esc(self.t['version'].replace('{version}', FACTS['version']).replace('{date}', FACTS['updated'])),
         }
         purposes = []
-        for (font, style, color, pic), row, word in zip(PURPOSES, self.t['purposes'], samples):
+        for face, (style, color, ink, pic), row, word in zip(CARD_FACES[code if self.native else 'en'], PURPOSES, self.t['purposes'], samples):
             name, text = row.split('|')
-            purposes.append(f'<li style="--c:{color};--f:\'rm-{font}\'">{self.photo(pic)}<p class="rm-cap" data-style="{style}" lang="{self.lang}" dir="auto" aria-hidden="true"><span>{esc(word)}</span></p><div><h3>{esc(name)}</h3><small>{esc(text)}</small></div></li>')
+            purposes.append(f'<li style="--c:{color};--on:{ink};--f:\'rmc-{face}\'">{self.photo(pic)}<p class="rm-cap" data-style="{style}" lang="{self.lang}" dir="auto" aria-hidden="true"><span>{esc(word)}</span></p><div><h3>{esc(name)}</h3><small>{esc(text)}</small></div></li>')
         assert len(purposes) == 10, f'{code}: purposes'
         parts['purposes'] = ''.join(f'<ul data-drift="{d}">{"".join(purposes[a:a + 5])}</ul>' for d, a in ((1, 0), (-1, 5)))
         for i, key in enumerate(('tabs', 'panels', 'moves', 'speeds', 'ratios', 'ticks', 'segs', 'tracks')):
@@ -193,6 +207,8 @@ class Page:
         return re.sub(r'>\n\s*<', '><', text.strip())
 
     def graph(self, organization):
+        if self.code != 'ja':  # the developer page: let the store pick the reader's country
+            organization = {**organization, 'sameAs': [u.replace('apps.apple.com/jp/developer/', 'apps.apple.com/developer/') for u in organization.get('sameAs', [])]}
         url, code = ORIGIN + page_path(self.code), self.code
         folder = LOCALES[code][0]
         home = ORIGIN + (f'/{folder}/' if folder else '/')
@@ -214,8 +230,8 @@ class Page:
         page, n = re.subn(r'<title>.*?</title>', lambda m: f'<title>{esc(title)}</title>', page, count=1, flags=re.S)
         assert n == 1
         values = [('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc), ('property="og:locale"', LOCALES[self.code][3])]
-        if self.code == 'ja':
-            values.append(('property="og:image"', ORIGIN + A + 'og.jpg'))
+        image = ORIGIN + A + ('og.jpg' if self.code == 'ja' else 'og-en.jpg') + '?v=' + V  # the two pictures carry words
+        values.append(('property="og:image"', image))
         for attr, value in values:
             page, n = re.subn(rf'<meta\b[^>]*?\s{attr}[^>]*?>', lambda m: f'<meta {attr} content="{esc(value)}">', page, count=1)
             assert n == 1, f'{self.code}: no meta {attr}'
@@ -229,7 +245,7 @@ class Page:
         page = re.sub(r'<!-- reelmake:start -->.*?<!-- reelmake:end -->', '', page, flags=re.S)
         mine = ('<!-- reelmake:start --><script>(function(d){try{var s=localStorage.getItem("tf-motion");if(s?s==="on":!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("mo")}catch(e){d.classList.add("mo")}})(document.documentElement)</script>'
                 + (f'<link rel="preload" href="{A}dela.woff" as="font" type="font/woff" crossorigin>' if self.code in ('ja', 'en') else '')
-                + f'<link rel="stylesheet" href="/assets/css/reelmake-motion.css?v={V}"><script defer src="/assets/js/reelmake-motion.js?v={V}"></script><!-- reelmake:end -->')
+                + f'<link rel="stylesheet" href="/assets/css/reelmake-motion.css?v={V}"><link rel="stylesheet" href="/assets/css/reelmake-cards.css?v={V}"><script defer src="/assets/js/reelmake-motion.js?v={V}"></script><!-- reelmake:end -->')
         return page.replace('</head>', mine + '</head>', 1)
 
     def write(self, organization):
