@@ -16,7 +16,7 @@ ROOT = check.ROOT
 HERE = ROOT / 'scripts/voicelink'
 A = '/assets/voicelink-motion'
 ORIGIN = 'https://trailfusionai.com'
-V = '20261229-1'
+V = '20261229-3'
 UPDATED = '2026-12-29'
 # The one switch for what arrives with 2.1.0. Set it to True once Apple has approved that version, then run this file again.
 # While False, the sentences in ONLY_210 appear nowhere (page, structured data, llms files) and the version shown is 2.0.1.
@@ -226,6 +226,9 @@ class Page:
         return len(page) // 1024
 
 
+OTHERS = '## VoiceLink AI Translator in other languages'
+
+
 def indexes(built):
     """The lines these pages have in the sitemap and in the two files for AI search."""
     sitemap = ROOT / 'sitemap.xml'
@@ -246,7 +249,17 @@ def indexes(built):
             at = next((i for i, line in enumerate(lines) if f']({url})' in line), None)
             if at is not None:
                 lines[at] = row
-        file.write_text('\n'.join(lines))
+        # Japanese and English have their lines above; every other language is listed in one section of its own.
+        rows = []
+        for code in built:
+            if code not in ('ja', 'en'):
+                p = Page(code)
+                rows.append(f'- [{p.text("meta.title").removesuffix(" | TrailFusion AI").removesuffix("｜TrailFusion AI")}]({ORIGIN + page_path(code)}): {p.text("meta.description")}')
+        text = re.sub(rf'{OTHERS}\n.*?(?=\n## |\Z)\n?', '', '\n'.join(lines), flags=re.S)
+        if rows:
+            block = OTHERS + '\n\n' + '\n'.join(rows) + '\n\n'
+            text = text.replace('## Optional', block + '## Optional', 1) if '## Optional' in text else text.rstrip('\n') + '\n\n' + block.rstrip('\n') + '\n'
+        file.write_text(text)
 
 
 def main():

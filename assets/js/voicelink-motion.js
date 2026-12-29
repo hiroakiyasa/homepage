@@ -225,9 +225,24 @@
   const sticky = y => { const [t, h] = box.get(hero), covers = el => { const [a, b] = box.get(el); return y + vh * .6 > a && y + vh * .7 < a + b; }; get.classList.toggle('off', y < t + h * .7 || y + vh * .8 > box.get(end)[0] || (moving() && (covers(air) || covers(memo)))); };
   addEventListener('scroll', () => { sticky(scrollY); wake(); }, { passive: true });
   const still = () => { drawVoice(2); stillPulse(); drawMeet(2); lineA.classList.add('go'); lineB.classList.add('go'); fly(true); };
+  // A long translation keeps each big line whole and stays above the line at the foot of the first screen.
+  const heroK = hero.style.getPropertyValue('--k') || '1';
+  const fitHero = () => {
+    if (root.lang === 'ja') return;
+    const out = $('.vl-out', hero), small = $('.vl-small', out), flat = $('.vl-flat span', hero);
+    hero.style.setProperty('--k', heroK); out.style.zoom = '';
+    if (!matchMedia('(min-width: 861px)').matches) return;
+    const wraps = () => $$('.vl-catch', hero).some(e => e.offsetHeight > parseFloat(getComputedStyle(e).lineHeight) * 1.5);
+    const hits = () => flat.offsetWidth && small.getBoundingClientRect().bottom > flat.getBoundingClientRect().top - 4;
+    for (let k = +heroK; k > .55 && (wraps() || hits());) hero.style.setProperty('--k', (k *= .94).toFixed(3));
+    for (let z = 1; z > .7 && hits();) out.style.zoom = (z -= .04);
+  };
   // A longer language can be taller than a pinned scene: that scene is then drawn a little smaller, so nothing is cut off.
   const squeeze = () => {
     if (root.lang === 'ja') return;
+    // The line beside the clock changes as the meeting runs: measure with the longest one.
+    const beside = $('[data-clock-say]'), said = beside.textContent;
+    beside.textContent = [UI.clockEnd, UI.clockTalk, UI.clockSum, UI.clockDone].reduce((a, b) => (b.length > a.length ? b : a));
     for (const [el, inner, parts] of [[air, '.vl-air-grid', '.night,.vl-switch'], [memo, '.vl-memo-in', 'h2,.vl-clock,article,.vl-small']]) {
       const pin = $('.vl-pin', el), box = $(inner, el); box.style.zoom = '';
       if (getComputedStyle(pin).position !== 'sticky') continue;
@@ -238,9 +253,10 @@
         box.style.zoom = (z = Math.max(.55, z * .92));
       }
     }
+    beside.textContent = said;
   };
   const refresh = () => {
-    squeeze(); fitPip(); measure(); placeVoice(); placeMeet(); dock(); pos = scrollY; memoAt = -1; $('[data-tip]').hidden = !moving();
+    fitHero(); squeeze(); fitPip(); measure(); placeVoice(); placeMeet(); dock(); pos = scrollY; memoAt = -1; $('[data-tip]').hidden = !moving();
     if (moving()) { layTape(); scenes(pos); wake(); } else still();
     sticky(pos);
   };

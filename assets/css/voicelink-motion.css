@@ -152,7 +152,7 @@ html { scroll-padding-top: 96px; }
 /* ---- always there ---- */
 .vl-motion[hidden], .vl-bar[hidden] { display: none; }
 .vl-motion { position: fixed; left: 14px; bottom: 20px; z-index: 37; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 13px; border: 1.5px solid #ffffff80; border-radius: 14px; background: #0b1430e8; color: #fff !important; font: 700 12px/1 var(--body) !important; } .vl-motion span { width: 10px; height: 12px; border: solid var(--vl-aqua); border-width: 0 3px; } html:not(.mo) .vl-motion span { width: 0; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--vl-aqua); }
-.vl-bar { position: fixed; right: 14px; bottom: 20px; z-index: 36; display: flex; align-items: center; gap: 12px; padding: 7px; border-radius: 18px; background: #fff; color: var(--vl-ink); box-shadow: 0 12px 32px #0b143059; transition: transform .35s var(--out), opacity .25s, visibility .35s; } .vl-bar.off { transform: translateY(90px); opacity: 0; visibility: hidden; } .br .vl-bar img { width: 44px; height: 44px; border-radius: 11px; } .vl-bar b { font: 700 14px/1.35 var(--body); } .vl-bar small { display: block; font: 500 11px var(--body); color: var(--vl-soft); } .vl-bar a { display: grid; place-content: center; min-width: 76px; min-height: 44px; border-radius: 12px; background: var(--vl-ink); color: #fff !important; font: 700 15px var(--body); text-decoration: none; }
+.vl-bar { position: fixed; right: 14px; bottom: 20px; z-index: 36; display: flex; align-items: center; gap: 12px; padding: 7px; border-radius: 18px; background: #fff; color: var(--vl-ink); box-shadow: 0 12px 32px #0b143059; transition: transform .35s var(--out), opacity .25s, visibility .35s; } .vl-bar.off { transform: translateY(90px); opacity: 0; visibility: hidden; } .br .vl-bar img { width: 44px; height: 44px; border-radius: 11px; } .vl-bar b { font: 700 14px/1.35 var(--body); } .vl-bar small { display: block; font: 500 11px var(--body); color: var(--vl-soft); } .vl-bar a { display: grid; place-content: center; min-width: 76px; padding: 0 10px; white-space: nowrap; min-height: 44px; border-radius: 12px; background: var(--vl-ink); color: #fff !important; font: 700 15px var(--body); text-decoration: none; }
 .mo.ready [data-rise] { opacity: 0; transform: translateY(26px); } .mo.ready [data-rise].in { opacity: 1; transform: none; transition: opacity .6s var(--out), transform .8s var(--out); } .mo.ready [data-rise] + [data-rise].in { transition-delay: .09s; }
 
 /* ---- tablets ---- */
@@ -206,6 +206,8 @@ html { scroll-padding-top: 96px; }
 .br:lang(zh-Hans) .vl { --vl-type: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --body: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
 .br:lang(zh-Hant) .vl { --vl-type: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; --body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
 .br:lang(el) .vl, .br:lang(vi) .vl { --vl-type: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+/* M PLUS Rounded lacks š ů ł ő ă ğ є: one system face, so no letter in a headline changes weight */
+.br:is(:lang(cs), :lang(hr), :lang(hu), :lang(pl), :lang(ro), :lang(sk), :lang(tr), :lang(uk)) .vl { --vl-type: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .br:lang(ar) .vl { --vl-type: "Geeza Pro", "Noto Sans Arabic", "Segoe UI", sans-serif; --body: "Geeza Pro", "Noto Sans Arabic", "Segoe UI", sans-serif; }
 .br:lang(he) .vl { --vl-type: "Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", sans-serif; --body: "Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", sans-serif; }
 .br:lang(hi) .vl, .br:lang(ne) .vl { --vl-type: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", sans-serif; --body: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
@@ -227,3 +229,5 @@ html { scroll-padding-top: 96px; }
 .vl:not(:lang(ja)):not(:lang(zh)) .vl-in .vl-catch { margin-inline-end: 0; }
 /* Ten full-width letters of the closing heading were cut at the sides of a 320px screen. */
 @media (max-width: 370px) { .br .vl .vl-end h2 { font-size: 30px; } }
+/* A long word on the swap button would push the sentences past a 320px screen. */
+@media (max-width: 370px) { .vl:not(:lang(ja)) .vl-knobs { gap: 6px; } .br .vl:not(:lang(ja)) .vl-swap { padding: 0 8px; font-size: 11px !important; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; } }
