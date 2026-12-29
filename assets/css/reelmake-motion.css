@@ -331,3 +331,49 @@ body:has(.rm-dock:not([hidden])) .br-footer { padding-bottom: calc(var(--rm-dock
 @media (max-height: 760px) and (min-width: 721px) { .br .rm .rm-catch { font-size: clamp(33px, 4.2vw, 54px); } .rm-tk.v li { height: 50px; } .mo.ready .rm-build .rm-mon { --mw: calc((100svh - var(--rm-h) - var(--rm-dock) - 246px) * .5625); } .mo.ready .rm-script { font-size: 12.5px; } .mo.ready .rm-script li { padding: 4px 0 4px 14px; } }
 @media (min-width: 1500px) { .mo.ready .rm-depth-note { right: calc(50% - 710px); } }
 html:not(.ready) .rm-tabs { display: none; } html:not(.ready) .rm-send .rm-ticks { margin-top: 26px; }
+
+/* ---- other languages: the heading font only holds Japanese and English letters, and lines run longer ---- */
+.rm-dock.bare nav a span { display: none; }
+.rm-dock.bare nav > u::before { top: 17px; }
+.br .rm .rm-for { font: 700 13px/1.5 var(--body); opacity: .82; }
+.br .rm .rm-note { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--rm-yellow); font-size: 13px; line-height: 1.7; max-width: 34em; }
+.rm-use { padding: clamp(60px, 9vw, 110px) 0 clamp(30px, 5vw, 60px); }
+.rm-uses { list-style: none; margin: clamp(24px, 3.4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rm-uses li { background: var(--rm-panel); border: 1px solid var(--rm-line); border-radius: 18px; padding: 22px 24px; }
+.br .rm .rm-uses h3 { font: 900 19px/1.5 var(--round); color: var(--rm-yellow); margin: 0 0 8px; }
+.br .rm .rm-uses p { font-size: 14.5px; line-height: 1.85; color: var(--rm-dim); }
+.br .rm .rm-lens p .rm-price { margin-top: 4px; color: var(--rm-yellow); }
+.rm-ticks li { padding-left: 0; padding-inline-start: 32px; } .rm-ticks li::before { left: auto; inset-inline-start: 3px; }
+.rm-faq summary { padding-inline-end: 40px; } .rm-faq summary::after { right: auto; inset-inline-end: 6px; }
+.rm-id small { margin-left: 0; margin-inline-start: 8px; }
+.rm-move button, .rm-seg button, .rm-tabs button, .rm-pick button { overflow-wrap: anywhere; hyphens: auto; }
+.rm:not(:lang(ja)):not(:lang(en)) { --rm-show: var(--round), system-ui, sans-serif; }
+html:not(:lang(ja)) .br .rm :is(h2, .rm-catch, .rm-steps b) { font-weight: 800; }
+html:lang(en) .br .rm :is(h2, .rm-catch, .rm-steps b) { font-weight: 400; }
+html:not(:lang(ja)):not(:lang(zh)) .br .rm h2 { font-size: clamp(27px, 3.5vw, 48px); overflow-wrap: break-word; }
+html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-catch { font-size: clamp(29px, 3.5vw, 50px); line-height: 1.36; white-space: normal; text-wrap: balance; }
+html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-build h2 { font-size: clamp(21px, 2.3vw, 34px); }
+html.mo.ready:not(:lang(ja)):not(:lang(zh)) .rm-steps { height: 190px; }
+html:not(:lang(ja)):not(:lang(zh)) .rm-tl { --lab: 62px; }
+html:not(:lang(ja)) .rm-tk > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; padding-right: 3px; }
+html:lang(zh-Hans) .rm { font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; }
+html:lang(zh-Hant) .rm { font-family: 'PingFang TC', 'Noto Sans TC', sans-serif; }
+html:lang(ko) .br .rm :is(h2, h3, p, li, summary, .rm-catch) { word-break: keep-all; overflow-wrap: break-word; }
+html:lang(th) .br .rm :is(h2, .rm-catch), html:lang(hi) .br .rm :is(h2, .rm-catch), html:lang(ne) .br .rm :is(h2, .rm-catch), html:lang(ar) .br .rm :is(h2, .rm-catch) { line-height: 1.55; }
+@media (max-width: 900px) { .rm-uses { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-catch { font-size: clamp(27px, 7.8vw, 40px); }
+  html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-build h2 { font-size: 19px; }
+  html.mo.ready:not(:lang(ja)):not(:lang(zh)) .rm-steps { height: 112px; }
+  html:not(:lang(ja)):not(:lang(zh)) .rm-tl { --lab: 46px; }
+  .rm-move button { white-space: normal; }
+  html:not(:lang(ja)):not(:lang(zh)) .rm-send h2 { font-size: 25px; }
+  html:not(:lang(ja)) .rm-seg { flex-wrap: wrap; }
+  html:not(:lang(ja)) .rm-seg button { white-space: normal; line-height: 1.2; }
+}
+.br .rm .rm-voice h2 mark { background: none; color: inherit; font-size: 1.7em; }
+.rm-send-grid > * { min-width: 0; }
+/* the shared footer: long Russian and Ukrainian words must not widen the page */
+.br-footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
+/* other languages can wrap inside the marked line: keep it one box so the reveal shows all of it */
+html:not(:lang(ja)) .br .rm .rm-catch mark { display: inline-block; }

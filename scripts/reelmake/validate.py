@@ -1,10 +1,13 @@
-"""Browser checks for /reelmake.html (local files only; outside traffic is blocked). About two minutes.
+"""Checks for the Reel Make page in all 35 languages (local files only; outside traffic is blocked). A few minutes.
+
+First the files themselves, then every language at phone and desktop width, then the full interaction checks on the Japanese page.
 
   python3.13 scripts/reelmake/validate.py [--og] [--perf]     --og also redraws assets/reelmake-motion/og.jpg
 """
-import http.server, statistics, sys, threading
+import html, http.server, json, re, statistics, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from locales import LOCALES, APP_LANGS, RTL, page_path, store_url
 
 ROOT = Path(__file__).resolve().parents[2]
 passed, failed = 0, []
@@ -16,6 +19,48 @@ def check(ok, label):
     else: failed.append(label)
 
 
+ORIGIN = 'https://trailfusionai.com'
+HREFLANG = {'fil': 'tl'}  # the code the site's alternate links use
+ref = json.loads((ROOT / 'scripts/reelmake/i18n/en.json').read_text())
+sitemap, llms, llms_full = ((ROOT / n).read_text() for n in ('sitemap.xml', 'llms.txt', 'llms-full.txt'))
+for code in LOCALES:
+    file = ROOT / 'scripts/reelmake/i18n' / f'{code}.json'
+    if not file.exists():
+        check(False, f'{code}: no language file'); continue
+    d = json.loads(file.read_text())
+    want = set(ref) if code in APP_LANGS else set(ref) - {'clips', 'samples', 'lineShort', 'lineMore'} | {'langNote'}
+    check(all('*' not in line or line.count('*') == 2 for line in d['catch'].split('\n')), f'{code}: the marked words must sit on one line')
+    check(want <= set(d) <= want | {'storeNote'}, f'{code}: keys missing {want - set(d)} extra {set(d) - want}')
+    short = [k for k, v in ref.items() if isinstance(v, list) and k in d and len(d[k]) != (7 if (code, k) == ('ja', 'screens') else len(v))]
+    check(not short, f'{code}: list lengths {short}')
+    page = (ROOT / page_path(code).lstrip('/')).read_text()
+    url = ORIGIN + page_path(code)
+    tag = re.search(r'<html[^>]*>', page)[0]
+    check(f'lang="{code}"' in tag and ('dir="rtl"' in tag) == (code in RTL), f'{code}: {tag}')
+    links = [dict(re.findall(r'([\w-]+)="([^"]*)"', tag)) for tag in re.findall(r'<link\b[^>]*>', page)]
+    alts = {l['hreflang']: l['href'] for l in links if l.get('rel') == 'alternate' and 'hreflang' in l}
+    check(set(alts) == {HREFLANG.get(c, c) for c in LOCALES} | {'x-default'} and all(alts[HREFLANG.get(c, c)] == ORIGIN + page_path(c) for c in LOCALES) and alts.get('x-default') == ORIGIN + page_path('en'), f'{code}: hreflang {len(alts)}')
+    check([l['href'] for l in links if l.get('rel') == 'canonical'] == [url], f'{code}: canonical')
+    for attr, value in (('name="description"', d['description']), ('property="og:title"', d['title']), ('property="og:description"', d['description'])):
+        check(f'<meta {attr} content="{html.escape(value)}">' in page, f'{code}: {attr}')
+    check(f'<title>{html.escape(d["title"])}</title>' in page, f'{code}: title')
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])['@graph']
+    kinds = {g['@type']: g for g in graph}
+    check({'MobileApplication', 'FAQPage', 'WebPage', 'BreadcrumbList'} <= set(kinds), f'{code}: structured data {set(kinds)}')
+    shown = [(html.unescape(q), html.unescape(a)) for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', page, re.S)]
+    stated = [(q['name'], q['acceptedAnswer']['text']) for q in kinds.get('FAQPage', {}).get('mainEntity', [])]
+    check(shown == stated and 8 <= len(shown) <= 11, f'{code}: questions on the page {len(shown)} and in structured data {len(stated)} differ')
+    check(kinds.get('MobileApplication', {}).get('downloadUrl') == store_url(code), f'{code}: store link in structured data')
+    # The plan table: 15, 45 and 90 seconds. Nothing may say that Free makes 30 second videos.
+    check(re.findall(r'<li style="--s:(\d+)">', page) == ['15', '45', '90'], f'{code}: plan lengths')
+    words = ' '.join([d['description']] + d['planFree'] + [a for _, a in shown])
+    check('15' in d['planFree'][0] and not re.search(r'30|३०|٣٠', words), f'{code}: free length {d["planFree"]}')
+    stores = set(re.findall(r'href="(https://apps\.apple\.com/[^"]+)"', page[page.index('<main'):page.index('</main>')]))
+    check(stores == {store_url(code)} and not re.search(r'apps\.apple\.com/(cn|ru)/', page), f'{code}: store links {stores}')
+    check('play.google.com' not in page and 'com.reelapp.maker' not in page, f'{code}: no Android link')
+    for name, text in (('sitemap.xml', sitemap), ('llms.txt', llms), ('llms-full.txt', llms_full)):
+        check(url in text, f'{code}: {name}')
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=str(ROOT), **k)
     def log_message(self, *a): pass
@@ -26,7 +71,8 @@ class Server(http.server.ThreadingHTTPServer):
 
 
 server = Server(('127.0.0.1', 0), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
-URL = f'http://127.0.0.1:{server.server_port}/reelmake.html'
+BASE = f'http://127.0.0.1:{server.server_port}'
+URL = BASE + '/reelmake.html'
 AT = "([s,f])=>{const r=document.querySelector(s).getBoundingClientRect();scrollTo({top:scrollY+r.top-76+f*Math.max(0,r.height-innerHeight+76),behavior:'instant'})}"
 RUNNING = "document.getAnimations().filter(a=>a.playState==='running').length"
 ORDER = "[...document.querySelectorAll('[data-order] li')].map(l=>l.dataset.k).join('')"
@@ -34,12 +80,37 @@ ORDER = "[...document.querySelectorAll('[data-order] li')].map(l=>l.dataset.k).j
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
 
-    def opened(w, h, b=browser, **kw):
+    def opened(w, h, b=browser, url=URL, **kw):
         ctx = b.new_context(viewport={'width': w, 'height': h}, locale='ja-JP', **kw)
         ctx.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url or 'fonts.g' in r.request.url else r.abort())
         page = ctx.new_page(); page.js = []; page.on('pageerror', lambda e: page.js.append(str(e)))
-        page.goto(URL, wait_until='load'); page.wait_for_timeout(600)
+        page.goto(url, wait_until='load'); page.wait_for_timeout(600)
         return page
+
+    # Every language: nothing wider than the screen, no clipped words, no errors, readable without JavaScript.
+    CLIPPED = """()=>{const out=[];
+      for(const e of document.querySelectorAll('.rm button,.rm summary,.rm h2,.rm h3,.rm .rm-catch,.rm .rm-lead,.rm-steps b,.rm-steps p,.rm-uses p,.rm-lens p,.rm-lens li,.rm-tabs button,.rm-dock a,.rm .store,.rm-purpose li div')){
+        const r=e.getBoundingClientRect(); if(!r.width||e.closest('.rm-bin,.rm-film,.rm-dock nav'))continue;
+        if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline') out.push('wide:'+(e.className||e.tagName)+':'+e.textContent.trim().slice(0,30));
+        if(r.left<-1||r.right>innerWidth+1) out.push('outside:'+(e.className||e.tagName)+':'+e.textContent.trim().slice(0,30));}
+      return out}"""
+    for code in LOCALES:
+        for w, h in ((375, 667), (1280, 800)):
+            p = opened(w, h, url=BASE + page_path(code))
+            p.evaluate("async()=>{for(let y=0;y<document.body.scrollHeight;y+=innerHeight*.7){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,30))}}")
+            p.evaluate("[...document.images].forEach(i=>i.loading='eager')"); p.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
+            s = p.evaluate("()=>({over:document.documentElement.scrollWidth-innerWidth,h1:document.querySelectorAll('h1').length,bad:[...document.images].filter(i=>!i.naturalWidth&&i.src.includes('127.0.0.1')).map(i=>i.src)})")
+            check(s == {'over': 0, 'h1': 1, 'bad': []} and not p.js, f'{code} {w}: {s} {p.js}')
+            clipped = p.evaluate(CLIPPED); check(not clipped, f'{code} {w}: {clipped[:6]}')
+            for sel, f in (('.rm-build', .4), ('.rm-build', .95)):
+                p.evaluate(AT, [sel, f]); p.wait_for_timeout(1000)
+                out = p.evaluate("""()=>{const pin=document.querySelector('.rm-build .rm-pin').getBoundingClientRect(),dock=document.querySelector('.rm-dock').getBoundingClientRect().top;
+                  return [...document.querySelectorAll('.rm-build h2,.rm-steps li.on,.rm-steps li.on p,.rm-build .rm-mon,.rm-tl')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.top<pin.top-1||r.bottom>dock+1||r.left<-1||r.right>innerWidth+1)}).map(e=>e.className||e.tagName)}""")
+                check(not out, f'{code} {w} build {f}: {out}')
+            p.context.close()
+        p = opened(375, 800, url=BASE + page_path(code), java_script_enabled=False)
+        check(all(e.is_visible() for e in p.locator('main h2, main h3, .rm-steps b, .rm-faq summary').all()) and p.evaluate('document.documentElement.scrollWidth-innerWidth') == 0, f'{code}: readable without JavaScript')
+        p.context.close()
 
     for w, h in ((320, 640), (375, 667), (430, 932), (768, 1024), (1024, 768), (1440, 900), (1920, 1080)):
         p = opened(w, h)
@@ -82,7 +153,7 @@ with sync_playwright() as pw:
     p.locator('[data-ratio=h]').scroll_into_view_if_needed(); p.locator('[data-ratio=h]').click(); check(p.locator('[data-frame]').get_attribute('data-r') == 'h', 'ratio')
     p.locator('[data-go="1"]').scroll_into_view_if_needed(); p.locator('[data-go="1"]').click(); p.wait_for_timeout(900); check(p.evaluate("document.querySelector('[data-film]').scrollLeft") > 100, 'next screens')
     p.locator('.rm-faq summary').first.click(); check(p.locator('.rm-faq details[open]').count() == 1, 'a question opens')
-    p.locator('.rm-dock nav a').nth(8).click(); p.wait_for_timeout(1800); check(p.locator('.rm-dock nav a.now').inner_text() == '料金', 'the dock jumps to a section: ' + p.locator('.rm-dock nav a.now').inner_text())
+    p.locator('.rm-dock nav a').nth(9).click(); p.wait_for_timeout(1800); check(p.locator('.rm-dock nav a.now').inner_text() == '料金', 'the dock jumps to a section: ' + p.locator('.rm-dock nav a.now').inner_text())
     p.locator('[data-motion]').click(); p.wait_for_timeout(1200); check(p.evaluate(RUNNING) == 0, 'the switch stops everything')
     x = p.locator('[data-reel=hero] .rm-cap').inner_html(); p.wait_for_timeout(900); check(x == p.locator('[data-reel=hero] .rm-cap').inner_html(), 'the film stops too')
     p.reload(); p.wait_for_timeout(900); check(p.evaluate(RUNNING) == 0 and p.evaluate("!document.documentElement.classList.contains('mo')"), 'stopped motion is remembered')
