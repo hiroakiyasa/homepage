@@ -26,6 +26,11 @@ python3.13 scripts/voicelink/validate.py --og       # 7サイズ・全操作。�
 
 `scripts/brand/global_i18n.py` は VoiceLink のページを作らない（文言も読まない）。`scripts/brand/build.py` は日本語のページを昔の雛形で上書きする。流したあとは最後に `scripts/voicelink/build.py` を実行する。
 
+## 2.1.0 の公開の切り替え
+
+`build.py` の `RELEASED_210` が 1か所のスイッチ。False の間は `ONLY_210` の文（無料のお試し・購入前の知らせ・利用回数の質問）が画面・構造化データ・llms のどこにも出ず、版は 2.0.1。
+2.1.0 が審査に通ったら True にして `build.py` → `validate.py`。全言語に同時に効く。`voicelink-privacy.html` と `voicelink-support.html` は「2.1.0以降」と書いてあるので、そのままでよい。
+
 ## 決まり
 
 - `html.mo`＝動かしてよい、`html.ready`＝JSが動いている。どちらも無ければ、全部が見える静止ページ。設定はトップと共通（`localStorage: tf-motion`）

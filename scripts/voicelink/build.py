@@ -1,11 +1,12 @@
 """Build the VoiceLink page in every language that has i18n/<code>.json. Standard library only; running it twice gives the same files.
 
-  python3 scripts/voicelink/build.py
+  python3 scripts/voicelink/build.py            every translated language
+  python3 scripts/voicelink/build.py ja en      only these
 Each page keeps the header, footer, hreflang and analytics it already has; this file owns the <head> metadata and <main>.
 A language without a translation file is left exactly as it is. It also updates these pages' lines in sitemap.xml, llms.txt
 and llms-full.txt.
 """
-import html, json, re
+import html, json, re, sys
 from math import sqrt
 from urllib.parse import quote
 from locales import LOCALES, RTL, page_path, store_url
@@ -17,7 +18,11 @@ A = '/assets/voicelink-motion'
 ORIGIN = 'https://trailfusionai.com'
 V = '20261229-1'
 UPDATED = '2026-12-29'
-VERSION = '2.1.0'
+# The one switch for what arrives with 2.1.0. Set it to True once Apple has approved that version, then run this file again.
+# While False, the sentences in ONLY_210 appear nowhere (page, structured data, llms files) and the version shown is 2.0.1.
+RELEASED_210 = False
+VERSION = '2.1.0' if RELEASED_210 else '2.0.1'
+ONLY_210 = ('subs.trial', 'memo.trial', 'plan.trial', 'notes.speechTold', 'faq.device.told', 'faq.trial.q', 'faq.trial.a', 'faq.data.q', 'faq.data.a')
 # Japan's App Store rating, read on 2026-12-29. Shown on the Japanese page only; other countries have their own numbers.
 RATING = {'rating': '5.0', 'count': '3'}
 # The 20 translation languages of the app: code, recognised automatically, three example sentences written for this page.
@@ -84,8 +89,20 @@ class Page:
     def h(self, key):
         return esc(self.text(key)).replace('\n', '<br>')
 
+    def joined(self, key, more):
+        """A sentence, followed by the one that is only true from 2.1.0."""
+        if not RELEASED_210:
+            return self.text(key)
+        return self.text(key) + ('' if self.code in ('ja', 'zh-Hans', 'zh-Hant') else ' ') + self.text(more)
+
+    def answer(self, k):
+        return self.joined('faq.device.a', 'faq.device.told') if k == 'device' else self.text(f'faq.{k}.a')
+
+    def topics(self):
+        return [k for k in FAQ if RELEASED_210 or f'faq.{k}.q' not in ONLY_210]
+
     def faq(self):
-        return [(self.text(f'faq.{k}.q'), self.text(f'faq.{k}.a')) for k in FAQ]
+        return [(self.text(f'faq.{k}.q'), self.answer(k)) for k in self.topics()]
 
     def store(self, place):
         return (f'<div class="stores"><a class="store" href="{esc(store_url(self.code))}" data-store="apple" data-app="voicelink" data-placement="{place}">'
@@ -138,6 +155,9 @@ class Page:
             'left3': esc(self.text('ready.left').replace('{n}', '3')),
             'qr': f'{A}/qr.svg' if self.code == 'ja' else f'{A}/l/qr/{self.code.lower()}.svg',
             'version': t('end.version'), 'store': esc(store_url(self.code)),
+            'subs.lead': esc(self.joined('subs.lead', 'subs.trial')), 'memo.note': esc(self.joined('memo.note', 'memo.trial')),
+            'notes.speech': esc(self.joined('notes.speech', 'notes.speechTold')),
+            'trial': f'<p class="vl-trial">{t("plan.trial")}</p>' if RELEASED_210 else '',
             **{name: self.img(name) for name in self.pic},
         }
         for side, i in (('from', frm), ('to', to)):
@@ -222,7 +242,7 @@ def indexes(built):
             url = ORIGIN + page_path(code)
             row = f'- [{p.text("meta.title").removesuffix(" | TrailFusion AI").removesuffix("｜TrailFusion AI")}]({url}): {p.text("meta.description")}'
             if name == 'llms-full.txt' and code in ('ja', 'en'):
-                row += ' ' + ' '.join(p.text(f'faq.{k}.a') for k in ('price', 'trial', 'device', 'summary', 'data'))
+                row += ' ' + ' '.join(p.answer(k) for k in ('price', 'trial', 'device', 'summary', 'data') if k in p.topics())
             at = next((i for i, line in enumerate(lines) if f']({url})' in line), None)
             if at is not None:
                 lines[at] = row
@@ -230,7 +250,7 @@ def indexes(built):
 
 
 def main():
-    built = [c for c in LOCALES if (check.I18N / f'{c}.json').exists()]
+    built = [c for c in LOCALES if (check.I18N / f'{c}.json').exists() and (not sys.argv[1:] or c in sys.argv[1:])]
     problems = [p for c in built for p in check.problems(c)]
     if problems:
         raise SystemExit('\n'.join(problems))

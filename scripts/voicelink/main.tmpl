@@ -65,7 +65,7 @@
 </section>
 
 <section class="vl-subs" data-subs aria-labelledby="vl-subs-h">
-  <div class="vl-wrap vl-head"><h2 id="vl-subs-h" data-rise>{{subs.heading}}</h2><p class="vl-lead" data-rise><b class="vl-pro">Pro</b>{{subs.lead}}</p></div>
+  <div class="vl-wrap vl-head"><h2 id="vl-subs-h" data-rise>{{subs.heading}}</h2><p class="vl-lead" data-rise><b class="vl-pro">Pro</b>{{!subs.lead}}</p></div>
   <div class="vl-stage" data-stage>
     <img src="/assets/voicelink-motion/harbor.webp" alt="{{subs.sceneAlt}}" width="1400" height="788" loading="lazy">
     <p class="vl-heard" lang="{{!heard.lang}}" dir="ltr"><i aria-hidden="true"></i><span data-heard>{{!heard}}</span></p>
@@ -85,7 +85,7 @@
         <article><h3>{{memo.decisions}}</h3><p>{{memo.decision1}}</p></article>
         <article><h3>{{memo.todo}}</h3><p>{{memo.todo1}}</p></article>
       </div>
-      <p class="vl-small">{{memo.note}}</p>
+      <p class="vl-small">{{!memo.note}}</p>
     </div>
   </div>
 </section>
@@ -111,7 +111,7 @@
     <h2 id="vl-plan-h" data-rise>{{plan.heading}}</h2>
     <div class="vl-plan-grid">
       <article class="vl-free" data-rise><h3>{{plan.free}}</h3><ul><li>{{plan.free1}}</li><li>{{plan.free2}}</li><li>{{plan.free3}}</li><li>{{plan.free4}}</li><li>{{plan.free5}}</li></ul></article>
-      <article class="vl-propanel" data-rise><header><h3>VoiceLink Pro</h3><p>{{plan.proLead}}</p></header><ul>{{!pro}}</ul><p class="vl-trial">{{plan.trial}}</p><p class="vl-small">{{plan.price}}</p></article>
+      <article class="vl-propanel" data-rise><header><h3>VoiceLink Pro</h3><p>{{plan.proLead}}</p></header><ul>{{!pro}}</ul>{{!trial}}<p class="vl-small">{{plan.price}}</p></article>
       <div class="vl-phone" data-rise><div class="vl-screen"><img {{!s-pro}} alt="{{plan.proAlt}}" loading="lazy"></div></div>
     </div>
   </div>
@@ -125,7 +125,7 @@
         <label><input type="checkbox"><span><b>{{ready.check2.title}}</b>{{ready.check2.text}}</span></label>
         <label><input type="checkbox"><span><b>{{ready.check3.title}}</b>{{ready.check3.text}}</span></label>
         <p aria-live="polite" data-check-say>{{!left3}}</p></div></div>
-    <div class="vl-notes" data-rise><h3>{{notes.title}}</h3><ul><li>{{notes.os}}</li><li>{{notes.speech}}</li><li>{{notes.tested}}</li><li>{{notes.audio}}</li><li>{{notes.summary}}</li></ul></div>
+    <div class="vl-notes" data-rise><h3>{{notes.title}}</h3><ul><li>{{notes.os}}</li><li>{{!notes.speech}}</li><li>{{notes.tested}}</li><li>{{notes.audio}}</li><li>{{notes.summary}}</li></ul></div>
   </div>
   <div class="vl-wrap vl-faq"><h2>{{faq.title}}</h2><div>{{!faq}}</div></div>
   <p class="vl-links">{{!links}}</p>

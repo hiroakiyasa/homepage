@@ -101,6 +101,9 @@ def run(browser, code):
     ck(len(links) == 3 and all(a == store_url(code) for a in links), f'store links {links}')
     ck(p.locator('main a[href^="/voicelink-privacy.html"]').count() == 1 and p.locator('main a[href^="/voicelink-support.html"]').count() == 1, 'policy and support links')
     ck(p.locator('.vl-faq summary').all_text_contents() == [q for q, _ in page_.faq()], 'the questions shown are the ones in the structured data')
+    everything = p.content()
+    ck(all((t(k) in everything or t(k).replace("'", '&#x27;') in everything) == build.RELEASED_210 for k in ('subs.trial', 'memo.trial', 'plan.trial', 'notes.speechTold', 'faq.device.told', 'faq.data.q')),
+       'the 2.1.0 sentences follow the release switch')
     if code != 'ja':
         left = KANA.findall(p.evaluate(WORDS)); ck(not left, f'Japanese left in the page: {"".join(left)[:60]}')
     # What the dials should show, worked out the same way the page does it.
