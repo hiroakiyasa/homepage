@@ -44,7 +44,7 @@
 ["Kuinka pitkä video voi olla?","Ilmaiseksi enintään 15 sekuntia, Prossa 45 ja MAXissa 90. Kuukaudessa vastaavasti 2, 20 ja 50 videota."],
 ["Onko videoissa vesileima?","Ilmaisvideoissa on vesileima, Pro- ja MAX-videoissa ei."],
 ["Onko sovellus suomeksi?","Ei, näytöt ovat englanniksi. Käsikirjoitus ja selostus onnistuvat 15 kielellä: japani, englanti, kiina, korea, espanja, portugali, ranska, saksa, italia, venäjä, arabia, hindi, thai, vietnam ja turkki. Suomi ei ole mukana."],
-["Voinko käyttää videoita yritykseni mainontaan?","Sovelluksen hintataulukossa kaupallinen käyttö kuuluu Pro- ja MAX-tasoille. Valitse jompikumpi mainontaan ja lue käyttöehdot. Käytä vain kuvia ja tekstejä, joihin sinulla on oikeudet."],
+["Voinko käyttää videoita yritykseni mainontaan?","Sovelluksen hintataulukossa kaupallinen käyttö kuuluu Pro- ja MAX-tasoille. Ehdot löytyvät käyttöehdoista. Käytä vain kuvia ja tekstejä, joihin sinulla on oikeudet."],
 ["Mitä kuvilleni tapahtuu?","Ne ladataan pilveen videon tekemistä varten. Qwen (OpenRouterin kautta) kirjoittaa tekstin ja Microsoft Azure luo äänen. Ladatut tiedostot ja videot poistetaan automaattisesti noin 7 päivässä (MAXin ajastettujen julkaisujen aineisto enintään 120 päivässä), eikä niitä käytetä tekoälyn kouluttamiseen. Katso tietosuojaseloste."],
 ["Pitääkö esiintyä kuvassa tai osata leikata?","Ei kumpaakaan. Valitse kuvat tai lyhyet pätkät, niin tekoäly kirjoittaa, lukee ja tekstittää. Tekstiä voi muokata kohtaus kerrallaan."],
 ["Miten perun tilauksen?","Avaa iPhonessa Asetukset, napauta nimeäsi ja sitten Tilaukset, ja peru viimeistään 24 tuntia ennen kauden loppua. Sovelluksen poistaminen ei peru tilausta."],

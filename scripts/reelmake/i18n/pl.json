@@ -44,7 +44,7 @@
 ["Jak długi może być film?","Do 15 sekund za darmo, 45 w Pro i 90 w MAX. Miesięcznie odpowiednio 2, 20 i 50 filmów."],
 ["Czy jest znak wodny?","Filmy z planu darmowego mają znak wodny, filmy z Pro i MAX nie."],
 ["Czy aplikacja jest po polsku?","Nie, ekrany są po angielsku. Scenariusz i lektor działają w 15 językach: japońskim, angielskim, chińskim, koreańskim, hiszpańskim, portugalskim, francuskim, niemieckim, włoskim, rosyjskim, arabskim, hindi, tajskim, wietnamskim i tureckim. Polskiego wśród nich nie ma."],
-["Czy mogę używać filmów w firmie?","W tabeli planów w aplikacji użytek komercyjny obejmują Pro i MAX. Do reklamy wybierz jeden z nich i przeczytaj warunki korzystania. Używaj tylko zdjęć i tekstów, do których masz prawa."],
+["Czy mogę używać filmów w firmie?","W tabeli planów w aplikacji użytek komercyjny obejmują Pro i MAX. Szczegóły są w warunkach korzystania. Używaj tylko zdjęć i tekstów, do których masz prawa."],
 ["Co dzieje się z moimi zdjęciami?","Są przesyłane do chmury, aby powstał film. Scenariusz pisze Qwen (przez OpenRouter), a głos tworzy Microsoft Azure. Przesłane pliki i filmy są usuwane automatycznie w ciągu około 7 dni (materiały zaplanowanych postów MAX najpóźniej po 120 dniach) i nie służą do trenowania AI. Zobacz politykę prywatności."],
 ["Czy muszę występować przed kamerą albo montować?","Nie. Wybierz zdjęcia lub krótkie klipy, a AI napisze tekst, przeczyta go i doda napisy. Tekst możesz poprawiać scena po scenie."],
 ["Jak zrezygnować?","Na iPhonie otwórz Ustawienia, dotknij swojego imienia, potem Subskrypcje, i anuluj co najmniej 24 godziny przed końcem okresu. Usunięcie aplikacji nie anuluje subskrypcji."],

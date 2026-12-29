@@ -13,7 +13,7 @@ from locales import LOCALES, APP_LANGS, RTL, page_path, store_url
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'scripts/reelmake'
 ORIGIN = 'https://trailfusionai.com'
-V = '20261229-1'
+V = '20261229-2'
 UPDATED = '2026-12-29'
 A = '/assets/reelmake-motion/'
 # App Store (Japan), read on 2026-12-29: average 4.625 from 8 ratings. Shown on the Japanese page only.
@@ -47,6 +47,9 @@ def load(code):
 def split(text, code):
     """Pieces that are typed one by one: letters for Chinese and Japanese, whole words elsewhere so joined scripts stay joined."""
     return list(text) if code in CJK else re.findall(r'\s*\S+\s*', text)
+
+
+COMMERCIAL = 4  # the question about business use: its answer carries a link to the terms
 
 
 class Page:
@@ -159,7 +162,9 @@ class Page:
             'line': esc(clips[2][1]),
             'langs': ''.join(f'<li dir="auto">{x}</li>' for x in LANG_NAMES),
             'screens': self.screens(), 'plans': self.plans(),
-            'faq': ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in self.faq()),
+            'faq': ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p>'
+                           + (f'<p><a href="/reelmake-terms.html">{t("terms")}</a></p>' if i == COMMERCIAL else '')
+                           + '</details>' for i, (q, a) in enumerate(self.faq())),
             'links': ''.join(f'<a href="{u}">{label}</a>' for label, u in links),
             'sample.lang': self.lang,
             'apps-url': f'/{folder}/apps.html' if folder else '/apps.html',

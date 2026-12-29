@@ -44,7 +44,7 @@
 ["Gaano kahaba ang video?","Hanggang 15 segundo sa libre, 45 sa Pro at 90 sa MAX. Kada buwan: 2, 20 at 50 video."],
 ["May watermark ba?","May watermark ang video sa libreng plano; wala sa Pro at MAX."],
 ["May Filipino ba sa app?","Wala pa, English ang mga screen. Ang script at narasyon ay nasa 15 wika: Japanese, English, Chinese, Korean, Spanish, Portuguese, French, German, Italian, Russian, Arabic, Hindi, Thai, Vietnamese at Turkish. Hindi kasama ang Filipino."],
-["Puwede bang gamitin sa negosyo?","Sa talaan ng plano sa app, kasama ang komersiyal na gamit sa Pro at MAX. Para sa patalastas, pumili ng isa rito at basahin ang mga tuntunin. Gumamit lang ng litrato at tekstong may karapatan ka."],
+["Puwede bang gamitin sa negosyo?","Sa talaan ng plano sa app, kasama ang komersiyal na gamit sa Pro at MAX. Nasa mga tuntunin ang mga kondisyon. Gumamit lang ng litrato at tekstong may karapatan ka."],
 ["Ano ang nangyayari sa mga litrato ko?","Ina-upload ang mga ito sa cloud para magawa ang video. Si Qwen (sa pamamagitan ng OpenRouter) ang sumusulat ng script at si Microsoft Azure ang gumagawa ng boses. Kusang binubura ang upload at video sa loob ng mga 7 araw (hanggang 120 araw ang gamit ng naka-iskedyul na post sa MAX) at hindi kailanman pinagsasanay sa AI. Tingnan ang patakaran sa privacy."],
 ["Kailangan bang humarap sa kamera o marunong mag-edit?","Hindi. Pumili ng litrato o maikling clip, at ang AI ang susulat, babasa at maglalagay ng caption. Puwedeng i-edit ang script kada eksena."],
 ["Paano mag-cancel?","Sa iPhone, buksan ang Settings, i-tap ang pangalan mo, saka Subscriptions, at mag-cancel nang hindi bababa sa 24 oras bago matapos ang panahon. Hindi nagka-cancel ang pagbura ng app."],

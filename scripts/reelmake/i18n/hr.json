@@ -44,7 +44,7 @@
 ["Koliko video može trajati?","Besplatno do 15 sekundi, uz Pro 45, uz MAX 90. Mjesečno redom 2, 20 i 50 videa."],
 ["Ima li vodeni žig?","Videi iz besplatnog paketa imaju žig, a Pro i MAX nemaju."],
 ["Je li aplikacija na hrvatskom?","Nije, zasloni su na engleskom. Scenarij i naracija dostupni su na 15 jezika: japanskom, engleskom, kineskom, korejskom, španjolskom, portugalskom, francuskom, njemačkom, talijanskom, ruskom, arapskom, hindskom, tajlandskom, vijetnamskom i turskom. Hrvatskog nema među njima."],
-["Smijem li videe koristiti za posao?","U tablici paketa u aplikaciji komercijalna upotreba dio je paketa Pro i MAX. Za oglašavanje odaberite jedan od njih i pročitajte uvjete korištenja. Koristite samo fotografije i tekstove na koje imate pravo."],
+["Smijem li videe koristiti za posao?","U tablici paketa u aplikaciji komercijalna upotreba dio je paketa Pro i MAX. Pojedinosti su u uvjetima korištenja. Koristite samo fotografije i tekstove na koje imate pravo."],
 ["Što se događa s mojim fotografijama?","Prenose se u oblak radi izrade videa. Scenarij piše Qwen (preko OpenRoutera), a glas stvara Microsoft Azure. Prijenosi i videi automatski se brišu za oko 7 dana (materijal zakazanih MAX objava najkasnije za 120 dana) i ne koriste se za treniranje AI-ja. Pogledajte pravila privatnosti."],
 ["Moram li biti pred kamerom ili znati montirati?","Ni jedno ni drugo. Odaberite fotografije ili kratke isječke, a AI piše, čita i titluje. Scenarij se uređuje po scenama."],
 ["Kako otkazati?","Na iPhoneu otvorite Postavke, dodirnite svoje ime pa Pretplate i otkažite barem 24 sata prije isteka razdoblja. Brisanje aplikacije ne otkazuje pretplatu."],

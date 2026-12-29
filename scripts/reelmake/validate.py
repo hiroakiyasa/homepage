@@ -47,7 +47,8 @@ for code in LOCALES:
     graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])['@graph']
     kinds = {g['@type']: g for g in graph}
     check({'MobileApplication', 'FAQPage', 'WebPage', 'BreadcrumbList'} <= set(kinds), f'{code}: structured data {set(kinds)}')
-    shown = [(html.unescape(q), html.unescape(a)) for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', page, re.S)]
+    shown = [(html.unescape(q), html.unescape(a)) for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p>(?:<p><a [^>]*>[^<]*</a></p>)?</details>', page, re.S)]
+    check(page.count('<p><a href="/reelmake-terms.html">') == 1, f'{code}: the business-use answer links to the terms')
     stated = [(q['name'], q['acceptedAnswer']['text']) for q in kinds.get('FAQPage', {}).get('mainEntity', [])]
     check(shown == stated and 8 <= len(shown) <= 11, f'{code}: questions on the page {len(shown)} and in structured data {len(stated)} differ')
     check(kinds.get('MobileApplication', {}).get('downloadUrl') == store_url(code), f'{code}: store link in structured data')

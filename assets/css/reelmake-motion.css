@@ -377,3 +377,4 @@ html:lang(th) .br .rm :is(h2, .rm-catch), html:lang(hi) .br .rm :is(h2, .rm-catc
 .br-footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
 /* other languages can wrap inside the marked line: keep it one box so the reveal shows all of it */
 html:not(:lang(ja)) .br .rm .rm-catch mark { display: inline-block; }
+.br .rm .rm-faq p a { display: inline-block; min-height: 44px; line-height: 44px; color: inherit; text-decoration: underline; }

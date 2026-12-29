@@ -44,7 +44,7 @@
 ["Aké dlhé môže video byť?","Zadarmo najviac 15 sekúnd, v Pro 45 a v MAX 90. Mesačne sú to 2, 20 a 50 videí."],
 ["Je vo videu vodoznak?","Videá z bezplatného tarifu vodoznak majú, videá z Pro a MAX nie."],
 ["Je aplikácia v slovenčine?","Nie, obrazovky sú po anglicky. Scenár a komentár fungujú v 15 jazykoch: japončine, angličtine, čínštine, kórejčine, španielčine, portugalčine, francúzštine, nemčine, taliančine, ruštine, arabčine, hindčine, thajčine, vietnamčine a turečtine. Slovenčina medzi nimi nie je."],
-["Smiem videá použiť na podnikanie?","V tabuľke tarifov v aplikácii patrí komerčné využitie k Pro a MAX. Na reklamu zvoľte niektorý z nich a prečítajte si podmienky používania. Používajte len fotky a texty, ku ktorým máte práva."],
+["Smiem videá použiť na podnikanie?","V tabuľke tarifov v aplikácii patrí komerčné využitie k Pro a MAX. Podrobnosti nájdete v podmienkach používania. Používajte len fotky a texty, ku ktorým máte práva."],
 ["Čo sa stane s mojimi fotkami?","Nahrajú sa do cloudu, aby vzniklo video. Scenár píše Qwen (cez OpenRouter) a hlas vytvára Microsoft Azure. Nahraté súbory aj videá sa automaticky mažú približne do 7 dní (materiál naplánovaných príspevkov MAX najneskôr do 120 dní) a neslúžia na trénovanie AI. Pozrite zásady ochrany súkromia."],
 ["Musím byť pred kamerou alebo vedieť strihať?","Nemusíte. Vyberte fotky alebo krátke klipy a AI text napíše, prečíta a otitulkuje. Scenár sa dá upravovať po scénach."],
 ["Ako predplatné zruším?","V iPhone otvorte Nastavenia, ťuknite na svoje meno a Predplatné a zrušte najmenej 24 hodín pred koncom obdobia. Zmazaním aplikácie sa nezruší."],

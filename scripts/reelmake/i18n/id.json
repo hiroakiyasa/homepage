@@ -44,7 +44,7 @@
 ["Berapa lama durasi video?","Maksimal 15 detik di paket gratis, 45 detik di Pro, dan 90 detik di MAX. Per bulan 2, 20, dan 50 video."],
 ["Apakah ada watermark?","Video paket gratis memakai watermark, video Pro dan MAX tidak."],
 ["Apakah aplikasinya berbahasa Indonesia?","Belum, layarnya berbahasa Inggris. Naskah dan narasi mendukung 15 bahasa: Jepang, Inggris, Mandarin, Korea, Spanyol, Portugis, Prancis, Jerman, Italia, Rusia, Arab, Hindi, Thai, Vietnam, dan Turki. Bahasa Indonesia belum termasuk."],
-["Bolehkah dipakai untuk usaha?","Di tabel paket dalam aplikasi, penggunaan komersial termasuk dalam Pro dan MAX. Untuk promosi pilih salah satunya dan baca ketentuan penggunaan. Gunakan hanya foto dan tulisan yang Anda berhak pakai."],
+["Bolehkah dipakai untuk usaha?","Di tabel paket dalam aplikasi, penggunaan komersial termasuk dalam Pro dan MAX. Syaratnya ada di ketentuan penggunaan. Gunakan hanya foto dan tulisan yang Anda berhak pakai."],
 ["Bagaimana foto saya diperlakukan?","Foto diunggah ke cloud untuk membuat video. Qwen (lewat OpenRouter) menulis naskah dan Microsoft Azure membuat suara. Unggahan dan video dihapus otomatis dalam sekitar 7 hari (bahan unggahan terjadwal MAX paling lama 120 hari) dan tidak pernah dipakai melatih AI. Lihat kebijakan privasi."],
 ["Perlu tampil di kamera atau bisa mengedit?","Tidak perlu keduanya. Pilih foto atau klip pendek, AI menulis, membacakan, dan memberi teks. Naskah bisa diubah per adegan."],
 ["Bagaimana cara berhenti berlangganan?","Di iPhone buka Pengaturan, ketuk nama Anda, lalu Langganan, dan batalkan paling lambat 24 jam sebelum periode berakhir. Menghapus aplikasi tidak membatalkan."],

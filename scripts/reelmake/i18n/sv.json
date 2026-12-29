@@ -44,7 +44,7 @@
 ["Hur lång kan en video bli?","Högst 15 sekunder gratis, 45 med Pro och 90 med MAX. Per månad blir det 2, 20 respektive 50 videor."],
 ["Syns en vattenstämpel?","Gratisvideor har vattenstämpel, videor med Pro och MAX har det inte."],
 ["Finns appen på svenska?","Nej, skärmarna visas på engelska. Manus och berättarröst finns på 15 språk: japanska, engelska, kinesiska, koreanska, spanska, portugisiska, franska, tyska, italienska, ryska, arabiska, hindi, thai, vietnamesiska och turkiska. Svenska ingår inte."],
-["Får jag använda videorna i mitt företag?","I appens pristabell ingår kommersiell användning i Pro och MAX. Välj någon av dem för marknadsföring och läs användarvillkoren. Använd bara foton och texter som du har rätt till."],
+["Får jag använda videorna i mitt företag?","I appens pristabell ingår kommersiell användning i Pro och MAX. Villkoren finns i användarvillkoren. Använd bara foton och texter som du har rätt till."],
 ["Vad händer med mina foton?","De laddas upp till molnet för att skapa videon. Qwen (via OpenRouter) skriver manuset och Microsoft Azure skapar rösten. Uppladdat och färdiga videor raderas automatiskt efter cirka 7 dagar (material för schemalagda MAX-inlägg efter högst 120 dagar) och används aldrig för att träna AI. Se integritetspolicyn."],
 ["Måste jag synas i bild eller kunna redigera?","Nej. Välj foton eller korta klipp så skriver, läser och textar AI. Manuset går att ändra scen för scen."],
 ["Hur säger jag upp?","Öppna Inställningar på iPhone, tryck på ditt namn och sedan Prenumerationer, och säg upp minst 24 timmar före periodens slut. Att radera appen säger inte upp."],

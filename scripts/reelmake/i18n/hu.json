@@ -44,7 +44,7 @@
 ["Milyen hosszú lehet a videó?","Ingyen legfeljebb 15, Pro csomagban 45, MAX csomagban 90 másodperc. Havonta rendre 2, 20 és 50 videó."],
 ["Van vízjel?","Az ingyenes csomag videóin van vízjel, a Pro és MAX videókon nincs."],
 ["Magyar nyelvű az app?","Nem, a képernyők angolok. A szöveg és a narráció 15 nyelven készülhet: japán, angol, kínai, koreai, spanyol, portugál, francia, német, olasz, orosz, arab, hindi, thai, vietnámi és török. A magyar nincs köztük."],
-["Használhatom a videókat a vállalkozásomhoz?","Az app csomagtáblázatában az üzleti felhasználás a Pro és a MAX része. Reklámhoz válaszd valamelyiket, és olvasd el a felhasználási feltételeket. Csak olyan fotót és szöveget használj, amelyhez jogod van."],
+["Használhatom a videókat a vállalkozásomhoz?","Az app csomagtáblázatában az üzleti felhasználás a Pro és a MAX része. A feltételeket a felhasználási feltételekben találod. Csak olyan fotót és szöveget használj, amelyhez jogod van."],
 ["Mi történik a fotóimmal?","A videó elkészítéséhez felkerülnek a felhőbe. A szöveget a Qwen (az OpenRouteren át) írja, a hangot a Microsoft Azure hozza létre. A feltöltések és a videók körülbelül 7 napon belül automatikusan törlődnek (az időzített MAX-bejegyzések anyagai legfeljebb 120 nap után), és nem tanítanak velük MI-t. Lásd az adatvédelmi tájékoztatót."],
 ["Kamera elé kell állnom, vagy vágni tudnom?","Egyik sem kell. Válassz fotókat vagy rövid klipeket, az MI megírja, felolvassa és feliratozza. A szöveg jelenetenként átírható."],
 ["Hogyan mondom le?","iPhone-on nyisd meg a Beállításokat, koppints a nevedre, majd az Előfizetésekre, és mondd le legalább 24 órával az időszak vége előtt. Az app törlése nem mondja le."],

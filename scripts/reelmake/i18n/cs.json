@@ -44,7 +44,7 @@
 ["Jak dlouhé může video být?","Zdarma nejvýše 15 sekund, v Pro 45 a v MAX 90. Měsíčně to jsou 2, 20 a 50 videí."],
 ["Je ve videu vodoznak?","Videa z bezplatného tarifu vodoznak mají, videa z Pro a MAX ne."],
 ["Je aplikace v češtině?","Ne, obrazovky jsou anglicky. Scénář a komentář fungují v 15 jazycích: japonštině, angličtině, čínštině, korejštině, španělštině, portugalštině, francouzštině, němčině, italštině, ruštině, arabštině, hindštině, thajštině, vietnamštině a turečtině. Čeština mezi nimi není."],
-["Smím videa použít k podnikání?","V tabulce tarifů v aplikaci patří komerční využití k Pro a MAX. Pro reklamu zvolte některý z nich a přečtěte si podmínky použití. Používejte jen fotky a texty, k nimž máte práva."],
+["Smím videa použít k podnikání?","V tabulce tarifů v aplikaci patří komerční využití k Pro a MAX. Podrobnosti najdete v podmínkách použití. Používejte jen fotky a texty, k nimž máte práva."],
 ["Co se stane s mými fotkami?","Nahrají se do cloudu, aby vzniklo video. Scénář píše Qwen (přes OpenRouter) a hlas vytváří Microsoft Azure. Nahrané soubory i videa se automaticky mažou zhruba do 7 dnů (materiál naplánovaných příspěvků MAX nejvýše do 120 dnů) a neslouží k trénování AI. Viz zásady ochrany soukromí."],
 ["Musím být na kameře nebo umět stříhat?","Nemusíte. Vyberte fotky nebo krátké klipy a AI text napíše, přečte a otitulkuje. Scénář lze upravovat po scénách."],
 ["Jak předplatné zruším?","V iPhonu otevřete Nastavení, klepněte na své jméno a Předplatné a zrušte nejméně 24 hodin před koncem období. Smazáním aplikace se nezruší."],

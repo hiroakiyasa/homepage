@@ -46,7 +46,7 @@
 ["Quelle durée de vidéo ?","15 secondes maximum en gratuit, 45 avec Pro, 90 avec MAX. Par mois : 2 vidéos en gratuit, 20 avec Pro, 50 avec MAX."],
 ["Y a-t-il un filigrane ?","Les vidéos de l’offre gratuite portent un filigrane, pas celles de Pro et MAX."],
 ["Quelles langues sont prises en charge ?","L’interface, les textes et la narration existent en 15 langues : japonais, anglais, chinois, coréen, espagnol, portugais, français, allemand, italien, russe, arabe, hindi, thaï, vietnamien et turc."],
-["Puis-je les utiliser pour mon commerce ?","Dans le tableau des offres de l’app, l’usage commercial est inclus avec Pro et MAX. Choisissez l’une d’elles pour votre publicité et lisez les conditions d’utilisation. N’utilisez que des photos et textes dont vous avez les droits."],
+["Puis-je les utiliser pour mon commerce ?","Dans le tableau des offres de l’app, l’usage commercial est inclus avec Pro et MAX. Les conditions figurent dans les conditions d’utilisation. N’utilisez que des photos et textes dont vous avez les droits."],
 ["Que deviennent mes photos ?","Elles sont envoyées dans le cloud pour créer la vidéo. Qwen (via OpenRouter) écrit le texte et Microsoft Azure crée la voix. Fichiers envoyés et vidéos sont supprimés automatiquement sous 7 jours environ (120 jours au plus pour les publications programmées MAX) et ne servent jamais à entraîner une IA. Voir la politique de confidentialité."],
 ["Faut-il se filmer ou savoir monter ?","Ni l’un ni l’autre. Choisissez des photos ou de courts clips : l’IA écrit, lit et sous-titre. Le texte se modifie scène par scène."],
 ["Comment résilier ?","Sur l’iPhone, ouvrez Réglages, touchez votre nom puis Abonnements, et résiliez au moins 24 heures avant la fin de la période. Supprimer l’app ne résilie pas."],

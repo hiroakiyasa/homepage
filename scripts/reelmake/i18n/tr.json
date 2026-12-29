@@ -46,7 +46,7 @@
 ["Video ne kadar uzun olabilir?","Ücretsiz planda 15, Pro’da 45, MAX’ta 90 saniyeye kadar. Aylık sayı sırasıyla 2, 20 ve 50 videodur."],
 ["Filigran var mı?","Ücretsiz planın videolarında filigran vardır; Pro ve MAX videolarında yoktur."],
 ["Hangi diller destekleniyor?","Uygulama ekranları, metin ve seslendirme 15 dilde: Japonca, İngilizce, Çince, Korece, İspanyolca, Portekizce, Fransızca, Almanca, İtalyanca, Rusça, Arapça, Hintçe, Tayca, Vietnamca ve Türkçe."],
-["İşletme tanıtımında kullanabilir miyim?","Uygulamadaki plan tablosunda ticari kullanım Pro ve MAX’a dahildir. Tanıtım için bunlardan birini seçin ve kullanım koşullarını okuyun. Yalnızca hakkına sahip olduğunuz fotoğraf ve metinleri kullanın."],
+["İşletme tanıtımında kullanabilir miyim?","Uygulamadaki plan tablosunda ticari kullanım Pro ve MAX’a dahildir. Koşullar için kullanım koşullarına bakın. Yalnızca hakkına sahip olduğunuz fotoğraf ve metinleri kullanın."],
 ["Fotoğraflarım ne oluyor?","Video için buluta yüklenir. Metni Qwen (OpenRouter üzerinden) yazar, sesi Microsoft Azure üretir. Yüklenenler ve videolar yaklaşık 7 gün içinde otomatik silinir (MAX zamanlanmış gönderi malzemeleri en çok 120 gün) ve yapay zekâ eğitiminde kullanılmaz. Ayrıntılar gizlilik politikasında."],
 ["Kameraya çıkmam ya da kurgu bilmem gerekir mi?","İkisi de gerekmez. Fotoğraf veya kısa video seçin; yapay zekâ yazar, okur ve altyazı ekler. Metni sahne sahne değiştirebilirsiniz."],
 ["Aboneliği nasıl iptal ederim?","iPhone’da Ayarlar’ı açın, adınıza, sonra Abonelikler’e dokunun ve dönem bitmeden en az 24 saat önce iptal edin. Uygulamayı silmek iptal etmez."],
