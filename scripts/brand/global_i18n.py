@@ -8,7 +8,8 @@ LOCALES = ROOT / 'scripts/brand/locales'
 PAGES = ['index.html', 'apps.html', 'reelmake.html', 'voicelink.html', 'japanese-quest.html', 'eigo-quest.html', 'buddytalk.html', 'word-blaster.html', 'wood-golem.html', 'hacking-timer.html']
 # The VoiceLink pages have their own template and translation files (scripts/voicelink/build.py). They stay in PAGES for
 # URLs and hreflang, but are not rendered or read here.
-TRANSLATED = [p for p in PAGES if p != 'voicelink.html']
+# VoiceLink and Reel Make build their own pages (scripts/voicelink, scripts/reelmake).
+TRANSLATED = [p for p in PAGES if p not in ('voicelink.html', 'reelmake.html')]
 BRANDS = {'TrailFusion AI', 'TrailFusion', 'Reel Make', 'VoiceLink AI Translator', 'VoiceLink', 'BuddyTalk', 'Japanese Quest', 'English Quest', 'Gokaku Quest', 'Gokaku! Quest', 'Word Blaster', 'Wood Golem', 'Hacking Timer', 'hiroaki yuasa', 'App Store', 'Google Play', 'Android', 'Apple Watch', 'iPhone & iPad', '© 2026 TrailFusion AI', 'JLPT', 'JFT-Basic'}
 RUNTIME = ['Language', 'Automatic (browser language)', 'Showing {count} apps', 'Total page views (opens statistics)', 'Page views', 'Views unavailable']
 ATTRS = ['alt', 'aria-label', 'title', 'placeholder']

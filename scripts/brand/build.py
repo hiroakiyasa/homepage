@@ -57,6 +57,8 @@ def new_pages(languages=('ja', 'en')):
                               'Apps for creating, translating and learning: Reel Make, VoiceLink AI Translator, Japanese Quest, English Quest and BuddyTalk, with download links, privacy and support.'),
                             pages.apps_body(lang), '/en/apps.html' if lang == 'ja' else '/apps.html', app_schema(lang)))
     for slug, c in C.items():
+        if slug == 'reelmake':
+            continue  # its pages in every language come from scripts/reelmake/build.py
         has_en = 'en' in c
         for lang in (('ja', 'en') if has_en else ('ja',)):
             if lang not in languages:
@@ -125,7 +127,7 @@ def legacy_pages(generated):
     done = []
     for path in sorted(ROOT.rglob('*.html')):
         rel = path.relative_to(ROOT).as_posix()
-        if rel in DIRECT_3D_REDIRECTS or rel.startswith(SKIP_DIRS) or '/' + rel.removesuffix('index.html') in generated:
+        if rel in DIRECT_3D_REDIRECTS or rel in ('reelmake.html', 'en/reelmake.html') or rel.startswith(SKIP_DIRS) or '/' + rel.removesuffix('index.html') in generated:
             continue
         if rel.startswith('en/'):
             src = rel.removeprefix('en/')
