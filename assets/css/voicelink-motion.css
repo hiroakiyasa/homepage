@@ -18,7 +18,7 @@ html { scroll-padding-top: 96px; }
 .vl :focus-visible { outline: 3px solid var(--vl-ember); outline-offset: 4px; }
 .vl .stores { margin: 0; } .vl .store { min-height: 56px; background: var(--vl-ink); box-shadow: none; border-radius: 16px; flex: none; } .vl .store:active, .vl-btn:active, .vl-swap:active { transform: scale(.97); }
 .vl-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px 48px; align-items: end; }
-.vl-pro { display: inline-block; padding: 1px 10px 2px; margin-right: 8px; border-radius: 7px; background: linear-gradient(90deg, var(--vl-ember), var(--vl-aqua)); color: var(--vl-ink); font: 900 .85em/1.6 var(--vl-type); }
+.vl-pro { display: inline-block; padding: 1px 10px 2px; margin-inline-end: 8px; border-radius: 7px; background: linear-gradient(90deg, var(--vl-ember), var(--vl-aqua)); color: var(--vl-ink); font: 900 .85em/1.6 var(--vl-type); }
 .vl fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } .vl fieldset legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---- phone ---- */
@@ -34,9 +34,9 @@ html { scroll-padding-top: 96px; }
 .vl-hero-grid { position: relative; width: min(1500px, calc(100% - 64px)); margin-inline: auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(20px, 2.4vw, 44px); align-items: start; padding-top: clamp(30px, 7svh, 72px); }
 .vl-hero-phone { position: relative; z-index: 2; margin-bottom: -60px; } .vl-hero-phone .vl-phone { --pw: clamp(240px, min(24vw, 44svh), 370px); }
 .vl-id { display: flex; align-items: center; gap: 14px; justify-content: flex-end; } .vl-id img { width: 60px; height: 60px; border-radius: 15px; }
-.br .vl h1 { font-size: 20px; line-height: 1.4; } .br .vl .vl-id p { font: 900 15px/1.4 var(--vl-type); color: var(--vl-ink); } .vl-id p span { color: var(--vl-ember-ink); } .vl-id small { font: 500 12px var(--body); margin-left: 8px; }
-.br .vl .vl-catch { font: 900 clamp(44px, 5.7vw, 94px)/1.15 var(--vl-type); color: var(--vl-ink); white-space: nowrap; letter-spacing: -.035em; }
-.vl-in .vl-catch { margin-top: clamp(30px, 8svh, 84px); text-align: right; margin-right: -.45em; } .vl-out .vl-catch { margin-top: calc(60px + clamp(30px, 8svh, 84px)); }
+.br .vl h1 { font-size: 20px; line-height: 1.4; } .br .vl .vl-id p { font: 900 15px/1.4 var(--vl-type); color: var(--vl-ink); } .vl-id p span { color: var(--vl-ember-ink); } .vl-id small { font: 500 12px var(--body); margin-inline-start: 8px; }
+.br .vl .vl-catch { font: 900 calc(clamp(44px, 5.7vw, 94px) * var(--k, 1))/1.15 var(--vl-type); color: var(--vl-ink); white-space: nowrap; letter-spacing: -.035em; }
+.vl-in .vl-catch { margin-top: clamp(30px, 8svh, 84px); text-align: end; margin-inline-end: -.45em; } .vl-out .vl-catch { margin-top: calc(60px + clamp(30px, 8svh, 84px)); }
 .vl-catch span { display: inline-block; transform-origin: 50% 88%; }
 .mo .say span { animation: say 3.6s ease-in-out infinite; animation-delay: calc(.5s + var(--i) * .13s); }
 @keyframes say { 0%, 42%, 100% { transform: none; } 10% { transform: scale(1.03, 1.2) translateY(-3%); } 20% { transform: scale(1, .93); } 30% { transform: scale(1.01, 1.08); } }
@@ -81,8 +81,8 @@ html { scroll-padding-top: 96px; }
 .vl-air-phone { justify-self: center; display: grid; justify-items: center; gap: 18px; } .vl-air-phone .vl-phone { --pw: clamp(210px, min(25vw, 37svh), 340px); box-shadow: 0 0 0 1.5px #6d7692, 0 0 90px #3ee6d040, 0 0 200px #ff8a3d2e; } .vl-air-phone .vl-small { max-width: 25em; text-align: center; }
 .vl-switch { display: none; }
 .mo.ready .vl-air { height: 300svh; } .mo.ready .vl-air .vl-pin { position: sticky; top: var(--head); height: calc(100svh - var(--head)); min-height: 0; background: #e3e9f8; }
-.ready .vl-switch { display: inline-flex; align-items: center; gap: 16px; margin-top: 34px; min-height: 76px; padding: 10px 14px 10px 20px; border: 0; border-radius: 24px; background: #fff; color: var(--vl-ink); font: 900 19px/1.3 var(--vl-type) !important; text-align: left; box-shadow: 0 16px 36px -14px #0b143066; }
-.vl-switch > svg { width: 34px; height: 34px; fill: var(--vl-soft); stroke: none; } .vl-switch small { display: block; font: 500 13px var(--body); color: var(--vl-soft); } .vl-switch i { width: 76px; height: 46px; border-radius: 23px; background: #c3cce3; position: relative; margin-left: 12px; transition: background .25s; } .vl-switch i::after { content: ''; position: absolute; left: 4px; top: 4px; width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px #0b143059; transition: transform .3s var(--out); }
+.ready .vl-switch { display: inline-flex; align-items: center; gap: 16px; margin-top: 34px; min-height: 76px; padding: 10px 14px 10px 20px; border: 0; border-radius: 24px; background: #fff; color: var(--vl-ink); font: 900 19px/1.3 var(--vl-type) !important; text-align: start; box-shadow: 0 16px 36px -14px #0b143066; }
+.vl-switch > svg { width: 34px; height: 34px; fill: var(--vl-soft); stroke: none; } .vl-switch small { display: block; font: 500 13px var(--body); color: var(--vl-soft); } .vl-switch i { width: 76px; height: 46px; border-radius: 23px; background: #c3cce3; position: relative; margin-inline-start: 12px; transition: background .25s; } .vl-switch i::after { content: ''; position: absolute; inset-inline-start: 4px; top: 4px; width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px #0b143059; transition: transform .3s var(--out); }
 .off .vl-switch i { background: var(--vl-ember); } .off .vl-switch i::after { transform: translateX(30px); } .off .vl-switch > svg { fill: var(--vl-ember); } .mo .vl-switch > svg { transition: transform .8s var(--out); } .mo .off .vl-switch > svg { transform: translate(3px, -5px) rotate(-14deg); }
 .mo.ready .vl-night { clip-path: circle(0 at var(--sx, 30%) var(--sy, 60%)); transition: clip-path .7s var(--inout); } .mo.ready .off .vl-night { clip-path: circle(150vmax at var(--sx, 30%) var(--sy, 60%)); transition-duration: 1.25s; }
 .ready .vl-two-copies { display: grid; } .ready .vl-two-copies > * { grid-area: 1 / 1; } .mo.ready .vl-two-copies .day { display: block; font-size: clamp(36px, 5.6vw, 82px); line-height: 1.22; color: var(--vl-ink); transition: opacity .3s, transform .5s var(--out); }
@@ -117,7 +117,7 @@ html { scroll-padding-top: 96px; }
 .vl-cards { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px; margin: 48px 0 24px; } .vl-cards article { background: #1b2549; border-radius: 22px; padding: 26px 26px 30px; min-height: clamp(0px, 34svh, 330px); } .br .vl .vl-cards h3 { font-size: 17px; margin-bottom: 14px; color: var(--vl-aqua); } .vl-cards article:nth-child(1) h3 { color: var(--vl-ember); }
 .br .vl .vl-cards p { color: #fff; font-size: clamp(15px, 1.45vw, 21px); line-height: 1.8; } .vl-cards p + p { margin-top: 12px; }
 .mo.ready .vl-memo { height: 330svh; } .mo.ready .vl-memo .vl-pin { position: sticky; top: var(--head); height: calc(100svh - var(--head)); min-height: 0; }
-.mo.ready .vl-clock { display: block; text-align: right; } .vl-clock b { display: block; font: 900 clamp(38px, 5.4vw, 78px)/1 var(--vl-type); color: #fff; font-variant-numeric: tabular-nums; } .vl-clock span { font-size: 14px; }
+.mo.ready .vl-clock { display: block; text-align: end; } .vl-clock b { display: block; font: 900 clamp(38px, 5.4vw, 78px)/1 var(--vl-type); color: #fff; font-variant-numeric: tabular-nums; } .vl-clock span { font-size: 14px; }
 .mo.ready .vl-cards article { opacity: var(--card, 1); } .mo.ready .vl-cards p { opacity: var(--words, 1); } .mo.ready .vl-memo-in > .vl-small { opacity: var(--words, 1); }
 
 /* ---- the record, the wrist ---- */
@@ -131,7 +131,7 @@ html { scroll-padding-top: 96px; }
 /* ---- price ---- */
 .vl-plan { padding: clamp(70px, 9vw, 130px) 0; } .vl-plan-grid { display: grid; grid-template-columns: .8fr 1.35fr auto; gap: 22px; margin-top: 44px; align-items: stretch; }
 .br .vl .vl-plan h3 { font-size: 27px; } .vl-plan ul { list-style: none; margin: 18px 0 0; padding: 0; } .vl-free { background: #fff; border-radius: 26px; padding: 32px 30px; } .vl-free li { padding: 13px 0; border-top: 1px solid #dde3f3; font-weight: 500; font-size: 15px; line-height: 1.6; }
-.vl-propanel { display: flex; flex-direction: column; background: var(--vl-night); color: #fff; border-radius: 26px; padding: 32px 30px 24px; } .br .vl .vl-propanel p { color: var(--vl-mist); font-size: 14px; } .vl-propanel ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin: 24px 0 18px; flex: 1; align-content: space-evenly; } .vl-propanel li { display: flex; gap: 13px; align-items: center; } .vl-propanel li img { width: 62px; height: 62px; border-radius: 15px; flex: none; } .vl-propanel li i { flex: none; width: 62px; height: 62px; border-radius: 15px; background: repeating-linear-gradient(#0000 0 8px, #3ee6d0a6 8px 10px, #0000 10px 13px) 50% / 52% 60% no-repeat, #16234e; } .vl-propanel li:last-child i { background: radial-gradient(circle at 50% 40%, #ff8a3d 0 6px, #0000 7px), linear-gradient(#ff8a3da6 0 0) 50% 68% / 26px 3px no-repeat, #16234e; } .vl-propanel li b { display: block; font: 700 15px/1.45 var(--body); } .vl-propanel li span { display: block; font-size: 12.5px; line-height: 1.55; color: var(--vl-mist); }
+.vl-propanel { display: flex; flex-direction: column; background: var(--vl-night); color: #fff; border-radius: 26px; padding: 32px 30px 24px; } .br .vl .vl-propanel p { color: var(--vl-mist); font-size: 14px; } .br .vl .vl-propanel .vl-trial { color: #fff; font-weight: 700; margin-bottom: 8px; line-height: 1.7; } .vl-propanel ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin: 24px 0 18px; flex: 1; align-content: space-evenly; } .vl-propanel li { display: flex; gap: 13px; align-items: center; } .vl-propanel li img { width: 62px; height: 62px; border-radius: 15px; flex: none; } .vl-propanel li i { flex: none; width: 62px; height: 62px; border-radius: 15px; background: repeating-linear-gradient(#0000 0 8px, #3ee6d0a6 8px 10px, #0000 10px 13px) 50% / 52% 60% no-repeat, #16234e; } .vl-propanel li:last-child i { background: radial-gradient(circle at 50% 40%, #ff8a3d 0 6px, #0000 7px), linear-gradient(#ff8a3da6 0 0) 50% 68% / 26px 3px no-repeat, #16234e; } .vl-propanel li b { display: block; font: 700 15px/1.45 var(--body); } .vl-propanel li span { display: block; font-size: 12.5px; line-height: 1.55; color: var(--vl-mist); }
 .vl-plan .vl-phone { --pw: 218px; align-self: center; }
 
 /* ---- before you go ---- */
@@ -141,13 +141,13 @@ html { scroll-padding-top: 96px; }
 .vl-check span { font-size: 14.5px; line-height: 1.7; color: var(--vl-soft); } .vl-check b { display: block; font: 900 18px/1.5 var(--vl-type); color: var(--vl-ink); }
 .ready .vl-check .track { display: block; position: relative; height: 48px; margin: 0 0 6px; border-bottom: 2px dashed #b6c1de; } .vl-check .track svg { position: absolute; left: 0; bottom: 3px; width: 36px; height: 36px; fill: var(--vl-ember); stroke: none; rotate: 90deg; } .track { --p: 0; container-type: inline-size; } .track svg { transform: none; translate: calc(var(--p) * (100cqw - 40px)) 0; } .mo .track svg { transition: translate 1s var(--inout); }
 .br .vl .vl-check > p { font: 900 17px var(--vl-type); color: var(--vl-aqua-ink); margin-top: 8px; }
-.vl-notes { background: var(--vl-paper); border-radius: 26px; padding: 32px; } .br .vl .vl-notes h3 { font-size: 20px; margin-bottom: 14px; } .vl-notes ul { margin: 0; padding-left: 1.2em; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.85; color: var(--vl-soft); }
-.vl-faq { margin-top: clamp(70px, 8vw, 110px); display: grid; grid-template-columns: .6fr 1.4fr; gap: 40px; } .br .vl .vl-faq h2 { font-size: clamp(26px, 2.8vw, 38px); } .vl-faq details { border-top: 1px solid #ccd5ea; } .vl-faq details:last-child { border-bottom: 1px solid #ccd5ea; } .vl-faq summary { min-height: 64px; padding: 16px 40px 16px 0; font: 700 17px/1.6 var(--body); cursor: pointer; list-style: none; position: relative; } .vl-faq summary::-webkit-details-marker { display: none; } .vl-faq summary::after { content: ''; position: absolute; right: 8px; top: 27px; width: 9px; height: 9px; border: solid var(--vl-ember-ink); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate .2s; } .vl-faq [open] summary::after { rotate: 225deg; } .br .vl .vl-faq p { padding: 0 30px 22px 0; font-size: 15px; }
+.vl-notes { background: var(--vl-paper); border-radius: 26px; padding: 32px; } .br .vl .vl-notes h3 { font-size: 20px; margin-bottom: 14px; } .vl-notes ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.85; color: var(--vl-soft); }
+.vl-faq { margin-top: clamp(70px, 8vw, 110px); display: grid; grid-template-columns: .6fr 1.4fr; gap: 40px; } .br .vl .vl-faq h2 { font-size: clamp(26px, 2.8vw, 38px); } .vl-faq details { border-top: 1px solid #ccd5ea; } .vl-faq details:last-child { border-bottom: 1px solid #ccd5ea; } .vl-faq summary { min-height: 64px; padding-block: 16px; padding-inline: 0 40px; font: 700 17px/1.6 var(--body); cursor: pointer; list-style: none; position: relative; } .vl-faq summary::-webkit-details-marker { display: none; } .vl-faq summary::after { content: ''; position: absolute; inset-inline-end: 8px; top: 27px; width: 9px; height: 9px; border: solid var(--vl-ember-ink); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate .2s; } .vl-faq [open] summary::after { rotate: 225deg; } .br .vl .vl-faq p { padding-block: 0 22px; padding-inline: 0 30px; font-size: 15px; }
 .br .vl .vl-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin-top: 44px; } .vl-links a { min-height: 44px; display: grid; place-content: center; font: 700 14px var(--body); color: var(--vl-ink); text-underline-offset: 5px; }
 
 /* ---- end ---- */
 .vl-end { overflow: clip; background: linear-gradient(90deg, #ffe3cf, #f2eefb 45%, #d9f7f2); min-height: min(820px, 94svh); display: grid; place-content: center; padding: 70px 24px 130px; } .vl-end-in { position: relative; display: grid; justify-items: center; text-align: center; } .vl-end-in > img { width: 132px; height: 132px; border-radius: 31px; box-shadow: 0 24px 50px -16px #0b143080; margin-bottom: 44px; }
-.br .vl .vl-end h2 { font-size: clamp(34px, 5.4vw, 74px); } .vl-get { display: flex; align-items: center; gap: 26px; margin: 34px 0 20px; } .vl-get figure { margin: 0; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 12px; } .br .vl-get figure img { width: 84px; height: 84px; border-radius: 10px; } .br .vl .vl-end .vl-small { color: var(--vl-soft); }
+.br .vl .vl-end h2 { font-size: clamp(34px, 5.4vw, 74px); } .vl-get { display: flex; align-items: center; gap: 26px; margin: 34px 0 20px; } .vl-get figure { margin: 0; display: flex; align-items: center; gap: 12px; text-align: start; font-size: 12px; } .br .vl-get figure img { width: 84px; height: 84px; border-radius: 10px; } .br .vl .vl-end .vl-small { color: var(--vl-soft); }
 
 /* ---- always there ---- */
 .vl-motion[hidden], .vl-bar[hidden] { display: none; }
@@ -163,7 +163,7 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 860px) {
   .vl-wrap { width: calc(100% - 40px); } .vl-head, .vl-face-grid, .vl-keep-grid, .vl-ready-grid, .vl-faq { grid-template-columns: 1fr; }
   .vl-hero-grid { grid-template-columns: 1fr; width: calc(100% - 40px); gap: 0; padding-top: 22px; } .vl-id { justify-content: flex-start; } .vl-id img { width: 50px; height: 50px; border-radius: 13px; }
-  .br .vl .vl-catch { font-size: clamp(46px, 14.6vw, 104px); } .vl-in .vl-catch { margin: 18px 0 0; text-align: left; } .vl-out .vl-catch { margin: 0; } .vl-out { order: 2; } .vl-hero-phone { order: 3; justify-self: end; margin: 26px 5% -90px 0; } .vl-hero-phone .vl-phone { --pw: clamp(190px, 52vw, 330px); }
+  .br .vl .vl-catch { font-size: calc(clamp(46px, 14.6vw, 104px) * var(--k, 1)); } .vl-in .vl-catch { margin: 18px 0 0; text-align: start; } .vl-out .vl-catch { margin: 0; } .vl-out { order: 2; } .vl-hero-phone { order: 3; justify-self: end; margin: 26px 5% -90px 0; } .vl-hero-phone .vl-phone { --pw: clamp(190px, 52vw, 330px); }
   .vl-out .vl-lead { margin: 12px 0 16px; line-height: 1.8; } .vl-out .vl-small { margin-top: 10px; } .vl-hero .vl-tip { display: none; } .vl-hero { background: linear-gradient(90deg, #ffe9d9, #f3eefa 60%, var(--vl-paper)); } .vl-flat { display: none; }
   .vl-console { --d: min(94vw, 640px); height: auto; padding-top: 14px; } .vl-read { width: calc(100% - 40px); } .vl-knobs { position: static; margin-top: 0; z-index: 2; width: 100%; justify-content: center; }
   .vl-dial { position: absolute; top: auto; bottom: calc(var(--d) * -.02); margin: 0; } .vl-console { padding-bottom: calc(var(--d) * 1.02 + 0px); } .vl-knobs { order: 2; }
@@ -172,7 +172,7 @@ html { scroll-padding-top: 96px; }
   .vl-air-grid { grid-template-columns: 1fr; gap: 20px; padding: 22px 0 0; align-content: start; height: 100%; } .vl-pin { align-items: stretch; } .ready .vl-switch { margin-top: 14px; min-height: 62px; border-radius: 19px; font-size: 16px !important; } .vl-air .vl-lead { margin-top: 12px; font-size: 14px !important; line-height: 1.75 !important; } .vl-air-phone { margin-bottom: 0; } .vl-air-phone .vl-phone { --pw: clamp(200px, 60vw, 400px); } .vl-air-phone .vl-small { order: -1; margin: 0; }
   .vl-table { width: min(118vw, 680px); margin: -10px -20vw -40px; } .vl-pair { gap: 14px; } .vl-pair .vl-phone { --pw: min(43vw, 280px); } .vl-pair .vl-phone + .vl-phone { margin-top: 44px; }
   .br .vl-stage > img { object-position: 24% 50%; } .vl-stage { aspect-ratio: 4 / 4.6; width: calc(100% - 28px); border-width: 8px; border-radius: 30px; } .vl-pip { width: calc(48vw * (.62 + .3 * var(--r))); } .br .vl .vl-heard { left: 12px; bottom: 12px; max-width: calc(100% - 24px); font-size: 14px; }
-  .vl-memo-in { padding: 24px 0; } .vl-cards { grid-template-columns: 1fr; gap: 9px; margin: 14px 0 12px; } .vl-cards article { min-height: 0; padding: 13px 18px 15px; border-radius: 17px; } .br .vl .vl-cards h3 { font-size: 15px; margin-bottom: 4px; } .br .vl .vl-cards p { font-size: 14px; line-height: 1.65; } .vl-cards p + p { margin-top: 5px; } .br .vl .vl-memo h2 { font-size: clamp(27px, 7.6vw, 52px); } .vl-memo-top { display: block; } .mo.ready .vl-clock { text-align: left; display: flex; align-items: baseline; gap: 12px; margin-top: 8px; } .vl-clock b { font-size: 30px; } .vl-memo .vl-small { font-size: 11px !important; }
+  .vl-memo-in { padding: 24px 0; } .vl-cards { grid-template-columns: 1fr; gap: 9px; margin: 14px 0 12px; } .vl-cards article { min-height: 0; padding: 13px 18px 15px; border-radius: 17px; } .br .vl .vl-cards h3 { font-size: 15px; margin-bottom: 4px; } .br .vl .vl-cards p { font-size: 14px; line-height: 1.65; } .vl-cards p + p { margin-top: 5px; } .br .vl .vl-memo h2 { font-size: clamp(27px, 7.6vw, 52px); } .vl-memo-top { display: block; } .mo.ready .vl-clock { text-align: start; display: flex; align-items: baseline; gap: 12px; margin-top: 8px; } .vl-clock b { font-size: 30px; } .vl-memo .vl-small { font-size: 11px !important; }
 }
 @media (min-width: 600px) and (max-width: 860px) { .vl-cards { gap: 16px; margin: 30px 0 18px; } .vl-cards article { min-height: 17svh; padding: 24px 28px; } .br .vl .vl-cards h3 { font-size: 18px; margin-bottom: 10px; } .br .vl .vl-cards p { font-size: 18px; } .br .vl .vl-pip p { font-size: 23px; } }
 @media (max-width: 720px) {
@@ -183,3 +183,47 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 860px) and (max-height: 680px) { .vl-memo-in { padding-top: 14px; } .vl-cards { gap: 7px; margin: 8px 0; } .vl-cards article { padding: 9px 16px 10px; } .br .vl .vl-cards p { font-size: 13px; line-height: 1.55; } .br .vl .vl-memo h2 { font-size: 24px; } .vl-memo .vl-small { line-height: 1.5 !important; } }
 @media (max-width: 360px) { .vl-bar img { display: none !important; } .vl-bar b { padding-left: 8px; font-size: 12px; } .vl-swap { padding: 0 10px; font-size: 13px !important; } .vl-knobs { gap: 6px; } }
 @media print { .vl-motion, .vl-bar { display: none !important; } }
+
+/* ---- other languages ----
+   One page template serves 35 languages. Japanese keeps the look above; the rules here only give the other scripts their own
+   fonts, let long words wrap, and turn the page round for Arabic and Hebrew. */
+.br .vl .vl-for { font: 500 12px var(--body); color: var(--vl-soft); }
+.vl:not(:lang(ja)):not(:lang(zh)) { overflow-wrap: anywhere; hyphens: auto; }
+.vl:not(:lang(ja)):not(:lang(zh)) :is(button, .store, .vl-dial, .vl-clock) { overflow-wrap: normal; hyphens: manual; }
+.vl:not(:lang(ja)) :is(.vl-head, .vl-air-grid, .vl-face-grid, .vl-keep-grid, .vl-ready-grid, .vl-hand-grid, .vl-plan-grid, .vl-faq, .vl-cards, .vl-hero-grid, .vl-two-copies, .vl-seats) > * { min-width: 0; }
+.br .vl:not(:lang(ja)):not(:lang(zh)) .vl-catch { white-space: normal; overflow-wrap: normal; hyphens: manual; text-wrap: balance; letter-spacing: -.015em; }
+.vl:not(:lang(ja)) .vl-ways { grid-template-columns: repeat(3, auto); justify-content: start; }
+.vl:not(:lang(ja)) .vl-bar b { max-width: 40vw; }
+@media (max-width: 1080px) { .vl:not(:lang(ja)) .vl-ways { grid-template-columns: repeat(2, auto); } }
+@media (max-width: 860px) {
+  .vl:not(:lang(ja)) .vl-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .br .vl:not(:lang(ja)) .vl-air :is(h2, .day) { font-size: clamp(28px, 8vw, 60px); }
+  .br .vl:not(:lang(ja)):not(:lang(zh)):not(:lang(ko)) .vl-memo h2 { font-size: clamp(23px, 6.4vw, 46px); }
+  .br .vl:not(:lang(ja)):not(:lang(zh)):not(:lang(ko)) .vl-cards p { font-size: 13px; line-height: 1.5; }
+}
+/* Each script in its own fonts. Latin and Cyrillic use the same heading font as Japanese. */
+.br:lang(ko) .vl { --vl-type: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; --body: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+.br:lang(zh-Hans) .vl { --vl-type: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; --body: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.br:lang(zh-Hant) .vl { --vl-type: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; --body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+.br:lang(el) .vl, .br:lang(vi) .vl { --vl-type: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.br:lang(ar) .vl { --vl-type: "Geeza Pro", "Noto Sans Arabic", "Segoe UI", sans-serif; --body: "Geeza Pro", "Noto Sans Arabic", "Segoe UI", sans-serif; }
+.br:lang(he) .vl { --vl-type: "Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", sans-serif; --body: "Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", sans-serif; }
+.br:lang(hi) .vl, .br:lang(ne) .vl { --vl-type: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", sans-serif; --body: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+.br:lang(th) .vl { --vl-type: "Thonburi", "Noto Sans Thai", "Leelawadee UI", sans-serif; --body: "Thonburi", "Noto Sans Thai", "Leelawadee UI", sans-serif; }
+/* Tall marks above and below the letters need room, and joined letters must not be tightened. */
+.br:is(:lang(ar), :lang(hi), :lang(ne), :lang(th), :lang(vi)) .vl :is(h2, h3, .vl-catch, .day, .theirs) { line-height: 1.5; letter-spacing: 0; }
+.br:is(:lang(ar), :lang(he)) .vl :is(h2, .vl-catch, .day) { letter-spacing: 0; }
+/* Right to left. The dials and their buttons stay where they are (left speaks, right reads); only the words are read right to left. */
+[dir=rtl] .vl-console { direction: ltr; }
+[dir=rtl] .vl-dial .ring span { unicode-bidi: plaintext; }
+[dir=rtl] .vl-hero { background: linear-gradient(270deg, #ffe9d9, #f3eefa 38%, var(--vl-paper) 62%); }
+[dir=rtl] .br .vl .vl-flat, .br[dir=rtl] .vl .vl-flat { left: 0; right: 50%; background: linear-gradient(270deg, #0b1430, #0b143033); }
+[dir=rtl] .vl-flat span { right: auto; left: 32px; }
+.br[dir=rtl] .vl .vl-tip { left: auto; right: 130px; }
+[dir=rtl] .off .vl-switch i::after { transform: translateX(-30px); }
+[dir=rtl] .vl-check .track { transform: scaleX(-1); direction: ltr; }
+[dir=rtl] .vl-bar { direction: rtl; }
+/* The negative margin above tucks a full-width comma's empty half under the phone; other scripts have no such gap. */
+.vl:not(:lang(ja)):not(:lang(zh)) .vl-in .vl-catch { margin-inline-end: 0; }
+/* Ten full-width letters of the closing heading were cut at the sides of a 320px screen. */
+@media (max-width: 370px) { .br .vl .vl-end h2 { font-size: 30px; } }

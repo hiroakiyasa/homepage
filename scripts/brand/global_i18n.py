@@ -6,6 +6,9 @@ from bs4 import BeautifulSoup, Comment, Doctype
 ROOT = Path(__file__).resolve().parents[2]
 LOCALES = ROOT / 'scripts/brand/locales'
 PAGES = ['index.html', 'apps.html', 'reelmake.html', 'voicelink.html', 'japanese-quest.html', 'eigo-quest.html', 'buddytalk.html', 'word-blaster.html', 'wood-golem.html', 'hacking-timer.html']
+# The VoiceLink pages have their own template and translation files (scripts/voicelink/build.py). They stay in PAGES for
+# URLs and hreflang, but are not rendered or read here.
+TRANSLATED = [p for p in PAGES if p != 'voicelink.html']
 BRANDS = {'TrailFusion AI', 'TrailFusion', 'Reel Make', 'VoiceLink AI Translator', 'VoiceLink', 'BuddyTalk', 'Japanese Quest', 'English Quest', 'Gokaku Quest', 'Gokaku! Quest', 'Word Blaster', 'Wood Golem', 'Hacking Timer', 'hiroaki yuasa', 'App Store', 'Google Play', 'Android', 'Apple Watch', 'iPhone & iPad', '© 2026 TrailFusion AI', 'JLPT', 'JFT-Basic'}
 RUNTIME = ['Language', 'Automatic (browser language)', 'Showing {count} apps', 'Total page views (opens statistics)', 'Page views', 'Views unavailable']
 ATTRS = ['alt', 'aria-label', 'title', 'placeholder']
@@ -47,7 +50,7 @@ def ld_values(value):
 
 def source_strings():
     strings = set(RUNTIME)
-    for page in PAGES:
+    for page in TRANSLATED:
         soup = BeautifulSoup((ROOT / 'en' / page).read_text(), 'html.parser')
         strings.update(normal(x) for x in text_nodes(soup))
         strings.update(normal(tag[attr]) for tag, attr in attr_nodes(soup))
@@ -68,7 +71,7 @@ def extract():
     path=LOCALES/'headings.en.json'
     headings=json.loads(path.read_text()) if path.exists() else {}
     known=set(headings.values());number=max([int(k[1:]) for k in headings]+[0])
-    for page in PAGES:
+    for page in TRANSLATED:
         soup=BeautifulSoup((ROOT/'en'/page).read_text(),'html.parser')
         for node in whole_nodes(soup):
             value=heading_value(node)
@@ -314,7 +317,7 @@ def write_sitemap(pages):
 
 def render(only=None, install_entries=True):
     selected=[code for code,_,_ in LANGUAGES if code!='ja' and (only is None or code in only)]
-    source={p:(ROOT/'en'/p).read_text() for p in PAGES}
+    source={p:(ROOT/'en'/p).read_text() for p in TRANSLATED}
     source_values=set(json.loads((LOCALES/'en.json').read_text()).values())
     missing=set(source_strings())-source_values
     if missing:
@@ -323,7 +326,7 @@ def render(only=None, install_entries=True):
     for locale in selected:
         dictionary=load_dictionary(locale)
         headings=load_dictionary(locale,'headings.')
-        for page in PAGES:
+        for page in TRANSLATED:
             html=render_page(source[page],locale,page,dictionary,headings)
             dest=ROOT/INFO[locale]['slug']/page
             dest.parent.mkdir(parents=True,exist_ok=True)
