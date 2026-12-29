@@ -110,7 +110,7 @@ def featured():
     records = [
         ('reelmake', 'studio', 'Your photos.<br><mark>Your next reel.</mark>',
          'For a shop, a creative project or a travel memory: choose photos and short clips, then let Reel Make build the script, narration, captions and cuts.',
-         ['Preview multilingual voices before exporting', 'Create vertical videos for social media', 'Start with a free video up to 30 seconds'],
+         ['Preview multilingual voices before exporting', 'Create vertical videos for social media', 'Start with a free video up to 15 seconds'],
          'Paid plans offer longer videos and additional features. Social posting is optional and requires connecting your account.'),
         ('voicelink', 'world', 'A conversation,<br><mark>across languages.</mark>',
          'See what was said and what it means, side by side. VoiceLink AI Translator handles speech recognition and translation on your iPhone or iPad.',

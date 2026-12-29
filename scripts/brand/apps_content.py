@@ -47,7 +47,7 @@ C['reelmake'] = dict(
                       ('SNSに合わせて書き出し', '縦型9:16ほか複数の比率に対応。各SNS向けの投稿文もワンタップでコピーできます。')],
             steps=[('写真・動画を選ぶ', '動画は必要な長さに切り取れます。写真だけで動きを出すには、iPhone 12以降で「3Dズーム」か「AIモーション」を選びます。写真の奥行きを使った変換は端末内で行います。'), ('テーマ・話し手・字幕を選ぶ', '声は試聴してから決められます。'), ('「AIでリールを作る」をタップ', 'あとは待つだけです。')],
             for_whom=['旅行やイベントの思い出をまとめたい', 'お店や商品の宣伝リールを手早く作りたい', 'ショート動画を続けたいが編集が面倒', 'ナレーションつきの解説動画を作りたい'],
-            pricing='Freeは最大30秒。Pro（最大45秒・1080p・透かしなし）とMAX（最大90秒）は月額・年額の自動更新サブスクリプションです。価格と内容は購入画面でご確認ください。',
+            pricing='Freeは最大15秒。Pro（最大45秒・1080p・透かしなし）とMAX（最大90秒）は月額・年額の自動更新サブスクリプションです。価格と内容は購入画面でご確認ください。',
             notes=['SNSへの直接投稿・予約投稿は、利用者が任意でアカウントを連携した場合のみです。'], links=[('/reelmake-support.html', '使い方とサポート')]),
     en=dict(catch='Pick your photos.<br>Get a reel with <mark>narration</mark>.',
             lead='Reel Make turns a few photos or short clips on your phone into a finished vertical reel. AI handles structure, narration, captions and cuts, so no editing skills are needed.',
@@ -58,7 +58,7 @@ C['reelmake'] = dict(
                       ('Export for any platform', 'Vertical 9:16 and other ratios, plus captions for each social network copied in one tap.')],
             steps=[('Pick photos and videos', 'Clips can be trimmed.'), ('Choose a theme, voice and captions', 'Preview voices first.'), ('Tap "Create a reel with AI"', 'Then just wait.')],
             for_whom=['Travel and event memories', 'Quick promo reels for shops and products', 'People who post short videos but hate editing', 'Explainer reels with narration'],
-            pricing='Free exports up to 30 seconds. Pro (45 seconds, 1080p, no watermark) and MAX (90 seconds) are monthly or yearly auto-renewing subscriptions; see the purchase screen for prices.',
+            pricing='Free exports up to 15 seconds. Pro (45 seconds, 1080p, no watermark) and MAX (90 seconds) are monthly or yearly auto-renewing subscriptions; see the purchase screen for prices.',
             notes=['Direct posting and scheduling only happen if you choose to connect a social account.'], links=[('/reelmake-support.html', 'Guide and support')]),
 )
 
