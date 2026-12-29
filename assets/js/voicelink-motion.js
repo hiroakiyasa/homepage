@@ -256,7 +256,7 @@
     beside.textContent = said;
   };
   const refresh = () => {
-    fitHero(); squeeze(); fitPip(); measure(); placeVoice(); placeMeet(); dock(); pos = scrollY; memoAt = -1; $('[data-tip]').hidden = !moving();
+    placeVoice(); fitHero(); squeeze(); fitPip(); measure(); placeVoice(); placeMeet(); dock(); pos = scrollY; memoAt = -1; $('[data-tip]').hidden = !moving();
     if (moving()) { layTape(); scenes(pos); wake(); } else still();
     sticky(pos);
   };

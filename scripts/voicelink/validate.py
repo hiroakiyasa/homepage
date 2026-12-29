@@ -172,7 +172,7 @@ def run(browser, code):
 def og(browser, code):
     ctx = context(browser, viewport={'width': 1200, 'height': 720})
     p = ctx.new_page(); p.goto(ORIGIN + page_path(code), wait_until='load'); p.wait_for_timeout(300)
-    p.add_style_tag(content='.br-header{visibility:hidden}.vl-motion,.vl-bar,.vl-tip{display:none!important}.vl-hero-phone .vl-phone{--pw:270px!important}'); p.evaluate("dispatchEvent(new Event('load'))"); p.wait_for_timeout(3200)
+    p.add_style_tag(content='.br-header{visibility:hidden}.vl-motion,.vl-bar,.vl-tip,.vl-flat{display:none!important}.vl-hero-phone .vl-phone{--pw:270px!important}'); p.evaluate("dispatchEvent(new Event('load'))"); p.wait_for_timeout(3200)
     out = ROOT / 'assets/voicelink-motion' / ('og.jpg' if code == 'ja' else f'l/{LOCALES[code][0]}/og.jpg')
     p.screenshot(path=str(out), type='jpeg', quality=86 if code == 'ja' else 80, clip={'x': 0, 'y': 76, 'width': 1200, 'height': 630}); ctx.close()
 
