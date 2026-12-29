@@ -13,7 +13,7 @@ from locales import LOCALES, APP_LANGS, RTL, page_path, store_url
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'scripts/reelmake'
 ORIGIN = 'https://trailfusionai.com'
-V = '20261229-4'
+V = '20261229-6'
 UPDATED = '2026-12-29'
 A = '/assets/reelmake-motion/'
 # App Store (Japan), read on 2026-12-29: average 4.625 from 8 ratings. Shown on the Japanese page only.
@@ -34,10 +34,8 @@ PURPOSES = (('shadow', '#ffc9b0', '#fff', 'shop'), ('pill', '#ffc53d', '#5a2411'
             ('pill', '#ff5a4f', '#fff', 'dough'), ('shadow', '#c4f5d2', '#fff', 'shop'), ('pill', '#ffe600', '#0b0b0f', 'bag'), ('pill', '#ffd98a', '#3b3355', 'shelf'))
 CARD_FACES = json.loads((HERE / 'cards.json').read_text())
 LANG_NAMES = ['日本語', 'English', 'Português', '中文', '한국어', 'Deutsch', 'Español', 'Français', 'हिन्दी', 'العربية', 'Русский', 'Türkçe', 'Tiếng Việt', 'ไทย', 'Italiano']
-# The three screens shown, in order: add the material, fix the script, finish. New captures go in
-# assets/reelmake-motion/screens/<app language>/1.webp 2.webp 3.webp; until then the older captures stand in.
-JA_SCREENS = ('source', 'story', 'look')
-GUIDE_SCREENS = ('step1', 'step3', 'step4-look')
+# The three screens (add the material, fix the script, finish) in each app language, made by screens.py.
+SCREENS = json.loads((ROOT / 'assets/reelmake-motion/screens/sizes.json').read_text())
 GUIDE_LANG = {'pt': 'pt-BR', 'zh-Hans': 'zh', 'zh-Hant': 'zh'}
 CJK = ('ja', 'zh-Hans', 'zh-Hant')
 esc = html.escape
@@ -119,13 +117,7 @@ class Page:
 
     def screens(self):
         lang = GUIDE_LANG.get(self.code, self.lang)
-        fresh = [f'{A}screens/{lang}/{i}.webp' for i in (1, 2, 3)]
-        if all((ROOT / f.lstrip('/')).is_file() for f in fresh):
-            files = [(f, 640, 1391) for f in fresh]
-        elif self.code == 'ja':
-            files = [(f'{A}s-{k}.webp', 640, 1391) for k in JA_SCREENS]
-        else:
-            files = [(f'/assets/reelmake/guide/{lang}-{k}.jpg', 552, 1200) for k in GUIDE_SCREENS]
+        files = [(f'{A}screens/{lang}/{i}.webp?v={V}', *SCREENS[lang]) for i in (1, 2, 3)]
         assert len(files) == len(self.t['screens']), f'{self.code}: screens'
         out = []
         for (src, w, h), row in zip(files, self.t['screens']):
@@ -157,6 +149,7 @@ class Page:
         if code != 'ja':
             links.append(('VoiceLink', f'/{folder}/voicelink.html'))
         parts = {
+            'dir': 'rtl' if code in RTL else 'ltr',
             'rating': (f'<p><span aria-hidden="true">★</span> {FACTS["rating"]}<small>App Store 日本・{FACTS["count"]}件の評価</small></p>' if code == 'ja' else f'<p class="rm-for">{t("tagline")}</p>'),
             'langNote': '' if self.native else f'<p class="rm-note">{t("langNote")}</p>',
             'uses': ''.join(f'<li><h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for a, b in (x.split('|') for x in self.t['uses'])),

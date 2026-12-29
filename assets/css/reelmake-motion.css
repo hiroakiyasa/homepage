@@ -239,7 +239,7 @@ html { scroll-padding-top: 90px; }
 .br .rm .rm-lens h3 { font: 400 28px/1.2 var(--rm-show); } .br .rm .rm-lens p { font: 700 15px/1.7 var(--body); }
 .rm-lens p span { display: block; } .rm-len { position: relative; height: 76px; width: calc(var(--s) / 90 * 100%); }
 .rm-len > i { position: absolute; inset: 0; display: flex; gap: 3px; } .rm-len u { flex: 1; border-radius: 5px; background: var(--rm-mint); } .rm-lens li:nth-child(2) u { background: var(--rm-pink); } .rm-lens li:nth-child(3) u { background: var(--rm-violet); }
-.rm-len > b { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; padding: 0 14px 0 16px; background: var(--b, var(--rm-mint)); border-radius: 5px; font: 400 32px/1 var(--rm-show); color: #07091a; } .rm-lens li:nth-child(2) { --b: var(--rm-pink); } .rm-lens li:nth-child(3) { --b: var(--rm-violet); } .rm-len small { font-size: .55em; margin-left: 3px; }
+.rm-len > b { position: absolute; inset-inline-start: 0; top: 0; height: 100%; display: flex; align-items: center; padding: 0 14px 0 16px; background: var(--b, var(--rm-mint)); border-radius: 5px; font: 400 32px/1 var(--rm-show); color: #07091a; } .rm-lens li:nth-child(2) { --b: var(--rm-pink); } .rm-lens li:nth-child(3) { --b: var(--rm-violet); } .rm-len small { font-size: .55em; margin-left: 3px; }
 .mo.ready .rm-lens .rm-len { clip-path: inset(0 100% 0 0); transition: clip-path 1.5s var(--rm-io); } .mo.ready .rm-lens li:nth-child(1) .rm-len { transition-duration: .7s; } .mo.ready .rm-lens li:nth-child(2) .rm-len { transition-duration: 1s; } .mo.ready .rm-lens.in .rm-len { clip-path: inset(0); }
 
 /* ---- questions ---- */

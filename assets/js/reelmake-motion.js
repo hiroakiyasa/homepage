@@ -168,7 +168,7 @@
   /* ---------- film of screens: native scrolling ---------- */
   const film = $('[data-film]'), figs = $$('figure', film), arrows = $('.rm-nav');
   const fits = () => arrows.hidden = film.scrollWidth <= film.clientWidth + 1; fits(); addEventListener('resize', fits); addEventListener('load', fits);
-  const step = d => film.scrollBy({ left: d * (figs[1].offsetLeft - figs[0].offsetLeft) * (innerWidth > 1000 ? 2 : 1), behavior: moving() ? 'smooth' : 'instant' });
+  const step = d => film.scrollBy({ left: d * Math.abs(figs[1].offsetLeft - figs[0].offsetLeft) * (innerWidth > 1000 ? 2 : 1), behavior: moving() ? 'smooth' : 'instant' });
   $$('[data-go]').forEach(b => b.addEventListener('click', () => step(+b.dataset.go)));
   film.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
 

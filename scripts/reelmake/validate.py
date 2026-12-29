@@ -199,6 +199,11 @@ with sync_playwright() as pw:
             p = opened(375, 700, url=f'{BASE}/reelmake-{k}.html?lang={lang}')
             check(p.evaluate('document.documentElement.lang') == lang and not p.js, f'{k} opens in {lang}: {p.js}'); p.context.close()
 
+    for code in ('ar', 'he'):  # right to left: the plan bars stay on the screen and the first screen is on the right
+        p = opened(375, 800, url=BASE + page_path(code), reduced_motion='reduce')
+        check(p.evaluate("[...document.querySelectorAll('.rm-len > b')].every(b=>b.getBoundingClientRect().right<=innerWidth+1)"), f'{code}: plan bars fit')
+        check(p.evaluate("(f=>f[0].offsetLeft>f[1].offsetLeft)(document.querySelectorAll('[data-film] figure'))"), f'{code}: screens run right to left'); p.context.close()
+
     if '--og' in sys.argv:  # the sharing picture carries words: one in Japanese, one in English for everyone else
         for path, name in (('/reelmake.html', 'og.jpg'), ('/en/reelmake.html', 'og-en.jpg')):
             p = opened(1200, 706, url=BASE + path, reduced_motion='reduce')
