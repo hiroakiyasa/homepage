@@ -13,9 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC, OUT = ROOT / 'output/reelmake-motion', ROOT / 'assets/reelmake-motion'
-FONTS = {'dela': 'DelaGothicOne-Regular', 'shippori': 'ShipporiMincho-ExtraBold', 'potta': 'PottaOne-Regular', 'hachi': 'HachiMaruPop-Regular', 'rampart': 'RampartOne-Regular',
-         'oldmincho': 'ZenOldMincho-Black', 'mplus': 'MPLUS1p-Black', 'klee': 'KleeOne-SemiBold', 'maru': 'ZenMaruGothic-Black'}
-
+FONTS = {'dela': 'DelaGothicOne-Regular'}  # headings; the purpose cards are cut by card_fonts.py
 
 def save(im, name, width, q):
     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS) if im.width > width else im
@@ -31,24 +29,24 @@ def key(im):
 
 
 def fonts(folder):
-    text = (ROOT / 'scripts/reelmake/main.tmpl').read_text() + (ROOT / 'scripts/reelmake/build.py').read_text() + (ROOT / 'assets/js/reelmake-motion.js').read_text()
+    text = (ROOT / 'scripts/reelmake/main.tmpl').read_text() + (ROOT / 'scripts/reelmake/build.py').read_text() + (ROOT / 'assets/js/reelmake-motion.js').read_text() + ''.join((ROOT / f'scripts/reelmake/i18n/{c}.json').read_text() for c in ('ja', 'en'))
     every = ''.join(sorted(set(re.sub(r'[\x00-\x1f]', '', text)) | set(map(chr, range(32, 127)))))
-    look = {m[1]: m[2] for m in re.finditer(r"\('(\w+)', '[^']+', '([^']+)', '[^']+', '\w+', '#", text)}
     for k, file in FONTS.items():
         font = TTFont(folder / f'{file}.ttf')
         o = subset.Options(); o.layout_features = ['kern', 'palt', 'liga']; o.notdef_outline = True; o.hinting = False
-        s = subset.Subsetter(o); s.populate(text=every if k == 'dela' else look[k]); s.subset(font)
+        s = subset.Subsetter(o); s.populate(text=every); s.subset(font)
         font.flavor = 'woff'; font['head'].modified = font['head'].created; font.recalcTimestamp = False
         font.save(OUT / f'{k}.woff'); print(k, (OUT / f'{k}.woff').stat().st_size // 1024, 'KB')
 
 
-a = argparse.ArgumentParser(); a.add_argument('--fonts', type=Path, required=True); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('--fonts', type=Path, required=True); a.add_argument('--only-fonts', action='store_true'); a = a.parse_args()
 OUT.mkdir(exist_ok=True)
-for n in ('shop', 'dough', 'oven', 'shelf', 'toast', 'bag'):
-    save(Image.open(SRC / f'photos/{n}.jpg').convert('RGB'), n, 648, 74)
-save(Image.open(SRC / 'layers/back.png').convert('RGB'), 'layer-back', 860, 74)
-save(key(Image.open(SRC / 'layers/main.png')), 'layer-main', 860, 82)
-save(key(Image.open(SRC / 'layers/front.png')), 'layer-front', 860, 80)
-for n in ('source', 'story', 'look', 'voice', 'progress', 'result', 'post'):
-    save(Image.open(SRC / f'screens/{n}.png').convert('RGB'), f's-{n}', 640, 80)
+if not a.only_fonts:
+    for n in ('shop', 'dough', 'oven', 'shelf', 'toast', 'bag'):
+        save(Image.open(SRC / f'photos/{n}.jpg').convert('RGB'), n, 648, 74)
+    save(Image.open(SRC / 'layers/back.png').convert('RGB'), 'layer-back', 860, 74)
+    save(key(Image.open(SRC / 'layers/main.png')), 'layer-main', 860, 82)
+    save(key(Image.open(SRC / 'layers/front.png')), 'layer-front', 860, 80)
+    for n in ('source', 'story', 'look', 'voice', 'progress', 'result', 'post'):
+        save(Image.open(SRC / f'screens/{n}.png').convert('RGB'), f's-{n}', 640, 80)
 fonts(a.fonts)

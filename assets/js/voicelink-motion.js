@@ -8,6 +8,8 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
   const moving = () => root.classList.contains('mo');
   const EMBER = '255,138,61', AQUA = '24,189,168', TAU = Math.PI * 2;
+  // Everything written in the page's language comes from the page (scripts/voicelink/i18n/).
+  const PAGE = JSON.parse($('[data-page]').textContent), UI = PAGE.ui, rtl = root.dir === 'rtl';
   const used = {};
   const tried = demo => { if (used[demo]) return; used[demo] = 1; if (typeof window.gtag === 'function') window.gtag('event', 'voicelink_demo_use', { app: 'voicelink', demo }); };
 
@@ -34,14 +36,14 @@
   $$('[data-rise]').forEach(el => seen.observe(el));
 
   /* ---------- live screen: the real lines come back one by one ---------- */
-  const CUTS = [62.5, 53.3, 42.8, 33.2, 28.2, 0];  // where each line ends, in % from the bottom of the capture
+  const CUTS = PAGE.cuts;  // where each line ends, in % from the bottom of the capture
   $$('[data-rows]').forEach(screen => {
-    let n = 2, wait = 1.6; const rows = $('.rows', screen), show = () => rows.style.setProperty('--cut', `${CUTS[n]}%`);
+    let n = Math.min(2, CUTS.length - 1), wait = 1.6; const rows = $('.rows', screen), show = () => rows.style.setProperty('--cut', `${CUTS[n]}%`);
     show(); actor(screen, (t, dt) => { if ((wait -= dt) > 0) return; n = (n + 1) % CUTS.length; wait = n === CUTS.length - 1 ? 4.5 : n ? 1.7 : 1; show(); });
   });
 
   /* ---------- the voice: strands and words flowing into the phone ---------- */
-  const WORDS = ['こんにちは', 'Hello', '你好', '안녕하세요', 'Hola', 'Bonjour', 'Guten Tag', 'Ciao', 'Olá', 'Здравствуйте', 'مرحبا', 'नमस्ते', 'สวัสดี', 'Merhaba', 'Xin chào', 'Halo', 'Hallo', 'Cześć', 'Вітаю'];
+  const WORDS = PAGE.words;
   const centre = (x, t, amp) => Math.sin(x * .0062 - t * 1.5) * amp * .55 + Math.sin(x * .0141 - t * 2.3 + 1.3) * amp * .28;
   const strands = (c, x0, x1, y, t, o) => {  // o: amp(x01), n, rgb, dir (1 flows right, -1 left)
     const len = Math.abs(x1 - x0), step = Math.max(9, len / 72), s = Math.sign(x1 - x0);
@@ -58,24 +60,25 @@
   let port = { x: 500, y: 400, h: 100 }, touchX = -999, touchV = 0;
   const placeVoice = () => {
     const a = hero.getBoundingClientRect(), b = heroPhone.getBoundingClientRect(), y = wide() ? Math.min(b.top - a.top + b.height * .69, a.height - 150) : Math.min(b.top - a.top + b.height * .18, a.height - 90);
-    port = { x: b.left - a.left + 8, y, h: wide() ? Math.min(176, (a.height - y) * .95) : 66 }; hero.style.setProperty('--flat', `${y}px`);
+    port = { x: (rtl ? a.right - b.right : b.left - a.left) + 8, y, h: wide() ? Math.min(176, (a.height - y) * .95) : 66 }; hero.style.setProperty('--flat', `${y}px`);
   };
   const drawVoice = t => {
     const [c, w, h] = fit(voice); c.clearRect(0, 0, w, h); touchV *= .96;
     const loud = q => { const x = q * port.x; return port.h * (.5 + .5 * Math.pow(Math.sin(q * 5.5 - t * 1.3) * .5 + .5, 1.4)) * Math.pow(1 - q, .6) * Math.min(1, .5 + q * 3) * (1 + touchV * Math.exp(-(((x - touchX) / 130) ** 2))) + 3 * q; };
-    strands(c, -10, port.x, port.y, t, { n: wide() ? 22 : 15, rgb: EMBER, amp: loud });
+    c.save(); if (rtl) { c.translate(w, 0); c.scale(-1, 1); }
+    strands(c, -10, port.x, port.y, t, { n: wide() ? 22 : 15, rgb: EMBER, amp: loud }); c.restore();
     c.textAlign = 'center'; c.textBaseline = 'middle'; const count = wide() ? 6 : 3;
     for (let i = 0; i < count; i++) {
       const q = (i / count + t * .045) % 1, lap = Math.floor(i / count + t * .045), x = q * port.x, y = port.y + centre(x, t, loud(q)), y2 = port.y + centre(x + 8, t, loud(Math.min(1, q + 8 / port.x)));
-      c.save(); c.translate(x, y + (i % 2 ? -1 : 1) * loud(q) * .36); c.rotate(Math.atan2(y2 - y, 8) * .6); c.scale(1 - q * .6, 1 - q * .6); c.globalAlpha = Math.min(1, q * 9, (1 - q) * 5);
+      c.save(); c.translate(rtl ? w - x : x, y + (i % 2 ? -1 : 1) * loud(q) * .36); c.rotate(Math.atan2(y2 - y, 8) * (rtl ? -.6 : .6)); c.scale(1 - q * .6, 1 - q * .6); c.globalAlpha = Math.min(1, q * 9, (1 - q) * 5);
       c.font = `700 ${wide() ? 23 : 17}px system-ui, -apple-system, sans-serif`; c.fillStyle = '#8f3606'; c.fillText(WORDS[(i * 7 + lap * 5) % WORDS.length], 0, 0); c.restore();
     }
   };
   actor(hero, drawVoice);
-  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(), y = e.clientY - r.top; if (Math.abs(y - port.y) > 190) return; touchX = e.clientX - r.left; touchV = Math.min(1.5, touchV + .12); tried('voice'); }, { passive: true });
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(), y = e.clientY - r.top; if (Math.abs(y - port.y) > 190) return; touchX = rtl ? r.right - e.clientX : e.clientX - r.left; touchV = Math.min(1.5, touchV + .12); tried('voice'); }, { passive: true });
 
   /* ---------- two dials ---------- */
-  const LANGS = JSON.parse($('[data-langs]').textContent), dials = $('[data-dials]'), pick = { from: 1, to: 0 }, turnOf = { from: -18, to: 0 }, pulse = $('[data-pulse]'), lineA = $('.vl-line.a'), lineB = $('.vl-line.b');
+  const LANGS = PAGE.langs, pick = { from: PAGE.pick[0], to: PAGE.pick[1] }, turnOf = { from: -18 * PAGE.pick[0], to: -18 * PAGE.pick[1] }, pulse = $('[data-pulse]'), lineA = $('.vl-line.a'), lineB = $('.vl-line.b');
   let run = 9, spoken = false;
   const setDial = side => {
     const d = $(`[data-dial=${side}]`), i = pick[side], now = turnOf[side], want = -18 * i; turnOf[side] = want + 360 * Math.round((now - want) / 360);
@@ -85,7 +88,7 @@
   const speak = () => {
     const k = 3 + +$('input[name=vl-phrase]:checked').value;
     for (const side of ['from', 'to']) { const p = $(`[data-text=${side}]`), l = LANGS[pick[side]]; p.textContent = l[k]; p.lang = l[0]; p.toggleAttribute('data-rtl', l[0] === 'ar'); }
-    $('[data-auto]').textContent = LANGS[pick.from][2] ? '自動で判別' : '手動で選ぶ言語';
+    $('[data-auto]').textContent = LANGS[pick.from][2] ? UI.auto : UI.manual;
     lineA.classList.remove('go'); lineB.classList.remove('go'); void lineA.offsetWidth; lineA.classList.add('go'); run = 0; if (!moving()) { lineB.classList.add('go'); run = 9; stillPulse(); }
   };
   const choose = (side, i) => {
@@ -138,8 +141,8 @@
   };
   const fly = on => {
     if (on === off) return; off = on; const r = plane.getBoundingClientRect(), a = airPin.getBoundingClientRect();
-    airPin.style.setProperty('--sx', `${Math.round(r.right - 50 - a.left)}px`); airPin.style.setProperty('--sy', `${Math.round(r.top + r.height / 2 - a.top)}px`);
-    airPin.classList.toggle('off', on); plane.setAttribute('aria-checked', on); $('[data-plane-say]').textContent = on ? 'オン・通信なし' : 'オフ';
+    airPin.style.setProperty('--sx', `${Math.round((rtl ? r.left + 50 : r.right - 50) - a.left)}px`); airPin.style.setProperty('--sy', `${Math.round(r.top + r.height / 2 - a.top)}px`);
+    airPin.classList.toggle('off', on); plane.setAttribute('aria-checked', on); $('[data-plane-say]').textContent = on ? UI.airOn : UI.airOff;
   };
   plane.addEventListener('click', () => { fly(!off); tried('airplane'); });
   actor(airPin, drawRadio);
@@ -147,17 +150,21 @@
   /* ---------- the table ---------- */
   const face = $('[data-face]'), seat = $('[data-seat]'), turn = $('.turn', face); let seats = 0;
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { face.classList.add('came'); o.disconnect(); } }, { threshold: .45 }).observe($('[data-table]'));
-  const sit = () => { seats++; const there = seats % 2 === 1; face.classList.add('came'); face.classList.toggle('turned', there); turn.style.setProperty('--t', `${seats * 180}deg`); seat.setAttribute('aria-pressed', there); $('span', seat).textContent = there ? '自分の席にもどる' : '向かいの席にすわる'; $('.mine', face).ariaHidden = there; $('.theirs', face).ariaHidden = !there; tried('seat'); };
+  const sit = () => { seats++; const there = seats % 2 === 1; face.classList.add('came'); face.classList.toggle('turned', there); turn.style.setProperty('--t', `${seats * 180}deg`); seat.setAttribute('aria-pressed', there); $('span', seat).textContent = there ? UI.back : UI.seat; $('.mine', face).ariaHidden = there; $('.theirs', face).ariaHidden = !there; tried('seat'); };
   seat.addEventListener('click', sit);
 
   /* ---------- caption window ---------- */
-  const TALK = [['Every morning, the boats come back before sunrise.', '毎朝、船は日の出の前に戻ってきます。'], ['The fish is sold within an hour.', '魚は、1時間のうちに売り切れます。'], ['My grandmother opened this stall sixty years ago.', 'この屋台は、60年前に祖母が開きました。'], ['Come early, and bring a basket.', '早い時間に、かごを持って来てください。']];
+  const TALK = PAGE.talk;
   const stage = $('[data-stage]'), pip = $('[data-pip]'), pipText = $('[data-pip-text]'), heard = $('[data-heard]'); let line = 0, lineAt = 0, lag = 0, corner = [1, 0], grab = null;
   actor(stage, (t, dt) => {
     lineAt += dt; if (lineAt > 4.2) { lineAt = 0; lag = .7; line = (line + 1) % TALK.length; heard.textContent = TALK[line][0]; }
-    if (lag > 0 && (lag -= dt) <= 0) { pipText.textContent = TALK[line][1]; pipText.classList.remove('new'); void pipText.offsetWidth; pipText.classList.add('new'); }
+    if (lag > 0 && (lag -= dt) <= 0) { pipText.textContent = TALK[line][1]; fitPip(); pipText.classList.remove('new'); void pipText.offsetWidth; pipText.classList.add('new'); }
   });
   new IntersectionObserver(([e]) => stage.classList.toggle('asleep', !e.isIntersecting)).observe(stage);
+  const fitPip = () => {  // a long sentence gets smaller letters rather than leaving the small window
+    pipText.style.fontSize = '';
+    for (let f = parseFloat(getComputedStyle(pipText).fontSize); f > 11 && pip.scrollHeight > pip.clientHeight + 1;) pipText.style.fontSize = `${--f}px`;
+  };
   const room = () => { const g = wide() ? 24 : 12, foot = $('.vl-heard').offsetHeight + (wide() ? 14 : 8); return [g, g, stage.clientWidth - pip.offsetWidth - g, stage.clientHeight - pip.offsetHeight - g - foot]; };
   const movePip = (x, y) => { pip.style.setProperty('--x', `${x}px`); pip.style.setProperty('--y', `${y}px`); };
   const dock = () => { const [x0, y0, x1, y1] = room(); movePip(corner[0] ? x1 : x0, corner[1] ? Math.max(y0, y1) : y0); };
@@ -166,7 +173,7 @@
   const letGo = () => { if (!grab) return; const g = grab, [x0, y0, x1, y1] = room(); grab = null; pip.classList.remove('held'); corner = [+(g.x + g.vx * 9 > (x0 + x1) / 2), +(g.y + g.vy * 9 > (y0 + y1) / 2)]; dock(); tried('caption'); };
   pip.addEventListener('pointerup', letGo); pip.addEventListener('pointercancel', letGo);
   pip.addEventListener('keydown', e => { const m = { ArrowLeft: [0, 0], ArrowRight: [0, 1], ArrowUp: [1, 0], ArrowDown: [1, 1] }[e.key]; if (!m) return; e.preventDefault(); corner = m[0] ? [corner[0], m[1]] : [m[1], corner[1]]; dock(); });
-  $$('input[name=vl-shape]').forEach(i => i.addEventListener('change', () => { pip.style.setProperty('--r', i.value); const cut = pip.style.transition; pip.style.transition = 'none'; const w = pip.offsetWidth; void w; dock(); pip.style.transition = cut; tried('caption'); }));
+  $$('input[name=vl-shape]').forEach(i => i.addEventListener('change', () => { pip.style.setProperty('--r', i.value); const cut = pip.style.transition; pip.style.transition = 'none'; const w = pip.offsetWidth; void w; fitPip(); dock(); pip.style.transition = cut; tried('caption'); }));
 
   /* ---------- two hours of voice turn into lines of text ---------- */
   const memo = $('[data-pin=memo]'), memoPin = $('.vl-pin', memo), tape = $('[data-tape]'), cards = $('.vl-cards'), clock = $('[data-clock]'), clockSay = $('[data-clock-say]'), N = 210; let bars = [], memoAt = -1;
@@ -185,7 +192,7 @@
     if (Math.abs(p - memoAt) < .0008) return; memoAt = p; const [c, w, h] = fit(tape); c.clearRect(0, 0, w, h);
     const told = clamp(p / .34), words = clamp((p - .74) / .12), fold = clamp((p - .38) / .36), sec = Math.round(told * 7200);
     cards.style.setProperty('--card', clamp((p - .42) / .14).toFixed(3)); memo.style.setProperty('--words', words.toFixed(3));
-    clock.textContent = `${Math.floor(sec / 3600)}:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; clockSay.textContent = told < 1 ? '話した順に、文字で残しています' : fold < 1 ? '要点をまとめています' : 'まとまりました';
+    clock.textContent = `${Math.floor(sec / 3600)}:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; clockSay.textContent = told < 1 ? UI.clockTalk : fold < 1 ? UI.clockSum : UI.clockDone;
     if (words >= 1) return; c.lineCap = 'round';
     bars.forEach((b, i) => {
       const born = clamp(told * N - i, 0, 6) / 6; if (!born) return; const f = ease(clamp((fold - b.d) / .65)), x = lerp(b.x, b.tx, f), y = lerp(b.y, b.ty, f) - Math.sin(f * Math.PI) * 46 * (b.d - .1), half = lerp(b.h * born, b.l, f) / 2, g = Math.PI / 2 * (1 - f), dx = Math.cos(g) * half, dy = Math.sin(g) * half;
@@ -196,7 +203,7 @@
 
   /* ---------- checklist ---------- */
   const check = $('[data-check]'), boxes = $$('input', check), say = $('[data-check-say]');
-  boxes.forEach(b => b.addEventListener('change', () => { const n = boxes.filter(x => x.checked).length; $('.track', check).style.setProperty('--p', n / 3); say.textContent = n < 3 ? `あと${3 - n}つ` : '準備ができました。いってらっしゃい。'; tried('checklist'); }));
+  boxes.forEach(b => b.addEventListener('change', () => { const n = boxes.filter(x => x.checked).length; $('.track', check).style.setProperty('--p', n / 3); say.textContent = n < 3 ? UI.left.replace('{n}', 3 - n) : UI.done; tried('checklist'); }));
   $('.track', check).style.setProperty('--p', 0);
 
   /* ---------- end: two voices meet ---------- */
@@ -218,8 +225,38 @@
   const sticky = y => { const [t, h] = box.get(hero), covers = el => { const [a, b] = box.get(el); return y + vh * .6 > a && y + vh * .7 < a + b; }; get.classList.toggle('off', y < t + h * .7 || y + vh * .8 > box.get(end)[0] || (moving() && (covers(air) || covers(memo)))); };
   addEventListener('scroll', () => { sticky(scrollY); wake(); }, { passive: true });
   const still = () => { drawVoice(2); stillPulse(); drawMeet(2); lineA.classList.add('go'); lineB.classList.add('go'); fly(true); };
+  // A long translation keeps each big line whole and stays above the line at the foot of the first screen.
+  const heroK = hero.style.getPropertyValue('--k') || '1';
+  const fitHero = () => {
+    if (root.lang === 'ja') return;
+    const out = $('.vl-out', hero), small = $('.vl-small', out), flat = $('.vl-flat span', hero);
+    hero.style.setProperty('--k', heroK); out.style.zoom = '';
+    if (!matchMedia('(min-width: 861px)').matches) return;
+    const wraps = () => $$('.vl-catch', hero).some(e => e.offsetHeight > parseFloat(getComputedStyle(e).lineHeight) * 1.5);
+    const hits = () => flat.offsetWidth && small.getBoundingClientRect().bottom > flat.getBoundingClientRect().top - 4;
+    for (let k = +heroK; k > .55 && (wraps() || hits());) hero.style.setProperty('--k', (k *= .94).toFixed(3));
+    for (let z = 1; z > .7 && hits();) out.style.zoom = (z -= .04);
+  };
+  // A longer language can be taller than a pinned scene: that scene is then drawn a little smaller, so nothing is cut off.
+  const squeeze = () => {
+    if (root.lang === 'ja') return;
+    // The line beside the clock changes as the meeting runs: measure with the longest one.
+    const beside = $('[data-clock-say]'), said = beside.textContent;
+    beside.textContent = [UI.clockEnd, UI.clockTalk, UI.clockSum, UI.clockDone].reduce((a, b) => (b.length > a.length ? b : a));
+    for (const [el, inner, parts] of [[air, '.vl-air-grid', '.night,.vl-switch'], [memo, '.vl-memo-in', 'h2,.vl-clock,article,.vl-small']]) {
+      const pin = $('.vl-pin', el), box = $(inner, el); box.style.zoom = '';
+      if (getComputedStyle(pin).position !== 'sticky') continue;
+      for (let i = 0, z = 1; i < 8; i++) {
+        const r = $$(parts, el).map(e => e.getBoundingClientRect()).filter(r => r.height), a = pin.getBoundingClientRect();
+        const top = Math.min(...r.map(x => x.top)), low = Math.max(...r.map(x => x.bottom));
+        if (top >= a.top && low <= a.top + pin.clientHeight) break;
+        box.style.zoom = (z = Math.max(.55, z * .92));
+      }
+    }
+    beside.textContent = said;
+  };
   const refresh = () => {
-    measure(); placeVoice(); placeMeet(); dock(); pos = scrollY; memoAt = -1; $('[data-tip]').hidden = !moving();
+    placeVoice(); fitHero(); squeeze(); fitPip(); measure(); placeVoice(); placeMeet(); dock(); pos = scrollY; memoAt = -1; $('[data-tip]').hidden = !moving();
     if (moving()) { layTape(); scenes(pos); wake(); } else still();
     sticky(pos);
   };
@@ -228,7 +265,7 @@
   addEventListener('load', refresh); if (document.fonts) document.fonts.ready.then(refresh); new ResizeObserver(measure).observe(main);
 
   /* ---------- motion switch: shared with the home page ---------- */
-  const toggle = $('[data-motion]'), label = () => { $('b', toggle).textContent = moving() ? '動きを止める' : '動かす'; };
+  const toggle = $('[data-motion]'), label = () => { $('b', toggle).textContent = moving() ? UI.stop : UI.play; };
   toggle.hidden = false; get.hidden = false; label();
   toggle.addEventListener('click', () => {
     const here = $$(':scope > section').filter(s => s.getBoundingClientRect().top <= vh * .4).pop(), on = root.classList.toggle('mo');

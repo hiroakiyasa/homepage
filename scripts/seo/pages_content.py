@@ -115,14 +115,6 @@ PAGES = {
         title='アプリ一覧｜学習・車旅・動画作成・通訳・AI英会話のiPhoneアプリ' + B,
         desc='受験と資格の学習、車旅の場所探し、ナレーション付き動画の作成、オフライン通訳、AI英会話など、TrailFusion AIが開発したアプリの一覧です。どれも無料でダウンロードできます。',
         raw=[('<div class="legacy">', '<p class="center" style="margin:36px 0 48px"><a class="btn btn-sub" href="/real-mochi/">体を持つ「リアルもち」を見る（開発中・2027年発売予定）</a></p>')]),
-    'en/reelmake.html': dict(
-        title='Reel Make | AI Photo to Video Maker with Narration and Captions' + C,
-        desc='Reel Make turns photos and short clips into a vertical video with an AI script, narration, captions and music. Free exports run up to 30 seconds, on iPhone and iPad.',
-        blocks=[(MORE, [('h2', 'Questions about making videos from photos'), ('faq', [
-            ('Can I make a video from photos only?', 'Yes. Pick a few photos and the app orders them, writes a script, adds narration and captions, and exports a vertical 9:16 video.'),
-            ('Do I need to record my own voice?', 'No. Choose one of up to 60 multilingual voices and set the tone and speed. You can preview the voice before export.'),
-            ('Is Reel Make free?', 'It is free to download, and free exports run up to 30 seconds. Pro exports up to 45 seconds in 1080p without a watermark, and MAX up to 90 seconds. Both are auto-renewing subscriptions.'),
-            ('Will it post to my accounts by itself?', 'No. Direct posting and scheduling work only if you choose to connect a social account.')])])]),
     'en/voicelink.html': dict(
         title='VoiceLink AI Translator | Offline Live Interpreter, 20 Languages' + C,
         desc='VoiceLink translates conversations in 20 languages entirely on your iPhone or iPad. After a one-time download it works offline, and microphone interpreting is free. No account and no ads.',
@@ -184,4 +176,4 @@ HOME_RATINGS = ['fp-quest.html', 'wood-golem.html', 'hacking-timer.html']
 # Pages whose first screen waited for the font list (about 200 KB). The text shows in the system font first, as display=swap already allowed.
 LATE_FONTS = ['camping.html', 'travel/index.html', 'car-concierge.html', 'reelmake.html']
 # Pages whose words live in their own build scripts.
-IDS_ONLY = ['car-concierge.html', 'word-blaster.html', 'reelmake.html', 'voicelink.html', 'buddytalk.html', 'about/index.html', 'en/quest/index.html', 'drive-routes/list/index.html']
+IDS_ONLY = ['car-concierge.html', 'word-blaster.html', 'reelmake.html', 'en/reelmake.html', 'voicelink.html', 'buddytalk.html', 'about/index.html', 'en/quest/index.html', 'drive-routes/list/index.html']

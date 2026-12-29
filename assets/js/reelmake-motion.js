@@ -2,8 +2,12 @@
 /* Reel Make page. No dependencies. The scroll is never taken over: pinned scenes are position:sticky and this file turns the
    scroll position into transforms, classes and clip-paths. One rAF loop, asleep when nothing on screen needs it. */
 (() => {
-  const root = document.documentElement, main = document.querySelector('.rm'), CLIPS = window.RM_CLIPS;
-  if (!main || !CLIPS) return;
+  const root = document.documentElement, main = document.querySelector('.rm'), data = main && main.querySelector('[data-page]');
+  if (!data) return;
+  // The words come from the page: scripts/reelmake/build.py writes them in the page's language.
+  const PAGE = JSON.parse(data.textContent), CLIPS = PAGE.clips;
+  // Chinese and Japanese are typed letter by letter; other languages word by word, so joined scripts stay joined.
+  const pieces = text => PAGE.letters ? [...text] : text.match(/\s*\S+\s*/g) || [];
   const $ = (s, p = main) => p.querySelector(s), $$ = (s, p = main) => [...p.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, span = (v, a, b) => clamp((v - a) / (b - a));
   const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out = t => 1 - Math.pow(1 - t, 3);
@@ -34,7 +38,7 @@
     start(pos) { return this.order.slice(0, pos).reduce((s, k) => s + CLIPS[k][0], 0); }
     words(c) {
       if (c === this.shown) return; this.shown = c; this.lit = -1;
-      this.cap.replaceChildren(...CLIPS[c][1].split('|').map(l => { const s = document.createElement('span'); s.append(...[...l].map(ch => Object.assign(document.createElement('i'), { textContent: ch }))); return s; }));
+      this.cap.replaceChildren(...CLIPS[c][1].split('|').map(l => { const s = document.createElement('span'); s.append(...pieces(l).map(ch => Object.assign(document.createElement('i'), { textContent: ch }))); return s; }));
       this.chars = $$('i', this.cap); this.pop();
     }
     draw(t) {
@@ -103,7 +107,7 @@
   /* ---------- bench: order. Drag, arrow keys, or the two buttons ---------- */
   const list = $('[data-order]'), items = () => $$('li', list); let sel = null, drag = null;
   const number = () => {
-    items().forEach((li, i) => { $('b', li).textContent = i + 1; const b = $('button', li); b.setAttribute('aria-label', `${b.getAttribute('aria-label').split('。')[0]}。${i + 1}番目`); });
+    items().forEach((li, i) => { $('b', li).textContent = i + 1; const b = $('button', li); b.setAttribute('aria-label', `${i + 1}. ${b.dataset.alt}`); });
     bench.order = items().map(li => +li.dataset.k);
   };
   const glide = change => {  // the others slide over from where they were
@@ -147,13 +151,13 @@
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
 
   /* ---------- voice pace ---------- */
-  const LINES = ['石窯の中で、皮がぱちぱち。', '石窯の中で、皮がぱちぱちと音を立てはじめました。', '石窯の中で、皮がぱちぱちと音を立てはじめました。香ばしい匂いが、通りの向こうまで届きます。'];
+  const LINES = PAGE.lines;
   const line = $('[data-line]'); let reading = 0, pace = 1;
   const read = n => {
     pace = n; clearInterval(reading); line.textContent = LINES[n]; $('.rm-bars').style.setProperty('--sp', [.65, 1, 1.7][n]);
     if (!moving()) return;
-    line.replaceChildren(...[...LINES[n]].map(c => Object.assign(document.createElement('i'), { textContent: c }))); const ch = [...line.children]; let i = 0;
-    reading = setInterval(() => { if (i >= ch.length) clearInterval(reading); else ch[i++].className = 'k'; }, [150, 100, 62][n]);
+    line.replaceChildren(...pieces(LINES[n]).map(c => Object.assign(document.createElement('i'), { textContent: c }))); const ch = [...line.children]; let i = 0;
+    reading = setInterval(() => { if (i >= ch.length) clearInterval(reading); else ch[i++].className = 'k'; }, [150, 100, 62][n] * (PAGE.letters ? 1 : 2.4));
   };
   $$('[data-speed]').forEach(b => b.addEventListener('click', () => { pressed('[data-speed]', b); read(+b.dataset.speed); tried('pace'); }));
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); read(pace); } }, { threshold: .7 }).observe(line);
@@ -162,8 +166,9 @@
   $$('[data-ratio]').forEach(b => b.addEventListener('click', () => { pressed('[data-ratio]', b); $('[data-frame]').dataset.r = b.dataset.ratio; tried('ratio'); }));
 
   /* ---------- film of screens: native scrolling ---------- */
-  const film = $('[data-film]'), figs = $$('figure', film); $('.rm-nav').hidden = false;
-  const step = d => film.scrollBy({ left: d * (figs[1].offsetLeft - figs[0].offsetLeft) * (innerWidth > 1000 ? 2 : 1), behavior: moving() ? 'smooth' : 'instant' });
+  const film = $('[data-film]'), figs = $$('figure', film), arrows = $('.rm-nav');
+  const fits = () => arrows.hidden = film.scrollWidth <= film.clientWidth + 1; fits(); addEventListener('resize', fits); addEventListener('load', fits);
+  const step = d => film.scrollBy({ left: d * Math.abs(figs[1].offsetLeft - figs[0].offsetLeft) * (innerWidth > 1000 ? 2 : 1), behavior: moving() ? 'smooth' : 'instant' });
   $$('[data-go]').forEach(b => b.addEventListener('click', () => step(+b.dataset.go)));
   film.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
 
@@ -171,6 +176,8 @@
   const dock = $('[data-dock]'), segs = $$('[data-seg]'), nav = $('[data-segs]'), code = $('[data-code]'), TRACKS = ['#ff2d68', '#ffe14d', '#3ce0a0', '#b98cff'];
   const links = segs.map((s, i) => { const a = document.createElement('a'), l = document.createElement('span'); a.href = '#' + s.id; a.style.setProperty('--c', TRACKS[i % 4]); l.textContent = s.dataset.seg; a.append(document.createElement('i'), l); return a; });
   const head = document.createElement('u'); nav.append(...links, head); dock.hidden = false;
+  // Section names that do not fit are left out altogether rather than shown half.
+  const fitDock = () => { dock.classList.remove('bare'); dock.classList.toggle('bare', links.some(a => a.lastChild.scrollWidth > a.clientWidth)); };
 
   /* ---------- measuring ---------- */
   const sb = $('[data-pin=build]'), sd = $('[data-pin=depth]'), pin = $('.rm-pin', sb), prints = $$('[data-print]'), slots = $$('.rm-tk.v li i', sb), caps = $$('.rm-tk.t li', sb), svgN = $('.rm-tk.n svg'), svgM = $('.rm-tk.m svg');
@@ -234,7 +241,7 @@
     segs.forEach((s, i) => { const [t, h] = box.get(s), o = y >= total - 2 ? 1 : clamp((mid - t) / h); setO(links[i], o); if (mid >= t || y >= total - 2) { at = i; u = o; } });
     links.forEach((a, i) => { if (a.classList.contains('now') !== (i === at)) { a.classList.toggle('now', i === at); if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
     head.style.transform = `translateX(${(links[at].offsetLeft + links[at].offsetWidth * u).toFixed(1)}px)`;
-    const txt = `00:${String(Math.round(clamp(y / total) * 30)).padStart(2, '0')}`; if (code.textContent !== txt) code.textContent = txt;
+    const txt = `00:${String(Math.round(clamp(y / total) * 15)).padStart(2, '0')}`; if (code.textContent !== txt) code.textContent = txt;
   }
   function scenes(y) {
     if (near(sb, y)) drawBuild(part(sb, y));
@@ -253,7 +260,7 @@
     clearInterval(reading); line.textContent = LINES[pace];
   };
   const refresh = () => {
-    measure(); pos = scrollY;
+    fitDock(); measure(); pos = scrollY;
     if (moving()) { scenes(pos); hero.draw(hero.t); bench.draw(bench.t); wake(); } else { still(); drawDock(pos); }
   };
   let soon = 0, lastW = innerWidth;
@@ -261,7 +268,7 @@
   addEventListener('load', refresh); new ResizeObserver(() => { measure(); drawDock(pos); }).observe(main);
 
   /* ---------- motion switch: shared with the home page ---------- */
-  const toggle = $('[data-motion]'), label = () => { $('span', toggle).textContent = moving() ? '動きを止める' : '動かす'; };
+  const toggle = $('[data-motion]'), label = () => { $('span', toggle).textContent = moving() ? PAGE.stop : PAGE.play; };
   label();
   toggle.addEventListener('click', () => {
     const here = segs.filter(s => s.getBoundingClientRect().top <= vh * .4).pop(), on = root.classList.toggle('mo');

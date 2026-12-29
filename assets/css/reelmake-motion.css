@@ -1,14 +1,6 @@
 /* Reel Make page: the page is an edit timeline and the scroll position is its playhead. Layered over brand.css.
    html.mo = motion allowed; html.ready = reelmake-motion.js is running. Without them everything is visible and still. */
 @font-face { font-family: 'rm-dela'; src: url(/assets/reelmake-motion/dela.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-shippori'; src: url(/assets/reelmake-motion/shippori.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-potta'; src: url(/assets/reelmake-motion/potta.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-hachi'; src: url(/assets/reelmake-motion/hachi.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-rampart'; src: url(/assets/reelmake-motion/rampart.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-oldmincho'; src: url(/assets/reelmake-motion/oldmincho.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-mplus'; src: url(/assets/reelmake-motion/mplus.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-klee'; src: url(/assets/reelmake-motion/klee.woff) format('woff'); font-display: swap; }
-@font-face { font-family: 'rm-maru'; src: url(/assets/reelmake-motion/maru.woff) format('woff'); font-display: swap; }
 :root {
   --rm-ink: #07091a; --rm-panel: #121736; --rm-line: #2a3470; --rm-dim: #aab3da; --rm-white: #f5f7ff;
   --rm-pink: #ff2d68; --rm-yellow: #ffe14d; --rm-mint: #3ce0a0; --rm-violet: #b98cff; --rm-desk: #e9e6df;
@@ -247,7 +239,7 @@ html { scroll-padding-top: 90px; }
 .br .rm .rm-lens h3 { font: 400 28px/1.2 var(--rm-show); } .br .rm .rm-lens p { font: 700 15px/1.7 var(--body); }
 .rm-lens p span { display: block; } .rm-len { position: relative; height: 76px; width: calc(var(--s) / 90 * 100%); }
 .rm-len > i { position: absolute; inset: 0; display: flex; gap: 3px; } .rm-len u { flex: 1; border-radius: 5px; background: var(--rm-mint); } .rm-lens li:nth-child(2) u { background: var(--rm-pink); } .rm-lens li:nth-child(3) u { background: var(--rm-violet); }
-.rm-len > b { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; padding: 0 14px 0 16px; background: var(--b, var(--rm-mint)); border-radius: 5px; font: 400 32px/1 var(--rm-show); color: #07091a; } .rm-lens li:nth-child(2) { --b: var(--rm-pink); } .rm-lens li:nth-child(3) { --b: var(--rm-violet); } .rm-len small { font-size: .55em; margin-left: 3px; }
+.rm-len > b { position: absolute; inset-inline-start: 0; top: 0; height: 100%; display: flex; align-items: center; padding: 0 14px 0 16px; background: var(--b, var(--rm-mint)); border-radius: 5px; font: 400 32px/1 var(--rm-show); color: #07091a; } .rm-lens li:nth-child(2) { --b: var(--rm-pink); } .rm-lens li:nth-child(3) { --b: var(--rm-violet); } .rm-len small { font-size: .55em; margin-left: 3px; }
 .mo.ready .rm-lens .rm-len { clip-path: inset(0 100% 0 0); transition: clip-path 1.5s var(--rm-io); } .mo.ready .rm-lens li:nth-child(1) .rm-len { transition-duration: .7s; } .mo.ready .rm-lens li:nth-child(2) .rm-len { transition-duration: 1s; } .mo.ready .rm-lens.in .rm-len { clip-path: inset(0); }
 
 /* ---- questions ---- */
@@ -331,3 +323,52 @@ body:has(.rm-dock:not([hidden])) .br-footer { padding-bottom: calc(var(--rm-dock
 @media (max-height: 760px) and (min-width: 721px) { .br .rm .rm-catch { font-size: clamp(33px, 4.2vw, 54px); } .rm-tk.v li { height: 50px; } .mo.ready .rm-build .rm-mon { --mw: calc((100svh - var(--rm-h) - var(--rm-dock) - 246px) * .5625); } .mo.ready .rm-script { font-size: 12.5px; } .mo.ready .rm-script li { padding: 4px 0 4px 14px; } }
 @media (min-width: 1500px) { .mo.ready .rm-depth-note { right: calc(50% - 710px); } }
 html:not(.ready) .rm-tabs { display: none; } html:not(.ready) .rm-send .rm-ticks { margin-top: 26px; }
+
+/* ---- other languages: the heading font only holds Japanese and English letters, and lines run longer ---- */
+.rm-dock.bare nav a span { display: none; }
+.rm-dock.bare nav > u::before { top: 17px; }
+.br .rm .rm-for { font: 700 13px/1.5 var(--body); opacity: .82; }
+.br .rm .rm-note { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--rm-yellow); font-size: 13px; line-height: 1.7; max-width: 34em; }
+.rm-use { padding: clamp(60px, 9vw, 110px) 0 clamp(30px, 5vw, 60px); }
+.rm-uses { list-style: none; margin: clamp(24px, 3.4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rm-uses li { background: var(--rm-panel); border: 1px solid var(--rm-line); border-radius: 18px; padding: 22px 24px; }
+.br .rm .rm-uses h3 { font: 900 19px/1.5 var(--round); color: var(--rm-yellow); margin: 0 0 8px; }
+.br .rm .rm-uses p { font-size: 14.5px; line-height: 1.85; color: var(--rm-dim); }
+.br .rm .rm-lens p .rm-price { margin-top: 4px; color: var(--rm-yellow); }
+.rm-ticks li { padding-left: 0; padding-inline-start: 32px; } .rm-ticks li::before { left: auto; inset-inline-start: 3px; }
+.rm-faq summary { padding-inline-end: 40px; } .rm-faq summary::after { right: auto; inset-inline-end: 6px; }
+.rm-id small { margin-left: 0; margin-inline-start: 8px; }
+.rm-move button, .rm-seg button, .rm-tabs button, .rm-pick button { overflow-wrap: anywhere; hyphens: auto; }
+.rm:not(:lang(ja)):not(:lang(en)) { --rm-show: var(--round), system-ui, sans-serif; }
+html:not(:lang(ja)) .br .rm :is(h2, .rm-catch, .rm-steps b) { font-weight: 800; }
+html:lang(en) .br .rm :is(h2, .rm-catch, .rm-steps b) { font-weight: 400; }
+html:not(:lang(ja)):not(:lang(zh)) .br .rm h2 { font-size: clamp(27px, 3.5vw, 48px); overflow-wrap: break-word; }
+html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-catch { font-size: clamp(29px, 3.5vw, 50px); line-height: 1.36; white-space: normal; text-wrap: balance; }
+html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-build h2 { font-size: clamp(21px, 2.3vw, 34px); }
+html.mo.ready:not(:lang(ja)):not(:lang(zh)) .rm-steps { height: 190px; }
+html:not(:lang(ja)):not(:lang(zh)) .rm-tl { --lab: 62px; }
+html:not(:lang(ja)) .rm-tk > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; padding-right: 3px; }
+html:lang(zh-Hans) .rm { font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; }
+html:lang(zh-Hant) .rm { font-family: 'PingFang TC', 'Noto Sans TC', sans-serif; }
+html:lang(ko) .br .rm :is(h2, h3, p, li, summary, .rm-catch) { word-break: keep-all; overflow-wrap: break-word; }
+html:lang(th) .br .rm :is(h2, .rm-catch), html:lang(hi) .br .rm :is(h2, .rm-catch), html:lang(ne) .br .rm :is(h2, .rm-catch), html:lang(ar) .br .rm :is(h2, .rm-catch) { line-height: 1.55; }
+@media (max-width: 900px) { .rm-uses { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-catch { font-size: clamp(27px, 7.8vw, 40px); }
+  html:not(:lang(ja)):not(:lang(zh)) .br .rm .rm-build h2 { font-size: 19px; }
+  html.mo.ready:not(:lang(ja)):not(:lang(zh)) .rm-steps { height: 112px; }
+  html:not(:lang(ja)):not(:lang(zh)) .rm-tl { --lab: 46px; }
+  .rm-move button { white-space: normal; }
+  html:not(:lang(ja)):not(:lang(zh)) .rm-send h2 { font-size: 25px; }
+  html:not(:lang(ja)) .rm-seg { flex-wrap: wrap; }
+  html:not(:lang(ja)) .rm-seg button { white-space: normal; line-height: 1.2; }
+}
+.br .rm .rm-voice h2 mark { background: none; color: inherit; font-size: 1.7em; }
+.rm-send-grid > * { min-width: 0; }
+/* the shared footer: long Russian and Ukrainian words must not widen the page */
+.br-footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
+/* other languages can wrap inside the marked line: keep it one box so the reveal shows all of it */
+html:not(:lang(ja)) .br .rm .rm-catch mark { display: inline-block; }
+.br .rm .rm-faq p a { display: inline-block; min-height: 44px; line-height: 44px; color: inherit; text-decoration: underline; }
+.rm-film { justify-content: safe center; }
+.rm-nav[hidden] { display: none; }

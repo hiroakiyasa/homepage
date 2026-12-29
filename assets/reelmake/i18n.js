@@ -342,6 +342,8 @@
   }
 
   function pick() {
+    const asked = new URLSearchParams(location.search).get("lang");  // the app's intro pages link with ?lang=
+    if (asked && UI[asked]) return asked;
     const saved = localStorage.getItem("rm_lang");
     if (saved && UI[saved]) return saved;
     const cands = (navigator.languages || [navigator.language || "en"]);
