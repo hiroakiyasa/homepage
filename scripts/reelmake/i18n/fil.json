@@ -29,7 +29,7 @@
 "langsH":"Script at boses sa 15 wika.",
 "purposeH":"Pumili ng layunin,\nsusunod ang timpla.","purposeLead":"Isa sa sampung layunin ang magtatakda ng font, galaw at musika.",
 "purposes":["Alaala|Serif at malumanay na musika","Pagkain at café|Makapal na sticker caption at zoom","Alaga at bata|Makulit na letra at masayang musika","Party|Neon na caption at flash","Hamon|Malalaking salitang biglang pumapasok","Luho|Eleganteng serif at dissolve","Paano gawin|Mahahalagang salita sa may kulay na banda","Tanawin|Sulat-kamay at tahimik na musika","Bagong produkto|Malaking letra at mabibilis na cut","Daily vlog|Letrang parang sulat-kamay at pan"],
-"screensH":"Pumili, ayusin, maghintay.","prev":"Naunang screen","next":"Susunod na screen","screensAlt":"Mga screen ng app. I-scroll pagilid","screensNote":"Totoong screen ng app (sa English). Halimbawa ang litrato, teksto at progreso.",
+"screensH":"Pumili, ayusin, maghintay.","prev":"Naunang screen","next":"Susunod na screen","screensAlt":"Mga screen ng app. I-scroll pagilid","screensNote":"Totoong screen ng app (sa English). Halimbawa ang litrato at teksto.",
 "screens":["Magdagdag ng media|Hanggang 25 litrato at clip","I-edit ang script|Narasyon at caption kada eksena","Tapusin|Pumili ng caption, boses at galaw, saka i-export"],
 "sendH":"Sukat ayon sa\npagpo-postan.","ratioAlt":"Sukat ng video","ratios":["Patayo 9:16","Feed 4:5","Pahiga 16:9"],"frameAlt":"Litrato ng tinapay sa istante na na-crop sa napiling sukat",
 "ticks":["I-save sa device at i-share sa ibang app","Kopyahin ang post para sa bawat social (Pro, MAX)","Ikonekta ang account para mag-post o mag-iskedyul (Pro, MAX)"],

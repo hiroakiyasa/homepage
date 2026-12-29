@@ -29,7 +29,7 @@
 "langsH":"Szöveg és hang 15 nyelven.",
 "purposeH":"Válassz célt,\na hangulat jön vele.","purposeLead":"Tíz cél egyikével a betű, a mozgás és a zene összeáll.",
 "purposes":["Emlékek|Talpas betű, lágy zene","Étel és kávézó|Vastag matricafelirat és zoom","Kisállat és gyerek|Játékos betű, vidám zene","Buli|Neonfelirat és villanások","Kihívás|Nagy betűk, amelyek berobbannak","Luxus|Elegáns betű és áttűnés","Útmutató|Kulcsszavak színes sávon","Táj|Kézírás és csendes zene","Új termék|Nagy betűk és gyors vágások","Napi vlog|Kézírásos hatás és oldalsó mozgás"],
-"screensH":"Válassz, javíts, várj.","prev":"Előző képernyő","next":"Következő képernyő","screensAlt":"Az app képernyői. Görgess oldalra","screensNote":"Valódi képernyők az appból (angolul). A fotók, szövegek és a folyamat minták.",
+"screensH":"Válassz, javíts, várj.","prev":"Előző képernyő","next":"Következő képernyő","screensAlt":"Az app képernyői. Görgess oldalra","screensNote":"Valódi képernyők az appból (angolul). A fotók és a szövegek minták.",
 "screens":["Anyag hozzáadása|Legfeljebb 25 fotó és klip","Szöveg szerkesztése|Narráció és felirat jelenetenként","Utolsó simítás|Felirat, hang, mozgás, majd exportálás"],
 "sendH":"Az arány ahhoz,\nahová kiteszed.","ratioAlt":"A videó képaránya","ratios":["Álló 9:16","Hírfolyam 4:5","Fekvő 16:9"],"frameAlt":"A polcon lévő kenyerek fotója a választott arányra vágva",
 "ticks":["Mentsd a készülékre, és oszd meg más appokba","Másold ki a bejegyzés szövegét hálózatonként (Pro, MAX)","Kapcsolj fiókot a közzétételhez és időzítéshez (Pro, MAX)"],

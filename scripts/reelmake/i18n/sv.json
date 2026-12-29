@@ -29,7 +29,7 @@
 "langsH":"Manus och röster på 15 språk.",
 "purposeH":"Välj ett mål,\nså sitter stämningen.","purposeLead":"Välj ett av tio mål: typsnitt, rörelse och musik hänger ihop.",
 "purposes":["Minnen|Antikva och mjuk musik","Mat och kafé|Fet klistermärkestext och inzoomning","Husdjur och barn|Lekfull stil, glad musik","Festkväll|Neontext och blixtar","Utmaning|Stora ord som slår in","Lyx|Elegant antikva och toningar","Guider|Nyckelord på ett färgband","Natur|Handstil och lugn musik","Ny produkt|Stor text och snabba klipp","Vardagsvlogg|Handskriven stil och sidopanorering"],
-"screensH":"Välj, ändra, vänta.","prev":"Föregående skärm","next":"Nästa skärm","screensAlt":"Appens skärmar. Dra i sidled","screensNote":"Riktiga skärmar ur appen (på engelska). Foton, text och förlopp är exempel.",
+"screensH":"Välj, ändra, vänta.","prev":"Föregående skärm","next":"Nästa skärm","screensAlt":"Appens skärmar. Dra i sidled","screensNote":"Riktiga skärmar ur appen (på engelska). Foton och text är exempel.",
 "screens":["Lägg till material|Upp till 25 foton och klipp","Ändra manuset|Berättartext och textning per scen","Sätt sista handen|Välj textning, röst och rörelse och exportera"],
 "sendH":"Formatet efter\nvar du publicerar.","ratioAlt":"Videoformat","ratios":["Stående 9:16","Flöde 4:5","Liggande 16:9"],"frameAlt":"Ett foto av bröd på hyllor beskuret till valt format",
 "ticks":["Spara i mobilen och dela till andra appar","Kopiera inläggstext per nätverk med ett tryck (Pro, MAX)","Koppla konton för att publicera eller schemalägga (Pro, MAX)"],

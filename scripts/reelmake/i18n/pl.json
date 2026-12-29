@@ -29,7 +29,7 @@
 "langsH":"Scenariusze i głosy w 15 językach.",
 "purposeH":"Wybierz cel,\na klimat się dopasuje.","purposeLead":"Jeden z dziesięciu celów ustala czcionkę, ruch i muzykę.",
 "purposes":["Wspomnienia|Szeryfy i łagodna muzyka","Jedzenie i kawiarnia|Grube napisy-naklejki i zoom","Zwierzaki i dzieci|Wesołe litery i muzyka","Impreza|Neonowe napisy i błyski","Wyzwanie|Wielkie słowa wpadające w kadr","Luksus|Eleganckie szeryfy i przenikanie","Poradnik|Kluczowe słowa na kolorowym pasku","Krajobrazy|Pismo odręczne i spokój","Nowy produkt|Duże litery i szybkie cięcia","Vlog|Litery jak pisane ręcznie i panoramy"],
-"screensH":"Wybierz, popraw, poczekaj.","prev":"Poprzedni ekran","next":"Następny ekran","screensAlt":"Ekrany aplikacji. Przewiń w bok","screensNote":"Prawdziwe ekrany aplikacji (po angielsku). Zdjęcia, teksty i postęp są przykładowe.",
+"screensH":"Wybierz, popraw, poczekaj.","prev":"Poprzedni ekran","next":"Następny ekran","screensAlt":"Ekrany aplikacji. Przewiń w bok","screensNote":"Prawdziwe ekrany aplikacji (po angielsku). Zdjęcia i teksty są przykładowe.",
 "screens":["Dodaj materiały|Do 25 zdjęć i klipów","Popraw scenariusz|Narracja i napisy scena po scenie","Wykończenie|Wybierz napisy, głos i ruch, a potem eksportuj"],
 "sendH":"Format pod\nmiejsce publikacji.","ratioAlt":"Format filmu","ratios":["Pion 9:16","Post 4:5","Poziom 16:9"],"frameAlt":"Zdjęcie chleba na półkach przycięte do wybranego formatu",
 "ticks":["Zapisz na urządzeniu i udostępnij w innych aplikacjach","Kopiuj treść posta dla każdej sieci (Pro, MAX)","Połącz konta, aby publikować i planować (Pro, MAX)"],

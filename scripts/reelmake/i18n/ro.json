@@ -29,7 +29,7 @@
 "langsH":"Scenarii și voci în 15 limbi.",
 "purposeH":"Alege scopul,\natmosfera vine singură.","purposeLead":"Unul dintre cele zece scopuri fixează fontul, mișcarea și muzica.",
 "purposes":["Amintiri|Serif și muzică lină","Mâncare și cafea|Subtitrări groase tip autocolant și zoom","Animale și copii|Litere jucăușe, muzică veselă","Petrecere|Neon și flashuri","Provocare|Cuvinte mari care năvălesc pe ecran","Lux|Serif elegant și fondu","Tutorial|Cuvinte-cheie pe o bandă colorată","Peisaje|Scris de mână și liniște","Produs nou|Litere mari și tăieturi rapide","Vlog zilnic|Stil scris de mână și panoramări"],
-"screensH":"Alegi, corectezi, aștepți.","prev":"Ecranul anterior","next":"Ecranul următor","screensAlt":"Ecranele aplicației. Derulează lateral","screensNote":"Ecrane reale din aplicație (în engleză). Pozele, textele și progresul sunt exemple.",
+"screensH":"Alegi, corectezi, aștepți.","prev":"Ecranul anterior","next":"Ecranul următor","screensAlt":"Ecranele aplicației. Derulează lateral","screensNote":"Ecrane reale din aplicație (în engleză). Pozele și textele sunt exemple.",
 "screens":["Adaugă materiale|Până la 25 de poze și clipuri","Editează scenariul|Narațiune și subtitrări pe scene","Finisează|Alege subtitrări, voce și mișcare, apoi exportă"],
 "sendH":"Formatul după\nlocul publicării.","ratioAlt":"Formatul clipului","ratios":["Vertical 9:16","Feed 4:5","Lat 16:9"],"frameAlt":"Poză cu pâine pe rafturi decupată în formatul ales",
 "ticks":["Salvează pe dispozitiv și trimite în alte aplicații","Copiază textul postării pentru fiecare rețea (Pro, MAX)","Conectează conturile pentru postare sau programare (Pro, MAX)"],

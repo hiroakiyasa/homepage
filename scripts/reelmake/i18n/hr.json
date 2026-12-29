@@ -29,7 +29,7 @@
 "langsH":"Scenariji i glasovi na 15 jezika.",
 "purposeH":"Odaberite cilj,\nugođaj dolazi sam.","purposeLead":"Jedan od deset ciljeva određuje font, pokret i glazbu.",
 "purposes":["Uspomene|Serifni font i nježna glazba","Hrana i kafić|Podebljani titlovi poput naljepnica i zum","Ljubimci i djeca|Razigrana slova, vesela glazba","Tulum|Neonski titlovi i bljeskovi","Izazov|Velike riječi koje ulijeću","Luksuz|Elegantan serif i pretapanje","Upute|Ključne riječi na traci u boji","Krajolik|Rukopis i tiha glazba","Novi proizvod|Velika slova i brzi rezovi","Dnevni vlog|Slova kao rukom pisana i pomaci"],
-"screensH":"Odaberi, popravi, pričekaj.","prev":"Prethodni zaslon","next":"Sljedeći zaslon","screensAlt":"Zasloni aplikacije. Povucite u stranu","screensNote":"Stvarni zasloni aplikacije (na engleskom). Fotografije, tekst i napredak su primjeri.",
+"screensH":"Odaberi, popravi, pričekaj.","prev":"Prethodni zaslon","next":"Sljedeći zaslon","screensAlt":"Zasloni aplikacije. Povucite u stranu","screensNote":"Stvarni zasloni aplikacije (na engleskom). Fotografije i tekst su primjeri.",
 "screens":["Dodajte materijal|Do 25 fotografija i isječaka","Uredite scenarij|Naracija i titlovi po scenama","Dovršite|Odaberite titlove, glas i pokret pa izvezite"],
 "sendH":"Format prema\nmjestu objave.","ratioAlt":"Format videa","ratios":["Okomito 9:16","Objava 4:5","Široko 16:9"],"frameAlt":"Fotografija kruha na policama izrezana u odabrani format",
 "ticks":["Spremite na uređaj i podijelite u druge aplikacije","Kopirajte tekst objave za svaku mrežu (Pro, MAX)","Povežite račune za objavu i zakazivanje (Pro, MAX)"],

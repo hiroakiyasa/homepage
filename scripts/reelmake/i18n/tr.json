@@ -31,7 +31,7 @@
 "purposeH":"Amacı seçin,\nhava kendiliğinden gelsin.","purposeLead":"On amaçtan birini seçince yazı tipi, hareket ve müzik uyumlu olur.",
 "purposes":["Anılar|Serif yazı ve sakin müzik","Yemek & Kafe|Kalın çıkartma altyazı ve yakınlaşma","Evcil Hayvan & Çocuk|Sevimli yazı ve neşeli müzik","Parti & Gece|Neon altyazı ve flaş","Hype & Meydan Okuma|Ekrana çarparak giren büyük yazı","Lüks|Zarif serif ve çözülme","Nasıl Yapılır|Renkli şerit üstünde kilit sözcükler","Manzara & Doğa|El yazısı ve sessiz müzik","Ürün & Tanıtım|Büyük yazı ve hızlı kesmeler","Vlog & Günlük|El yazısı havası ve yana kaydırma"],
 "samples":["O sabah","Eriyen tereyağı","Minik ekmekler","Sadece bu gece","Saat 5’te","Tabak zamanı","İki kez yoğur","Şafakta sokak","Bugün pişti","Her zamanki sabah"],
-"screensH":"Seç, düzelt, bekle.","prev":"Önceki ekran","next":"Sonraki ekran","screensAlt":"Uygulama ekranları. Yana kaydırın","screensNote":"Uygulamanın gerçek ekranları. Fotoğraf, yazı ve ilerleme örnektir.",
+"screensH":"Seç, düzelt, bekle.","prev":"Önceki ekran","next":"Sonraki ekran","screensAlt":"Uygulama ekranları. Yana kaydırın","screensNote":"Uygulamanın gerçek ekranları. Fotoğraf ve yazılar örnektir.",
 "screens":["Medya ekleyin|25’e kadar fotoğraf ve video","Metni düzenleyin|Sahne sahne seslendirme ve altyazı","Son rötuş|Altyazı, ses ve hareketi seçip dışa aktarın"],
 "sendH":"Paylaşacağınız yere\ngöre oran.","ratioAlt":"Video oranı","ratios":["Dikey 9:16","Akış 4:5","Yatay 16:9"],"frameAlt":"Seçilen orana göre kırpılmış raftaki ekmek fotoğrafı",
 "ticks":["Cihaza kaydedip başka uygulamalara aktarın","Her ağ için gönderi metnini kopyalayın (Pro, MAX)","Hesap bağlayıp doğrudan paylaşın veya zamanlayın (Pro, MAX)"],

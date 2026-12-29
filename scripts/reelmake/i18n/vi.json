@@ -31,7 +31,7 @@
 "purposeH":"Chọn mục đích,\nphong cách tự khớp.","purposeLead":"Chọn một trong mười mục đích, phông chữ, chuyển động và nhạc được phối sẵn.",
 "purposes":["Kỷ niệm|Chữ có chân và nhạc êm","Ẩm thực & Café|Phụ đề đậm kiểu nhãn dán và phóng to","Thú cưng & Trẻ em|Chữ ngộ nghĩnh và nhạc vui","Tiệc & Đêm|Phụ đề neon và chớp sáng","Hype & Thử thách|Chữ lớn ập vào màn hình","Sang trọng|Chữ thanh lịch và hòa cảnh","Hướng dẫn|Từ khóa trên dải màu","Cảnh đẹp & Thiên nhiên|Chữ viết tay, nhạc tĩnh","Sản phẩm & Quảng bá|Chữ lớn và chuyển cảnh nhanh","Vlog & Hằng ngày|Chữ kiểu viết tay và lia ngang"],
 "samples":["Sáng hôm ấy","Bơ tan chảy","Bánh nhỏ xinh","Chỉ tối nay","Hẹn 5 giờ","Giờ thưởng thức","Nhồi hai lần","Phố lúc rạng đông","Mới ra lò","Sáng như mọi ngày"],
-"screensH":"Chọn, sửa, rồi chờ.","prev":"Màn hình trước","next":"Màn hình sau","screensAlt":"Màn hình ứng dụng. Vuốt ngang","screensNote":"Màn hình thật của ứng dụng. Ảnh, chữ và tiến độ là mẫu.",
+"screensH":"Chọn, sửa, rồi chờ.","prev":"Màn hình trước","next":"Màn hình sau","screensAlt":"Màn hình ứng dụng. Vuốt ngang","screensNote":"Màn hình thật của ứng dụng. Ảnh và chữ là mẫu.",
 "screens":["Thêm tư liệu|Tối đa 25 ảnh và clip","Sửa kịch bản|Lời đọc và phụ đề từng cảnh","Hoàn thiện|Chọn phụ đề, giọng, chuyển động rồi xuất"],
 "sendH":"Đăng ở đâu,\nchọn khung đó.","ratioAlt":"Tỷ lệ video","ratios":["Dọc 9:16","Bảng tin 4:5","Ngang 16:9"],"frameAlt":"Ảnh bánh trên kệ được cắt theo tỷ lệ đã chọn",
 "ticks":["Lưu vào máy và chia sẻ sang ứng dụng khác","Sao chép bài viết cho từng mạng xã hội (Pro, MAX)","Liên kết tài khoản để đăng hoặc hẹn giờ (Pro, MAX)"],

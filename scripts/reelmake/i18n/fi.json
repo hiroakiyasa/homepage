@@ -29,7 +29,7 @@
 "langsH":"Käsikirjoitus ja äänet 15 kielellä.",
 "purposeH":"Valitse tavoite,\ntunnelma seuraa.","purposeLead":"Valitse yksi kymmenestä tavoitteesta: fontti, liike ja musiikki sopivat yhteen.",
 "purposes":["Muistot|Päätteellinen fontti, pehmeä musiikki","Ruoka ja kahvila|Lihavat tarratekstit ja zoomaus","Lemmikit ja lapset|Leikkisä fontti, iloinen musiikki","Juhlailta|Neontekstit ja välähdykset","Haaste|Suuret sanat, jotka iskeytyvät ruutuun","Ylellisyys|Tyylikäs fontti ja häivytykset","Ohje|Avainsanat värinauhalla","Maisemat|Käsiala ja rauhallinen musiikki","Uutuustuote|Suuri teksti ja nopeat leikkaukset","Arkivlogi|Käsinkirjoitettu tyyli ja sivupanorointi"],
-"screensH":"Valitse, korjaa, odota.","prev":"Edellinen näyttö","next":"Seuraava näyttö","screensAlt":"Sovelluksen näytöt. Vieritä sivulle","screensNote":"Sovelluksen oikeat näytöt (englanniksi). Kuvat, tekstit ja edistyminen ovat esimerkkejä.",
+"screensH":"Valitse, korjaa, odota.","prev":"Edellinen näyttö","next":"Seuraava näyttö","screensAlt":"Sovelluksen näytöt. Vieritä sivulle","screensNote":"Sovelluksen oikeat näytöt (englanniksi). Kuvat ja tekstit ovat esimerkkejä.",
 "screens":["Lisää aineisto|Enintään 25 kuvaa ja pätkää","Muokkaa tekstiä|Selostus ja tekstitys kohtaus kerrallaan","Viimeistele|Valitse tekstitys, ääni ja liike ja vie video"],
 "sendH":"Muoto sen mukaan,\nminne julkaiset.","ratioAlt":"Videon kuvasuhde","ratios":["Pysty 9:16","Syöte 4:5","Vaaka 16:9"],"frameAlt":"Hyllyleivistä otettu kuva valittuun muotoon rajattuna",
 "ticks":["Tallenna laitteelle ja jaa muihin sovelluksiin","Kopioi julkaisuteksti kullekin kanavalle (Pro, MAX)","Yhdistä tilit julkaisua ja ajastusta varten (Pro, MAX)"],
