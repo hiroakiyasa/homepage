@@ -62,7 +62,7 @@ def index():
         rows += (f'<li data-for="{" ".join(a["for"])}" style="--c:{a["color"]}"><a href="#{a["id"]}">{icon(a)}<span class="i-name"><strong>{a["name"]}</strong><small>{a["os"]}</small></span>'
                  f'<span class="i-line">{a["line"]}</span><b class="i-does">{a["does"]}</b></a></li>')
     return f'''<section class="idx" id="apps"><div class="br-wrap"><div class="idx-head"><h2>いま、なにをしたい？</h2><div class="want" role="group" aria-label="目的でしぼる" hidden>{chips}</div></div>
-<ol class="idx-list">{rows}</ol><p class="idx-note"><span data-want-out role="status"></span>公開数と評価は{DATE_JA}時点の App Store（日本）。<a href="/apps.html">以前の単科アプリもふくむ一覧・規約・サポート</a>・ページ更新 <time datetime="2026-12-29">2026年12月29日</time></p></div></section>'''
+<ol class="idx-list">{rows}</ol><p class="idx-note"><span data-want-out role="status"></span>公開数と評価は{DATE_JA}時点の App Store（日本）。<a href="/apps.html">以前の単科アプリもふくむ一覧・規約・サポート</a>・ページ更新 <time datetime="2026-12-31">2026年12月31日</time></p></div></section>'''
 
 
 # ---------------------------------------------------------------- one scene per app
@@ -107,8 +107,8 @@ def s_quest():
 def s_emaki():
     a = BY['emaki']
     points = ''.join(f'<li data-rise style="--i:{i}"><b>{h}</b>{t}</li>' for i, (h, t) in enumerate(a['points']))
-    body = f'''<div class="copy"><h2 id="h-emaki" data-rise><span class="app">{icon(a)}<span>{a["name"]}<small class="soon-tag">まもなく公開</small></span></span>{a["title"]}</h2><p class="who" data-rise>{a["who"]}</p>
-<ul class="points">{points}</ul><div class="go"><a class="more" href="{a["href"]}">全日本絵巻の世界を見る <i aria-hidden="true">→</i></a></div><p class="os">{a["note"]}</p></div>'''
+    body = f'''<div class="copy"><h2 id="h-emaki" data-rise><span class="app">{icon(a)}<span>{a["name"]}{rating(a["slug"])}</span></span>{a["title"]}</h2><p class="who" data-rise>{a["who"]}</p>
+<ul class="points">{points}</ul><div class="go"><a class="more" href="{a["href"]}">全日本絵巻の世界を見る <i aria-hidden="true">→</i></a>{stores(a, "home-scene")}</div><p class="os">{a["note"]}</p></div>'''
     show = f'''<div class="show">{eras.maps("ph-emaki")}<figure class="war-card">{eras.battle()}<figcaption>川中島の戦い（1561年）</figcaption></figure>{eras.tabs()}{eras.years()}</div>'''
     return scene('emaki', eras.worlds(), show, body).replace('data-scene="emaki"', 'data-scene="emaki" data-eras')
 
@@ -236,7 +236,7 @@ def structured(text):
              'downloadUrl': [f'https://apps.apple.com/jp/app/id{a["apple"]}'] + ([f'https://play.google.com/store/apps/details?id={a["google"]}'] if a.get('google') else [])}}
             for i, a in enumerate(x for x in APPS + SMALL if x.get('apple'))]
     graph = [org, {'@type': 'WebSite', '@id': BASE + '/#site', 'name': 'TrailFusion AI', 'url': BASE + '/', 'inLanguage': 'ja', 'publisher': {'@id': BASE + '/#org'}},
-             {'@type': 'WebPage', '@id': BASE + '/#webpage', 'url': BASE + '/', 'name': TITLE, 'description': DESC, 'inLanguage': 'ja', 'dateModified': '2026-12-29', 'isPartOf': {'@id': BASE + '/#site'}, 'about': {'@id': BASE + '/#org'}, 'mainEntity': {'@id': BASE + '/#apps'}},
+             {'@type': 'WebPage', '@id': BASE + '/#webpage', 'url': BASE + '/', 'name': TITLE, 'description': DESC, 'inLanguage': 'ja', 'dateModified': '2026-12-31', 'isPartOf': {'@id': BASE + '/#site'}, 'about': {'@id': BASE + '/#org'}, 'mainEntity': {'@id': BASE + '/#apps'}},
              {'@type': 'ItemList', '@id': BASE + '/#apps', 'name': 'TrailFusion AI のアプリ', 'numberOfItems': len(apps), 'itemListElement': apps},
              {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'<[^>]+>', '', a)}} for q, a in FAQ]}]
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>'
