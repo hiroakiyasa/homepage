@@ -113,6 +113,7 @@ try:
                     page, pending_requests = tracked_page(ctx, js)
                     page.set_viewport_size({'width': width, 'height': 900})
                     label = f'{engine} {route} {width}px'
+                    print(label + ' navigation', flush=True)
                     try:
                         res = page.goto(origin + route, wait_until='load')
                     except Exception:
@@ -132,7 +133,19 @@ try:
                         check(row.count() == 5 and all(row.nth(i).is_visible() for i in range(5)) and page.locator('.tf-social-quick').count() == 0,
                               label + ' five SNS logos in the footer, no floating menu')
                     page.locator('img').evaluate_all('(i)=>i.forEach(x=>x.loading="eager")')
-                    page.evaluate('Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))')
+                    print(label + ' image decode', flush=True)
+                    # A hung decode must fail the check, not consume the whole job
+                    # or silently bypass image validation. Keep the naturalWidth
+                    # and all other assertions below unchanged.
+                    page.evaluate('''() => {
+                        let timer;
+                        return Promise.race([
+                            Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))),
+                            new Promise((_, reject)=>{timer=setTimeout(
+                                ()=>reject(new Error('Image decode exceeded 60 seconds')), 60000)})
+                        ]).finally(()=>clearTimeout(timer));
+                    }''')
+                    print(label + ' layout checks', flush=True)
                     st = page.evaluate('''()=>({o:document.documentElement.scrollWidth>innerWidth+1,
                         b:[...document.images].filter(i=>!i.naturalWidth&&i.src.startsWith(location.origin)).map(i=>i.getAttribute('src')),
                         h:document.querySelectorAll('h1').length})''')

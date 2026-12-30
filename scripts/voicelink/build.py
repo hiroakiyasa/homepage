@@ -17,10 +17,10 @@ HERE = ROOT / 'scripts/voicelink'
 A = '/assets/voicelink-motion'
 ORIGIN = 'https://trailfusionai.com'
 V = '20261229-3'
-UPDATED = '2026-12-29'
+UPDATED = '2026-12-30'
 # The one switch for what arrives with 2.1.0. Set it to True once Apple has approved that version, then run this file again.
 # While False, the sentences in ONLY_210 appear nowhere (page, structured data, llms files) and the version shown is 2.0.1.
-RELEASED_210 = False
+RELEASED_210 = True
 VERSION = '2.1.0' if RELEASED_210 else '2.0.1'
 ONLY_210 = ('subs.trial', 'memo.trial', 'plan.trial', 'notes.speechTold', 'faq.device.told', 'faq.trial.q', 'faq.trial.a', 'faq.data.q', 'faq.data.a')
 # Japan's App Store rating, read on 2026-12-29. Shown on the Japanese page only; other countries have their own numbers.

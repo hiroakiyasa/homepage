@@ -86,10 +86,10 @@ def facts() -> str:
 ## Japanese Quest and English Quest
 Two language courses inside the Gokaku! Quest app. English explanations are supported, but content, audio and purchase options vary by course, OS and version. The entrance-exam and certification courses are in Japanese. Details: {ORIGIN}/en/quest/
 
-## 全日本絵巻の要点（公開準備中・2026-12-29確認）
-- 何のアプリか: 縄文から現代までの日本史を、歴史地図と年表でたどる iPhone・iPad 向けアプリ（Zen Nihon Emaki, a history map and timeline of Japan）。
+## 全日本絵巻の要点（2026-12-31確認）
+- 何のアプリか: 縄文から現代までの日本史を、歴史地図と年表でたどる iPhone・iPad 向けアプリ（Zen Nihon Emaki, a history map and timeline of Japan）。App Store で配信中: https://apps.apple.com/jp/app/id6845878430 （Android版は準備中）。
 - できること: 年を動かすと勢力図が変わる（225の年）、213の合戦を3Dで再現、人物・系図・文化財、近くの史跡、受験508項目の復習。
-- 料金: アプリ内課金あり。地図・全項目・3Dの合戦・語り・クイズは課金なしで使える。課金で増えるのは、端末に保存できる旅の地図のコース数。
+- 料金: ダウンロード無料・アプリ内課金あり。地図・全項目・3Dの合戦・語り・クイズは課金なしで使える。課金で増えるのは、端末に保存できる旅の地図のコース数。
 - 根拠: 自治体や博物館などの公開資料。伝承・推定・異説は事実と分けて表示する。
 - 詳細: {ORIGIN}/zennihon-emaki.html
 

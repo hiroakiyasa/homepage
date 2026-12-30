@@ -7,11 +7,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import eras
 ROOT = Path(__file__).resolve().parents[2]
-RELEASED = ''          # 例 'https://apps.apple.com/jp/app/id6845878430'
+RELEASED = 'https://apps.apple.com/jp/app/id6845878430'      # 2026-12-31 公開
 URL, M, ORG = 'https://trailfusionai.com/zennihon-emaki.html', '/assets/media/jikuu-japan/', 'https://trailfusionai.com/#organization'
 YT, LIST = 'https://www.youtube.com/@VAN_OASIS', 'https://www.youtube.com/playlist?list=PLfBdPV5aDvHo'
 TITLE = '全日本絵巻｜日本史の歴史地図・年表アプリ（勢力図と3D合戦）'
-DESC = '縄文から現代までの日本史を、歴史地図と年表でたどるアプリ。年を指で動かすと勢力図が変わり、関ヶ原や桶狭間など213の合戦を3Dで見られます。城・古墳・文化財・近くの史跡も。iPhone・iPad向けに公開準備中。'
+DESC = '縄文から現代までの日本史を、歴史地図と年表でたどるアプリ。年を指で動かすと勢力図が変わり、関ヶ原や桶狭間など213の合戦を3Dで見られます。城・古墳・文化財・近くの史跡も。iPhone・iPadで無料ダウンロード。'
 esc = html.escape
 
 SHOTS = [('指で年を動かすと、日本の勢力図が変わる画面', '年表と勢力図'), ('関ヶ原の戦いを立体の地形で再現した画面', '3Dの合戦'), ('1570年の領土の移り変わりを語りつきでたどる画面', '領土の移り変わり'),
@@ -23,8 +23,8 @@ FEATURES = [
     ('人物と系図のつながり', '神武天皇から今の天皇までの系図と、人・場所・物・出来事の関係が広がる「つながり図」。武将や文化人を、点でなく線で覚えられます。'),
     ('いま行ける史跡めぐり', '現在地の近くにある史跡を近い順に出し、奈良の旅のコースは語りを聞きながら歩けます。「行った」「行きたい」や写真の記録は、端末の中だけに残ります。'),
     ('学び直しと受験の復習', '3分で読める物語、2人の人生を並べる年表、時代あてクイズ。中学・高校・大学受験で覚える508項目は、まちがえた所が日をあけてもう一度出ます。')]
-SPEC = [('アプリ名', '全日本絵巻（ぜんにほんえまき）／英語表記 Zen Nihon Emaki'), ('種類', '日本史の歴史地図・年表アプリ（教育／旅行）'), ('対応', 'iPhone・iPad（iOS・iPadOS 16.4以降）'), ('公開', '公開準備中。Android版も準備中'), ('言語', '日本語'), ('あつかう時代', '旧石器・縄文から現代まで（合戦は663年の白村江の戦いから1945年まで）'),
-        ('収録数', '3Dの合戦213、戦の一覧1,374件、勢力図の年225、受験の項目508、地域の調査1,744市区町村（2026年12月時点）'), ('料金', 'アプリ内課金あり。地図、すべての項目、3Dの合戦、語り、クイズは課金なしで使えます。課金で増えるのは、旅の地図を端末に保存できるコースの数です'), ('広告・登録', '広告はありません。アカウント登録は不要です'), ('提供者', 'TrailFusion AI（湯浅浩章・名古屋）。App Store の販売元名は hiroaki yuasa')]
+SPEC = [('アプリ名', '全日本絵巻（ぜんにほんえまき）／英語表記 Zen Nihon Emaki'), ('種類', '日本史の歴史地図・年表アプリ（教育／旅行）'), ('対応', 'iPhone・iPad（iOS・iPadOS 16.4以降）'), ('公開', '2026年12月に App Store で公開。Android版は準備中'), ('言語', '日本語'), ('あつかう時代', '旧石器・縄文から現代まで（合戦は663年の白村江の戦いから1945年まで）'),
+        ('収録数', '3Dの合戦213、戦の一覧1,374件、勢力図の年225、受験の項目508、地域の調査1,744市区町村（2026年12月時点）'), ('料金', 'ダウンロード無料・アプリ内課金あり。地図、すべての項目、3Dの合戦、語り、クイズは課金なしで使えます。課金で増えるのは、旅の地図を端末に保存できるコースの数です'), ('広告・登録', '広告はありません。アカウント登録は不要です'), ('提供者', 'TrailFusion AI（湯浅浩章・名古屋）。App Store の販売元名は hiroaki yuasa')]
 FAQ = [
     ('全日本絵巻は、どんなアプリですか？', '縄文から現代までの日本史を、歴史地図と年表でたどるiPhone・iPad向けのアプリです。年を指で動かすと、その年の勢力図に変わり、合戦、人物、文化財、史跡を同じ地図から開けます。'),
     ('戦国時代の勢力図は、年ごとに見られますか？', 'はい。領土が変わった年ごとに見られます。織田・武田・上杉・毛利・島津などの領地がどう動いたかを、理由の短い語りつきで順にたどれます。境は郡を単位にしたおおよその目安です。'),
@@ -33,7 +33,8 @@ FAQ = [
     ('城めぐりや史跡めぐりに使えますか？', '使えます。現在地の近くの史跡を近い順に出します。位置情報は端末の中だけで使い、提供者へは送りません。私有地や非公開の場所もあるため、お出かけ前に所有者や自治体の案内をご確認ください。'),
     ('内容の根拠は何ですか？', '自治体や博物館などの公開資料をもとにし、各項目から元の資料を開けます。伝承、推定、異説は、分かっている事実と分けて表示します。場面の想像図にはAIで描いた絵があり、そのことを画面に書いています。'),
     ('通信がなくても使えますか？', '年表、項目の文章、勢力図は、通信がなくても見られます。合戦の3D、地図の拡大表示には通信が必要です。'),
-    ('いつ公開されますか？', '公開の準備中です。公開したら、このページとYouTubeチャンネルでお知らせします。')]
+    ('どこからダウンロードできますか？', 'iPhone・iPadは、App Storeから無料でダウンロードできます。このページの「App Storeでダウンロード」から開けます。地図、3Dの合戦、語り、クイズは課金なしで使えます。'),
+    ('Androidでも使えますか？', 'Android版は準備中です。Google Playで公開したら、このページとYouTubeチャンネルでお知らせします。')]
 ERAS = [('飛鳥・奈良・平安', -9999, 1184), ('鎌倉・南北朝・室町', 1185, 1466), ('戦国・安土桃山', 1467, 1602), ('江戸', 1603, 1867), ('明治から昭和', 1868, 9999)]
 
 battles = json.loads((Path(__file__).parent / 'battles.json').read_text())
@@ -43,7 +44,7 @@ def period(name, a, b):
 listed = ''.join(period(*e) for e in ERAS)
 assert listed.count('<li>') == len(battles) == 213
 
-app = {'@type': 'MobileApplication', '@id': URL + '#app', 'name': '全日本絵巻', 'alternateName': ['Zen Nihon Emaki', 'ぜんにほんえまき'], 'url': URL, 'description': DESC, 'applicationCategory': 'EducationalApplication', 'operatingSystem': 'iOS 16.4 or later, iPadOS 16.4 or later', 'inLanguage': 'ja', 'image': 'https://trailfusionai.com' + M + 'hero.webp',
+app = {'@type': 'MobileApplication', '@id': URL + '#app', 'name': '全日本絵巻', 'alternateName': ['Zen Nihon Emaki', 'ぜんにほんえまき'], 'url': URL, 'description': DESC, 'applicationCategory': 'EducationalApplication', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY'}, 'operatingSystem': 'iOS 16.4 or later, iPadOS 16.4 or later', 'inLanguage': 'ja', 'image': 'https://trailfusionai.com' + M + 'hero.webp',
        'screenshot': ['https://trailfusionai.com' + M + f'screen-{i}.webp' for i in range(1, 8)], 'featureList': [f[0] for f in FEATURES], 'publisher': {'@id': ORG}, 'about': [{'@type': 'Thing', 'name': x} for x in ('日本の歴史', '歴史地図', '戦国時代', '日本の城', '史跡')]}
 if RELEASED: app |= {'installUrl': RELEASED, 'downloadUrl': RELEASED}
 graph = [app, {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'ja', 'isPartOf': {'@id': 'https://trailfusionai.com/#website'}, 'mainEntity': {'@id': URL + '#app'}},
@@ -91,7 +92,7 @@ CSS = '''
 .em .foot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.8rem;font-weight:700}
 '''
 CSS = CSS.replace('@@', eras.CSS)
-cta = f'<a class="btn" href="{RELEASED}">App Store で見る</a>' if RELEASED else '<span class="btn soon">iPhone・iPad 公開準備中</span>'
+cta = f'<a class="btn" href="{RELEASED}" data-store="apple" data-app="zennihon-emaki" data-placement="emaki-hero">App Storeでダウンロード（無料）</a>' if RELEASED else '<span class="btn soon">iPhone・iPad 公開準備中</span>'
 pics = [('sekigahara', '関ヶ原の戦い（1600年）'), ('okehazama', '桶狭間の戦い（1560年）'), ('kawanakajima4', '川中島の戦い（1561年）'), ('dannoura', '壇ノ浦の戦い（1185年）')]
 TALES = [('feat-people', '赤い糸でつながる、時代の違う人びとの想像図', 3), ('feat-treasure', '仏像、土器、刀、屏風が光に浮かぶ想像図', 2), ('feat-walk', '城あとの道を歩く親子と、かつての武者の行列の想像図', 4)]
 SAID = {3: '点の暗記が、線になる。', 2: '宝物の「なぜ」を知る。', 4: '読んだあと、会いに行く。'}
@@ -106,7 +107,7 @@ body = f'''<main class="em">
 <section style="background:#fff"><div class="in"><h2>学び直しも、受験も。</h2><p class="lead">{FEATURES[5][1]}</p></div>
 <div class="shots" tabindex="0" role="region" aria-label="アプリの画面">{''.join(f'<figure><img src="{M}screen-{i}.webp" alt="{a}" width="600" height="1304" loading="lazy" decoding="async"><figcaption>{c}</figcaption></figure>' for i, (a, c) in enumerate(SHOTS, 1))}</div></section>
 <section><div class="in"><h2>基本の情報</h2><dl class="spec">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in SPEC)}</dl></div></section>
-<section class="qa" id="faq" style="background:#fff"><div class="in"><h2>よくある質問</h2>{''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ))}<div class="foot"><a href="/jikuu-japan-support.html">サポート</a><a href="/jikuu-japan-privacy.html">プライバシーポリシー</a><a href="/quest/">合格！クエスト（受験の学習アプリ）</a><a href="/apps.html">アプリ一覧</a></div><p style="margin-top:1.4rem;font-size:.88rem">背景と読みものの絵は、AIで描いた想像図です。地図の画面は公開準備中の版です。<br>更新日：2026年12月29日</p></div></section>
+<section class="qa" id="faq" style="background:#fff"><div class="in"><h2>よくある質問</h2>{''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ))}<div class="go">{cta.replace('emaki-hero', 'emaki-bottom')}</div><div class="foot"><a href="/jikuu-japan-support.html">サポート</a><a href="/jikuu-japan-privacy.html">プライバシーポリシー</a><a href="/quest/">合格！クエスト（受験の学習アプリ）</a><a href="/apps.html">アプリ一覧</a></div><p style="margin-top:1.4rem;font-size:.88rem">背景と読みものの絵は、AIで描いた想像図です。地図の画面は開発中に撮ったものをふくみます。<br>更新日：2026年12月31日</p></div></section>
 </main>'''
 
 VER = hashlib.sha256((ROOT / 'assets/js/emaki-eras.js').read_bytes()).hexdigest()[:10]
