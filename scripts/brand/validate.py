@@ -132,19 +132,38 @@ try:
                         row = page.locator('footer nav.tf-social-footer a.tf-social-link')
                         check(row.count() == 5 and all(row.nth(i).is_visible() for i in range(5)) and page.locator('.tf-social-quick').count() == 0,
                               label + ' five SNS logos in the footer, no floating menu')
-                    page.locator('img').evaluate_all('(i)=>i.forEach(x=>x.loading="eager")')
                     print(label + ' image decode', flush=True)
-                    # A hung decode must fail the check, not consume the whole job
-                    # or silently bypass image validation. Keep the naturalWidth
-                    # and all other assertions below unchanged.
-                    page.evaluate('''() => {
+                    # External traffic is deliberately aborted by ctx.route above.
+                    # Camping creates hidden, lazy YouTube thumbnails while rendering;
+                    # waiting for decode on those blocked URLs can hang indefinitely.
+                    # Take one snapshot and eagerly decode every local/embedded image.
+                    # Keep the timeout, naturalWidth and all layout assertions below.
+                    skipped = page.evaluate('''async () => {
+                        const images = [...document.images];
+                        const external = i => {
+                            const src = i.currentSrc || i.getAttribute('src');
+                            if (!src) return false;
+                            const u = new URL(src, document.baseURI);
+                            return ['http:', 'https:'].includes(u.protocol)
+                                && u.origin !== location.origin;
+                        };
+                        const local = images.filter(i=>!external(i));
+                        const pending = new Set(local);
+                        local.forEach(i=>i.loading="eager");
                         let timer;
-                        return Promise.race([
-                            Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))),
-                            new Promise((_, reject)=>{timer=setTimeout(
-                                ()=>reject(new Error('Image decode exceeded 60 seconds')), 60000)})
-                        ]).finally(()=>clearTimeout(timer));
+                        try {
+                            await Promise.race([
+                                Promise.all(local.map(i=>i.decode().catch(()=>{}).finally(()=>pending.delete(i)))),
+                                new Promise((_, reject)=>{timer=setTimeout(
+                                    ()=>reject(new Error('Image decode exceeded 60 seconds: ' +
+                                        [...pending].map(i=>(i.currentSrc || i.getAttribute('src') || '').slice(0,180)).join(', '))),
+                                    60000)})
+                            ]);
+                            return images.length - local.length;
+                        } finally { clearTimeout(timer); }
                     }''')
+                    if skipped:
+                        print(label + f' external images excluded by offline policy: {skipped}', flush=True)
                     print(label + ' layout checks', flush=True)
                     st = page.evaluate('''()=>({o:document.documentElement.scrollWidth>innerWidth+1,
                         b:[...document.images].filter(i=>!i.naturalWidth&&i.src.startsWith(location.origin)).map(i=>i.getAttribute('src')),
