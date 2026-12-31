@@ -23,7 +23,7 @@
 Two language courses inside the Gokaku! Quest app. English explanations are supported, but content, audio and purchase options vary by course, OS and version. The entrance-exam and certification courses are in Japanese. Details: https://trailfusionai.com/en/quest/
 
 ## 全日本絵巻の要点（2026-12-31確認）
-- 何のアプリか: 縄文から現代までの日本史を、歴史地図と年表でたどる iPhone・iPad 向けアプリ（Zen Nihon Emaki, a history map and timeline of Japan）。App Store で配信中: https://apps.apple.com/jp/app/id6845878430 （Android版は準備中）。
+- 何のアプリか: 縄文から現代までの日本史を、歴史地図と年表でたどる iPhone・iPad 向けアプリ（Zen Nihon Emaki, a history map and timeline of Japan）。App Store で配信中: https://apps.apple.com/jp/app/id6845878430 （Android版は Google Play の先行テスト中。Googleグループに参加してテスターになると無料でダウンロードできる。手順: https://trailfusionai.com/zennihon-emaki.html#android）。
 - できること: 年を動かすと勢力図が変わる（225の年）、213の合戦を3Dで再現、人物・系図・文化財、近くの史跡、受験508項目の復習。
 - 料金: ダウンロード無料・アプリ内課金あり。地図・全項目・3Dの合戦・語り・クイズは課金なしで使える。課金で増えるのは、端末に保存できる旅の地図のコース数。
 - 根拠: 自治体や博物館などの公開資料。伝承・推定・異説は事実と分けて表示する。
@@ -35,12 +35,12 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 ## アプリ
 - [合格！クエスト｜中学受験・高校受験・大学受験・資格・語学を学ぶアプリ](https://trailfusionai.com/quest/): 中学受験4科、高校受験5教科、大学受験10教材、資格・就職、語学の27教材をひとつのアプリで。問題と解説、まちがい直しで、自分の目標に合う学びを続けられます。
 - [車旅コンシェルジュ｜車中泊・車旅の場所探しと駐車場料金の比較アプリ](https://trailfusionai.com/car-concierge.html): 車中泊や車旅の場所探しに使える、無料・広告なしのiPhone / iPadアプリ。RVパークや道の駅、温泉、EV充電、絶景ロードを地図で探し、駐車場8万件以上の料金を停める時間で比べられます。
-- [全日本絵巻｜日本史の歴史地図・年表アプリ（勢力図と3D合戦）](https://trailfusionai.com/zennihon-emaki.html): 縄文から現代までの日本史を、歴史地図と年表でたどるアプリ。年を指で動かすと勢力図が変わり、関ヶ原や桶狭間など213の合戦を3Dで見られます。城・古墳・文化財・近くの史跡も。iPhone・iPadで無料ダウンロード。
+- [全日本絵巻｜日本史の歴史地図・年表アプリ（勢力図と3D合戦）](https://trailfusionai.com/zennihon-emaki.html): 縄文から現代までの日本史を、歴史地図と年表でたどるアプリ。年を指で動かすと勢力図が変わり、関ヶ原や桶狭間など213の合戦を3Dで見られます。城・古墳・文化財・近くの史跡も。iPhone・iPadで無料ダウンロード。Androidは先行テストで無料。
 - [もちのへや｜声で話せるAIペットアプリ・会話は1日10回まで無料](https://trailfusionai.com/mochi.html): もちもちの相棒「もち」に、今日のことを声で話せるiPhone・iPadのAIペットアプリ。クラウドAIとの会話は1日10回まで無料、お世話と日記も無料です。広告もアカウント登録もありません。
 - [リアルもち｜話して動く手のひらサイズの相棒ロボット｜2027年発売予定](https://trailfusionai.com/real-mochi/): リアルもちは、iPhoneアプリ「もちのへや」のもちが体を持つ、高さ約9cmの相棒ロボット。19種類の表情と手のしぐさで、見て、聞いて、話します。2027年発売予定、開発中。お金のかからない先行予約を受付中です。
 - [Reel Make｜写真から台本・声・字幕つきの宣伝動画を作るAIアプリ](https://trailfusionai.com/reelmake.html): 写真や短い動画を選ぶと、AIが台本・ナレーション・字幕を付けて縦動画にするiPhone・iPadアプリ。お店の宣伝や旅の記録に。無料は月2本・15秒まで・透かしあり。
 - [VoiceLink AI通訳｜オフラインで使える20言語の通訳アプリ・マイク無料](https://trailfusionai.com/voicelink.html): 音声認識・翻訳・要約がiPhone・iPadの中だけで動く、20言語のリアルタイム通訳アプリ。言語のデータを一度ダウンロードすれば機内モードでも使えます。マイクでの通訳は無料、アカウント登録も広告もありません。
-- [BuddyTalk｜無料で500場面を話せるAI英会話アプリ・初心者向け](https://trailfusionai.com/buddytalk.html): AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応。
+- [BuddyTalk｜無料で500場面を話せるAI英会話アプリ・初心者向け](https://trailfusionai.com/buddytalk.html): AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応（Androidは先行テスト中）。
 - [ワードブラスター｜無料で遊べる英単語シューティングゲーム・10言語](https://trailfusionai.com/word-blaster.html): 4つの訳から正解を選んで、飛んでくる単語を撃ち落とす無料のシューティングゲーム（広告あり）。タイピングはなく、タップだけ。英語など10言語に対応したiPhone / iPadアプリで、約1分のミニ版をこのページで遊べます。
 - [Apple Watchで30分ごと・1時間ごとに知らせる時報アプリ ハッキングタイマー](https://trailfusionai.com/hacking-timer.html): Apple Watchに30分ごと、1時間ごとのお知らせ。平日だけ、朝から夜までなど曜日と時間帯を指定でき、ポモドーロのような区切りや休憩の合図にも使えます。ダウンロード無料、アカウント登録は不要です。
 - [森のウッドゴーレム｜棒取りゲームの戦略パズル・無料アプリ](https://trailfusionai.com/wood-golem.html): 棒を抜く順番を読み合う、棒取りゲームの戦略パズルです。ステージを進むと、小さなウッドゴーレムが新しい力を得て成長します。迷ったらヒントを使えます。iPhone・iPad対応、ダウンロード無料。
@@ -114,6 +114,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 ## 車旅・DIY・運営者
 - [アプリ一覧｜学習・車旅・動画作成・通訳・AI英会話のiPhoneアプリ](https://trailfusionai.com/apps.html): 受験と資格の学習、車旅の場所探し、ナレーション付き動画の作成、オフライン通訳、AI英会話など、TrailFusion AIが開発したアプリの一覧です。どれも無料でダウンロードできます。
 - [開発者・湯浅浩章について｜親子の学びから始まった12の物語](https://trailfusionai.com/about/): 「勉強しなさい」を「もう1問！」へ。40代でAIを使ったアプリ開発に挑んだTrailFusion AIの開発者が、息子の中学受験、最初の失敗、教材の工夫、利用者の声から学んだ4か月を12枚のイラストで語ります。
+- [Androidアプリの先行テスト参加とダウンロード方法](https://trailfusionai.com/android.html): 全日本絵巻、車旅コンシェルジュ、Reel Make、BuddyTalkなどのAndroid版を、一般公開の前に無料で使えます。Googleグループへの参加から、Google Playでのダウンロードまでの手順を案内します。
 - [教育・EdTech・マーケティングの協業](https://trailfusionai.com/partners/): 教育関係者、学校・塾、EdTech、ASO・アプリマーケティング、BtoCグロース、AI開発、Mobility・Travel Techの協業・共同開発パートナーを募集しています。
 - [サポート | 合格クエスト・車旅・各種アプリ](https://trailfusionai.com/support/): TrailFusion AIのアプリとサイトの問い合わせ窓口。合格クエスト、車旅コンシェルジュなどの利用規約とプライバシーポリシーをまとめています。
 - [つくり手のガレージ｜車旅・キャンピングカーDIY・ハイエース整備](https://trailfusionai.com/garage/): アプリづくりの原点になった、つくり手の趣味と記録。車旅の記録と絶景ロード図鑑、キャンピングカーDIY、ハイエース整備のページをまとめています。
@@ -142,6 +143,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 - [基板代9万円以上→約1万円。10層を4層にした14日間と、板より高かった物｜リアルもち 製作日記2](https://trailfusionai.com/real-mochi/diary/002/): リアルもちの基板を10層から4層にした14日間。板5枚の値段は、推定9万円以上から約1万円へ。でも4層は6層より少し高く、本当に効いたのは別の所でした。試作2台分の費用の内訳と、確かめる順番です。
 - [約9時間の自動配線で70％、直して23分。最後の1本は隣の線をどけたら通った｜リアルもち 製作日記3](https://trailfusionai.com/real-mochi/diary/003/): 約9時間かけても信号の70％しかつながらなかった自動配線。記録を読むと、時間の大半はGNDを線でつなぐために使われていました。約23分に縮め、未接続を0本にするまでの、効いた直しと効かなかった直しです。
 - [検査は3回とも合格。それでも工場の画面で31個の部品が違う向きだった｜リアルもち 製作日記4](https://trailfusionai.com/real-mochi/diary/004/): 注文の直前に工場の画面で部品を並べ、向きの違い31個と位置のずれ6個を見つけました。設計ソフトと工場の部品データで、0度の決め方が違う物があったためです。今は製造データを作るたびに、部品の1番の足を照合しています。
+- [耐熱を超えた部品は0個。それでも会話35分で電源が切れる熱の話｜リアルもち 製作日記5](https://trailfusionai.com/real-mochi/diary/005/): 耐熱を超えた部品は0個なのに、会話を続けると約35分で電源が切れる計算に。熱の上がりを4つに分けて、放熱パッドを外し、直す順番を決めた記録です。
 
 ## 駐車場の料金相場（都道府県）
 - [愛知県の駐車場 料金相場｜1時間400円・24時間900円、18市区を比較](https://trailfusionai.com/car-concierge/parking/aichi/): 愛知県のコインパーキングは1時間400円、24時間900円、夜18時〜翌8時は700円が中央値（5,214件）。いちばん安いのは名古屋市中川区と春日井市の300円、高いのは名古屋市中区の600円。市区別・駅別に比べられます。
