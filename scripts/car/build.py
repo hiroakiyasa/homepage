@@ -28,7 +28,7 @@ SCREENS = [('ranking', '快適度ランキング', '休みやすい順にTOP20')
            ('hyakusen', '百選と絶景ルート', '次の目的地を見つける'), ('log', '旅ログ', '走った道が光って残る'), ('note', '旅の手帳', '今週のクエストとスタンプ'), ('rank', '日本ランキング', '10の指標で記録をくらべる')]
 FAQ = [('車中泊できる場所は、どう探しますか。', '地図でRVパークやキャンプ場を選ぶと、泊まる場所の候補が出ます。温泉、公共トイレ、コンビニも同じ地図に重ねられます。宿泊できるかどうかは、各施設の案内で確かめてください。'),
        ('駐車場の料金は比べられますか。', '比べられます。停める日時と時間を選ぶと、8万件以上の駐車場から料金を計算して並べます。計算結果は目安なので、入庫前に現地の看板で確かめてください。'),
-       ('Androidでも使えますか。', 'いま使えるのはiPhoneとiPadです。Google Play版は準備中です。'),
+       ('Androidでも使えますか。', '使えます。Android版は一般公開前の先行テスト中です。Googleグループに参加してテスターになると、Google Playから無料でダウンロードできます。手順は「Androidアプリの先行テスト」のページ（trailfusionai.com/android.html）にあります。'),
        ('無料でどこまで使えますか。', '地図、駐車場検索、料金比較、EV充電や温泉などの表示、旅の発見、旅の手帳、基本の旅ログは無料です。快適度ランキングは月5回まで使えます。広告は表示しません。'),
        ('快適度は、どうやって決まりますか。', 'トイレ・コンビニ・温泉までの近さ、地面の平坦さ、夜間の料金などから100点満点で計算します。参考の目安なので、現地の状況もあわせて確認してください。'),
        ('道の駅やSA・PAで車中泊できますか。', '道の駅とSA・PAは休憩施設です。仮眠・休憩の範囲で利用し、各施設の案内に従ってください。宿泊には、RVパークやキャンプ場を探せます。'),
@@ -46,7 +46,8 @@ def pt(i, r):
 def store(place):
     return (f'<div class="stores"><a class="store" href="https://apps.apple.com/jp/app/id6751795223" data-store="apple" data-app="car-concierge" data-placement="{place}">'
             '<svg viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M18 14c0-3 2-4.5 3-5-1.5-2-4-2.3-5-2.3-2 0-3 1-4 1s-2.5-1-4-1C4 6.8 1 10 1 14c0 6 4 12 6.5 12 1.5 0 2-1 4-1s2.5 1 4 1c2 0 5-4 6-7-2-.8-3.5-2.8-3.5-5ZM16 0c-3 .2-5 2-5 5 3 .3 5-2 5-5Z"/></svg>'
-            '<span><small>iPhone・iPad</small><strong>App Store</strong></span></a></div>')
+            '<span><small>iPhone・iPad</small><strong>App Store</strong></span></a>'
+            f'<a class="store" href="/android.html#car-concierge" data-app="car-concierge" data-placement="{place}"><svg viewBox="0 0 25 28" aria-hidden="true"><path fill="#a5d4a0" d="M1 1v26l13-13Z"/><path fill="#f4d675" d="m1 1 17 10-4 3Z"/><path fill="#ec8661" d="m1 27 17-10-4-3Z"/><path fill="#fff" d="m18 11 6 3-6 3-4-3Z"/></svg><span><small>Android・先行テスト</small><strong>Google Play</strong></span></a></div>')
 
 
 def body():

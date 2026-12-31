@@ -89,7 +89,8 @@ class Page:
     def store(self, place):
         return (f'<div class="stores"><a class="store" href="{store_url(self.code)}" data-store="apple" data-app="reelmake" data-placement="{place}">'
                 '<svg viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M18 14c0-3 2-4.5 3-5-1.5-2-4-2.3-5-2.3-2 0-3 1-4 1s-2.5-1-4-1C4 6.8 1 10 1 14c0 6 4 12 6.5 12 1.5 0 2-1 4-1s2.5 1 4 1c2 0 5-4 6-7-2-.8-3.5-2.8-3.5-5ZM16 0c-3 .2-5 2-5 5 3 .3 5-2 5-5Z"/></svg>'
-                '<span><small>iPhone・iPad</small><strong>App Store</strong></span></a></div>')
+                '<span><small>iPhone・iPad</small><strong>App Store</strong></span></a>'
+                + (f'<a class="store" href="/android.html#reelmake" data-app="reelmake" data-placement="{place}"><svg viewBox="0 0 25 28" aria-hidden="true"><path fill="#a5d4a0" d="M1 1v26l13-13Z"/><path fill="#f4d675" d="m1 1 17 10-4 3Z"/><path fill="#ec8661" d="m1 27 17-10-4-3Z"/><path fill="#fff" d="m18 11 6 3-6 3-4-3Z"/></svg><span><small>Android・先行テスト</small><strong>Google Play</strong></span></a>' if self.code == 'ja' else '') + '</div>')
 
     def choices(self, kind, keys):
         names = self.t[kind + 's']

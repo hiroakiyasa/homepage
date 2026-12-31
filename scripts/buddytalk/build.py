@@ -13,7 +13,7 @@ A = '/assets/buddytalk-motion'
 # App Store (Japan), read on 2026-12-22.
 FACTS = {'rating': '5.0', 'count': '6', 'version': '2.0.1', 'updated': '2026.11.7'}
 TITLE = 'BuddyTalk｜無料で500場面を話せるAI英会話アプリ・初心者向け｜TrailFusion AI'
-DESC = 'AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応。'
+DESC = 'AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応（Androidは先行テスト中）。'
 OG = f'https://trailfusionai.com{A}/og.jpg'
 
 ICONS = {'prev': 'M15 5l-7 7 7 7', 'next': 'M9 5l7 7-7 7', 'play': 'M8 5v14l11-7z', 'pause': 'M7 5h4v14H7zM14 5h4v14h-4z', 'close': 'M6 6l12 12M18 6L6 18'}
@@ -45,13 +45,15 @@ FAQ = [('英会話を初めて練習する場合、どこから始められま�
        ('声を出せない場所でも使えますか？', '使えます。返事は文字でも入力できます。'),
        ('外出先でインターネットが使えないときも練習できますか？', '通常の会話には通信が必要です。対応する高性能な端末では、あらかじめモデルをダウンロードすればオフラインでも練習できます。'),
        ('無料版とProで、返答のヒントはどう変わりますか？', '無料版では各会話の最初の3回の返答に、言い方や単語の意味などのヒントが付きます。Proでは会話を続けても毎回ヒントを使えます。'),
+       ('Androidでも使えますか？', '使えます。Android版は一般公開前の先行テスト中です。Googleグループに参加してテスターになると、Google Playから無料でダウンロードできます。手順は「Androidアプリの先行テスト」のページ（trailfusionai.com/android.html）にあります。'),
        ('案内は日本語で読めますか？', '読めます。練習する会話は英語のままで、案内や表現の意味を日本語で確認できます。言語設定は日本語を含む11種類です。')]
 
 
 def store(place):
     return (f'<div class="stores"><a class="store" href="https://apps.apple.com/jp/app/id6744263274" data-store="apple" data-app="buddytalk" data-placement="{place}">'
             '<svg viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M18 14c0-3 2-4.5 3-5-1.5-2-4-2.3-5-2.3-2 0-3 1-4 1s-2.5-1-4-1C4 6.8 1 10 1 14c0 6 4 12 6.5 12 1.5 0 2-1 4-1s2.5 1 4 1c2 0 5-4 6-7-2-.8-3.5-2.8-3.5-5ZM16 0c-3 .2-5 2-5 5 3 .3 5-2 5-5Z"/></svg>'
-            '<span><small>iPhone・iPad</small><strong>App Store</strong></span></a></div>')
+            '<span><small>iPhone・iPad</small><strong>App Store</strong></span></a>'
+            f'<a class="store" href="/android.html#buddytalk" data-app="buddytalk" data-placement="{place}"><svg viewBox="0 0 25 28" aria-hidden="true"><path fill="#a5d4a0" d="M1 1v26l13-13Z"/><path fill="#f4d675" d="m1 1 17 10-4 3Z"/><path fill="#ec8661" d="m1 27 17-10-4-3Z"/><path fill="#fff" d="m18 11 6 3-6 3-4-3Z"/></svg><span><small>Android・先行テスト</small><strong>Google Play</strong></span></a></div>')
 
 
 def icon(n):

@@ -72,6 +72,9 @@ def stores(a, place):
     if a.get('google'):
         out += (f'<a class="store" href="https://play.google.com/store/apps/details?id={a["google"]}" data-store="google" data-app="{a["slug"]}" data-placement="{place}">{GOOGLE}'
                 '<span><small>Android</small><strong>Google Play</strong></span></a>')
+    if a.get('google_test'):        # クローズドテスト中：手順の節へ送る
+        out += (f'<a class="store" href="{a["google_test"]}" data-app="{a["slug"]}" data-placement="{place}">{GOOGLE}'
+                '<span><small>Android・先行テスト</small><strong>Google Play</strong></span></a>')
     return out
 
 
