@@ -38,6 +38,7 @@ Two language courses inside the Gokaku! Quest app. English explanations are supp
 - [全日本絵巻｜日本史の歴史地図・年表アプリ（勢力図と3D合戦）](https://trailfusionai.com/zennihon-emaki.html): 縄文から現代までの日本史を、歴史地図と年表でたどるアプリ。年を指で動かすと勢力図が変わり、関ヶ原や桶狭間など213の合戦を3Dで見られます。城・古墳・文化財・近くの史跡も。iPhone・iPadで無料ダウンロード。Androidは先行テストで無料。
 - [もちのへや｜声で話せるAIペットアプリ・会話は1日10回まで無料](https://trailfusionai.com/mochi.html): もちもちの相棒「もち」に、今日のことを声で話せるiPhone・iPadのAIペットアプリ。クラウドAIとの会話は1日10回まで無料、お世話と日記も無料です。広告もアカウント登録もありません。
 - [リアルもち｜話して動く手のひらサイズの相棒ロボット｜2027年発売予定](https://trailfusionai.com/real-mochi/): リアルもちは、iPhoneアプリ「もちのへや」のもちが体を持つ、高さ約9cmの相棒ロボット。19種類の表情と手のしぐさで、見て、聞いて、話します。2027年発売予定、開発中。お金のかからない先行予約を受付中です。
+- [もちスタンド｜勉強の見守り・充電・持ち運びの3つに変わるスマホ台｜先行予約](https://trailfusionai.com/mochi-stand/): もちスタンドは、iPhoneを付けて子どもの勉強を見守り、低くすると充電スタンド、閉じると板になって持ち運べるスマホスタンドです。設計中。お金のかからない先行予約を受付中です。
 - [Reel Make｜写真から台本・声・字幕つきの宣伝動画を作るAIアプリ](https://trailfusionai.com/reelmake.html): 写真や短い動画を選ぶと、AIが台本・ナレーション・字幕を付けて縦動画にするiPhone・iPadアプリ。お店の宣伝や旅の記録に。無料は月2本・15秒まで・透かしあり。
 - [VoiceLink AI通訳｜オフラインで使える20言語の通訳アプリ・マイク無料](https://trailfusionai.com/voicelink.html): 音声認識・翻訳・要約がiPhone・iPadの中だけで動く、20言語のリアルタイム通訳アプリ。言語のデータを一度ダウンロードすれば機内モードでも使えます。マイクでの通訳は無料、アカウント登録も広告もありません。
 - [BuddyTalk｜無料で500場面を話せるAI英会話アプリ・初心者向け](https://trailfusionai.com/buddytalk.html): AIの相手に短い返事を話すか入力して、英会話を練習するアプリ。あいさつから始まる500場面は無料。迷ったときは翻訳・単語・修正・提案が手助けします。広告なし、iPhone・iPad対応（Androidは先行テスト中）。

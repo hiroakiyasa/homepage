@@ -1,0 +1,13 @@
+/* Mochi Stand. Everything shared (type, buttons, form) comes from real-mochi.css */
+.ms .rl-hero-grid{gap:48px;grid-template-columns:minmax(0,1fr) minmax(0,.86fr)}
+.ms-clip{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:36px;background:#141b34}
+.ms-hero-pic{max-width:520px;width:100%;justify-self:end}
+.ms-ways{padding:110px 0 60px}.ms-ways ol{list-style:none;margin:0;padding:0;display:grid;gap:96px}
+.ms-ways li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.ms-ways li:nth-child(even) .ms-pic{order:2}.ms-pic{max-width:500px;width:100%;justify-self:center}
+.ms-ways h3{font-size:clamp(28px,3.4vw,42px);line-height:1.4}.ms-ways h3+p{margin-top:18px}
+.ms-study{padding:110px 0;background:var(--c-cream)}.ms-study dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.ms-study dt{font:800 22px/1.4 var(--round);border-top:3px solid var(--c-ink);padding-top:16px}.ms-study dd{margin:10px 0 0}
+.ms-notyet{margin-top:56px;background:#fffdf9;border-radius:28px;padding:28px 32px}.ms-notyet h3{font-size:20px}.ms-notyet ul{margin:10px 0 0;padding-left:1.3em;line-height:2;columns:2;column-gap:40px}
+@media(max-width:980px){.ms .rl-hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}.ms-hero-pic{justify-self:center}.ms-study dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.ms-ways,.ms-study{padding-block:80px}.ms-ways ol{gap:64px}.ms-ways li{grid-template-columns:minmax(0,1fr);gap:22px}.ms-ways li:nth-child(even) .ms-pic{order:0}.ms-clip{border-radius:26px}.ms-notyet{padding:24px 22px}.ms-notyet ul{columns:1}}

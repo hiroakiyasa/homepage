@@ -154,7 +154,7 @@ def s_real():
 <p class="who" data-rise>「もちのへや」のもちに、体をつくっています。話しかけると、表情としぐさで応える、手のひらサイズの相棒を目指しています。</p></div>'''
     show = f'''<div class="show"><i class="lamp" aria-hidden="true"></i><picture><source media="(max-width:860px)" srcset="/assets/real-mochi/hero-m.webp"><img class="robot" src="/assets/real-mochi/hero.webp" alt="リアルもちのイメージ画像。白くて丸い体の、画面の顔が笑っている" width="1200" height="1200" loading="lazy" decoding="async"></picture><p class="made">画像は設計データから作ったイメージ</p></div>
 <ul class="facts">{li}</ul><div class="next"><p><b>めざしているのは、アプリと人のあいだの相棒。</b>合格！クエストの問題をもちが声で出し、答えるといっしょに喜ぶ。そんな連携も構想しています（開発予定）。</p>
-<div class="pair"><a class="more" href="/real-mochi/">リアルもちをくわしく見る <i aria-hidden="true">→</i></a><a class="plain" href="/real-mochi/#reserve">先行予約の案内へ</a></div></div>
+<p><b>iPhoneを付ける「もちスタンド」も、先行予約を受付中。</b>勉強の見守り・充電・持ち運びの3つに変わるスマホ台です（設計中）。<a href="/mochi-stand/">もちスタンドを見る</a></p><div class="pair"><a class="more" href="/real-mochi/">リアルもちをくわしく見る <i aria-hidden="true">→</i></a><a class="plain" href="/real-mochi/#reserve">先行予約の案内へ</a></div></div>
 <p class="os">開発中の製品です。画像は設計データから作ったイメージで、名称・外観・仕様・機能・発売時期は変わることがあります。</p>'''
     return scene('real', '', show, body)
 
